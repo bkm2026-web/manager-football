@@ -36,18 +36,18 @@
 
 <dialog id="report221dialog" aria-labelledby="report221title">
  <div class="report221head"><h2 id="report221title">Raportează o problemă</h2><button class="btn ghost small" type="button" data-report-close aria-label="Închide raportul">✕</button></div>
- <p class="note">Bug, rezultat suspect sau sugestie? Descrie situația și partajează raportul cu dezvoltatorul.</p>
+ <p class="note">Ai întâmpinat o problemă? Descrie ce s-a întâmplat.</p>
  <label for="report221kind">Tipul raportului</label><select id="report221kind"><option value="bug">Eroare / funcție blocată</option><option value="balance">Echilibru / realism</option><option value="tactics">Meci / tactică</option><option value="save">Salvare / încărcare</option><option value="ui">Interfață / navigare</option><option value="suggestion">Sugestie / altceva</option></select>
  <label for="report221desc">Ce s-a întâmplat? (obligatoriu)</label><textarea id="report221desc" rows="3" maxlength="3000" placeholder="Ex.: Am schimbat formația la pauză, apoi..."></textarea>
  <label for="report221expected">Ce trebuia să se întâmple? (opțional)</label><textarea id="report221expected" rows="2" maxlength="1500" placeholder="Rezultat așteptat, pași de reproducere..."></textarea>
- <label class="report221check"><input type="checkbox" id="report221include" checked> <span>Include diagnosticul local (ultimele 60 de evenimente, erori, ecran, carieră și browser)</span></label>
- <p class="note" id="report221count"></p><p class="note">Fără salvarea completă sau câmpurile completate în joc. Verifică descrierea și erorile (pot conține detalii personale). Nimic nu se trimite automat.</p>
+ <label class="report221check"><input type="checkbox" id="report221include" checked> <span>Include detalii tehnice (ultimele 60 de acțiuni, erori, carieră și browser)</span></label>
+ <p class="note" id="report221count"></p><p class="note">Raportul nu include salvarea completă sau câmpurile din joc. Verifică datele înainte de partajare. Nimic nu se trimite automat.</p>
  <details id="report221details"><summary>Vezi exact ce vei trimite</summary><textarea id="report221preview" readonly rows="8" aria-label="Previzualizarea raportului JSON"></textarea><button class="btn ghost small" type="button" data-report-clear>Șterge istoricul de diagnostic</button></details>
- <div class="report221actions"><button class="btn" id="report221share" type="button" data-report-mode="share">Partajează</button><button class="btn" type="button" data-report-mode="download">Descarcă JSON</button><button class="btn ghost" type="button" data-report-mode="copy">Copiază</button></div><p class="note" id="report221status" role="status" aria-live="polite"></p>
+ <div class="report221actions"><button class="btn" id="report221share" type="button" data-report-mode="share">Partajează</button><button class="btn" type="button" data-report-mode="download">Descarcă raportul</button><button class="btn ghost" type="button" data-report-mode="copy">Copiază</button></div><p class="note" id="report221status" role="status" aria-live="polite"></p>
  </dialog>
-<script id="mf-engine" src="./engine2913silent1.js"></script>
-<script src="./interface2913silent1.js"></script>
-<script src="./worldeditor2913a1.js"></script>
+<script id="mf-engine" src="./engine2913clean1.js"></script>
+<script src="./interface2913clean1.js"></script>
+<script src="./worldeditor2913clean1.js"></script>
 <!-- Cloudflare Web Analytics -->
 <script type="module" async src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "49df57bb4d2841c2b829dc3998ea52b5"}'></script>
 <!-- End Cloudflare Web Analytics -->

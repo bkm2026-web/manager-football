@@ -1,8 +1,17 @@
-# Manager Fotbal 2.9.13 — Silent R1
+# Manager Fotbal 2.9.13 - Clean UI R1 (fara sunet)
 
-Revizie temporara fara sunet. Redarea audio, vocea sintetica, mixajul, testele si comenzile audio au fost eliminate; comentariile text si fazele vizuale raman. Formatul salvarilor si versiunea interna 2.9.13 raman neschimbate. Cloudflare, editorul PRO demo si versiunea istorica 1.0 sunt pastrate.
+Pachet cumulativ complet, 14 fisiere, pornind de la Silent R1. Versiunea interna si formatul carierei raman 2.9.13. Nu este o versiune comerciala finala: PRO este in continuare demo gratuit, fara achizitii.
 
-Resursele active de motor, interfata si CSS au nume noi (silent1). Eliminati din repo `audio2912.js`, `engine2913a1.js`, `interface2913.js`, `style2913.css` dupa instalarea tuturor fisierelor din pachet, in acelasi commit. Inchideti toate filele jocului dupa publicare; nu stergeti datele site-ului.
+## Instalare curenta
+
+- Exporta carierele si pastreaza un backup al repository-ului.
+- Publica toate cele 14 fisiere impreuna. Dupa instalare, elimina fisierele vechi inlocuite: `engine2913silent1.js`, `interface2913silent1.js`, `worldeditor2913a1.js`. Daca actualizezi direct din World Editor Analytics (inainte de Silent R1), elimina si resursele vechi `audio2912.js`, `engine2913a1.js`, `interface2913.js`, `style2913.css`. Nu elimina `style2913silent1.css` sau noile scripturi clean1.
+- Cache-ul este `2.9.13-clean1-analytics1` cu 10 resurse. Inchide toate filele / aplicatia PWA si redeschide cu internet dupa deployment. Nu sterge datele site-ului.
+- Versiunea pentru jucatori afiseaza setari grafice Standard / Performanta, salvare si acces offline, ajutor si feedback. Instrumentele de laborator si indicatorii de audit economic sunt ascunsi din interfata normala. Calculele si datele raman disponibile.
+- Pentru dezvoltare, deschide `?dev=1` la aceeasi adresa si acceseaza Ghid -> Laborator. Indicatorii economici reapar in Club -> Finante si Ligi -> Fotbal mondial. Acesta este un mod de afisare, nu o autentificare sau protectie comerciala.
+- Meniul Club -> Editor FREE / PRO ramane functional. Fara sunet, cu comentariu text si faze vizuale. Cloudflare si versiunea istorica 1.0 sunt pastrate.
+
+## Documentatie anterioara (istoric, nu instructiuni de instalare curenta)
 
 **Pachet cumulativ de test, pornind de la 2.9.12 R1. Nu publica aceasta revizie in Google Play: activarea PRO este un comutator demonstrativ, nu o achizitie reala.**
 

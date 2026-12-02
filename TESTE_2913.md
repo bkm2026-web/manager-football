@@ -1,3 +1,13 @@
+# Validare Clean UI R1
+
+- Sintaxa tuturor scripturilor JS si integritatea ZIP: OK.
+- Chromium izolat: pornire, 104 accesari de rute (52 la 390 px, 52 la 1280 px); setari Standard/Performanta si persistenta preferintei; fara panouri de audit in modul normal, inclusiv cautare/ghid; PRO demo si redenumire club; meci live, gol vizual, salvare la minutul 5, finalizare, zero incercari audio; salvare in localStorage simulat si recitire; simulare prin worker cu motor incarcat inline din cauza restrictiilor de retea; modul ?dev=1 cu laborator si statistici economice disponibile. Zero erori JS neprevazute in testele finale.
+- Service worker testat cu API-uri simulate: respinge index vechi, instaleaza 10 resurse, elimina cache-ul vechi la activare, serveste noul index, nu solicita audio.
+- Versiunea 1.0, CSS, manifest si iconite identice cu Silent R1; token Cloudflare pastrat; format cariera 2.9.13 neschimbat.
+- Limitari: accesul Chromium la HTTP local si HTTPS interceptat este blocat de mediul de testare. Nu s-au verificat deploymentul real, instalarea PWA si IndexedDB real pe telefon sau receptia datelor in Cloudflare. Nu reprezinta o validare completa a tuturor scenariilor jocului.
+
+---
+
 # Validare World Editor Preview 1
 
 Teste efectuate independent in Chromium headless, document izolat (scripturi originale incarcate direct), localStorage simulat. Navigarea la localhost este blocata de mediul de testare.

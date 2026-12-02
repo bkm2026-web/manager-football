@@ -1,6 +1,6 @@
 // 2.9.12: coherent versioned cache; safe repair of an evicted resource.
-const PREFIX='mf-cache-'+encodeURIComponent(self.registration.scope)+'-', CACHE=PREFIX+'2.9.13-silent1-analytics1';
-const ASSETS=['./index.html','./style2913silent1.css','./engine2913silent1.js','./interface2913silent1.js','./worldeditor2913a1.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./apple-touch-icon.png'];
+const PREFIX='mf-cache-'+encodeURIComponent(self.registration.scope)+'-', CACHE=PREFIX+'2.9.13-clean1-analytics1';
+const ASSETS=['./index.html','./style2913silent1.css','./engine2913clean1.js','./interface2913clean1.js','./worldeditor2913clean1.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./apple-touch-icon.png'];
 const url=p=>new URL(p,self.registration.scope).href;
 const entry=url('./index.html');
 async function fetchRelease(path){const res=await fetch(path,{cache:'reload'});if(!res.ok)throw Error('Resursă indisponibilă');if(path===entry){const html=await res.clone().text();if(!ASSETS.slice(1,5).every(p=>html.includes(p.slice(2))))throw Error('Versiune incompatibilă');}return res;}
