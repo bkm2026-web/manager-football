@@ -1,9 +1,9 @@
-// Manager Fotbal 2.9.9 - offline app resources, never career storage.
-const PREFIX='mf-cache-'+encodeURIComponent(self.registration.scope)+'-', CACHE=PREFIX+'2.9.9';
-const SHELL=['./','./index.html','./style.css'];const ASSETS=['./audio.js'];
+// 2.9.12: coherent versioned cache; safe repair of an evicted resource.
+const PREFIX='mf-cache-'+encodeURIComponent(self.registration.scope)+'-', CACHE=PREFIX+'2.9.12-r1';
+const ASSETS=['./index.html','./style2912.css','./engine2912r1.js','./interface2912r1.js','./audio2912.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./apple-touch-icon.png'];
 const url=p=>new URL(p,self.registration.scope).href;
-self.addEventListener('install',e=>{e.waitUntil((async()=>{const c=await caches.open(CACHE);await c.addAll(SHELL);try{await c.addAll(ASSETS);}catch(_){}await self.skipWaiting();})());});
-self.addEventListener('activate',e=>{e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith(PREFIX)&&k!==CACHE)await caches.delete(k);await self.clients.claim();})());});
-self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==location.origin)return;const entry=[url('./'),url('./index.html')],path=u.origin+u.pathname,known=[url('./style.css'),url('./audio.js')];if(!entry.includes(path)&&!known.includes(path))return;
- e.respondWith((async()=>{const c=await caches.open(CACHE);if(entry.includes(path)){try{const v=await fetch(r);if(v.ok)await c.put(path,v.clone());return v;}catch(_){return (await c.match(path))||(await c.match(url('./index.html')))||Response.error();}}
- const cached=await c.match(path);if(cached)return cached;const v=await fetch(r);if(v.ok)await c.put(path,v.clone());return v;})());});
+const entry=url('./index.html');
+async function fetchRelease(path){const res=await fetch(path,{cache:'reload'});if(!res.ok)throw Error('Resursă indisponibilă');if(path===entry){const html=await res.clone().text();if(!ASSETS.slice(1,4).every(p=>html.includes(p.slice(2))))throw Error('Versiune incompatibilă');}return res;}
+self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(CACHE);try{const responses=await Promise.all(ASSETS.map(async p=>[url(p),await fetchRelease(url(p))]));await Promise.all(responses.map(([path,res])=>c.put(path,res)));}catch(err){await caches.delete(CACHE);throw err;}})()));
+self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith(PREFIX)&&k!==CACHE)await caches.delete(k);await self.clients.claim();})()));
+self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==location.origin)return;const path=u.origin+u.pathname,isEntry=path===url('./')||path===entry,key=isEntry?entry:path;if(!ASSETS.map(url).includes(key))return;e.respondWith((async()=>{const c=await caches.open(CACHE);const hit=await c.match(key);if(hit)return hit;try{const res=await fetchRelease(key);try{await c.put(key,res.clone());}catch(_){}return res;}catch(_){return isEntry?new Response('Manager Fotbal: cache incomplet. Reconectează-te și redeschide jocul după actualizare. Nu șterge datele site-ului; salvările locale pot fi pierdute.',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}}):Response.error();}})());});
