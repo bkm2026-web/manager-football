@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Manager Fotbal - Verificare actualizare R1</title><style>
+:root{color-scheme:dark;font:16px/1.5 system-ui,sans-serif;background:#0d1811;color:#ebf4ed}body{max-width:640px;margin:auto;padding:20px}main{background:#15271c;padding:20px;border-radius:16px}h1{font-size:1.55rem;margin:0 0 12px}h2{font-size:1.1rem}button,a.launch{display:block;width:100%;box-sizing:border-box;padding:14px;border:0;border-radius:10px;font:inherit;font-weight:650;text-align:center;background:#2c854b;color:white;margin-top:12px;text-decoration:none}button:disabled{opacity:.5}#status{padding:10px;background:#102015;border-radius:8px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.85rem;color:#c1ddca}small{color:#b4cabb} [hidden]{display:none!important}.err{color:#ffd4a7}.ok{color:#9fe0b0}</style></head>
+<body><main><h1>Manager Fotbal — reparare actualizare</h1><p>Verificare 2.9.14 · R1</p><p>Închide celelalte file ale jocului și aplicația instalată, dacă este deschisă. Rămâi pe această pagină, cu internet activ.</p><p><strong>Salvările locale nu sunt șterse.</strong> Această pagină nu citește și nu modifică IndexedDB, localStorage sau contul Google.</p><p id="status" role="status" aria-live="polite">Apasă butonul pentru a începe.</p><button id="repair" type="button">Repară și verifică actualizarea</button><a id="launch" class="launch" hidden>Pornește Manager Fotbal 2.9.14</a><details open><summary>Rezultatul verificării</summary><pre id="log">Pregătit.</pre></details><small>Instrument temporar de depanare, nu pagina obișnuită a jocului.</small></main>
+<script>
+'use strict';
+(() => {
+const base=new URL('./',location.href),scope=base.href,log=document.getElementById('log'),status=document.getElementById('status'),button=document.getElementById('repair'),launch=document.getElementById('launch');
+const params=new URLSearchParams(location.search),stage=params.get('mfverify');
+const note=s=>{log.textContent+=(log.textContent?'\n':'')+s;};
+function show(s,kind=''){status.textContent=s;status.className=kind;}
+function fail(e){show('Actualizarea nu a fost confirmată. Trimite o captură a rezultatului de mai jos.','err');note('OPRIT: '+(e?.message||String(e)));button.disabled=false;}
+async function appRegistrations(){return (await navigator.serviceWorker.getRegistrations()).filter(r=>r.scope===scope);}
+async function repair(){button.disabled=true;launch.hidden=true;log.textContent='';try{
+ if(!navigator.onLine)throw Error('Nu există conexiune la internet.');
+ if('serviceWorker' in navigator){const regs=await appRegistrations();note('Service workers ai jocului: '+regs.length);for(const r of regs){const removed=await r.unregister();note('Dezînregistrare: '+(removed?'OK':'deja absent'));}}
+ else note('Service Worker indisponibil; verificăm direct serverul.');
+ const u=new URL(location.pathname,location.origin);u.searchParams.set('mfverify',''+Date.now());location.replace(u.href);
+ }catch(e){fail(e);}}
+const required=['style2913silent1.css','engine2914drive1.js','interface2913clean1.js','worldeditor2914drive1.js','drive-config2914g1.js','drive2914g1.js','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable-512.png','apple-touch-icon.png'];
+async function readFile(file){const u=new URL(file,base);u.searchParams.set('mfverify',stage||String(Date.now()));const r=await fetch(u,{cache:'no-store',credentials:'same-origin',redirect:'error'});if(!r.ok)throw Error(file+': HTTP '+r.status);const body=await r.arrayBuffer();if(!body.byteLength)throw Error(file+': fișier gol');return {text:()=>new TextDecoder().decode(body),bytes:body.byteLength,type:r.headers.get('content-type')||''};}
+async function verify(){button.disabled=true;log.textContent='';show('Verificăm fișierele publicate…');try{
+ if(!navigator.onLine)throw Error('Nu există conexiune la internet.');
+ if('serviceWorker' in navigator){if(navigator.serviceWorker.controller)throw Error('Pagina este încă controlată de un service worker. Închide celelalte file și apasă din nou Repară.');if((await appRegistrations()).length)throw Error('Service worker înregistrat din nou de altă filă. Închide toate celelalte file și repetă.');}
+ note('Pagina de verificare: fără service worker activ.');
+ const index=await readFile('index.html');const html=index.text();const missing=required.slice(0,6).filter(f=>!html.includes(f));if(missing.length)throw Error('index.html NU este cel din 2.9.14. Lipsesc referințele: '+missing.join(', '));note('index.html: referințe 2.9.14 OK');
+ const results=await Promise.allSettled(required.map(async f=>{const r=await readFile(f);if(f.endsWith('.js')&&/^\s*<!doctype html|^\s*<html/i.test(r.text()))throw Error(f+': serverul a returnat HTML în loc de JavaScript');if(f==='engine2914drive1.js'&&!/const\s+GAME_VERSION\s*=\s*['"]2\.9\.14['"]/.test(r.text()))throw Error(f+': nu declară versiunea 2.9.14');if(f==='drive-config2914g1.js'&&!r.text().includes('.apps.googleusercontent.com'))throw Error(f+': Client ID lipsă');return f+' OK ('+r.bytes+' B)';}));
+ let errors=[];for(const r of results){if(r.status==='fulfilled')note(r.value);else{errors.push(r.reason?.message||String(r.reason));note('EROARE '+errors.at(-1));}}if(errors.length)throw Error('Fișiere lipsă sau incorecte: '+errors.length+'.');
+ const sw=(await readFile('sw.js')).text();if(!sw.includes('2.9.14-drive-beta1-analytics1'))throw Error('sw.js nu este cel din 2.9.14.');note('sw.js: 2.9.14 OK');
+ if('serviceWorker' in navigator&&(navigator.serviceWorker.controller||(await appRegistrations()).length))throw Error('Un alt joc deschis a reînregistrat service workerul. Închide celelalte file și repetă.');
+ show('Versiunea 2.9.14 este disponibilă pe server. Poți porni jocul.','ok');const target=new URL('index.html',base);target.searchParams.set('mfstart',String(Date.now()));launch.href=target.href;launch.hidden=false;button.disabled=false;
+ }catch(e){fail(e);}}
+ button.addEventListener('click',repair);if(stage)verify();
+})();
+</script></body></html>
