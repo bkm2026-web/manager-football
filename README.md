@@ -20,14 +20,22 @@
 
 ## Compatibilitate si prudenta
 
-Versiunea scrie release 2.9.13. Un export din aceasta versiune poate fi refuzat de importatorul 2.9.12, care respinge versiuni mai noi. Nu reveni la R1 folosind o cariera editata fara backup. Fisierele mai vechi sunt pastrate pentru tranzitie; numai resursele active sunt incarcate de index. Nicio schimbare intentionata a algoritmilor de joc/economie; editarea ratingurilor afecteaza evident simularea acelei cariere.
+Versiunea scrie release 2.9.13. Un export din aceasta versiune poate fi refuzat de importatorul 2.9.12, care respinge versiuni mai noi. Nu reveni la R1 folosind o cariera editata fara backup. Versiunile intermediare au fost eliminate din acest pachet; numai resursele active sunt incarcate de index. Nicio schimbare intentionata a algoritmilor de joc/economie; editarea ratingurilor afecteaza evident simularea acelei cariere.
 
-Vezi TESTE_2913.md pentru ce a fost verificat si limite, README_2912_R1.md si README_2911.md pentru istoricul anterior.
+Vezi TESTE_2913.md pentru testele preview-ului si limitele lor. Istoricul intermediar ramane in istoricul Git si in exportul original al repository-ului.
 
 ## Revizie Analytics 1
 
 - Beacon-ul Cloudflare Web Analytics furnizat de proprietar este inclus o singura data in `index.html`, ca modul asincron; nu intra in cele 11 resurse locale obligatorii ale service workerului.
-- Cache-ul are o versiune noua; fisierele engine2913a1.js si worldeditor2913a1.js au URL-uri noi, iar scripturile anterioare sunt pastrate. Singurele schimbari in aceste doua scripturi sunt referintele cache/resurse si pornirea pregatirii cache-ului la DOMContentLoaded, independent de incarcarea beacon-ului. Formatul salvarilor si versiunea jocului raman 2.9.13.
+- Cache-ul are o versiune noua; fisierele engine2913a1.js si worldeditor2913a1.js au URL-uri noi, scripturile intermediare nefolosite fiind eliminate ulterior la curatenia repository-ului. Singurele schimbari in aceste doua scripturi sunt referintele cache/resurse si pornirea pregatirii cache-ului la DOMContentLoaded, independent de incarcarea beacon-ului. Formatul salvarilor si versiunea jocului raman 2.9.13.
 - Publica toate fisierele in acelasi commit pe GitHub Pages. Inchide toate filele jocului pentru activarea noului service worker; redeschide cu internet. Nu sterge datele site-ului.
 - Statisticile se vad in dashboard-ul Cloudflare, Web Analytics. Accesarile offline, cele blocate de extensii/browser si cele anterioare integrarii nu sunt contabilizate. Nu se introduc evenimente custom, urmarirea carierelor sau trimiterea salvarilor. Informeaza utilizatorii despre serviciul extern in politica de confidentialitate.
 - PRO ramane o demonstratie. Nu este o versiune publicabila comercial.
+
+## Repository curat — 2 decembrie 2026
+
+- `index.html`: versiunea activa 2.9.13 World Editor + Analytics 1, neschimbata impreuna cu toate cele 11 resurse din cache (inclusiv index.html) si `sw.js`. `audio2912.js` si `interface2913.js` sunt dependente active, chiar daca numele lor nu contin a1.
+- `index1.0.html`: prima versiune, prototipul original, pastrata la calea existenta. Singura modificare: cele trei chei de baza localStorage au prefixul `manager-fotbal-archive-1.0-` pentru a evita citirea, rescrierea sau stergerea salvarilor jocului actual. Vechile salvari 1.0 nu se importa automat in acest spatiu separat. Prototipul foloseste fonturi Google externe; nu face parte din cache-ul PWA actual.
+- `README.md` si `TESTE_2913.md`: documentatia versiunii active.
+- Publica modificarile si stergerile intr-un singur commit. Pastreaza repository-ul, branch-ul si calea de publicare. Exporta carierele inainte, inchide filele vechi si deschide din nou jocul online. Nu sterge datele site-ului. Linkurile directe catre versiunile intermediare eliminate nu vor mai functiona.
+- Curatenia nu schimba formatul salvarilor actuale, cache-ul existent sau tokenul Cloudflare. PRO este in continuare demo, nu o achizitie comerciala.

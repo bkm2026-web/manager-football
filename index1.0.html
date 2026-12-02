@@ -294,7 +294,7 @@ td .crest.i3{font-size:.52rem} td .crest.i4{font-size:.44rem}
    AFIȘARE (render) → EVENIMENTE (click-uri).
    ========================================================= */
 
-const SAVE_KEY = 'manager-fotbal-v2', OLD_KEY = 'manager-fotbal-v1';
+const SAVE_KEY = 'manager-fotbal-archive-1.0-v2', OLD_KEY = 'manager-fotbal-archive-1.0-v1';
 
 // ---------- Date de bază ----------
 const FIRST = ['Andrei','Mihai','Alexandru','Ionuț','Cristian','Vlad','Răzvan','Florin','Bogdan','Darius','Ștefan','Marius','Adrian','Sorin','Gabriel','Radu','Cosmin','Denis','Robert','Tudor','Paul','Lucian','Dragoș','Emil','Ovidiu','Sebastian','Claudiu','Rareș'];
@@ -877,7 +877,7 @@ function newGame(name, takeover){
   save();
 }
 // Trei sloturi de salvare; slotul 1 e cel vechi, ca să nu se piardă cariera existentă.
-const SLOT_KEY = 'manager-fotbal-slot';
+const SLOT_KEY = 'manager-fotbal-archive-1.0-slot';
 let slot = 1; try{ slot = +localStorage.getItem(SLOT_KEY) || 1; }catch(_){}
 const slotKey = n => n === 1 ? SAVE_KEY : `${SAVE_KEY}-s${n}`;
 let noSave = false;
