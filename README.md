@@ -1,4 +1,8 @@
-# Manager Fotbal 2.9.13 — World Editor Preview 1
+# Manager Fotbal 2.9.13 — Silent R1
+
+Revizie temporara fara sunet. Redarea audio, vocea sintetica, mixajul, testele si comenzile audio au fost eliminate; comentariile text si fazele vizuale raman. Formatul salvarilor si versiunea interna 2.9.13 raman neschimbate. Cloudflare, editorul PRO demo si versiunea istorica 1.0 sunt pastrate.
+
+Resursele active de motor, interfata si CSS au nume noi (silent1). Eliminati din repo `audio2912.js`, `engine2913a1.js`, `interface2913.js`, `style2913.css` dupa instalarea tuturor fisierelor din pachet, in acelasi commit. Inchideti toate filele jocului dupa publicare; nu stergeti datele site-ului.
 
 **Pachet cumulativ de test, pornind de la 2.9.12 R1. Nu publica aceasta revizie in Google Play: activarea PRO este un comutator demonstrativ, nu o achizitie reala.**
 
@@ -6,7 +10,7 @@
 
 1. Exporta fiecare cariera existenta inainte de actualizare. Pastreaza arhiva R1.
 2. Recomandat: testeaza intai la o adresa separata. Incarca toate fisierele din pachet intr-un singur commit. Pentru actualizarea carierelor existente, mentine aceeasi origine/adresa si importa un backup daca este necesar. Nu sterge datele site-ului.
-3. Inchide toate filele vechi si redeschide jocul. Cache-ul se identifica prin 2.9.13-preview1-analytics1 si include 11 resurse active.
+3. Inchide toate filele vechi si redeschide jocul. Cache-ul se identifica prin 2.9.13-silent1-analytics1 si include 10 resurse active.
 4. Pe ecranul initial: FREE / PRO - Editor. In cariera: Club (hub principal) -> World Editor. Activeaza PRO demo pentru sesiunea curenta. Butonul FREE revine la modul gratuit; la reincarcare PRO este dezactivat.
 
 ## Continut
@@ -24,7 +28,7 @@ Versiunea scrie release 2.9.13. Un export din aceasta versiune poate fi refuzat 
 
 Vezi TESTE_2913.md pentru testele preview-ului si limitele lor. Istoricul intermediar ramane in istoricul Git si in exportul original al repository-ului.
 
-## Revizie Analytics 1
+## Istoric: revizie Analytics 1 (inainte de Silent R1)
 
 - Beacon-ul Cloudflare Web Analytics furnizat de proprietar este inclus o singura data in `index.html`, ca modul asincron; nu intra in cele 11 resurse locale obligatorii ale service workerului.
 - Cache-ul are o versiune noua; fisierele engine2913a1.js si worldeditor2913a1.js au URL-uri noi, scripturile intermediare nefolosite fiind eliminate ulterior la curatenia repository-ului. Singurele schimbari in aceste doua scripturi sunt referintele cache/resurse si pornirea pregatirii cache-ului la DOMContentLoaded, independent de incarcarea beacon-ului. Formatul salvarilor si versiunea jocului raman 2.9.13.
@@ -32,7 +36,7 @@ Vezi TESTE_2913.md pentru testele preview-ului si limitele lor. Istoricul interm
 - Statisticile se vad in dashboard-ul Cloudflare, Web Analytics. Accesarile offline, cele blocate de extensii/browser si cele anterioare integrarii nu sunt contabilizate. Nu se introduc evenimente custom, urmarirea carierelor sau trimiterea salvarilor. Informeaza utilizatorii despre serviciul extern in politica de confidentialitate.
 - PRO ramane o demonstratie. Nu este o versiune publicabila comercial.
 
-## Repository curat — 2 decembrie 2026
+## Istoric: repository curat — 2 decembrie 2026 (inainte de Silent R1)
 
 - `index.html`: versiunea activa 2.9.13 World Editor + Analytics 1, neschimbata impreuna cu toate cele 11 resurse din cache (inclusiv index.html) si `sw.js`. `audio2912.js` si `interface2913.js` sunt dependente active, chiar daca numele lor nu contin a1.
 - `index1.0.html`: prima versiune, prototipul original, pastrata la calea existenta. Singura modificare: cele trei chei de baza localStorage au prefixul `manager-fotbal-archive-1.0-` pentru a evita citirea, rescrierea sau stergerea salvarilor jocului actual. Vechile salvari 1.0 nu se importa automat in acest spatiu separat. Prototipul foloseste fonturi Google externe; nu face parte din cache-ul PWA actual.
