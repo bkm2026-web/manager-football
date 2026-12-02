@@ -1,3 +1,47 @@
+# Manager Fotbal 2.9.14 - Google Drive Cloud Save Beta 1
+
+Patch complet (16 fisiere). Inlocuieste propunerea Supabase; nu necesita SQL, server propriu, cheie secreta, Firebase, SMTP sau facturare. PRO ramane demo. Nu este inca un build comercial Android.
+
+## Configurare Google (proiectul manager-football-516520)
+
+- Google Drive API activat; Google Auth Platform External, Testing, contul de test adaugat la Audience.
+- Data Access: `https://www.googleapis.com/auth/drive.appdata` (singura permisiune ceruta de joc).
+- Client OAuth de tip Web application, Authorized JavaScript origins: `https://bkm2026-web.github.io` (fara calea repository-ului). Redirect URIs necompletate pentru fluxul Google Identity Services token/popup.
+- Client ID public este deja configurat in `drive-config2914g1.js`. Nu publica Client Secret si nu activa facturarea. Jocul nu modifica setarile proiectului Google Cloud.
+- Pentru testare, pastreaza modul Testing si adauga conturile de test dorite. Nu publica comercial pana la validarea serviciului si a cerintelor Google aplicabile.
+
+## Instalare
+
+1. Exporta carierele existente si pastreaza backup-ul repo-ului.
+2. Incarca toate cele 16 fisiere din pachet, preferabil intr-un singur commit. Daca actualizezi din Clean UI R1, elimina DUPA upload `engine2913clean1.js` si `worldeditor2913clean1.js`. Daca ai instalat anterior beta Supabase, elimina `engine2914cloud1.js`, `worldeditor2914cloud1.js`, `cloud-config2914.js`, `cloud2914.js`. Nu elimina resursele noi.
+3. Verifica Actions, inchide toate filele / aplicatia PWA si redeschide cu internet la adresa `https://bkm2026-web.github.io/manager-football/`. Nu sterge datele site-ului. Cache nou: `2.9.14-drive-beta1-analytics1`, 12 resurse locale.
+4. Testeaza cu o cariera noua inainte de a asocia o cariera importanta. Din ecranul principal sau Club -> Setari, deschide Contul meu, apasa Continua cu Google si aproba accesul. Foloseste un browser normal, nu un webview incorporat. Daca popup-ul este blocat, permite-l pentru site-ul jocului.
+5. In cariera: Contul meu -> Activeaza cloud. Asteapta confirmarea. Dupa modificari, foloseste Sincronizeaza acum si asteapta confirmarea inainte de a schimba dispozitivul.
+6. Pe al doilea dispozitiv, acelasi cont Google -> Continua pe acest dispozitiv, intr-un slot local liber. Nu se suprascrie un slot ocupat. Testeaza ca lotul, bugetul, sezonul si etapa sunt pastrate.
+
+## Comportament si protectii
+
+- Contul este optional. Jocul salveaza local in continuare; conexiunea sau scriptul Google nu sunt necesare pentru pornirea jocului. API-ul este incarcat la deschiderea contului, cu internet. Permisiunea drive.appdata nu permite accesul la fisierele personale obisnuite din Drive.
+- Tokenul OAuth sta numai in memorie si expira; la reincarcare, dupa inchidere sau expirare, utilizatorul trebuie sa se reconecteze cu Google. Nu exista refresh token sau parola stocata de joc. ID-ul Drive al contului este folosit pentru asocierea locala a slotului; schimbarea contului nu transfera automat cariera veche.
+- Trei sloturi locale si trei sloturi cloud; asocierea fiecarei cariere este explicita. Copiile sunt incarcate periodic dupa o salvare locala finalizata (incercare automata cel mult o data la doua minute, cand jocul este in prim-plan, plus reconectare/actiune manuala). Nu se garanteaza sincronizarea cand pagina este inchisa/suspendata. Recuperarea se face din meniu, nu automat peste o cariera locala.
+- Fiecare upload creeaza o revizie distincta cu parinte si SHA-256. Nu se actualizeaza in loc fisierul existent. Preflight verifica ultima revizie; daca doua dispozitive au continuat separat, se pastreaza ramurile, se afiseaza copiile distincte si sincronizarea se opreste. Nu se combina doua cariere. Daca vezi conflict, pastreaza local si recupereaza copia dorita separat. O copie anterioara recuperata este independenta si nu poate suprascrie direct cea curenta.
+- Se pastreaza ultimele 3 revizii confirmate pe un istoric liniar; versiunile vechi sunt eliminate numai daca sunt stramosi identificati, niciodata capetele unei ramificatii. Daca stergerea esueaza sau exista conflict, copiile raman. La 50 revizii pe slot uploadul este oprit pentru siguranta. Meniul permite recuperarea copiilor anterioare si stergerea tuturor copiilor online ale unui slot doar la confirmare; inchide celelalte dispozitive inainte. Nu se sterge salvarea locala. Export/import manual ramane disponibil.
+- Limita beta: 4 MiB de payload pe copie (aprox. 3 MiB GZIP dupa codarea base64), ca upload multipart sa ramana sub 5 MB. Carierele foarte mari raman locale si exportabile. Spatiul este al contului Drive al jucatorului; cotele Google si politicile sale pot evolua. Nu am activat billing sau configurat contul online.
+- Pe dispozitive partajate, deconectarea nu sterge sau ascunde salvarile locale; opreste doar accesul la Drive.
+
+## Validare si limite
+
+Vezi TESTE_2913.md. Testele au folosit Chromium izolat, stocare si Google OAuth/Drive REST simulate; service worker simulat in Node. Nu s-au efectuat autentificare Google reala, uploaduri reale in Drive, teste Android fizic, IndexedDB real, publicare GitHub sau verificare a facturarii. Trebuie pilotat cu doua dispozitive si doua conturi independente. Inainte de Play Store: autentificare nativa/browser compatibil, revocare si stergere date, politica de confidentialitate, validarea permisiunilor si OAuth, audit XSS/CSP, licenta PRO reala, teste de sincronizare si cariere mari. Nu este o certificare de securitate.
+
+Documentatie oficiala:
+- https://developers.google.com/identity/oauth2/web/guides/use-token-model
+- https://developers.google.com/workspace/drive/api/guides/appdata
+- https://developers.google.com/workspace/drive/api/guides/manage-uploads
+
+---
+
+## Istoric (instructiunile de instalare de mai jos nu se aplica reviziei curente)
+
 # Manager Fotbal 2.9.13 - Clean UI R1 (fara sunet)
 
 Pachet cumulativ complet, 14 fisiere, pornind de la Silent R1. Versiunea interna si formatul carierei raman 2.9.13. Nu este o versiune comerciala finala: PRO este in continuare demo gratuit, fara achizitii.

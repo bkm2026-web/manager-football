@@ -45,11 +45,18 @@
  <details id="report221details"><summary>Vezi exact ce vei trimite</summary><textarea id="report221preview" readonly rows="8" aria-label="Previzualizarea raportului JSON"></textarea><button class="btn ghost small" type="button" data-report-clear>Șterge istoricul de diagnostic</button></details>
  <div class="report221actions"><button class="btn" id="report221share" type="button" data-report-mode="share">Partajează</button><button class="btn" type="button" data-report-mode="download">Descarcă raportul</button><button class="btn ghost" type="button" data-report-mode="copy">Copiază</button></div><p class="note" id="report221status" role="status" aria-live="polite"></p>
  </dialog>
-<script id="mf-engine" src="./engine2913clean1.js"></script>
+<script id="mf-engine" src="./engine2914drive1.js"></script>
 <script src="./interface2913clean1.js"></script>
-<script src="./worldeditor2913clean1.js"></script>
+<script src="./worldeditor2914drive1.js"></script>
+<script src="./drive-config2914g1.js"></script>
+<script src="./drive2914g1.js"></script>
 <!-- Cloudflare Web Analytics -->
-<script type="module" async src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "49df57bb4d2841c2b829dc3998ea52b5"}'></script>
+<script>
+// Do not send an OAuth callback URL to the analytics provider.
+if (!new URLSearchParams(location.search).has('code') && !new URLSearchParams(location.search).has('error') && !location.hash.includes('access_token=')) {
+  const beacon=document.createElement('script');beacon.type='module';beacon.async=true;beacon.src='https://static.cloudflareinsights.com/beacon.min.js';beacon.setAttribute('data-cf-beacon','{"token": "49df57bb4d2841c2b829dc3998ea52b5"}');document.body.append(beacon);
+}
+</script>
 <!-- End Cloudflare Web Analytics -->
 </body>
 </html>

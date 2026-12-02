@@ -1,3 +1,23 @@
+# Validare 2.9.14 Google Drive Cloud Save Beta 1
+
+Rulari efectuate in Chromium izolat cu localStorage simulat, Google Identity Services si REST Drive simulate. SHA-256 in harness, deoarece documentul izolat nu este HTTPS. Aceste teste nu confirma un login real sau comportamentul real al serverelor Google.
+
+- PASS pornire, meniu optional; OAuth Google simulat cu unicul scope drive.appdata.
+- PASS prima copie dupa salvarea locala, patru actualizari succesive si retentie de trei revizii confirmate.
+- PASS joc offline si upload la revenirea online.
+- PASS conflict revizie stale, buget local pastrat; recuperare in slot liber fara suprascriere.
+- PASS schimbare cont, nicio incarcare automata a carierei in cont diferit.
+- PASS doua scrieri concurente simulate, ambele ramuri pastrate si afisate; sincronizarea oprita.
+- PASS token expirat / raspuns 401, reconectare disponibila.
+- PASS offline: 104 rute mobile/desktop, grafica Standard/Performanta, editor PRO demo, meci complet si gol vizual, zero accesari audio, salvare locala, worker de simulare, mod developer.
+- PASS service worker simulat: 12 resurse, respingerea indexului vechi, curatare cache vechi, servire index corect.
+- 0 erori JavaScript neprevazute in rularile finale cloud si offline.
+- Verificari statice: sintaxa scripturi JS, manifest valid, dependinte locale, identificator cache si integritate ZIP.
+
+Nu s-au validat conectarea reala, permisiunile din consola Google, upload real Drive, IndexedDB sau instalare PWA pe telefon real. Testeaza intai cu o cariera neimportanta.
+
+---
+
 # Validare Clean UI R1
 
 - Sintaxa tuturor scripturilor JS si integritatea ZIP: OK.
