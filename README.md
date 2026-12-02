@@ -1,44 +1,33 @@
-# Revizie cumulativă 2.9.12-r1
+# Manager Fotbal 2.9.13 — World Editor Preview 1
 
-Aceeași versiune de joc și format de salvare 2.9.12, cu un identificator distinct pentru cache și resursele JS active (engine2912r1.js, interface2912r1.js). Diagnosticul offline verifică toate cele 10 resurse, inclusiv manifestul și iconițele. Fișierele 2.9.11 și 2.9.12 fără sufix r1 sunt păstrate numai pentru tranziție. Publică toate fișierele într-un singur commit. Nu șterge datele site-ului.
+**Pachet cumulativ de test, pornind de la 2.9.12 R1. Nu publica aceasta revizie in Google Play: activarea PRO este un comutator demonstrativ, nu o achizitie reala.**
 
-## Verificare independentă a reviziei r1
+## Instalare de test
 
-- Sintaxa tuturor fișierelor JS, manifestul, referințele și integritatea arhivei: OK.
-- Chromium izolat: 14 accesări ale meniurilor principale și 78 ale submeniurilor (desktop 1366×768 și mobil 393×852); carieră nouă, meci în curs, export gzip și import în alt slot, finalizare meci, fără erori JavaScript neprevăzute.
-- Fișier JSON corupt, salvare dintr-o versiune mai nouă și suprascriere fără confirmare: refuzate. Eșec de cotă simulat: vechiul slot și cariera activă păstrate.
-- Carieră generată în 2.9.11: migrare a stocării simulate și import JSON; păstrarea clubului, bugetului, lotului, minutului și scorului. Reîncărcare după meci și progres prin workerul de simulare: OK.
-- Service worker executat cu API-uri simulate: instalare incompletă respinsă fără ștergerea cache-ului anterior, instalare 10 resurse, activare, servire offline, reparare online și răspuns 503 la lipsa intrării offline: OK.
+1. Exporta fiecare cariera existenta inainte de actualizare. Pastreaza arhiva R1.
+2. Recomandat: testeaza intai la o adresa separata. Incarca toate fisierele din pachet intr-un singur commit. Pentru actualizarea carierelor existente, mentine aceeasi origine/adresa si importa un backup daca este necesar. Nu sterge datele site-ului.
+3. Inchide toate filele vechi si redeschide jocul. Cache-ul se identifica prin 2.9.13-preview1-analytics1 si include 11 resurse active.
+4. Pe ecranul initial: FREE / PRO - Editor. In cariera: Club (hub principal) -> World Editor. Activeaza PRO demo pentru sesiunea curenta. Butonul FREE revine la modul gratuit; la reincarcare PRO este dezactivat.
 
-Limitări: mediul blochează navigarea la origini locale. Testele Chromium au injectat codul și au folosit localStorage simulat; descărcarea și importul de fișiere și Web Workers au fost executate efectiv. IndexedDB real, instalarea PWA reală pe GitHub Pages, sunetul, partajarea nativă, telefoanele fizice și simulările multisezon nu au fost validate independent. Nu există garanția absenței tuturor bugurilor. Păstrează un export al fiecărei cariere înainte de actualizare.
+## Continut
 
-# Patch complet cumulativ 2.9.12 (2.9.11 + 2.9.12)
+- FREE: aceleasi mecanici, 17 tari jucabile, 3 sloturi, import/export si sezoane nelimitate. Pentru cariere noi, cluburile standard primesc etichete de catune/sate imaginare, in stil local. Cele 17 cataloage jucabile au 446 de cluburi cu aliasuri distincte per tara; cluburile standard din restul universului au si ele aliasuri rurale. Nu este o baza verificata de sate/comune reale. Clubul fondat de utilizator isi pastreaza numele ales, conform mecanicii gratuite existente.
+- PRO demo: redenumirea cluburilor existente din cariera (inclusiv din strainatate), a etichetelor comune Liga 1–4, Cupa nationala, Supercupa si a celor trei cupe europene. Filtrare dupa tara sau nume. Nu se schimba regulile competitiilor. Denumirile diviziilor sunt momentan comune tuturor tarilor, nu separate pe fiecare tara.
+- Editarea numelui, ratingului si potentialului jucatorilor din lotul propriu, academie si loturile AI. Rating propriu 20–99; AI 40–94 (limitele motorului AI), potential intre rating si 99. Recalcularea valorii conform motorului; salariul si contractul nu se modifica. Jucatorii din operatiuni de transfer/imprumut sau decizii staff sunt blocati temporar. Editarea este blocata in meci si in simulare.
+- Identitatile interne de club si cheile competitiilor raman neschimbate; se folosesc aliasuri de prezentare. Initialele siglelor se adapteaza. Numele istorice ale jucatorilor raman instantanee, iar unele etichete prescurtate, tooltipuri si mesaje istorice pot pastra forma initiala. Editorul modifica o cariera, nu intreaga baza globala pentru cariere viitoare.
+- Salvarea contine metadate versionate `worldEditor2913`. Carierele R1 existente nu primesc retroactiv aliasuri rurale. Dupa modificari, cariera este marcata personalizata (identitate sau simulare), inclusiv in FREE; marcajul nu se sterge la resetarea aliasurilor. Realizarile standard ale jocului nu au inca un clasament separat. Resetarea numelor de cluburi/competitii nu anuleaza modificarile jucatorilor sau istoricul.
+- Nu exista Google Play Billing, server de licente, magazin, pret real, cont Google sau verificare comerciala. PRO demo este strict un control UI in memorie si poate fi ocolit de cineva care modifica JavaScript/salvarile. Nu este o protectie de plata. Urmatoarea etapa: integrare Android si entitlement verificat, restaurarea cumparaturii, validare offline si separarea editorului de test de buildul de productie.
 
-Publică toate fișierele din arhivă într-un singur commit, în același director și la aceeași adresă. Exportă carierele înainte de actualizare. Resursele vechi 2.9.11 sunt incluse pentru tranziție; nu sunt încărcate de noua versiune.
+## Compatibilitate si prudenta
 
-Integrare: manifest și iconițe PWA restaurate, 10 resurse în cache, iconițe distincte în hub-uri, navigare desktop Lot/Piață și protecții null ale versiunii 2.9.11, cu transferul și protecțiile de salvare 2.9.12. Vezi README_2911.md pentru istoricul anterior.
+Versiunea scrie release 2.9.13. Un export din aceasta versiune poate fi refuzat de importatorul 2.9.12, care respinge versiuni mai noi. Nu reveni la R1 folosind o cariera editata fara backup. Fisierele mai vechi sunt pastrate pentru tranzitie; numai resursele active sunt incarcate de index. Nicio schimbare intentionata a algoritmilor de joc/economie; editarea ratingurilor afecteaza evident simularea acelei cariere.
 
-Validare a integrării: sintaxă JS, manifest JSON, referințe locale și integritatea ZIP. Testele de browser descrise mai jos provin din arhivele originale, nu dintr-o testare a pachetului combinat.
+Vezi TESTE_2913.md pentru ce a fost verificat si limite, README_2912_R1.md si README_2911.md pentru istoricul anterior.
 
-# Manager Fotbal 2.9.12 — Career Transfer
+## Revizie Analytics 1
 
-Patch cumulativ peste 2.9.11. Fără mecanici sportive sau economice noi. Google Connect rămâne separat și neactivat.
-
-## Transferul carierei între Android și desktop
-1. Actualizează jocul pe ambele dispozitive la 2.9.12. În carieră: Club → Setări → Salvare de rezervă → Exportă / partajează. Din meniul inițial: Transfer între dispozitive → Exportă un slot.
-2. Alege slotul, apoi Pregătește fișierul. Jocul afișează clubul, sezonul, bugetul și, dacă există, minutul/scorul meciului. Alege fișierul comprimat `.json.gz` (recomandat) sau JSON necomprimat (pentru browsere fără decomprimare gzip). Apasă efectiv Descarcă fișierul. Partajează fișierul apare dacă browserul permite partajarea de fișiere. Exportul nu șterge cariera locală.
-3. Mută fișierul prin cablu, Bluetooth, e-mail, Google Drive sau altă aplicație de transfer. Nu extrage fișierul gzip înainte de import; dacă este deja extras, JSON este acceptat. Nu este necesar cont Google în joc.
-4. Pe celălalt dispozitiv, în meniul inițial sau Club → Setări, apasă Importă cariera. Selectează fișierul. Așteaptă previzualizarea. Alege un slot liber (recomandat). Pentru un slot ocupat, exportă întâi copia existentă și confirmă explicit înlocuirea.
-5. Apasă Importă și continuă. Confirmarea apare după scrierea în stocare, nu înainte. Închide dialogul și continuă. Dacă importul eșuează, păstrează fișierul și vechea carieră; încearcă un slot liber sau eliberează spațiu fără să ștergi datele jocului.
-
-### Compatibilitate și protecție
-- Fișierele gzip/JSON existente, inclusiv MF177, sunt acceptate după verificarea conținutului; numele fișierului nu determină formatul. Codurile vechi Base64 și MFZ1 rămân opțiuni secundare. Salvările din versiuni mai noi sunt refuzate de noua interfață, pentru a evita retrogradarea formatului.
-- Transferul capturează cariera curentă din memorie (inclusiv starea live), ori cariera unui slot ales. Jocul oprește avansarea automată înainte de captură. Fișierul este pregătit separat de gestul de descărcare/partajare, pentru compatibilitate mobilă. Dacă browserul nu suportă partajarea de fișiere, rămâne descărcarea.
-- Migrarea și validarea au loc pe copia candidat înaintea înlocuirii; scrierea importului este confirmată de IndexedDB sau localStorage. Dacă ambele scrieri eșuează, jocul nu activează copia importată. Pentru browserul fără API gzip, utilizează JSON; limita de 64 MiB a formatului/stocării existente rămâne.
-- Transferul este manual, nu sincronizare. Nu juca aceeași carieră simultan pe două dispozitive sau file și nu importa o copie mai veche peste progres mai nou. Păstrează arhivele originale în afara browserului. Nu șterge datele site-ului.
-
-## Instalare pe GitHub Pages
-Înlocuiește index.html și sw.js și adaugă toate resursele active engine2912r1.js, interface2912r1.js, style2912.css, audio2912.js, manifestul și iconițele în același director, printr-un singur commit. Păstrează resursele vechi până când clienții vechi au trecut la noua versiune. Închide toate filele jocului și redeschide pentru activarea cache-ului. Nu șterge datele site-ului. Pentru ediția portabilă folosește browser modern și exportă/importă fișierul între originile diferite.
-
-## QA
-Două contexte Chromium separate, 393×852 și 1366×768: import S191, export gzip de pe mobil la minutul 5, import pe desktop, avansare până la minutul 10, export JSON de pe desktop și import în alt slot mobil. Descărcările au fost capturate de browser, iar amprentele stării canonice au coincis după ambele transferuri. Verificări: slotul original păstrat; fișier corupt refuzat; confirmare la înlocuire; eroare de cotă simulată fără modificarea stării sau a copiei anterioare; reîncărcare din stocare simulată. Stocarea, partajarea nativă, Android/iOS fizice și GitHub Pages reale necesită validare suplimentară; navigarea la origini de test a fost blocată în mediu. Nu s-au efectuat schimbări în repository-ul utilizatorului.
+- Beacon-ul Cloudflare Web Analytics furnizat de proprietar este inclus o singura data in `index.html`, ca modul asincron; nu intra in cele 11 resurse locale obligatorii ale service workerului.
+- Cache-ul are o versiune noua; fisierele engine2913a1.js si worldeditor2913a1.js au URL-uri noi, iar scripturile anterioare sunt pastrate. Singurele schimbari in aceste doua scripturi sunt referintele cache/resurse si pornirea pregatirii cache-ului la DOMContentLoaded, independent de incarcarea beacon-ului. Formatul salvarilor si versiunea jocului raman 2.9.13.
+- Publica toate fisierele in acelasi commit pe GitHub Pages. Inchide toate filele jocului pentru activarea noului service worker; redeschide cu internet. Nu sterge datele site-ului.
+- Statisticile se vad in dashboard-ul Cloudflare, Web Analytics. Accesarile offline, cele blocate de extensii/browser si cele anterioare integrarii nu sunt contabilizate. Nu se introduc evenimente custom, urmarirea carierelor sau trimiterea salvarilor. Informeaza utilizatorii despre serviciul extern in politica de confidentialitate.
+- PRO ramane o demonstratie. Nu este o versiune publicabila comercial.
