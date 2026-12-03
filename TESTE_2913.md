@@ -70,3 +70,13 @@ Nu este un test exhaustiv. Nu au fost validate IndexedDB real, PWA reala instala
 - Node VM: service worker 14/14 resurse, refuz instalare parțială, navigare online verificată, fallback offline, refuz amestec release viitor, activare explicită. Drive simulat: copie neschimbată verificată remote, salvare pending finalizată înainte de upload, conflict remote fără overwrite, eșec de rețea fără confirmare falsă.
 - Audit extins: Anglia, dificultate Accesibil, 100/100 sezoane încheiate, 3.909 meciuri ale clubului, zero erori structurale și zero avertismente raportate de laborator în această rulare.
 - Nefinalizat: verificare la 200 de sezoane, audit economic statistic în toate țările, securitate exhaustivă, PWA/IndexedDB/Web Locks și OAuth/Drive real pe site publicat.
+
+
+## 2.9.16 Rural Football World R1
+
+- Catalog: 446 cluburi in 17 tari; 1050 etichete standard, fara duplicate sau coliziuni de chei.
+- Asistentul de cariera: 446 optiuni, 0 erori, toate valorile interne pastrate.
+- Migrare 2.9.15: date sportive identice pentru 1050 cluburi; personalizare PRO pastrata.
+- Chromium izolat: 104 randari de meniuri, redenumire PRO, meci, recitire, import, stergere, validatori si worker de simulare; 0 erori observate.
+- Node: SW 14/14 resurse, refuz instalare incompleta, fallback offline, separarea versiunilor si activare explicita; Drive verifica revizia, asteapta salvarea, nu suprascrie conflictul si nu confirma esecul de retea.
+- Stocare, lock si servicii simulate. Testele nu substituie testarea HTTPS pe dispozitiv real.

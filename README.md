@@ -1,3 +1,78 @@
+# Manager Fotbal 2.9.16 - Rural Football World (R1)
+
+Patch cumulativ complet (18 fisiere la radacina), bazat pe 2.9.15 Stability & Security S1. Motorul sportiv este identic cu cel din 2.9.15, cu exceptia numarului versiunii. Google Drive, Cloudflare, salvarea locala, PRO demo, versiunea 1.0 si interfata fara sunete sunt pastrate.
+
+## Catalogul rural
+
+446 de cluburi standard din cele 17 tari jucabile primesc denumiri de sate, comune, catune si localitati rurale echivalente. Lista este explicita, in `worldeditor2916r1.js`, nu generata aleatoriu. Numele de localitati sunt reale, cu transliterari latine acolo unde este cazul; cluburile, loturile, siglele si rezultatele simulate sunt fictive si nu reprezinta cluburi reale sau afilierea acestora. Nu a fost realizata o verificare juridica exhaustiva a denumirilor rezultate; unele pot coincide cu cluburi reale. Inainte de publicarea comerciala, verifica denumirile si eventualele marci.
+
+| Tara | Cluburi | Format | Exemplu |
+|---|---:|---|---|
+| Romania | 62 | FC + localitate | FC Biertan |
+| Anglia | 40 | localitate + FC | Bibury FC |
+| Spania | 40 | localitate + CF | Patones CF |
+| Italia | 40 | AC + localitate | AC Castelmezzano |
+| Germania | 36 | FC + localitate | FC Ramsau bei Berchtesgaden |
+| Franta | 36 | FC + localitate | FC Gordes |
+| Brazilia | 24 | localitate + FC | Amarantina FC |
+| Argentina | 24 | CA + localitate | CA Villa Traful |
+| Mexic | 16 | localitate + CF | Real de Catorce CF |
+| SUA | 16 | localitate + SC | Peacham SC |
+| Japonia | 16 | FC + localitate | FC Shirakawa |
+| Coreea de Sud | 16 | localitate + FC | Hahoe FC |
+| Maroc | 16 | AS + localitate | AS Imlil |
+| Egipt | 16 | localitate + SC | Tunis SC |
+| Africa de Sud | 16 | localitate + FC | Nieu-Bethesda FC |
+| Australia | 16 | localitate + FC | Gundaroo FC |
+| Noua Zeelanda | 16 | localitate + AFC | Ōkārito AFC |
+
+- Denumirile sunt etichete de prezentare. Identificatorii interni, calendarele, loturile, ratingurile, bugetele si regulile competitiilor nu se modifica. Optiunile de alegere a clubului pastreaza valorile interne.
+- Carierele noi si cele existente cu catalogul rural activ folosesc noul catalog. Numele personalizate prin PRO au prioritate. Cluburile fondate de utilizator isi pastreaza numele; carierele vechi cu catalogul rural dezactivat nu sunt redenumite fortat.
+- Celelalte 604 cluburi standard din tarile nejucabile isi pastreaza schema fictiva, cu prefixul neutru FC in loc de MF. Nu fac parte din catalogul de localitati reale.
+- Abrevierile sunt conventii de denumire alese pentru joc, nu reguli nationale obligatorii.
+
+### Surse geografice consultate pentru selectie
+
+Selectia este manuala si include liste geografice, administrative si turistice. Nu a fost importata o baza oficiala unica de date; clasificarea administrativa actuala a fiecarei localitati si coincidentele de nume cu cluburi reale nu sunt verificate exhaustiv.
+
+- Romania: https://neamulromanesc.ro/sate/sibiu/ ; https://neamulromanesc.ro/sate/maramures/ ; https://sate-comune.ro/ghid-sate/tulcea/
+- Anglia: https://www.cotswolds.org/townsandvillages/ ; https://visitcotswolds.org/villages/
+- Spania: https://en.wikipedia.org/wiki/List_of_municipalities_in_Soria
+- Italia: https://borghi.cultura.gov.it/elenco-borghi/
+- Germania: https://de.wikipedia.org/wiki/Liste_der_Orte_im_Landkreis_Berchtesgadener_Land
+- Franta: https://www.les-plus-beaux-villages-de-france.org/fr/nos-villages/
+- Brazilia: https://www.ouropreto.mg.gov.br/transparencia/diario-publicacoes/3515 ; https://serro.mg.gov.br/portal/turismo/0/9/746/nossos-distritos
+- Argentina: https://buenosaires.tur.ar/pueblos-turisticos/ ; https://www.argentina.gob.ar/pueblos-autenticos
+- Mexic: https://merida.gob.mx/comisarias/
+- SUA: https://en.wikipedia.org/wiki/Caledonia_County,_Vermont
+- Japonia: https://en.wikipedia.org/wiki/List_of_villages_in_Japan
+- Coreea de Sud: https://en.wikipedia.org/wiki/List_of_townships_in_South_Korea
+- Maroc: https://en.wikipedia.org/wiki/List_of_municipalities,_communes,_and_arrondissements_of_Morocco
+- Egipt: https://townsvillages.com/egypt/faiyum-governorate/
+- Africa de Sud: https://en.wikipedia.org/wiki/Cederberg_Local_Municipality
+- Australia: https://www.yassvalley.com.au/explore/ ; https://www.snowymonaro.nsw.gov.au/Community/Welcome-to-the-Snowy-Monaro-Region/Local-History
+- Noua Zeelanda: https://teara.govt.nz/en/west-coast-places/print ; https://www.doc.govt.nz/parks-and-recreation/places-to-go/west-coast/places/okarito-area/
+
+## Instalare
+
+1. Exporta carierele importante. Inchide celelalte file si PWA. Nu sterge datele site-ului.
+2. Incarca toate cele 18 fisiere in radacina ramurii main si asteapta publicarea GitHub Pages.
+3. Deschide https://bkm2026-web.github.io/manager-football/start2916.html in acelasi browser. Confirma versiunea 2.9.16 si verifica o cariera existenta.
+4. Daca apare actualizarea, inchide celelalte ferestre, opreste simularea si foloseste butonul Actualizeaza. Dupa confirmare revino la adresa principala.
+5. Doar dupa confirmarea functionarii, elimina cele patru fisiere vechi: engine2915s1.js, worldeditor2914drive1.js, stability2915s1.js, start2915.html. Nu elimina drive2915s1.js, interface2915s1.js, drive-config2914g1.js, style2913silent1.css sau index1.0.html. Daca exista numai fisierele din 2.9.15 si noul patch, vor ramane 18 fisiere.
+
+## Teste ale reviziei R1
+
+- 446/446 optiuni de club randate si validate in asistentul de cariera, pentru toate diviziile din 17 tari; valori interne corecte, nicio eticheta standard lipsa.
+- Catalog de 1050 etichete standard, 446 din lista reala, fara duplicate si fara coliziuni ale cheilor interne; numele PRO au prioritate.
+- Migrare efectiva din 2.9.15: 1050 cluburi, identificatori, nume interne, divizii, lotul propriu, bugetul, sezonul si etapa identice; personalizarea PRO pastrata.
+- Redenumire in editorul PRO si afisare in antet verificate; joc, salvare, recitire, import, stergere slot si 8 cazuri de validare invalida verificate.
+- 104 randari ale meniurilor, mobil si desktop; workerul de simulare a avansat cariera; zero erori JavaScript observate in testele Chromium izolat.
+- Service worker simulat: 14/14 resurse, refuz al publicarii incomplete, fallback offline, separarea versiunilor, activare explicita. Testele simulate de conflict si salvare Google Drive au trecut.
+- Limite: IndexedDB, Web Locks, CSP si OAuth reale, actualizarea PWA si salvarea cloud pe GitHub Pages nu au fost retestate independent. Testele Chromium au folosit stocare si lock simulate. Nu a fost repetat auditul de 100 de sezoane; motorul este neschimbat, cu exceptia constantei de versiune. PRO ramane demonstrativ.
+
+## Istoric (documentatie anterioara, nu instructiuni pentru versiunea curenta)
+
 # Manager Fotbal 2.9.15 - Stability & Security (S1)
 
 Patch cumulativ complet pentru 2.9.14 Google Drive Beta 1. Include 18 fișiere la rădăcină. Versiunea 1.0, editorul PRO demonstrativ, configurația OAuth publică și Cloudflare au fost păstrate. Fără sunete și fără Supabase.
