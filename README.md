@@ -3,6 +3,8 @@
 
 **TEST ONLY / NU PUBLICA IN RAMURA MAIN.** Catalogul extins este incomplet: 1604 dintre cele 2362 de nume sunt placeholder-e fictive. Nu reprezinta localitati reale. GeoNames nu a putut fi descarcat in mediul de lucru. Celelalte 758 de denumiri provin din catalogul anterior si din liste curate manual, fara verificare exhaustiva a statutului rural sau a marcilor. Nu construi o cariera importanta in aceasta editie; compatibilitatea cu viitorul catalog final nu este garantata.
 
+[Dezvoltare, teste și lansare](docs/development.md) · [Planul v2.9.17](docs/roadmap.md) · [Changelog](CHANGELOG.md)
+
 ## Structura
 - 79 de asociatii jucabile, 155 ligi, 2362 cluburi (62 in Romania: 16/22/12/12).
 - 54 asociatii UEFA cu campionate proprii + 25 selectate pe celelalte continente. Liechtenstein nu primeste o liga nationala fictiva; FC Triesenberg apare in sistemul elvetian in universul fictiv.
