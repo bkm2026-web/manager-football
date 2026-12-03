@@ -8,6 +8,7 @@
 // E17.6: economy policy. All amounts are fictional design parameters, not audited club accounts.
 const GAME_VERSION='2.9.17';
 const RULES_SAVE_VERSION006='2.9.17.1';
+const EXPANSION_SAVE_VERSION='2.9.17.2';
 const developerUI2913=typeof location!=='undefined'&&new URLSearchParams(location.search).get('dev')==='1';
 const OWNER178={investor:{label:'Investitor',rate:0,desc:'Reține profitul în club; fără dividende.'},business:{label:'Om de afaceri',rate:.125,desc:'12,5% din profitul disponibil, maximum 8% din venitul anual.'},ambitious:{label:'Ambițios',rate:.10,desc:'Obiective sportive mai ridicate; aport limitat dacă obiectivul este atins.'}};
 let chosenOwner178='business';
@@ -26,7 +27,30 @@ function prizeShares178(ids,fixtures,prizes){const n=ids.length,appear=new Map(i
 function wageIndex178(t){const code=t.cc||activeCode(),div=t.div||1;return Math.max(.25,Math.min(1.25,(t.revenue||domesticCap176(code,div)*.65)/Math.max(1,domesticCap176(code,div))));}
 function premium178(p,rep,capacity){return 1+clamp((p.ovr-72)/18,0,1)*clamp(rep,0,1)*clamp(capacity,0,1.25)*.30;}
 function affordableStart178(squad,revenue){const wage=squad.reduce((a,p)=>a+p.wage,0)*52,limit=Math.max(0,revenue)*.58;if(wage<=limit||!wage)return 1;const factor=limit/wage;for(const p of squad)p.wage=Math.max(50,Math.floor(p.wage*factor/50)*50);return factor;}
-function estimatedAIRevenue178(t){const e=countryEcon(t),matches=t.cc==='ROU'&&e.d===1?44:2*(e.n-1),gate=(t.capacity||2500)*.67*e.ref*matches/2,rank=.88+.35*(1-clamp(t.lastRank??.5,0,1)),commercial=(RO_ECON[e.d].spBase*e.fac+(t.capacity||2500)*1.9)*matches*rank*(1+(t.commercialGrowth178||0)),brand=Math.max(0,Math.exp(((t.anchor||t.str)-62)*.145)-1)*1100000*rank,prizes=RO_ECON[e.d].prizes.reduce((a,b)=>a+b,0)/e.n*e.fac;return Math.max(1,Math.min(domesticCap176(t.cc,e.d),Math.round(e.tv*matches+gate+commercial+brand+prizes))+(t.euroGuarantee179||0)+(t.parachute178?support178(t.parachute178.old,t.parachute178.next,t.parachute178.age):0));}
+function domesticMatchCount007(code,division,clubs){
+  if(code==='ROU'&&division===1)return state?.competitionRulesVersion===1?39:44;
+  if(code==='ROU'&&division===2&&state?.competitionRulesVersion===1)return 28;
+  return Math.max(0,2*(clubs-1));
+}
+function playerMatches007(){
+  const div=myDiv(),groups=domesticSplit006(div);
+  if(groups)return state.fixtures[div].filter(round=>round.some(pair=>pair.includes(0))).length;
+  return domesticMatchCount007(activeCode(),div,divIds(div).length);
+}
+function localCost007(){
+  return state.expansionRulesVersion===1?clamp(Math.sqrt(DIVS[myDiv()].ref/22),.48,1.08):1;
+}
+function openingPayroll007(squad,gross,ops,rate){
+  const limit=Math.max(0,Math.min(gross*rate,gross*.94-ops));
+  const wages=52*squad.reduce((total,p)=>total+p.wage,0);
+  const factor=wages?Math.min(1,limit/wages):1;
+  for(const p of squad)p.wage=Math.max(50,Math.floor(p.wage*factor/50)*50);
+  return factor;
+}
+function surplusDistribution007(cash,profit,revenue,reserve){
+  return Math.max(0,Math.floor(Math.min(cash-Math.max(reserve,3*revenue),profit*.32)));
+}
+function estimatedAIRevenue178(t){const e=countryEcon(t),matches=state?.expansionRulesVersion===1?domesticMatchCount007(t.cc,e.d,e.n):t.cc==='ROU'&&e.d===1?44:2*(e.n-1),gate=(t.capacity||2500)*.67*e.ref*matches/2,rank=.88+.35*(1-clamp(t.lastRank??.5,0,1)),commercial=(RO_ECON[e.d].spBase*e.fac+(t.capacity||2500)*1.9)*matches*rank*(1+(t.commercialGrowth178||0)),brand=Math.max(0,Math.exp(((t.anchor||t.str)-62)*.145)-1)*1100000*rank,prizes=RO_ECON[e.d].prizes.reduce((a,b)=>a+b,0)/e.n*e.fac;return Math.max(1,Math.min(domesticCap176(t.cc,e.d),Math.round(e.tv*matches+gate+commercial+brand+prizes))+(t.euroGuarantee179||0)+(t.parachute178?support178(t.parachute178.old,t.parachute178.next,t.parachute178.age):0));}
 function wageQuote179(p,code,div,revenue,level,extra=1){const weight=clamp(Math.exp((p.ovr-level)*.105),.32,2.7),pool=Math.max(0,revenue)*.54/52/22,market=clubWage176(p,code,div),local=pool*weight,globalFloor=Math.min(market*clamp((p.ovr-69)*.038,0,.76),local*(div>1?1.5:2.1));return Math.max(div>=3?50:100,Math.round(Math.max(globalFloor,local*.82+clamp(market,local*.4,local*1.7)*.18)*extra/50)*50);}
 function aiQuote179(t,p,rev=estimatedAIRevenue178(t)){return wageQuote179(p,t.cc||activeCode(),t.div||1,rev,t.str,premium178(p,clamp(((t.rep||t.str)-65)/25,0,1),wageIndex178(t)));}
 function initialPayroll179(sq,rev,rate=.54){const old=sq.reduce((n,p)=>n+p.wage,0)*52,limit=rev*rate;if(!old||!Number.isFinite(limit)||limit<=0)return 1;const factor=limit/old;for(const p of sq)p.wage=Math.max(50,Math.round(p.wage*factor/50)*50);return factor;}
@@ -42,7 +66,17 @@ function reputationWage176(p){const c=state?.club,brand=clamp((prestige()-1)/.85
 function signingWage176(p,factor=1,div=myDiv()){if(!state?.club||!state.fixtures?.[myDiv()])return clubWage176(p,activeCode(),div,factor);const sq=state.squad||[],level=sq.length?sq.reduce((n,x)=>n+x.ovr,0)/sq.length+2:DIVS[div].avg,rev=eligibleRevenue176().eligible;return wageQuote179(p,activeCode(),div,rev,level,factor*reputationWage176(p));}
 function account176(c=state.club){const a=c.financeYear??={revenue:0,costs:0,transfer:0,fees:0,prizes:0};a.domestic??=0;a.wages??=0;a.sellOn??=0;a.owner??=0;a.commercial??=0;a.capex??=0;a.agent??=0;a.txCount??=0;a.txRatio??=0;a.tx80Count??=0;a.tx80Ratio??=0;a.equity??=0;a.parachute??=0;a.tx80Value??=0;return a;}
 function capFin176(f,label){const a=account176();let room=Math.max(0,domesticCap176()-a.domestic);const out={...f};for(const k of ['tv','sponsor','tickets']){if(!(out[k]>0))continue;const allowed=Math.min(room,out[k]);room-=allowed;a.domestic+=allowed;out[k]=allowed;}return out;}
-function eligibleRevenue176(){const c=state.club,len=seasonLen(),rec=Math.min(domesticCap176(),(Math.round(DIVS[myDiv()].tv*leagueIndex294())+(c.sponsor?.weekly||sponsorOffers(c.fans)[0].weekly)+gate(expectedAttendance(c),false)/2+shopRev())*len+Math.round((DIVS[myDiv()].prizes?.reduce((a,b)=>a+b,0)||0)/Math.max(1,divIds(myDiv()).length)));const k=userComp();const guaranteed=k?EU[k].part:0;return {rec,eligible:Math.max(1,rec+guaranteed+(account176().parachute||0))};}
+function eligibleRevenue176(){
+  const c=state.club,div=myDiv(),revised=state.expansionRulesVersion===1;
+  const len=revised?playerMatches007():seasonLen();
+  const ticket=gate(expectedAttendance(c),false);
+  const perMatch=Math.round(DIVS[div].tv*leagueIndex294())+(c.sponsor?.weekly||sponsorOffers(c.fans)[0].weekly)
+    +ticket*(revised?.40:.50)+shopRev();
+  const averagePrize=Math.round((DIVS[div].prizes?.reduce((a,b)=>a+b,0)||0)/Math.max(1,divIds(div).length));
+  const rec=Math.min(domesticCap176(),perMatch*len+(revised?Math.round(averagePrize*.5):averagePrize));
+  const k=userComp(),guaranteed=k?EU[k].part:0;
+  return {rec,eligible:Math.max(1,rec+guaranteed+(account176().parachute||0))};
+}
 function payrollRule176(wage=0){const f=eligibleRevenue176(),base=complianceBase294(f),annual=52*(weeklyWages()+Math.max(0,wage))+bonusExposure26();return {annual,limit:base*.7,ratio:annual/base,blocked:annual>base*.7+1,revenue:f.eligible,capital:base-f.eligible,actualRatio:annual/f.eligible};}
 function canSign176(fee,wage){const c=state.club,level=c.ffpLevel178||0;return canEmergencySign27(fee,wage)||(capitalAllowance294()>0&&fee<=Math.max(10000,capitalAllowance294()*.35)&&canCommit(fee,wage)&&!payrollRule176(wage).blocked)||(level<3&&(level<2||fee<=Math.max(0,(c.lastRevenue178||eligibleRevenue176().eligible)*.05))&&canCommit(fee,wage)&&!payrollRule176(wage).blocked);}
 function signBlocked176(){return `<div class="check ${payrollRule176().blocked?'':'ok'}"><b>Fair-play financiar · ${Math.round(payrollRule176().ratio*100)}% / 70%</b><p class="note">${payrollRule176().blocked?'Transferurile de intrare sunt blocate. Redu salariile, vinde sau împrumută jucători.':'Poți semna numai dacă salariul nou menține raportul sub 70%.'} Sancțiune: ${ffpText178(state.club)}. Venit eligibil estimat: ${money(payrollRule176().revenue)}; rezervă proprie autorizată: ${money(payrollRule176().capital)}. Raport fără rezervă: ${Math.round(payrollRule176().actualRatio*100)}%; creditele și vânzările nu sunt venituri recurente.</p></div>`;}
@@ -731,7 +765,7 @@ function createCareerBase177(name, takeover, foundDivision=2){
   const foundLevel=userDiv===4?DIVS[4].avg-2:Math.max(40,DIVS[userDiv].avg-5);
   const cs = takeover ? clubStart(userDiv, userStr) : userDiv!==2?{...clubStart(userDiv,foundLevel),ticketPrice:DIVS[userDiv].ref}:{budget:500000, fans:1500, capacity:3000, trainingLvl:1, academyLvl:0, scoutLvl:1, ticketPrice:12};
   state = {
-    v:2, edition:12, world2917:worldMode2917, ...(creating2917?{competitionRulesVersion:1}:{}), country:activeCountry, difficulty:chosenDifficulty, namesFixed:true, season:1, week:0, rs:(Math.random()*4294967296)>>>0, oround:{},
+    v:2, edition:12, world2917:worldMode2917, ...(creating2917?{competitionRulesVersion:1,expansionRulesVersion:1}:{}), country:activeCountry, difficulty:chosenDifficulty, namesFixed:true, season:1, week:0, rs:(Math.random()*4294967296)>>>0, oround:{},
     teams:[
       {id:0, name, str:null, div:userDiv},
       ...d1.map(([n,s]) => ({id:id++, name:n, str:s, bias:ri(-4,4), div:1})),
@@ -1338,18 +1372,20 @@ const vipCost = c => Math.round(c.capacity * 20 * ((c.vip || 0) + 1) / 1000) * 1
 const shopCost = c => Math.round(150000 * Math.pow(2, c.shop || 0) / 1000) * 1000;
 // Abonamentele se vând la începutul sezonului, cu 20% reducere; cei cu abonament nu mai plătesc bilet la meciuri.
 function sellSeasonTickets(){
-  const c = state.club;
-  c.stN = 0;
-  if (!c.seasonTix) return;
-  const n = Math.round(Math.min(c.capacity * 0.5, c.fans * 0.35));
-  c.stN = n;
-  logFin(`Abonamente de sezon (${n.toLocaleString('ro-RO')})`, {tickets: Math.round(n * c.ticketPrice * (seasonLen()/2) * 0.8)});
+  const S=state,c=S.club;
+  if(!c.seasonTix||S.seasonOver||S.week!==0||c.stN||c.ticketsSoldSeason007===S.season)return;
+  const n=Math.round(Math.min(c.capacity*.5,c.fans*.35));
+  if(!n)return;
+  const home=S.expansionRulesVersion===1?Math.floor(playerMatches007()/2):seasonLen()/2;
+  c.stN=n;
+  c.ticketsSoldSeason007=S.season;
+  logFin(`Abonamente de sezon (${n.toLocaleString('ro-RO')})`,{tickets:Math.round(n*c.ticketPrice*home*.8)});
 }
 const gate = (att, euro, cup=false) => Math.max(0, att - (euro||cup?0:(state.club.stN || 0))) * state.club.ticketPrice + vipRev(euro);
 // Arenele uriașe costă mai mult: 0,40 € pe loc până la 40.000, apoi 1 € pe fiecare loc în plus.
 // întreținerea pe etapă: ~2 € pe loc până la 40.000 și 3 € peste, facilitățile geometric, VIP-ul după capacitate
 function upkeep(c){ const base=Math.round((1 - 0.05*stLvl('finante')) * (Math.min(c.capacity, 40000)*2 + Math.max(0, c.capacity - 40000)*3
-  + facUpkeep(c.trainingLvl) + 0.8*facUpkeep(c.academyLvl||0) + 0.6*facUpkeep(c.scoutLvl||1) + (c.vip||0)*c.capacity*0.05 + facUpkeep(c.shop||0)*0.3)); return Math.round(base*(1-.03*clamp(c.assetEnergy298||0,0,5))*(activeCode()==='ROU'&&myDiv()===2?.78:myDiv()>2?.72:1)+600*(c.medical||0)); }
+  + facUpkeep(c.trainingLvl) + 0.8*facUpkeep(c.academyLvl||0) + 0.6*facUpkeep(c.scoutLvl||1) + (c.vip||0)*c.capacity*0.05 + facUpkeep(c.shop||0)*0.3)); return Math.round((base*(1-.03*clamp(c.assetEnergy298||0,0,5))*(activeCode()==='ROU'&&myDiv()===2?.78:myDiv()>2?.72:1)+600*(c.medical||0))*localCost007()); }
 const STADIUM_MAX = 100000;   // limita pentru extinderi noi (stadioanele mai mari deja construite rămân)
 // Extinderile cresc ca mărime și preț: +2.000 locuri până la 20.000, +5.000 până la 60.000, apoi +10.000.
 const stadiumStep = c => Math.max(0, Math.min(STADIUM_MAX - c.capacity, c.capacity < 3000 ? 500 : c.capacity < 7000 ? 1000 : c.capacity < 20000 ? 2000 : c.capacity < 60000 ? 5000 : 10000));
@@ -1486,7 +1522,12 @@ const strOf = id => { if (id !== 0) return T(id).str; const p = teamPower(state.
 // campioanele țărilor mai mici își dispută 6 locuri în Liga de Elită, cele care pierd coboară în Cupa Federațiilor, apoi în Cupa Orizont.
 function allocateEuro(roOrder, cupW, foreignRank, excludeUser){
   const rank = coefRanking(), lists = {CL:[], EL:[], ECL:[]}, pool = {CL:[], EL:[], ECL:[]}, used = new Set(), entrants=new Set(),qualPoints={};
-  const orderOf = c => (c === activeCountry ? roOrder : (foreignRank && foreignRank[c]) || foreignRanking(c)).filter(id=>!(excludeUser&&id===0)&&swissRouteEligible006(T(id)));
+  const orderOf=c=>{
+    const candidates=c===activeCountry?roOrder:(foreignRank&&foreignRank[c])||foreignRanking(c);
+    const order=state.expansionRulesVersion===1?[...new Set(candidates)]:candidates;
+    return order.filter(id=>!(excludeUser&&id===0)&&swissRouteEligible006(T(id))
+      &&(state.expansionRulesVersion!==1||(T(id)&&countryOf(id)===c)));
+  };
   rank.forEach((c, i) => {
     const order = orderOf(c), direct = directSlots(i);
     if (c === activeCountry){
@@ -1755,7 +1796,14 @@ function playRound(){
       else { creditGoals(div, h, gh); creditGoals(div, a, ga); if (div === myDiv()) others.push({h,a,gh,ga}); }
     }}
   }
-  if(!mine){finishDomesticWeek006();return;}
+  if(!mine){
+    if(S.expansionRulesVersion===1)logFin('Costuri · etapă liberă',{
+      payroll27:true,wages:-payrollRound(),upkeep:-upkeep(c),
+      interest:-Math.round((c.debt||0)*clubDebtRate178(c)/seasonLen()),
+    });
+    finishDomesticWeek006();
+    return;
+  }
   mine.label = `${DIVS[myDiv()].name}, etapa ${S.week+1}`;
   const oppId = mine.h === 0 ? mine.a : mine.h;
   if (mine.derby){ mine.label += ', derby'; S.rivalBoost = 0; }
@@ -3837,7 +3885,7 @@ function eligibleJobs(){const S=state,M=S.managerCareer;if(!S.seasonOver)return 
 function changeClub(id){const S=state;if(!S.seasonOver||!eligibleJobs().some(t=>t.id===id))return false;const wasFired=S.fired;const oldCountry=activeCountry,target=T(id),M=S.managerCareer;const departure=teamName(0);const oldClub=S.teams[0];teamKey176(oldClub);teamKey176(target);captureLegacy27();S.fired=false;newSeason();captureLegacy27();const qualifiers=Object.fromEntries(EU_KEYS.map(k=>[k,S.euro.comps[k].teams.slice()]));const oldEnt=[...S.teams,...S.foreign],oldId=new Map(oldEnt.map(t=>[t,t.id]));const former=oldClub;former.str=squadLevel();former.base=former.str;former.anchor??=former.str;former.money=Math.max(0,S.club.budget);former.debt=(S.club.debt||0)+Math.max(0,-S.club.budget);former.recovery27=S.club.recovery27||null;former.projects178=S.projects||[];former.stadiumDebt178=S.club.stadiumDebt178||0;former.ownerType178=S.club.ownerType178||'business';former.ffpLevel178=S.club.ffpLevel178||0;former.commercialGrowth178=S.club.commercialGrowth178||0;former.parachute178=S.club.parachute178;former.sq=S.squad.filter(p=>!p.loanIn);former.sq.forEach(p=>{p.rel=p.ovr-former.base;});former.country=oldCountry;former.cc=ccOf(oldCountry);former.manager=null;former.academy=S.club.academyLvl;former.training=S.club.trainingLvl;former.capacity=S.club.capacity;former.id=-2;aiInit(former);fillFullSquad(former);
  const newCountry=target.country||oldCountry;configureCountry(newCountry);const local=[target,...oldEnt.filter(t=>t!==target&&(t.country||oldCountry)===newCountry)],rest=oldEnt.filter(t=>!local.includes(t));const map=new Map();local.forEach((t,i)=>{map.set(oldId.get(t),i);t.id=i;});rest.forEach((t,i)=>{map.set(oldId.get(t),100+i);t.id=100+i;});S.teams=local;S.foreign=rest;S.country=newCountry;const cs=clubStart(target.div,target.str),userSq=target.sq;S.projects=target.projects178||[];delete target.projects178;S.club={...cs,stadiumDebt178:target.stadiumDebt178||0,ownerType178:target.ownerType178||'business',ffpLevel178:target.ffpLevel178||0,lastRevenue178:target.revenue||0,commercialGrowth178:target.commercialGrowth178||0,parachute178:target.parachute178,budget:Math.max(0,target.money),debt:target.debt||0,recovery27:target.recovery27||null,capacity:target.capacity||cs.capacity,trainingLvl:target.training||cs.trainingLvl,academyLvl:target.academy||cs.academyLvl,stadiumLvl:1,staff:{secund:0,fizic:0,portari:0,psiholog:0,contracte:0,finante:0,media:0},tactic:'echilibrat',formation:'4-4-2',focus:'echilibrat',instructions:{},roles:{},manual:false,lineup:[],sponsor:null,vip:0,shop:0,seasonTix:false,stN:0,fanbase:cs.fans};S.club.seasonStart=S.club.budget;S.squad=userSq;S.squad.forEach(p=>{delete p.rel;p.inj=0;p.ban=0;p.fit=100;p.mor=70;p.st={apps:0,goals:0,ast:0,rsum:0};});target.sq=undefined;delete target.recovery27;target.str=null;target.manager=null;S.youth=[];S.loans=[];S.offers=[];S.finLog=[];S.cashJournal=0;S.trophies=[];S.history=[];S.honours=[];S.rec=emptyRec();S.ach={};S.lastSeason=null;S.board={conf:60,obj:ownerObjective178(makeObjective())};S.takeover=true;ensureBoard25();S.board.start25=boardSnapshot25();setAIExpectations178();S.flg=buildForeignLeagues();S.fixtures=makeAllFixtures();S.table=emptyTable();S.euro=buildEuro(Object.fromEntries(EU_KEYS.map(k=>[k,qualifiers[k].map(x=>map.get(x))])));S.cup=buildCup();S.market=genMarket(myDiv());S.inbox=[];S.press=null;S.rival=undefined;pickRival();S.aiTransfers=(S.aiTransfers||[]).map(x=>({...x,from:map.get(x.from),to:map.get(x.to)}));M.clubs.push({club:teamName(0),country:newCountry,from:S.season,previous:departure,dismissed:wasFired});initCareer26(S);initLegacy27();/* Target already received participation prize. */inbox(`Ai semnat cu ${teamName(0)}. Cariera ta continuă în ${newCountry}.`,'board');save();return true;}
 // Financial tools: borrow within an annual revenue-based limit, repay and track interest.
-const travelCost=()=>Math.round((2000+Math.round(DIVS[myDiv()].tv*leagueIndex294())*.018)*(1-.04*clamp(state.club.assetLogistics298||0,0,5)));
+const travelCost=()=>Math.round((2000*localCost007()+Math.round(DIVS[myDiv()].tv*leagueIndex294())*.018)*(1-.04*clamp(state.club.assetLogistics298||0,0,5)));
 function creditLimit(){return Math.round((Math.round(DIVS[myDiv()].tv*leagueIndex294())*seasonLen()+state.club.fans*DIVS[myDiv()].ref*seasonLen()/2)*.28/1000)*1000;}
 function bankAction(repay){const c=state.club;if(state.live||(!repay&&recoveryActive27()))return;const amt=repay?Math.min(c.debt||0,Math.max(0,c.budget-weeklyWages()*4),Math.max(10000,Math.round(creditLimit()*.25/1000)*1000)):Math.min(Math.max(0,creditLimit()-(c.debt||0)),Math.max(10000,Math.round(creditLimit()*.25/1000)*1000));if(amt<=0)return;c.debt=(c.debt||0)+(repay?-amt:amt);c.stadiumDebt178=Math.min(c.debt,c.stadiumDebt178||0);logFin(repay?'Rambursare credit':'Credit bancar',{loan:repay?-amt:amt});save();}
 // IndexedDB three slots; compact localStorage fallback; raw JSON file backup.
@@ -4032,9 +4080,11 @@ function assertWriter2915(){if(typeof window!=='undefined'&&typeof window.mfAsse
 function validateDomain2915(s){
  const bad=m=>{throw Error('Salvare invalidă: '+m);};
  const version=v=>String(v||'').match(/^\d+(?:\.\d+){1,3}/)?.[0].split('.').map(Number);
- const a=version(s.release),b=version(RULES_SAVE_VERSION006);if(s.release!=null&&!a)bad('versiune necunoscută');if(a)for(let i=0;i<Math.max(a.length,b.length);i++){if((a[i]||0)>(b[i]||0))bad('versiune mai nouă; actualizează jocul');if((a[i]||0)<(b[i]||0))break;}
+ const a=version(s.release),b=version(EXPANSION_SAVE_VERSION);if(s.release!=null&&!a)bad('versiune necunoscută');if(a)for(let i=0;i<Math.max(a.length,b.length);i++){if((a[i]||0)>(b[i]||0))bad('versiune mai nouă; actualizează jocul');if((a[i]||0)<(b[i]||0))break;}
  if(s.competitionRulesVersion!=null&&s.competitionRulesVersion!==1)bad('regulament necunoscut; actualizează jocul');
- if(s.competitionRulesVersion===1&&s.release!==RULES_SAVE_VERSION006)bad('versiunea regulamentului');
+ if(s.expansionRulesVersion!=null&&s.expansionRulesVersion!==1)bad('regulament de expansiune necunoscut');
+ if(s.expansionRulesVersion===1&&(s.competitionRulesVersion!==1||s.release!==EXPANSION_SAVE_VERSION))bad('versiunea regulamentului de expansiune');
+ if(s.competitionRulesVersion===1&&s.expansionRulesVersion!==1&&s.release!==RULES_SAVE_VERSION006)bad('versiunea regulamentului');
  if(!Number.isInteger(s.season)||s.season<1)bad('sezon');
  const validId=x=>typeof x==='string'&&/^p[0-9a-z]{1,24}$/i.test(x)&&Number.isSafeInteger(parseInt(x.slice(1),36));
  const ids=new Set();
@@ -4169,10 +4219,27 @@ function payrollRound(){return Math.round(weeklyWages()*52/Math.max(1,seasonLen(
 function countryEcon(t){const l=WORLD.find(x=>x[1]===t.cc)||RO_WORLD,d=t.div||1,ratings=leagueRatings(l,d),avg=ratings.reduce((s,x)=>s+x[1],0)/ratings.length,fac=l[1]==='ROU'?1:Math.exp((avg-RO_ECON[d].avg)*.17)*(l[1]==='ENG'?1.5:1.08);return {avg,fac,d,n:ratings.length,tv:(l[1]==='ROU'&&d===2?35000:RO_ECON[d].tv)*fac,ref:RO_ECON[d].ref*Math.pow(fac,.34)};}
 function setAIExpectations178(){const groups=new Map();for(const t of [...state.teams,...state.foreign]){const k=(t.cc||activeCode())+'|'+t.div;if(!groups.has(k))groups.set(k,[]);groups.get(k).push(t);}for(const arr of groups.values()){arr.sort((a,b)=>(b.id?b.str:squadLevel())-(a.id?a.str:squadLevel()));arr.forEach((t,i)=>{if(!t.id)return;const n=arr.length;t.expectedRank=(i+1)/n;t.targetPos178=i<2?(t.div===1?3:2):i<4?Math.max(3,Math.round(n*.4)):Math.max(1,n-3);if(t.ownerType178==='ambitious'&&i<4)t.targetPos178=Math.max(1,t.targetPos178-1);});}}
 function creditAI178(t,amount){if(!t||!amount)return;t.money=(t.money||0)+amount;t.euroIncome178=(t.euroIncome178||0)+amount;}
-function settleAI(t,position,n,distributedPrize,relegated=false){aiInit(t);const e=countryEcon(t),matches=t.cc==='ROU'&&e.d===1?44:2*(e.n-1),rankFactor=.88+.35*(1-position/Math.max(1,n-1)),gate=t.capacity*.67*e.ref*matches/2;const euro=t.euroIncome178||0;t.commercialGrowth178=clamp((t.commercialGrowth178||0)+(euro>0?.03:-.01),0,.30);const commercial=(RO_ECON[e.d].spBase*e.fac+t.capacity*1.9)*matches*rankFactor*(1+t.commercialGrowth178);const prize=distributedPrize??RO_ECON[e.d].prizes[Math.min(RO_ECON[e.d].prizes.length-1,Math.floor(position*RO_ECON[e.d].prizes.length/n))]*e.fac;const brand=Math.round(Math.max(0,Math.exp(((t.anchor||t.str)-62)*.145)-1)*1100000*rankFactor);const domestic=Math.min(domesticCap176(t.cc,e.d),Math.round(e.tv*matches+gate+commercial+prize+brand)),parachute=t.parachute178?support178(t.parachute178.old,t.parachute178.next,t.parachute178.age++):0;if(t.parachute178?.age>=3)delete t.parachute178;const revenue=domestic+euro+parachute,pay=aiPayroll178(t),policy=econ25(t.cc),service=e.d===1?policy.service1:e.d===2?policy.service2:.06,ops=Math.round(domestic*(.12+service*.52)+t.capacity*matches*1.5+(t.debt||0)*debtRate178(t.debt||0,revenue)),net=revenue-pay-ops-(t.agentPaid25||0),tax=Math.max(0,Math.round(net*.16));t.revenue=revenue;t.payroll=pay;t.operating=net-tax;t.rep=clamp((t.rep||t.anchor||t.str)*.88+(t.str+(1-position/n)*4-2)*.12,35,96);t.money=Math.round(t.money+domestic+parachute-pay-ops-tax);t.euroIncome178=0;t.agentPaid25=0;
+function restructureAI007(t,revenue){
+  if(state.expansionRulesVersion!==1||revenue<=0||t.restructuring007?.season===state.season)return;
+  const debt=recoveryDebt27(t);
+  if(debt<=3*revenue)return;
+  const contract=t.recovery27,amount=debt-2*revenue;
+  const interest=Math.min(contract.interestDue||0,amount);
+  contract.interestDue=(contract.interestDue||0)-interest;
+  contract.principal-=amount-interest;
+  const record=t.restructuring007??={total:0,count:0};
+  record.season=state.season;
+  record.count++;
+  record.total+=amount;
+  t.pointsPenalty178=Math.max(t.pointsPenalty178||0,3);
+  t.ffpLevel178=Math.max(t.ffpLevel178||0,2);
+}
+function settleAI(t,position,n,distributedPrize,relegated=false){aiInit(t);const e=countryEcon(t),row=t.cc===activeCode()?state.table[t.id]:state.flg?.[flgKey(t.country,t.div)]?.table[t.id],
+  matches=state.expansionRulesVersion===1?(row?.p||domesticMatchCount007(t.cc,e.d,e.n)):t.cc==='ROU'&&e.d===1?44:2*(e.n-1),rankFactor=.88+.35*(1-position/Math.max(1,n-1)),gate=t.capacity*.67*e.ref*matches/2;const euro=t.euroIncome178||0;t.commercialGrowth178=clamp((t.commercialGrowth178||0)+(euro>0?.03:-.01),0,.30);const commercial=(RO_ECON[e.d].spBase*e.fac+t.capacity*1.9)*matches*rankFactor*(1+t.commercialGrowth178);const prize=distributedPrize??RO_ECON[e.d].prizes[Math.min(RO_ECON[e.d].prizes.length-1,Math.floor(position*RO_ECON[e.d].prizes.length/n))]*e.fac;const brand=Math.round(Math.max(0,Math.exp(((t.anchor||t.str)-62)*.145)-1)*1100000*rankFactor);const domestic=Math.min(domesticCap176(t.cc,e.d),Math.round(e.tv*matches+gate+commercial+prize+brand)),parachute=t.parachute178?support178(t.parachute178.old,t.parachute178.next,t.parachute178.age++):0;if(t.parachute178?.age>=3)delete t.parachute178;const revenue=domestic+euro+parachute,pay=aiPayroll178(t),policy=econ25(t.cc),service=e.d===1?policy.service1:e.d===2?policy.service2:.06,ops=Math.round(domestic*(.12+service*.52)+t.capacity*matches*1.5+(t.debt||0)*debtRate178(t.debt||0,revenue)),net=revenue-pay-ops-(t.agentPaid25||0),tax=Math.max(0,Math.round(net*.16));t.revenue=revenue;t.payroll=pay;t.operating=net-tax;t.rep=clamp((t.rep||t.anchor||t.str)*.88+(t.str+(1-position/n)*4-2)*.12,35,96);t.money=Math.round(t.money+domestic+parachute-pay-ops-tax);t.euroIncome178=0;t.agentPaid25=0;
  for(const p of t.projects178||[]){p.remaining-=matches;if(p.remaining<=0){if(p.key==='stadium')t.capacity=Math.min(STADIUM_MAX,t.capacity+(p.step||0));if(p.key==='academy')t.academy=Math.min(5,t.academy+1);if(p.key==='training')t.training=Math.min(5,t.training+1);}}t.projects178=(t.projects178||[]).filter(p=>p.remaining>0);const ratio=pay/Math.max(1,revenue);t.ffpLevel178=ffpLevel178(ratio,t.ffpLevel178||0);if(t.money<0){t.debt=(t.debt||0)-t.money;t.money=0;t.base-=clamp((pay-revenue)/Math.max(revenue,1)*.8,0,1.3);syncAISquad(t);}
  if((t.debt||0)>revenue*2){t.admin=(t.admin||0)+1;t.pointsPenalty178=3;t.base-=1;for(const p of t.sq){if(p.cy<=1)p.wage=Math.round(p.wage*.85/50)*50;}syncAISquad(t);}const reserve=Math.max(0,Math.round((pay+ops)/2));if((t.debt||0)>revenue*2||recoveryDebt27(t)>0){const r=t.recovery27??={active:true,principal:0,interestDue:0};r.active=true;r.principal+=t.debt||0;t.debt=0;r.interestDue+=Math.round(r.principal*RECOVERY_RATE27);const p=recoveryPayment27(r,t.money,reserve);r.interestDue-=p.interest;r.principal-=p.principal;t.money-=p.interest+p.principal;if(!recoveryDebt27(t))r.active=false;}if(t.debt>0&&t.money>reserve){const rep=Math.min(t.debt,Math.round((t.money-reserve)*.5));t.money-=rep;t.debt-=rep;}
- t.ownerType178??=['investor','business','ambitious'][hashHue(t.name)%3];const relegationCount=t.cc==='ROU'?(e.d===1?3:e.d<4?2:0):(['ENG','ESP','ITA'].includes(t.cc)?3:2),hasLower=t.cc==='ROU'?e.d<4:e.d===1&&!!WORLD.find(l=>l[1]===t.cc)?.[5],ok=position+1<=(t.targetPos178||Math.ceil(n*.7))&&!relegated;t.lastRank=(position+1)/n;const fee=dividend178(t.money,net-tax,revenue,reserve,ok,t.ownerType178);const actualFee=recoveryDebt27(t)>0?0:fee;t.money-=actualFee;t.ownerDistributions=(t.ownerDistributions||0)+actualFee;
+ restructureAI007(t,revenue);
+ t.ownerType178??=['investor','business','ambitious'][hashHue(t.name)%3];const relegationCount=t.cc==='ROU'?(e.d===1?3:e.d<4?2:0):(['ENG','ESP','ITA'].includes(t.cc)?3:2),hasLower=t.cc==='ROU'?e.d<4:e.d===1&&!!WORLD.find(l=>l[1]===t.cc)?.[5],ok=position+1<=(t.targetPos178||Math.ceil(n*.7))&&!relegated;t.lastRank=(position+1)/n;const fee=dividend178(t.money,net-tax,revenue,reserve,ok,t.ownerType178);const actualFee=recoveryDebt27(t)>0?0:fee+(state.expansionRulesVersion===1?surplusDistribution007(t.money-fee,net-tax-fee,revenue,reserve):0);t.money-=actualFee;t.ownerDistributions=(t.ownerDistributions||0)+actualFee;
  if(!recoveryDebt27(t)&&t.money>reserve+revenue*.1&&t.academy<5&&rng()<.3){const cost=facCost(t.academy+1);if(t.money-reserve>cost){t.money-=cost;t.academy++;}}
  if(!recoveryDebt27(t)&&t.money>reserve+revenue*.1&&t.training<5&&rng()<.3){const cost=facCost(t.training+1);if(t.money-reserve>cost){t.money-=cost;t.training++;}}
  if(!recoveryDebt27(t)&&t.money>reserve+revenue*.35&&t.capacity<85000&&rng()<.16){const cost=stadiumCost({capacity:t.capacity});if(t.money-reserve>cost){t.money-=cost;t.capacity+=2000;}}
@@ -4224,13 +4291,34 @@ const WORLD_DATA=[
  ['Noua Zeelandă','NZL','Oceania',66,48,'FC','Kauri Harbor|Tui Rovers|Southern Fern|Kowhai Vale|Pounamu Coast|Cloud Bay|Rimu Hills|Kea Plains']
 ];
 const CONTINENTS=Object.fromEntries(WORLD_DATA.map(x=>[x[0],x[2]]));
-function regionOf(c){return CONTINENTS[c]||'Europa';}
+function regionOf(c){
+  if(state?.expansionRulesVersion===1&&['Israel','Kazahstan'].includes(c))return 'Asia';
+  return CONTINENTS[c]||'Europa';
+}
+function competitionRegion008(country){
+  if(state?.expansionRulesVersion!==1)return regionOf(country);
+  if(isEuropean(country))return 'Europa';
+  if(country==='Australia')return 'Asia';
+  return regionOf(country);
+}
+const WORLD_NATION_SLOTS008={
+  Europa:12,'America de Sud':5,'America de Nord':4,Asia:5,Africa:5,Oceania:1,
+};
+function worldNationEntrants008(nations){
+  const seen=new Set(),distinct=nations.filter(n=>!seen.has(n.name)&&seen.add(n.name));
+  const ranked=distinct.sort((a,b)=>b.str-a.str);
+  const seeded=Object.entries(WORLD_NATION_SLOTS008)
+    .flatMap(([region,count])=>ranked.filter(n=>n.region===region).slice(0,count));
+  const qualified=new Set(seeded.map(n=>n.name));
+  return [...seeded,...ranked.filter(n=>!qualified.has(n.name))].slice(0,32).sort((a,b)=>b.str-a.str);
+}
+
 for(const [country,code,region,hi,lo,prefix,names] of WORLD_DATA){const a=names.split('|').map(n=>prefix+' '+n);const b=a.map((n,i)=>n.replace(prefix+' ',prefix+' Nou '));const l=[country,code,hi,lo,a,[lo+4,lo-7,b]];WORLD.push(l);PLAYABLE.push(l);}
 Object.assign(NAMES,{BRA:[['João','Mateus','Lucas','Rafael','Gabriel','Caio','André','Breno'],['Silva','Oliveira','Santos','Costa','Alves','Lima','Rocha','Nunes']],ARG:[['Mateo','Julián','Nicolás','Tomás','Bruno','Santiago','Lucas','Diego'],['Acosta','Méndez','Paz','Vega','Rojas','Luna','Sosa','Cabrera']],JPN:[['Haruto','Ren','Sota','Yuto','Kaito','Riku','Takumi','Daiki'],['Sato','Tanaka','Ito','Mori','Kato','Abe','Yamada','Hayashi']],KOR:[['Min-jun','Ji-ho','Seo-jun','Do-yun','Hyun-woo','Ji-hun'],['Kim','Lee','Park','Choi','Jung','Han']],MAR:[['Yassine','Amine','Omar','Ilyas','Karim','Anas'],['Amrani','Idrissi','Alaoui','Bennani','Fassi','Naciri']],EGY:[['Omar','Ahmed','Youssef','Karim','Mostafa','Tarek'],['Hassan','Ibrahim','Salem','Mahmoud','Nasser','Farouk']],RSA:[['Thabo','Sipho','Lwazi','Sibusiso','Mandla','Themba'],['Dlamini','Mokoena','Nkosi','Ndlovu','Khumalo','Zulu']]});
 Object.assign(NAME_MAP,{USA:'ENG',AUS:'ENG',NZL:'ENG',MEX:'ESP'});
 // All extra countries are added to old careers without renumbering existing clubs or results.
 function expandWorld(S){if(S.world2917===1)return 0;let added=0;const countries=new Set([...S.teams,...S.foreign].map(t=>t.country||S.country));for(const l of WORLD.filter(l=>!countries.has(l[0])&&!isEuropean(l[0]))){for(const d of [1,2]){for(const [name,str] of leagueRatings(l,d)){const t={id:100+S.foreign.length,name,str,base:str,anchor:str,bias:0,country:l[0],cc:l[1],div:d,lo:d===1?l[3]:l[5][1],hi:d===1?l[2]:l[5][0]};S.foreign.push(t);aiInit(t);genAISquad(t);added++;}}}for(const c of ALL_COUNTRIES()){S.coef.hist[c]??=[0,0,0];S.coef.cur[c]??={pts:0,n:0};}if(added){const f=buildForeignLeagues();S.flg={...f,...S.flg};playForeignUpTo(S.seasonOver?99:S.week);}return added;}
-function init17(S){S.release=S.competitionRulesVersion===1?RULES_SAVE_VERSION006:GAME_VERSION;S.projects??=[];S.globalHistory??=[];S.globalClubHistory??=[];S.nationalHistory??=[];S.superHistory??=[];S.financeYears??=[];S.academyHistory??=[];S.challenge??='normal';S.club.medical??=0;S.club.ownerType178??='business';S.club.ffpLevel178??=0;S.club.staffPeople??={};S.club.familiarity??=50;S.club.territoryMode??='broadcast';S.club.territoryPeriod??='all';S.club.mentors??={};S.club.scenario??=S.challenge;S.club.financeYear??={revenue:0,costs:0,transfer:0,fees:0,prizes:0};S.club.replaySpeed??=300;}
+function init17(S){S.release=S.expansionRulesVersion===1?EXPANSION_SAVE_VERSION:S.competitionRulesVersion===1?RULES_SAVE_VERSION006:GAME_VERSION;S.projects??=[];S.globalHistory??=[];S.globalClubHistory??=[];S.nationalHistory??=[];S.superHistory??=[];S.financeYears??=[];S.academyHistory??=[];S.challenge??='normal';S.club.medical??=0;S.club.ownerType178??='business';S.club.ffpLevel178??=0;S.club.staffPeople??={};S.club.familiarity??=50;S.club.territoryMode??='broadcast';S.club.territoryPeriod??='all';S.club.mentors??={};S.club.scenario??=S.challenge;S.club.financeYear??={revenue:0,costs:0,transfer:0,fees:0,prizes:0};S.club.replaySpeed??=300;}
 function createCareerWorld177(...args){createCareerCountry177(...args);init17(state);state.challenge=selectedChallenge;state.club.scenario=selectedChallenge;applyChallenge();save();};
 function migrateWorld177(){migrateBase177();expandWorld(state);init17(state);save();};
 const pre17Change=changeClub;
@@ -4295,7 +4383,9 @@ function financialDashboard(){const f=projectedFinance(),c=state.club;return `<s
 
 function financialYearEnd(){const S=state,c=S.club,f=projectedFinance(),a=account176(),L=S.lastSeason;const reserve=Math.round((a.wages+Math.max(0,a.costs-a.wages))/2);const surplus=Math.max(0,c.budget-reserve);
  if(c.debt>0&&surplus>0){const repayment=Math.min(c.debt,Math.round(surplus*.5));c.debt-=repayment;c.stadiumDebt178=Math.min(c.debt,c.stadiumDebt178||0);logFin('Rambursare din excedent',{loan:-repayment});}
- const cashProfit=c.budget-(c.seasonStart??c.budget)-(S.loanNet||0)-(a.equity||0),ok=L.board.ok&&L.move!=='down';const fee=dividend178(c.budget,cashProfit,a.revenue,reserve,ok,c.ownerType178||'business');if(fee>0&&!recoveryDebt27(c))logFin('Distribuție către proprietar',{owner:-fee});
+ const cashProfit=c.budget-(c.seasonStart??c.budget)-(S.loanNet||0)-(a.equity||0),ok=L.board.ok&&L.move!=='down';const baseFee=dividend178(c.budget,cashProfit,a.revenue,reserve,ok,c.ownerType178||'business');
+ const fee=baseFee+(S.expansionRulesVersion===1?surplusDistribution007(c.budget-baseFee,cashProfit-baseFee,a.revenue,reserve):0);
+ if(fee>0&&!recoveryDebt27(c))logFin('Distribuție către proprietar',{owner:-fee});
  if(c.ownerType178==='ambitious'&&ok&&c.budget<reserve&&a.revenue>0){const injection=Math.round(Math.min(reserve-c.budget,a.revenue*.05));if(injection>0)logFin('Aport proprietar: obiectiv îndeplinit',{equity:injection});}
  c.lastRevenue178=a.revenue;c.lastAnnualWages178=a.wages;c.lastAnnualOps178=Math.max(0,a.costs-a.wages);c.commercialGrowth178=clamp((c.commercialGrowth178||0)+(!!L.euRes?.comp?.03:-.01),0,.30);const at=c.attendance178||{sum:0,n:0};c.fullYears178=at.n&&at.sum/at.n>=.9?(c.fullYears178||0)+1:0;c.attendance178={sum:0,n:0};
  const ratio=a.wages/Math.max(1,a.revenue),support294=capitalAllowance294(),complianceRatio294=a.wages/Math.max(1,a.revenue+support294);c.ffpLevel178=ffpLevel178(complianceRatio294,c.ffpLevel178||0);if(c.ffpLevel178)inbox('Fair-play financiar: '+ffpText178(c)+' · '+Math.round(complianceRatio294*100)+'% salarii/bază autorizată (venit + rezervă).','board');
@@ -4310,7 +4400,7 @@ const oldRenew17=renew;renew=function(id,counter){const p=state.squad.find(x=>x.
 // E16: regional and world championships, national squads, supercup. Results are simulated, and persisted as a separate tournament ledger.
 function quickTie(a,b,sa,sb,seed){const r=visualRand(seed),po=l=>{let n=0,p=1,L=Math.exp(-l);do{n++;p*=r();}while(p>L);return n-1;};let ga=po(clamp(1.3*Math.exp((sa-sb)/20),.15,4.5)),gb=po(clamp(1.3*Math.exp((sb-sa)/20),.15,4.5));const win=ga===gb?(r()<clamp(.5+(sa-sb)/100,.25,.75)?a:b):ga>gb?a:b;return {a,b,ga,gb,win,pen:ga===gb};}
 function bracket(entrants,seed,national=false){let list=entrants.slice(),rounds=[];if(list.length<2)return {winner:list[0]?.name||'',rounds};while(list.length>1){let n=1;while(n<list.length)n*=2;const byes=n-list.length,next=list.slice(0,byes),rows=[];const playing=list.slice(byes);for(let i=0;i<playing.length/2;i++){const a=playing[i],b=playing[playing.length-1-i],m=national?nationalTie26(a,b,seed+i+rounds.length*101):quickTie(a.name,b.name,a.str,b.str,seed+i+rounds.length*101);rows.push(m);next.push(m.win===a.name?a:b);}rounds.push(rows);list=next;}return {winner:list[0].name,rounds};}
-function countryChampion(c){const r=c===activeCountry?sortedTable(1):foreignTable(c,1);const t=T(r[0].id);return {name:t.name,str:t.id===0?squadLevel():t.str,country:c};}
+function countryChampion(c){const r=c===activeCountry?sortedTable(1):foreignTable(c,1);const t=T((state.expansionRulesVersion===1?r.find(row=>swissRouteEligible006(T(row.id))):r[0]).id);return {name:t.name,str:t.id===0?squadLevel():t.str,country:c};}
 
 // 2.9.2 permanent compact winner ledger. The original detailed arrays stay unchanged.
 function competitionArchive292(S=state){return S.competitionArchive292??={schema:1,entries:{}};}
@@ -4343,15 +4433,17 @@ function reinvestAI292(t,revenue,reserve,pay,ops){
  t.money-=spend;const a=t.capitalRenewal292??={total:0};a.season=state.season;a.last=spend;a.total+=spend;a.target=target;return spend;
 }
 
-function worldCompetitions(){const S=state,season=S.season;if(S.globalHistory.some(x=>x.season===season))return;const champs=ALL_COUNTRIES().map(countryChampion),regions={};for(const c of champs)(regions[regionOf(c.country)]??=[]).push(c);const cup=[];for(const [region,clubs] of Object.entries(regions)){const ranked=clubs.sort((a,b)=>b.str-a.str);const b=region==='Europa'?{winner:teamName(S.euro.comps.CL.winner),rounds:[]}:bracket(ranked,hashHue(region+season));cup.push({region,...b});}S.globalHistory.push({season,cups:cup});addRegional292(S,S.globalHistory.at(-1));S.globalHistory=S.globalHistory.slice(-35);const worldTeams=cup.map(x=>{const t=[...S.teams,...S.foreign].find(t=>t.name===x.winner&&regionOf(t.country||activeCountry)===x.region);return t?{name:t.name,str:t.id===0?squadLevel():t.str,country:t.country||activeCountry}:null;}).filter(Boolean);if(season%4===0){const wc=bracket([...worldTeams,...champs.filter(x=>!worldTeams.some(t=>t.name===x.name&&t.country===x.country)).sort((a,b)=>b.str-a.str).slice(0,2)],hashHue('world'+season));S.globalClubHistory.push({season,...wc});if(wc.winner===teamName(0)){S.trophies.unshift({season,title:'Cupa Mondială a Cluburilor'});S.managerCareer.honours.push({season,club:teamName(0),country:activeCountry,trophy:'Cupa Mondială a Cluburilor'});}}
+function worldCompetitions(){const S=state,season=S.season;if(S.globalHistory.some(x=>x.season===season))return;const champs=ALL_COUNTRIES().map(countryChampion),regions={};for(const c of champs)(regions[competitionRegion008(c.country)]??=[]).push(c);const cup=[];for(const [region,clubs] of Object.entries(regions)){const ranked=clubs.sort((a,b)=>b.str-a.str);const b=region==='Europa'?{winner:teamName(S.euro.comps.CL.winner),rounds:[]}:bracket(ranked,hashHue(region+season));cup.push({region,...b,...(S.expansionRulesVersion===1?{entrants:ranked.map(t=>t.country)}:{})});}S.globalHistory.push({season,cups:cup});addRegional292(S,S.globalHistory.at(-1));S.globalHistory=S.globalHistory.slice(-35);const worldTeams=cup.map(x=>{const t=[...S.teams,...S.foreign].find(t=>t.name===x.winner&&competitionRegion008(t.country||activeCountry)===x.region);return t?{name:t.name,str:t.id===0?squadLevel():t.str,country:t.country||activeCountry}:null;}).filter(Boolean);if(season%4===0){const wildcards=champs.filter(x=>!worldTeams.some(t=>t.name===x.name&&t.country===x.country)).sort((a,b)=>b.str-a.str).slice(0,2);
+ const field=[...worldTeams,...wildcards],wc=bracket(field,hashHue('world'+season));
+ S.globalClubHistory.push({season,...wc,...(S.expansionRulesVersion===1?{entrants:field.map(({name,country})=>({name,country}))}:{})});if(wc.winner===teamName(0)){S.trophies.unshift({season,title:'Cupa Mondială a Cluburilor'});S.managerCareer.honours.push({season,club:teamName(0),country:activeCountry,trophy:'Cupa Mondială a Cluburilor'});}}
  const champ=sortedTable(1)[0].id,runner=sortedTable(1)[1].id,other=S.cup.winner===champ?runner:S.cup.winner;if(other!=null&&other!==champ){const a=teamName(champ),b=teamName(other),m=quickTie(a,b,strOf(champ),strOf(other),hashHue('super'+season+activeCountry));S.superHistory.push({season,country:activeCountry,...m});if(m.win===teamName(0)){S.trophies.unshift({season,title:'Supercupa'});S.managerCareer.honours.push({season,club:m.win,country:activeCountry,trophy:'Supercupa'});}}
  if(season%2===0)nationalTournament(season,season%4===0?'Mondial':'Continental');}
-function nationalSquads(){const map={},seen=new Set();const add=(p,t,loan=false)=>{if(!p||!t||p.age<17||p.age>35||p.inj||seen.has(p.id))return;seen.add(p.id);(map[p.nation||t.cc||activeCode()]??=[]).push({p,club:t.name,clubId:t.id,loan});};for(const p of state.squad)add(p,state.teams[0],!!p.loanIn);for(const t of [...state.teams.filter(t=>t.id),...state.foreign])for(const p of t.sq||[])add(p,t);for(const l of state.loans||[])add(l.p,T(l.club),true);const out=[];for(const l of WORLD){const players=map[l[1]]||[];const sq=nationalSelection26(l[0],players);if(sq.length<11)continue;const x=aiXI(sq.map(x=>x.p));out.push({name:l[0],str:(x.att+x.def)/2,region:regionOf(l[0]),squad:sq.map(({p,club,clubId,loan})=>({id:p.id,name:p.name,ovr:p.ovr,pos:p.pos,age:p.age,fit:p.fit,mor:p.mor,club,clubId,loan}))});}return out;}
-function nationalTournament(season,type){const nations=nationalSquads();const coached=nations.find(n=>n.name===state.nationalCoach);if(coached){Object.assign(coached,nationalPower26(coached));coached.str=(coached.baseAtt296+coached.baseDef296)/2;}const beforeNational=state.managerCareer.national26History?.length||0,groups=type==='Mondial'?[['Mondial',nations]]:Object.entries(nations.reduce((a,x)=>((a[x.region]??=[]).push(x),a),{})),results=[];for(const [region,group] of groups){const sorted=group.sort((a,b)=>b.str-a.str),participants=sorted.slice(0,type==='Mondial'?32:16);if(participants.length<2)continue;const coach=state.nationalCoach,managed=participants.find(x=>x.name===coach);if(managed)Object.assign(managed,nationalPower26(managed));const b=bracket(participants,hashHue(type+region+season),true);if(managed)recordNational26(season,type,b,managed);results.push({region,...b});const called=participants.flatMap(n=>n.squad.filter(p=>p.clubId===0).map(p=>({p,n:n.name})));if(called.length){const names=called.slice(0,4).map(({p,n})=>`${p.name} (${initials(p.club)}) – ${n}`).join('; ');inbox(`Convocări · ${type}: ${names}${called.length>4?` și alți ${called.length-4}`:''}.`, 'board',{tab:'liga'});}if(coach&&b.winner===coach){state.managerCareer.honours.push({season,club:coach,country:coach,trophy:'Selecționată – '+type});}}if(state.nationalCoach&&((state.managerCareer.national26History?.length||0)===beforeNational)&&!state.managerCareer.national26History?.some(x=>x.season===season&&x.type===type)){const p=nationalPlan26();const entry={name:p.name,season,type,formation:coached?.formation26||p.formation,style:coached?.style26||p.style,games:0,wins:0,winner:'Necalificată',xi:[],deleg296:{...p.deleg296}};p.history.push(entry);p.history=p.history.slice(-40);(state.managerCareer.national26History??=[]).push(entry);state.managerCareer.national26History=state.managerCareer.national26History.slice(-100);}nationalArchive296(state);state.nationalHistory.push({season,type,results});addNational292(state,state.nationalHistory.at(-1));state.nationalHistory=state.nationalHistory.slice(-40);}
-function endSeason(){endSeasonBase177();worldCompetitions();syncCompetitionArchive292(state,false);financialYearEnd();marketAudit25();legacySeason27();if(state.sellOn176){const alive=new Set([...state.squad,...state.loans.map(l=>l.p),...state.teams.flatMap(t=>t.sq||[]),...state.foreign.flatMap(t=>t.sq||[])].map(p=>p.id));for(const id of Object.keys(state.sellOn176))if(!alive.has(id))delete state.sellOn176[id];}save();};
-function newSeason(){if(recovery27()?.auto&&!state.fired&&!state.live&&delegation241().modes.hire==='auto'&&delegation241().modes.finance==='auto'&&delegation241().paused!==state.stepN){if(state.club.budget<0)recoveryApply27({automatic:true});}reviewStaff241('post');expireStaff26();evolveLeagues294();state.marketYear25={};state.marketPartial25=false;const c=state.club,L=state.lastSeason,oldDiv=myDiv();if(L?.move==='up')delete c.parachute178;if(L?.move==='down'){const next=L.divMoves.find(x=>x.id===0)?.to;const annualTV=d=>DIVS[d].tv*(d===1&&activeCode()==='ROU'?44:2*(divIds(d).length-1));if(next)c.parachute178={old:annualTV(oldDiv),next:annualTV(next),age:0};}for(const t of [...state.teams,...state.foreign]){if(!t.id)continue;const local=t.id<100,move=local?L?.divMoves?.find(x=>x.id===t.id)?.to:undefined;const fm=Object.values(L?.fmoves||{}).find(m=>m.down.includes(t.id)||m.up.includes(t.id)||(m.extra||[]).some(x=>x.id===t.id));const to=move??(fm?(fm.down.includes(t.id)?2:fm.up.includes(t.id)?1:fm.extra.find(x=>x.id===t.id)?.to):undefined);if(to<t.div)delete t.parachute178;else if(to>t.div){const old=countryEcon(t),next=countryEcon({...t,div:to});t.parachute178={old:old.tv*(old.n-1)*2,next:next.tv*(next.n-1)*2,age:0};}}state.club.financeYear={revenue:0,costs:0,transfer:0,fees:0,prizes:0,domestic:0,wages:0,sellOn:0};newSeasonBase177();setAIExpectations178();if(c.parachute178){const aid=support178(c.parachute178.old,c.parachute178.next,c.parachute178.age++);if(aid)logFin('Ajutor după retrogradare',{parachute:aid});if(c.parachute178.age>=3)delete c.parachute178;}for(const p of state.squad){if(p.contract)p.contract.years=p.cy;}state.board.start25=boardSnapshot25();initCareer26(state);captureLegacy27();save();};
+function nationalSquads(){const map={},seen=new Set();const add=(p,t,loan=false)=>{if(!p||!t||p.age<17||p.age>35||p.inj||seen.has(p.id))return;seen.add(p.id);(map[p.nation||t.cc||activeCode()]??=[]).push({p,club:t.name,clubId:t.id,loan});};for(const p of state.squad)add(p,state.teams[0],!!p.loanIn);for(const t of [...state.teams.filter(t=>t.id),...state.foreign])for(const p of t.sq||[])add(p,t);for(const l of state.loans||[])add(l.p,T(l.club),true);const out=[];for(const l of WORLD){const players=map[l[1]]||[];const sq=nationalSelection26(l[0],players);if(sq.length<11)continue;const x=aiXI(sq.map(x=>x.p));out.push({name:l[0],str:(x.att+x.def)/2,region:competitionRegion008(l[0]),squad:sq.map(({p,club,clubId,loan})=>({id:p.id,name:p.name,ovr:p.ovr,pos:p.pos,age:p.age,fit:p.fit,mor:p.mor,club,clubId,loan}))});}return out;}
+function nationalTournament(season,type){const nations=nationalSquads();const coached=nations.find(n=>n.name===state.nationalCoach);if(coached){Object.assign(coached,nationalPower26(coached));coached.str=(coached.baseAtt296+coached.baseDef296)/2;}const beforeNational=state.managerCareer.national26History?.length||0,groups=type==='Mondial'?[['Mondial',state.expansionRulesVersion===1?worldNationEntrants008(nations):nations]]:Object.entries(nations.reduce((a,x)=>((a[x.region]??=[]).push(x),a),{})),results=[];for(const [region,group] of groups){const sorted=group.sort((a,b)=>b.str-a.str),participants=sorted.slice(0,type==='Mondial'?32:16);if(participants.length<2)continue;const coach=state.nationalCoach,managed=participants.find(x=>x.name===coach);if(managed)Object.assign(managed,nationalPower26(managed));const b=bracket(participants,hashHue(type+region+season),true);if(managed)recordNational26(season,type,b,managed);results.push({region,...b,...(state.expansionRulesVersion===1?{entrants:participants.map(n=>n.name)}:{})});const called=participants.flatMap(n=>n.squad.filter(p=>p.clubId===0).map(p=>({p,n:n.name})));if(called.length){const names=called.slice(0,4).map(({p,n})=>`${p.name} (${initials(p.club)}) – ${n}`).join('; ');inbox(`Convocări · ${type}: ${names}${called.length>4?` și alți ${called.length-4}`:''}.`, 'board',{tab:'liga'});}if(coach&&b.winner===coach){state.managerCareer.honours.push({season,club:coach,country:coach,trophy:'Selecționată – '+type});}}if(state.nationalCoach&&((state.managerCareer.national26History?.length||0)===beforeNational)&&!state.managerCareer.national26History?.some(x=>x.season===season&&x.type===type)){const p=nationalPlan26();const entry={name:p.name,season,type,formation:coached?.formation26||p.formation,style:coached?.style26||p.style,games:0,wins:0,winner:'Necalificată',xi:[],deleg296:{...p.deleg296}};p.history.push(entry);p.history=p.history.slice(-40);(state.managerCareer.national26History??=[]).push(entry);state.managerCareer.national26History=state.managerCareer.national26History.slice(-100);}nationalArchive296(state);state.nationalHistory.push({season,type,results});addNational292(state,state.nationalHistory.at(-1));state.nationalHistory=state.nationalHistory.slice(-40);}
+function endSeason(){if(state.seasonOver)return;endSeasonBase177();worldCompetitions();syncCompetitionArchive292(state,false);financialYearEnd();marketAudit25();legacySeason27();if(state.sellOn176){const alive=new Set([...state.squad,...state.loans.map(l=>l.p),...state.teams.flatMap(t=>t.sq||[]),...state.foreign.flatMap(t=>t.sq||[])].map(p=>p.id));for(const id of Object.keys(state.sellOn176))if(!alive.has(id))delete state.sellOn176[id];}save();};
+function newSeason(){if(!state.seasonOver||!state.lastSeason)return;if(recovery27()?.auto&&!state.fired&&!state.live&&delegation241().modes.hire==='auto'&&delegation241().modes.finance==='auto'&&delegation241().paused!==state.stepN){if(state.club.budget<0)recoveryApply27({automatic:true});}reviewStaff241('post');expireStaff26();evolveLeagues294();state.marketYear25={};state.marketPartial25=false;const c=state.club,L=state.lastSeason,oldDiv=myDiv();if(L?.move==='up')delete c.parachute178;if(L?.move==='down'){const next=L.divMoves.find(x=>x.id===0)?.to;const annualTV=d=>DIVS[d].tv*(state.expansionRulesVersion===1?domesticMatchCount007(activeCode(),d,divIds(d).length):d===1&&activeCode()==='ROU'?44:2*(divIds(d).length-1));if(next)c.parachute178={old:annualTV(oldDiv),next:annualTV(next),age:0};}for(const t of [...state.teams,...state.foreign]){if(!t.id)continue;const local=t.id<100,move=local?L?.divMoves?.find(x=>x.id===t.id)?.to:undefined;const fm=Object.values(L?.fmoves||{}).find(m=>m.down.includes(t.id)||m.up.includes(t.id)||(m.extra||[]).some(x=>x.id===t.id));const to=move??(fm?(fm.down.includes(t.id)?2:fm.up.includes(t.id)?1:fm.extra.find(x=>x.id===t.id)?.to):undefined);if(to<t.div)delete t.parachute178;else if(to>t.div){const old=countryEcon(t),next=countryEcon({...t,div:to});t.parachute178={old:old.tv*(old.n-1)*2,next:next.tv*(next.n-1)*2,age:0};}}state.club.financeYear={revenue:0,costs:0,transfer:0,fees:0,prizes:0,domestic:0,wages:0,sellOn:0};newSeasonBase177();setAIExpectations178();if(c.parachute178){const aid=support178(c.parachute178.old,c.parachute178.next,c.parachute178.age++);if(aid)logFin('Ajutor după retrogradare',{parachute:aid});if(c.parachute178.age>=3)delete c.parachute178;}for(const p of state.squad){if(p.contract)p.contract.years=p.cy;}state.board.start25=boardSnapshot25();initCareer26(state);captureLegacy27();save();};
 
-function worldHTML(){const S=state,last=S.globalHistory.at(-1),n=S.nationalHistory.at(-1),wc=S.globalClubHistory.at(-1),supercup=S.superHistory.at(-1);const showBracket=(b)=>`<details class="e17details"><summary>${esc(b.region||'Tablou')} · ${esc(b.winner||'–')}</summary>${b.rounds.map((rr,i)=>`<h3>Tur ${i+1}</h3>${rr.map(m=>`<div class="e17result"><span>${esc(m.a)}</span><b>${m.ga}–${m.gb}${m.pen?' p.':''}</b><span>${esc(m.b)}</span></div>`).join('')}`).join('')}</details>`;return `<section class="panel"><h2>Fotbal mondial</h2><div class="cardmetrics"><div><small>Țări</small><b>${ALL_COUNTRIES().length}</b></div><div><small>Cluburi</small><b>${S.teams.length+S.foreign.length}</b></div><div><small>Țări jucabile</small><b>${PLAYABLE.length}</b></div><div><small>Jucători</small><b>${(S.squad.length+S.foreign.reduce((s,t)=>s+t.sq.length,0)+S.teams.filter(t=>t.id).reduce((s,t)=>s+t.sq.length,0)).toLocaleString('ro-RO')}</b></div></div><p class="e17muted">Competiții regionale și mondiale simulate la finalul sezonului.</p><h3>Cupe continentale</h3>${last?last.cups.map(showBracket).join(''):'<p class="e17muted">Apar după sezonul 1.</p>'}<h3>Cupa Mondială a Cluburilor</h3>${wc?showBracket(wc):'<p class="e17muted">Prima ediție în sezonul 4.</p>'}<h3>Supercupa națională</h3>${supercup?`<p><b>${esc(supercup.win)}</b> · S${supercup.season}</p>`:'<p class="e17muted">Campioana contra câștigătoarei cupei.</p>'}<h3>Selecționate naționale</h3>${action173('liga','national296','Deschide centrul naționalei','btn big')}<p class="e17muted">Loturi selectate din fotbaliștii existenți. Turnee la 2 și 4 sezoane.</p>${S.nationalCoach?`<p>Selecționer: <b>${esc(S.nationalCoach)}</b></p>`:''}${S.managerCareer.rep>=45?`<label>Alege selecționata<select id="e17national"><option value="">Nicio selecționată</option>${WORLD.map(l=>`<option ${S.nationalCoach===l[0]?'selected':''}>${esc(l[0])}</option>`).join('')}</select></label>`:'<p class="e17muted">Deblochează funcția de selecționer la reputație 45.</p>'}${nationalHTML26()}${n?`<p>${n.type} · S${n.season}</p>${n.results.map(showBracket).join('')}`:''}<details class="e17details"><summary>Lotul național</summary>${nationalDisplay296(S.nationalCoach||activeCountry).map(national174HTML).join('')||'<p class="note">Nu există încă un lot eligibil.</p>' }</details></section>`;}
+function worldHTML(){const S=state,last=S.globalHistory.at(-1),n=S.nationalHistory.at(-1),wc=S.globalClubHistory.at(-1),supercup=S.superHistory.at(-1);const showBracket=(b)=>`<details class="e17details"><summary>${esc(b.region||'Tablou')} · ${esc(b.winner||'–')}</summary>${b.rounds.map((rr,i)=>`<h3>Tur ${i+1}</h3>${rr.map(m=>`<div class="e17result"><span>${esc(m.a)}</span><b>${m.ga}–${m.gb}${m.pen?' p.':''}</b><span>${esc(m.b)}</span></div>`).join('')}`).join('')}</details>`;return `<section class="panel"><h2>Fotbal mondial</h2><div class="cardmetrics"><div><small>Țări</small><b>${ALL_COUNTRIES().length}</b></div><div><small>Cluburi</small><b>${S.teams.length+S.foreign.length}</b></div><div><small>Țări jucabile</small><b>${PLAYABLE.length}</b></div><div><small>Jucători</small><b>${(S.squad.length+S.foreign.reduce((s,t)=>s+t.sq.length,0)+S.teams.filter(t=>t.id).reduce((s,t)=>s+t.sq.length,0)).toLocaleString('ro-RO')}</b></div></div><p class="e17muted">Cupe fictive pe confederații, simulate la finalul sezonului.</p><h3>Cupe continentale</h3>${last?last.cups.map(showBracket).join(''):'<p class="e17muted">Apar după sezonul 1.</p>'}<h3>Cupa Mondială a Cluburilor</h3>${wc?showBracket(wc):'<p class="e17muted">Prima ediție în sezonul 4.</p>'}<h3>Supercupa națională</h3>${supercup?`<p><b>${esc(supercup.win)}</b> · S${supercup.season}</p>`:'<p class="e17muted">Campioana contra câștigătoarei cupei.</p>'}<h3>Selecționate naționale</h3>${action173('liga','national296','Deschide centrul naționalei','btn big')}<p class="e17muted">Loturi selectate din fotbaliștii existenți. Turnee la 2 și 4 sezoane.</p>${S.nationalCoach?`<p>Selecționer: <b>${esc(S.nationalCoach)}</b></p>`:''}${S.managerCareer.rep>=45?`<label>Alege selecționata<select id="e17national"><option value="">Nicio selecționată</option>${WORLD.map(l=>`<option ${S.nationalCoach===l[0]?'selected':''}>${esc(l[0])}</option>`).join('')}</select></label>`:'<p class="e17muted">Deblochează funcția de selecționer la reputație 45.</p>'}${nationalHTML26()}${n?`<p>${n.type} · S${n.season}</p>${n.results.map(showBracket).join('')}`:''}<details class="e17details"><summary>Lotul național</summary>${nationalDisplay296(S.nationalCoach||activeCountry).map(national174HTML).join('')||'<p class="note">Nu există încă un lot eligibil.</p>' }</details></section>`;}
 const preLeague17=viewLeague;viewLeague=function(){if(ligaDiv==='eu'&&ligaView==='tab'){const h=preLeague17(),q=(state.qualHistory||[]).filter(x=>x.season===state.season||(!state.seasonOver&&x.season===state.season-1));return h.replace('</div>','<button data-action="liga" data-v="world">Mondial</button></div>')+`<section class="panel"><h2>Preliminarii</h2>${q.map(x=>`<details class="e17details"><summary>${EU[x.comp].name} · ${x.ties.length} meciuri</summary>${x.ties.map(m=>`<div class="e17result"><span>${esc(m.a)}</span><b>${m.ga}–${m.gb}</b><span>${esc(m.b)}</span></div>`).join('')}</details>`).join('')||'<p>Nu există rezultate salvate.</p>'}</section>`;}if(ligaDiv==='world'){return `<div class="seg"><button data-action="liga" data-v="${esc(myDiv())}">Campionat</button><button data-action="liga" data-v="ext">Străine</button><button data-action="liga" data-v="world" aria-pressed="true">Mondial</button></div>`+worldHTML();}return preLeague17().replace('</div>', '<button data-action="liga" data-v="world">Mondial</button></div>');};
 let selectedChallenge='normal';const CHALLENGES={normal:'Carieră liberă',zero:'De la zero',rescue:'Salvarea clubului',academy:'Generația de aur',world:'Carieră mondială'};
 function applyChallenge(){const S=state,c=S.club;if(S.challenge==='rescue'){c.debt=Math.round(c.budget*.8);logFin('Datorie moștenită',{upkeep:-Math.round(c.budget*.55)});S.board.conf=45;}if(S.challenge==='zero'){logFin('Fond de pornire limitat',{upkeep:-Math.round(c.budget*.30)});c.academyLvl=Math.max(1,c.academyLvl);}if(S.challenge==='academy'){c.academyLvl=Math.max(2,c.academyLvl);if(!S.youth.length)youthIntake();}}
@@ -4448,7 +4540,14 @@ const ageLower17=ageAISquad;ageAISquad=function(t){ageLower17(t);};
 const lowerBounds17=teamBounds;teamBounds=function(t){if(activeCode()==='ROU'&&t.div>2){const avg=DIVS[t.div].avg;return [Math.max(35,avg-6),avg+10+(t.capBonus||0)];}return lowerBounds17(t);};
 const expandLower17=expandWorld;expandWorld=function(S){const n=expandLower17(S);const local=S.country==='România',ro=local?S.teams:S.foreign;if(!ro.some(t=>t.cc==='ROU'&&t.div===3)){for(const d of [3,4])for(const [name,str] of RO_LISTS[d-1]){const t={id:local?S.teams.length:100+S.foreign.length,name,str,base:str,anchor:str,bias:0,country:'România',cc:'ROU',div:d,lo:RO_LISTS[d-1].at(-1)[1],hi:RO_LISTS[d-1][0][1]};if(local){t.money=clubStart(d,str).budget;S.teams.push(t);S.table[t.id]=emptyRow();}else S.foreign.push(t);aiInit(t);genAISquad(t);}if(local)for(const d of [3,4]){S.fixtures[d]=makeFixtures(divIds(d));S.oround??={};S.oround[d]=0;}else{const fresh=buildForeignLeagues();S.flg={...fresh,...S.flg};for(const k in fresh)if(!S.flg[k]?.ids?.length)S.flg[k]=fresh[k];playForeignUpTo(S.seasonOver?99:S.week);}if(local&&S.week>0){for(const d of [3,4]){const F=S.fixtures[d],target=Math.floor(S.week/seasonLen()*F.length);for(let j=0;j<target;j++)for(const [h,a] of F[j]){const [gh,ga]=simMatch(power(h),power(a),false);applyRow(S.table,h,a,gh,ga);}S.oround[d]=target;}}}return n;};
 // Correct starting wages in semi-professional divisions (state assignment occurs after the starting squad is created).
-function createCareerConfigured177(...args){createCareerWorld177(...args);for(const k of EU_KEYS)for(const id of state.euro.comps[k].teams)if(id!==0)T(id).euroGuarantee179=EU[k].part;for(const p of state.squad)p.wage=signingWage176(p);state.club.initialWageScale178=initialPayroll179(state.squad,Math.max(1,eligibleRevenue176().eligible-staffWages()*52),.54);for(const t of [...state.teams,...state.foreign])if(t.id&&!t.startPayroll178){t.startPayroll178=true;initialPayroll179(t.sq,estimatedAIRevenue178(t),.54);}setAIExpectations178();state.club.fanFloor176=Math.max(100,Math.round(state.club.fans*.45));state.club.sponsor=null;state.club.ownerType178=chosenOwner178;state.marketHistory25=[];state.marketPartial25=false;if(!state.takeover){state.club.academyLvl=Math.max(1,state.club.academyLvl);state.club.fanbase=Math.max(state.club.fans,state.club.fanbase||0);if(!state.youth.length)youthIntake();}if(myDiv()>1&&!state.market.some(p=>p.localLoan25))state.market=genMarket(myDiv(),state.market);state.board.obj=ownerObjective178(makeObjective());ensureBoard25();state.board.start25=boardSnapshot25();state.sellOn176={};state.teams[0].clubKey176=teamKey176(state.teams[0]);save();};
+function createCareerConfigured177(...args){createCareerWorld177(...args);for(const k of EU_KEYS)for(const id of state.euro.comps[k].teams)if(id!==0)T(id).euroGuarantee179=EU[k].part;for(const p of state.squad)p.wage=signingWage176(p);const gross=Math.max(1,eligibleRevenue176().eligible-staffWages()*52);
+ state.club.initialWageScale178=state.expansionRulesVersion===1
+  ?openingPayroll007(state.squad,gross,(upkeep(state.club)+travelCost()/2)*seasonLen(),{accesibil:.48,realist:.52,expert:.54}[state.difficulty])
+  :initialPayroll179(state.squad,gross,.54);for(const t of [...state.teams,...state.foreign])if(t.id&&!t.startPayroll178){t.startPayroll178=true;
+ if(state.expansionRulesVersion===1){
+  const revenue=estimatedAIRevenue178(t);
+  openingPayroll007(t.sq,revenue,revenue*.28,.52);
+ }else initialPayroll179(t.sq,estimatedAIRevenue178(t),.54);}setAIExpectations178();state.club.fanFloor176=Math.max(100,Math.round(state.club.fans*.45));state.club.sponsor=null;state.club.ownerType178=chosenOwner178;state.marketHistory25=[];state.marketPartial25=false;if(!state.takeover){state.club.academyLvl=Math.max(1,state.club.academyLvl);state.club.fanbase=Math.max(state.club.fans,state.club.fanbase||0);if(!state.youth.length)youthIntake();}if(myDiv()>1&&!state.market.some(p=>p.localLoan25))state.market=genMarket(myDiv(),state.market);state.board.obj=ownerObjective178(makeObjective());ensureBoard25();state.board.start25=boardSnapshot25();state.sellOn176={};state.teams[0].clubKey176=teamKey176(state.teams[0]);save();};
 
 
 // E17.1 - guided solo setup and career-wide achievement journal.
@@ -4962,7 +5061,7 @@ function viewGame173(){
    </div></section>`+perfHTML29();
  }else if(section==='despre'){
   const release=document.querySelector('meta[name="mf-release"]')?.content||GAME_VERSION;
-  content=`<section class="panel"><h2>Manager Fotbal</h2><p>Versiune <strong>${esc(release)}</strong></p>
+  content=`<section class="panel"><h2>Manager Fotbal</h2><p>Versiune <strong>${esc(release)}</strong></p><p>Economie recalibrată. Cupe organizate pe confederații.</p>
   <button class="btn ghost" type="button" data-report-open>Raportează o problemă</button></section>`;
  }else content=menu173('joc');
  return header+content;
@@ -5209,7 +5308,7 @@ function runAudit29(seasons,progress=()=>{}){
  simMatch=function(...args){const result=oldSim(...args);total.aiMatches++;total.aiGoals+=result[0]+result[1];return result;};
  let stop='Test încheiat';
  const initialWealth292=wealthStats292(),archiveKeys292=new Set(Object.keys(competitionArchive292().entries));
- const inspectWorld=()=>{for(const issue of coefficientAudit296())flag(errors,issue);const S=state,all=[...S.squad,...(S.youth||[]),...S.teams.flatMap(t=>t.sq||[]),...S.foreign.flatMap(t=>t.sq||[])],ids=new Set();for(const p of all){if(ids.has(p.id))flag(errors,'ID de jucător duplicat');ids.add(p.id);if(!Number.isFinite(p.ovr)||!Number.isFinite(p.value)||!Number.isFinite(p.wage)||p.wage<0)flag(errors,'Date numerice invalide la jucător');}for(const t of [...S.teams,...S.foreign]){if(t.id!==0){if(!Number.isFinite(t.money)||!Number.isFinite(t.str))flag(errors,'Date numerice invalide la club AI');if(!Number.isFinite(t.base)||t.base<40||t.base>94||t.base!==t.str)flag(errors,'Rating intern AI nerecentrat');for(const p of t.sq||[]){const raw=t.base+p.rel;if(!Number.isFinite(raw)||raw<40-1e-8||raw>94+1e-8||Math.round(clamp(raw,40,94))!==p.ovr)flag(errors,'Rating intern AI inconsistent');if(p.pot<p.ovr)flag(errors,'Potențial AI sub rating');}}}const archive=competitionArchive292(S).entries;for(const k of archiveKeys292)if(!Object.hasOwn(archive,k))flag(errors,'Câștigător istoric pierdut');for(const k of Object.keys(archive))archiveKeys292.add(k);for(const t of [...S.teams,...S.foreign]){if(!t.id)continue;const a=t.capitalRenewal292;if(a&&(!Number.isFinite(a.total)||a.total<0||a.last<0||a.last>a.total))flag(errors,'Investiție AI inconsistentă');if(t.money<0)flag(errors,'Numerar AI negativ');}try{validateSave(S);}catch(e){flag(errors,'Validare salvare: '+String(e.message).slice(0,150));}};
+ const inspectWorld=()=>{for(const issue of [...coefficientAudit296(),...internationalAudit008()])flag(errors,issue);const S=state,all=[...S.squad,...(S.youth||[]),...S.teams.flatMap(t=>t.sq||[]),...S.foreign.flatMap(t=>t.sq||[])],ids=new Set();for(const p of all){if(ids.has(p.id))flag(errors,'ID de jucător duplicat');ids.add(p.id);if(!Number.isFinite(p.ovr)||!Number.isFinite(p.value)||!Number.isFinite(p.wage)||p.wage<0)flag(errors,'Date numerice invalide la jucător');}for(const t of [...S.teams,...S.foreign]){if(t.id!==0){if(!Number.isFinite(t.money)||!Number.isFinite(t.str))flag(errors,'Date numerice invalide la club AI');if(!Number.isFinite(t.base)||t.base<40||t.base>94||t.base!==t.str)flag(errors,'Rating intern AI nerecentrat');for(const p of t.sq||[]){const raw=t.base+p.rel;if(!Number.isFinite(raw)||raw<40-1e-8||raw>94+1e-8||Math.round(clamp(raw,40,94))!==p.ovr)flag(errors,'Rating intern AI inconsistent');if(p.pot<p.ovr)flag(errors,'Potențial AI sub rating');}}}const archive=competitionArchive292(S).entries;for(const k of archiveKeys292)if(!Object.hasOwn(archive,k))flag(errors,'Câștigător istoric pierdut');for(const k of Object.keys(archive))archiveKeys292.add(k);for(const t of [...S.teams,...S.foreign]){if(!t.id)continue;const a=t.capitalRenewal292;if(a&&(!Number.isFinite(a.total)||a.total<0||a.last<0||a.last>a.total))flag(errors,'Investiție AI inconsistentă');if(t.money<0)flag(errors,'Numerar AI negativ');}try{validateSave(S);}catch(e){flag(errors,'Validare salvare: '+String(e.message).slice(0,150));}};
  const inspectStep=(m,row)=>{const S=state,c=S.club,st=m?.stats;
   check(Number.isFinite(c.budget),'Buget invalid');check(Number.isFinite(totalDebt27(c))&&totalDebt27(c)>=0,'Datorie invalidă');check(S.squad.length<=24,'Peste limita lotului');if(S.squad.length<13)flag(warnings,'Lot sub 13 jucători');check(new Set(S.squad.map(p=>p.id)).size===S.squad.length,'ID duplicat în lot');check((c.lineup||[]).every(id=>S.squad.some(p=>p.id===id)),'Titular care nu mai este în lot');check((S.offers||[]).every(o=>S.squad.some(p=>p.id===o.pid)),'Ofertă pentru jucător plecat');
   for(const k of EU_KEYS){const ids=S.euro?.comps?.[k]?.teams;check(Array.isArray(ids)&&ids.length===36&&new Set(ids).size===36,'Componență invalidă '+k);}
@@ -5293,8 +5392,32 @@ const liveLayoutHandler294=handleLive23;handleLive23=function(a,t){if(a==='match
 
 
 // 2.9.4: conservative capital-funded recovery; no fictitious revenue or cash credit.
-function leagueIndex294(code=activeCode()){return clamp(Number(state?.leagueEconomy294?.[code]?.factor)||1,.85,1.65);}
-function evolveLeagues294(){const S=state;if(!S||S.leagueEconomySeason294===S.season)return;const ranks=coefRanking(),groups={};for(const t of [...S.teams,...S.foreign]){if(t.div!==1)continue;const code=t.cc||activeCode();(groups[code]??=[]).push(t.id?t.str:squadLevel());}const data=S.leagueEconomy294??={};for(const [code,ratings] of Object.entries(groups)){const l=WORLD.find(x=>x[1]===code);if(!l)continue;const rank=ranks.indexOf(l[0]),avg=ratings.reduce((a,b)=>a+b,0)/ratings.length,base=(l[2]+l[3])/2,continental=rank>=0&&isEuropean(l[0])?Math.max(0,(12-rank)/12)*.35:0;const target=clamp(1+(avg-base)*.035+continental,.85,1.65),prev=leagueIndex294(code);data[code]={factor:Math.round((prev+clamp((target-prev)*.16,-.035,.035))*10000)/10000,avg:Math.round(avg*10)/10,rank:rank<0?null:rank+1,season:S.season};}S.leagueEconomySeason294=S.season;}
+function leagueIndex294(code=activeCode()){
+  const revised=state?.expansionRulesVersion===1;
+  return clamp(Number(state?.leagueEconomy294?.[code]?.factor)||1,.85,revised?1.45:1.65);
+}
+function evolveLeagues294(){
+  const S=state;
+  if(!S||S.leagueEconomySeason294===S.season)return;
+  const revised=S.expansionRulesVersion===1,ranks=coefRanking(),groups={};
+  for(const t of [...S.teams,...S.foreign]){
+    if(t.div!==1)continue;
+    const code=t.cc||activeCode();
+    (groups[code]??=[]).push(t.id?t.str:squadLevel());
+  }
+  const data=S.leagueEconomy294??={};
+  for(const [code,ratings] of Object.entries(groups)){
+    const l=WORLD.find(x=>x[1]===code);
+    if(!l)continue;
+    const rank=ranks.indexOf(l[0]),avg=ratings.reduce((a,b)=>a+b,0)/ratings.length,base=(l[2]+l[3])/2;
+    const continental=rank>=0&&isEuropean(l[0])?Math.max(0,(12-rank)/12)*(revised?.24:.35):0;
+    const target=clamp(1+(avg-base)*.035+continental,.85,revised?1.45:1.65),prev=leagueIndex294(code);
+    const step=revised?.025:.035;
+    data[code]={factor:Math.round((prev+clamp((target-prev)*.16,-step,step))*10000)/10000,
+      avg:Math.round(avg*10)/10,rank:rank<0?null:rank+1,season:S.season};
+  }
+  S.leagueEconomySeason294=S.season;
+}
 function capitalAllowance294(div=myDiv(),rec=null){if(!state?.club||div<=1)return 0;const c=state.club,d=delegation241();if(!d.dynamic26||d.modes.finance!=='auto'||totalDebt27(c)>0)return 0;const base=Math.max(1,rec??eligibleRevenue176().rec),cash=Math.max(0,c.budget);if(cash<Math.max(1500000,base*4))return 0;return Math.floor(Math.max(0,Math.min(base*2.5,(cash-base*3)*.025)));}
 function complianceBase294(f=eligibleRevenue176()){return Math.max(1,f.eligible+capitalAllowance294(myDiv(),f.rec));}
 function sportingRisk294(){const c=state.club,avg=DIVS[myDiv()].avg,xi=squadLevel(),f=(state.form||[]).slice(-10),w=f.filter(x=>x==='w').length,core=state.squad.filter(p=>!p.loanIn&&p.cy<=1&&p.age<35&&p.ovr>=avg).length;return {xi,avg,core,urgent:xi<avg-3||state.squad.length<20||core>=5||(f.length>=8&&w<=1),poor:xi<avg-3||(f.length>=8&&w<=1)};}
@@ -5312,6 +5435,47 @@ function depth296(){const need=FORMATIONS[state.club.formation]?.need||FORMATION
 function depthHTML296(){const d=depth296();return `<section class="panel depth296"><div class="eyebrow">Planificare lot</div><h2>Acoperire pe posturi</h2><div class="depth296grid">${NAT296_POS.map(k=>{const x=d[k];return `<div class="${x.gap?'depth296warn':''}"><small>${POS_PL[k]}</small><b>${x.count} / ${x.target}</b><span>${x.gap?'Necesar +'+x.gap:'Acoperit'} · ${x.expiring} expiră</span></div>`;}).join('')}</div><p class="note">Ținte de rotație, nu praguri obligatorii. AI prioritizează posturile deficitare și contractele care expiră, fără a depăși bugetul și FFP.</p></section>`;}
 const strategic296Base=strategicPlan294;strategicPlan294=function(){return strategic296Base()+depthHTML296();};
 // Verification of all three competitions, not only individual tables.
+function internationalAudit008(){
+  if(state.expansionRulesVersion!==1)return [];
+  const problems=[];
+  for(const key of EU_KEYS){
+    const comp=state.euro.comps[key],members=new Set(comp.teams),pairs=new Set();
+    if(comp.teams.some(id=>!T(id)||!isEuropean(countryOf(id))||!swissRouteEligible006(T(id))))problems.push('Eligibilitate europeană '+key);
+    if(comp.lfix.length!==(key==='ECL'?6:8))problems.push('Calendar european '+key);
+    const home=new Map(comp.teams.map(id=>[id,0]));
+    for(const round of comp.lfix){
+      const seen=new Set();
+      for(const [a,b] of round){
+        const pair=Math.min(a,b)+'|'+Math.max(a,b);
+        if(!members.has(a)||!members.has(b)||a===b||seen.has(a)||seen.has(b)||pairs.has(pair))problems.push('Meci european invalid '+key);
+        pairs.add(pair);seen.add(a);seen.add(b);
+        home.set(a,(home.get(a)||0)+1);
+      }
+      if(seen.size!==members.size)problems.push('Etapă europeană incompletă '+key);
+    }
+    if([...home.values()].some(n=>n!==comp.lfix.length/2))problems.push('Acasă/deplasare dezechilibrat '+key);
+    if(state.seasonOver&&(!Number.isInteger(comp.winner)||!members.has(comp.winner)))problems.push('Câștigătoare europeană invalidă '+key);
+  }
+  for(const season of state.globalHistory.slice(-1)){
+    const cups=season.cups.filter(c=>c.entrants);
+    const entrants=cups.flatMap(c=>c.entrants);
+    if(cups.length&&(entrants.length!==ALL_COUNTRIES().length||new Set(entrants).size!==entrants.length))problems.push('Înscrieri continentale duplicate sau absente');
+    for(const cup of cups)if(cup.entrants.some(c=>competitionRegion008(c)!==cup.region)||!cup.winner)problems.push('Cupă continentală invalidă '+cup.region);
+  }
+  const clubs=state.globalClubHistory.at(-1);
+  if(clubs?.entrants){
+    const names=clubs.entrants.map(t=>t.name);
+    if(new Set(names).size!==names.length||!names.includes(clubs.winner)||names.length>8)problems.push('Tablou mondial al cluburilor invalid');
+  }
+  for(const season of state.nationalHistory.slice(-1)){
+    const entrants=season.results.flatMap(r=>r.entrants||[]);
+    if(new Set(entrants).size!==entrants.length)problems.push('Selecționată înscrisă de mai multe ori');
+    for(const round of season.results.filter(r=>r.entrants)){
+      if(!round.entrants.includes(round.winner)||round.entrants.length>(season.type==='Mondial'?32:16))problems.push('Tablou național invalid '+round.region);
+    }
+  }
+  return problems;
+}
 function coefficientAudit296(){const S=state,q=S.coef,ids=EU_KEYS.flatMap(k=>S.euro.comps[k].teams);const issues=[];if(ids.length!==108||new Set(ids).size!==108)issues.push('Echipă duplicată între cupele europene');for(const [name,v] of Object.entries(q.cur)){if(!Number.isFinite(v.pts)||v.pts<0||!Number.isInteger(v.n)||v.n<0)issues.push('Coeficient curent invalid: '+name);if(v.leagueN!==undefined&&v.n<v.leagueN)issues.push('Numitor insuficient: '+name);}for(const [name,v] of Object.entries(q.hist)){if(v.length>5||v.some(x=>!Number.isFinite(x)||x<0))issues.push('Istoric coeficient invalid: '+name);}return issues;}
 
 

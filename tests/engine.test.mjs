@@ -82,7 +82,7 @@ test('sets up both Romanian splits, preserving point and match rules for each ti
   assert.deepEqual(actual.tieOrder, actual.expectedOrder);
   assert.equal(actual.firstGroupA, actual.expectedFirstA);
   assert.deepEqual(actual.matches, [75, 86]);
-  assert.equal(actual.version, '2.9.17.1');
+  assert.equal(actual.version, '2.9.17.2');
 });
 
 test('keeps exchanges closed and applies both Romanian promotion ties', () => {
@@ -106,4 +106,90 @@ test('keeps exchanges closed and applies both Romanian promotion ties', () => {
   assert.deepEqual(actual.pairings, actual.expected.map(pair => [pair, pair.toReversed()]));
   assert.equal(actual.count[0], actual.count[1]);
   assert.equal(actual.swiss, false);
+});
+
+test('starting budgets retain affordable wages and charge surplus only above reserves', () => {
+  const values = JSON.parse(evaluate(`JSON.stringify((()=>{
+    const affordable=[{wage:100},{wage:100}];
+    const expensive=[{wage:2000},{wage:2000}];
+    return {
+      affordable:openingPayroll007(affordable,50000,5000,.50),wages:affordable.map(p=>p.wage),
+      expensive:openingPayroll007(expensive,50000,20000,.50),revised:expensive.map(p=>p.wage),
+      dividends:[surplusDistribution007(290000,80000,100000,100000),
+        surplusDistribution007(1000000,80000,100000,100000),
+        surplusDistribution007(1000000,-5000,100000,100000)],
+    };
+  })())`));
+  assert.equal(values.affordable, 1);
+  assert.deepEqual(values.wages, [100, 100]);
+  assert.ok(values.expensive < 1 && 52 * values.revised.reduce((a, b) => a + b, 0) <= 25_000);
+  assert.deepEqual(values.dividends, [0, 25_600, 0]);
+});
+
+test('old and new confederations are versioned and World Cup places cover all regions', () => {
+  const actual = JSON.parse(evaluate(`JSON.stringify((()=>{
+    const revised=['Australia','Israel','Kazahstan'].map(c=>[regionOf(c),competitionRegion008(c)]);
+    const all=Object.keys(WORLD_NATION_SLOTS008).flatMap((region,i)=>Array.from({length:18},(_,j)=>({
+      region,name:region+j,str:100-i*5-j/10,
+    })));
+    const participants=worldNationEntrants008([...all,all[0]]);
+    const counts=Object.fromEntries(Object.keys(WORLD_NATION_SLOTS008)
+      .map(region=>[region,participants.filter(n=>n.region===region).length]));
+    const flag=state.expansionRulesVersion;
+    try{
+      delete state.expansionRulesVersion;
+      return { revised,old:competitionRegion008('Australia'),counts,expected:WORLD_NATION_SLOTS008,
+        unique:new Set(participants.map(n=>n.name)).size };
+    }finally{state.expansionRulesVersion=flag;}
+  })())`));
+  assert.deepEqual(actual.revised, [['Oceania', 'Asia'], ['Asia', 'Europa'], ['Asia', 'Europa']]);
+  assert.equal(actual.old, 'Oceania');
+  assert.deepEqual(actual.counts, actual.expected);
+  assert.equal(actual.unique, 32);
+});
+
+test('attempting to close a completed season again cannot pay prize money again', () => {
+  const unchanged = evaluate(`(()=>{
+    const snapshot=()=>JSON.stringify([state.club.budget,state.financeYears,state.globalHistory,state.history]);
+    const old=state.seasonOver;
+    state.seasonOver=true;
+    const before=snapshot();
+    try{endSeason();return snapshot()===before;}finally{state.seasonOver=old;}
+  })()`);
+  assert.equal(unchanged, true);
+});
+
+test('season tickets are charged once and retain the sold seats', () => {
+  const values = JSON.parse(evaluate(`JSON.stringify((()=>{
+    const c=state.club;
+    const previous={...c,financeYear:{...account176()}};
+    const log=state.finLog.slice(),journal=state.cashJournal,loanNet=state.loanNet;
+    try{
+      c.seasonTix=true;
+      const before=c.budget;
+      sellSeasonTickets();
+      const sale=c.budget,sold=c.stN;
+      sellSeasonTickets();
+      return {charged:sale>before,unchanged:c.budget===sale&&c.stN===sold,sold};
+    }finally{
+      state.club=previous;
+      state.finLog=log;
+      state.cashJournal=journal;
+      state.loanNet=loanNet;
+    }
+  })())`));
+  assert.equal(values.charged, true);
+  assert.equal(values.unchanged, true);
+  assert.ok(values.sold > 0);
+});
+
+test('over-indebted AI clubs restructure once without receiving cash', () => {
+  const values = JSON.parse(evaluate(`JSON.stringify((()=>{
+    const club={money:300,recovery27:{active:true,principal:3500,interestDue:800}};
+    restructureAI007(club,1000);
+    restructureAI007(club,1000);
+    return {cash:club.money,debt:recoveryDebt27(club),writedown:club.restructuring007.total,
+      count:club.restructuring007.count,penalty:club.pointsPenalty178};
+  })())`));
+  assert.deepEqual(values, { cash: 300, debt: 2000, writedown: 2300, count: 1, penalty: 3 });
 });
