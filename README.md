@@ -1,27 +1,52 @@
-<!-- File naming migration: Preview 1; gameplay unchanged. -->
-# Manager Fotbal 2.9.17 - World Football Expansion PREVIEW 1
+# Manager Fotbal 2.9.17 · World Football Expansion Preview 1
 
-**TEST ONLY / NU PUBLICA IN RAMURA MAIN.** Catalogul extins este incomplet: 1604 dintre cele 2362 de nume sunt placeholder-e fictive. Nu reprezinta localitati reale. GeoNames nu a putut fi descarcat in mediul de lucru. Celelalte 758 de denumiri provin din catalogul anterior si din liste curate manual, fara verificare exhaustiva a statutului rural sau a marcilor. Nu construi o cariera importanta in aceasta editie; compatibilitatea cu viitorul catalog final nu este garantata.
+Joc de management fotbalistic cu echipe fictive, cariere solo și acces offline după pregătirea resurselor. Versiunea publică este `2.9.17-preview1-mf004`.
 
-[Dezvoltare, teste și lansare](docs/development.md) · [Planul v2.9.17](docs/roadmap.md) · [Changelog](CHANGELOG.md)
+[Joacă pe GitHub Pages](https://bkm2026-web.github.io/manager-football/) · [Changelog](CHANGELOG.md) · [Dezvoltare și lansare](docs/development.md) · [Planul v2.9.17](docs/roadmap.md)
 
-## Structura
-- 79 de asociatii jucabile, 155 ligi, 2362 cluburi (62 in Romania: 16/22/12/12).
+## În joc
+
+| Ce vrei să faci | Unde găsești opțiunea |
+| --- | --- |
+| Fondează un club | Într-un slot liber, alege **Carieră nouă → Carieră liberă**. După dificultate și țară, apasă **Fondează** la pasul **Alege clubul**. |
+| Schimbă cariera sau mută salvarea | **Joc → Salvări și sloturi**. Aici găsești schimbarea slotului, importul și exportul. |
+| Deschide contul sau editorul | **Joc → Contul meu** pentru sincronizarea Google Drive și **Joc → Editor carieră** pentru personalizare în PRO demo. |
+| Verifică versiunea și actualizările | Versiunea apare în **Joc → Despre joc**. Comanda **Verifică actualizările** este în **Joc → Salvări și sloturi**. În aplicația instalată, apasă **Actualizează** când apare notificarea. |
+| Raportează o problemă | **Joc → Despre joc → Raportează o problemă** sau **Ghid → Ajutor și feedback**. Poți partaja, copia sau descărca raportul ca să îl trimiți dezvoltatorului. |
+
+În timpul carierei, butonul **Joc** este în bara de sus. Din ecranul cu sloturi este disponibil **Meniu joc**. În **Club** găsești administrarea echipei, finanțele, facilitățile și identitatea clubului.
+
+## Patch-uri publicate
+
+- **MF-004** verifică toate cele 14 resurse înainte de actualizarea PWA, păstrează o copie offline anterioară și confirmă salvările locale înainte de activare.
+- **Meniul Joc** grupează contul, editorul, salvările, afișarea și versiunea.
+- **MF-001** confirmă salvarea după recitire, păstrează o copie IndexedDB anterioară și oferă reîncercare la eroare.
+- **MF-013** a introdus testele automate, verificarea PR-urilor și instrucțiunile de dezvoltare și lansare.
+
+[Vezi commiturile, publicările și testele fiecărui patch](CHANGELOG.md)
+
+## Catalog și compatibilitate
+
+- Carierele noi au 79 de asociații jucabile, 155 de ligi și 2.362 de cluburi. În România sunt 62 de cluburi în patru divizii (16/22/12/12). În **Ligi → Străine** apar 78 de țări, deoarece țara în care joci are propria secțiune.
 - 54 asociatii UEFA cu campionate proprii + 25 selectate pe celelalte continente. Liechtenstein nu primeste o liga nationala fictiva; FC Triesenberg apare in sistemul elvetian in universul fictiv.
 - Numarul de cluburi si promovarile sunt aproximari; motorul cu program tur-retur pastreaza numere pare. SUA, Mexic si Australia au ligi fara promovare automata intre niveluri. Gibraltar, San Marino, Canada, Insulele Solomon si Papua Noua Guinee au un nivel in acest preview. Formatele, calendarele, apartenenta la confederatii (inclusiv Australia) si regulamentele internationale nu au fost validate complet fata de realitate.
 - 62 de denumiri romanesti propuse, inclusiv Snagov, Bran, Corbeanca, Chiajna, Mogosoaia si Tunari. Denumirile si siglele nu reprezinta cluburi reale intentionat; conflictele de nume trebuie verificate.
-- Flagul world2917 separa universul vechi de cel nou; nu extinde automat carierele existente. Progresul, denumirile personalizate si identitatea cluburilor vechi se pastreaza in testul de migrare.
+- Carierele existente păstrează universul și progresul cu care au fost create. O carieră din universul vechi poate afișa 63 de țări în **Ligi → Străine**.
 - Editor PRO demo, versiunea 1.0, Cloudflare, modul offline si configuratia Drive existente sunt pastrate. Niciun serviciu cu plata nu este adaugat.
 
-## Remedieri
+## Modificări din Preview 1 inițial
+
 - Fluxul ResizeObserver din R3 pastrat; dialogul Contul meu are antet, continut derulabil si zona de stare separate.
 - Activarea cloud pentru un slot local inactiv fara schimbarea carierei curente; sincronizarea manuala proceseaza sloturile deja asociate. Se verifica slotul si revizia inaintea scrierii. Limita cloud de 4 MiB ramane.
 - In carierele extinse, progresul antrenamentului pana la 29 ani scade cu varsta; regulile vechi raman pentru carierele vechi.
 - Validari pentru varste, contracte, potential, dubluri de imprumut si statistici; se accepta punctaj negativ din motive de sanctiuni. Nu este o certificare de securitate.
 - Adaptari ale programului, cupei, imprumuturilor si clasamentelor la o singura liga si la ligi cu dimensiuni diferite.
 
-## Verificare inainte de o lansare
-Catalogul final, calibrarea economica (inclusiv avertismentele de sold negativ), competitiile internationale si piata de transferuri nu sunt finalizate ca audit. Nu au fost testate cariere de 100-500 sezoane in acest univers. Testele browserului folosesc stocare simulata; Drive si PWA testate separat prin mock-uri. Nu publica pe adresa principala; pentru test foloseste un proiect separat, fara cariere importante. Nu sterge datele browserului sau fisierele din repo-ul de productie. Daca schimbi originea web, Google OAuth necesita configuratie separata. Nu folosi contul Google real pentru testul acestui preview.
+## Stadiul Preview 1
+
+Catalogul extins este în lucru. Din cele 2.362 de denumiri, 1.604 sunt provizorii și fictive. Celelalte 758 provin din catalogul anterior și din liste curate manual, cu verificarea surselor și a posibilelor conflicte de nume încă în curs.
+
+Testele Chromium acoperă IndexedDB, instalarea service worker-ului, actualizarea și funcționarea offline. Validările rămase includ Android fizic, Google Drive cu un cont de test, compatibilitatea cu 2.9.16 R3, catalogul final, calibrarea economiei, competițiile internaționale și simulările de 100–500 de sezoane. Pentru o carieră importantă, păstrează un export al salvării. [Teste și limite](docs/development.md) · [Rezultate istorice](docs/tests.md)
 
 ---
 
