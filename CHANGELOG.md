@@ -1,16 +1,47 @@
 # Changelog
 
-## Unreleased
+Istoricul patch-urilor publicate pentru Manager Fotbal, cu modificările, testele executate și linkurile GitHub.
 
-- MF-004 verifică toate resursele înainte de a instala o actualizare PWA și păstrează o versiune offline funcțională dacă descărcarea e incompletă.
+## 2.9.17 Preview 1 · MF-004 — Actualizări PWA · 3 decembrie 2026
 
-- Meniul Joc grupează contul, salvările, editorul, afișarea și versiunea. Club păstrează opțiunile sportive, financiare și identitatea echipei.
+Build `2.9.17-preview1-mf004`, commit de producție `d22b256`.
 
-- MF-001 verifică recitirea salvării locale, păstrează în IndexedDB ultima copie confirmată și permite reîncercarea după o eroare de stocare.
+- Service worker-ul verifică amprentele SHA-256 ale celor 14 resurse înainte să ofere actualizarea. Păstrează o copie offline completă a versiunii anterioare și o poate folosi când cache-ul curent este incomplet.
+- Activarea din joc așteaptă confirmarea salvărilor locale. Comanda **Joc → Salvări și sloturi → Verifică actualizările** permite reîncercarea după reconectare.
+- Verificat în Chromium cu service worker și IndexedDB reale. Au trecut instalarea curată, actualizarea lentă, respingerea resurselor lipsă sau din altă versiune, intrarea veche offline și păstrarea celor trei sloturi la actualizare. În producție, toate cele 14 resurse au corespuns amprentelor așteptate. Instalarea și actualizarea pe Android fizic rămân de validat.
 
-- MF-013 adds reproducible static, engine and Chromium checks and a pull-request CI workflow. See [development and release instructions](docs/development.md).
+[PR #4](https://github.com/bkm2026-web/manager-football/pull/4) · [Teste CI](https://github.com/bkm2026-web/manager-football/actions/runs/47123525249) · [Publicare](https://github.com/bkm2026-web/manager-football/actions/runs/47124804278)
 
-## 2.9.17 Preview 1
+## 2.9.17 Preview 1 · Meniul Joc · 3 decembrie 2026
 
-- Expanded preview catalogue with 79 playable associations. The catalogue still contains provisional names.
-- See the [README](README.md) for gameplay and release notes and [historical tests](docs/tests.md) for the scope of earlier validation.
+Build `2.9.17-preview1-menu1`, commit de producție `9143a6f`.
+
+- Meniul **Joc** este disponibil din ecranul cu sloturi și din bara de sus a carierei. Aici se deschid **Contul meu**, **Editor carieră**, **Salvări și sloturi**, **Afișare** și **Despre joc**. Raportarea problemelor este la **Despre joc** și în **Ghid → Ajutor și feedback**. Jucătorul partajează, copiază sau descarcă raportul și îl trimite către dezvoltator.
+- **Club → Identitatea clubului** grupează numele și culorile. Pentru a fonda un club, deschide un slot liber și parcurge **Carieră nouă → Carieră liberă → Alege clubul → Fondează**. Dacă ești într-o carieră, ajungi la sloturi din **Joc → Salvări și sloturi → Schimbă cariera**.
+- Verificat în Chromium pe desktop și pe mobil la 320 px. Un test separat la 390 px a confirmat că noul club se salvează în slotul ales și că prima carieră rămâne în slotul ei. Conectarea la un cont Google real nu a fost verificată în acest patch.
+
+[PR #3](https://github.com/bkm2026-web/manager-football/pull/3) · [Teste CI](https://github.com/bkm2026-web/manager-football/actions/runs/47100548066) · [Publicare](https://github.com/bkm2026-web/manager-football/actions/runs/47102714772)
+
+## 2.9.17 Preview 1 · MF-001 — Protecția salvărilor · 3 decembrie 2026
+
+Build `2.9.17-preview1-mf001`, commit de producție `224fc9f`.
+
+- Jocul validează datele și limitele de decomprimare la import. Confirmă scrierea după recitirea copiei stocate și permite reîncercarea în caz de eroare.
+- IndexedDB păstrează o copie confirmată anterioară și permite recuperarea ei când copia principală este deteriorată. Testele au acoperit întreruperea scrierii, spațiul insuficient, recitirea eșuată, importul trunchiat, exportul gzip și blocarea scrierii simultane din două file.
+- Migrarea a fost verificată cu cariere sintetice din 2.9.15 S1, 2.9.16 R2 și 2.9.17 Preview 1. Compatibilitatea cu 2.9.16 R3 rămâne de verificat cu sursa exactă.
+
+[PR #2](https://github.com/bkm2026-web/manager-football/pull/2) · [Teste CI](https://github.com/bkm2026-web/manager-football/actions/runs/47095012275) · [Publicare](https://github.com/bkm2026-web/manager-football/actions/runs/47095549569)
+
+## 2.9.17 Preview 1 · MF-013 — Infrastructură GitHub · 3 decembrie 2026
+
+Build `2.9.17-preview1-repo1`, commit de producție `61af821`.
+
+- A introdus verificări statice, de motor și de browser, un workflow CI pentru PR-uri și documentație de dezvoltare, lansare și rollback.
+- Au trecut 89 de verificări statice, 3 teste unitare, câte un sezon în România, Anglia și Canada și 2 teste Chromium. Verificarea de browser a inclus salvarea unei cariere sintetice în IndexedDB și restaurarea după reîncărcare.
+
+[PR #1](https://github.com/bkm2026-web/manager-football/pull/1) · [Teste CI](https://github.com/bkm2026-web/manager-football/actions/runs/47090888140) · [Publicare](https://github.com/bkm2026-web/manager-football/actions/runs/47091687116)
+
+## 2.9.17 Preview 1 — Catalogul extins
+
+- Carierele noi au 79 de țări și 155 de ligi, numărând toate diviziile. Lista **Străine** afișează 78 de țări, deoarece țara în care joci are propria secțiune. Carierele începute în catalogul anterior păstrează acel univers.
+- Catalogul de preview conține 1.604 denumiri provizorii. Detaliile versiunii și limitele testelor anterioare sunt documentate separat. [README](README.md) · [Teste istorice](docs/tests.md)
