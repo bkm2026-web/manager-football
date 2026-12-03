@@ -7,6 +7,7 @@
 
 // E17.6: economy policy. All amounts are fictional design parameters, not audited club accounts.
 const GAME_VERSION='2.9.17';
+const RULES_SAVE_VERSION006='2.9.17.1';
 const developerUI2913=typeof location!=='undefined'&&new URLSearchParams(location.search).get('dev')==='1';
 const OWNER178={investor:{label:'Investitor',rate:0,desc:'Reține profitul în club; fără dividende.'},business:{label:'Om de afaceri',rate:.125,desc:'12,5% din profitul disponibil, maximum 8% din venitul anual.'},ambitious:{label:'Ambițios',rate:.10,desc:'Obiective sportive mai ridicate; aport limitat dacă obiectivul este atins.'}};
 let chosenOwner178='business';
@@ -310,8 +311,69 @@ const ECON25={ROU:[1,.14,.12,.17],ENG:[.94,.23,.19,.09],ESP:[.92,.25,.20,.10],IT
 function econ25(code=activeCode()){const a=ECON25[code]||[1,.12,.08,.15];return {income:a[0],service1:a[1],service2:a[2],mobility:a[3]};}
 function chargeAITransfer25(t,fee){const commission=Math.round(fee*.04);t.money-=fee+commission;t.agentPaid25=(t.agentPaid25||0)+commission;}
 function promotionPolicy25(code){return ['ROU','ENG','ESP','ITA'].includes(code)?{direct:2,play:4,total:3}:['GER','FRA'].includes(code)?{direct:2,play:0,total:2,relegationTie:true}:{direct:1,play:4,total:2};}
-function promotionPlan25(code,top,rank){if(!rank.length||(worldMode2917&&WORLD_CLOSED_2917.has(code)))return {up:[],down:[],playoff:null};const p=promotionPolicy25(code),up=rank.slice(0,p.direct).map(t=>t.id),down=top.slice(-p.total).map(t=>t.id);let playoff=null;if(p.play&&rank.length>=p.direct+p.play){playoff=promotionPlayoff176(rank,p.direct);up.push(playoff.winner);}else if(p.play){up.push(rank[p.direct].id);}if(p.relegationTie&&rank.length>p.direct&&top.length>p.total){const h=rank[p.direct].id,a=top[top.length-p.total-1].id,[gh,ga]=simMatch(power(h),power(a),true),winner=gh===ga?(rng()<.5?h:a):gh>ga?h:a;playoff={winner,games:[{h,a,gh,ga,winner,pen:gh===ga}],relegationTie:true};if(winner===h){up.push(h);down.push(a);}}return {up,down,playoff};}
-function promotionText25(code){const p=promotionPolicy25(code);return p.relegationTie?'Primele 2 promovează direct; locul 3 joacă un baraj cu antepenultima din Liga 1.':`Primele ${p.direct} promovează direct; locurile ${p.direct+1}–${p.direct+p.play} joacă baraj pentru ultimul loc.`;}
+function exchangePolicy006(code, hasSecondTier){
+  if(!hasSecondTier||(worldMode2917&&WORLD_CLOSED_2917.has(code)))return {direct:0,play:0,total:0,relegationTies:0};
+  if(state?.competitionRulesVersion===1&&code==='ROU')return {direct:2,play:0,total:2,relegationTies:2};
+  const policy=promotionPolicy25(code);
+  return {...policy,relegationTies:policy.relegationTie?1:0};
+}
+function twoLegExchange006(lower,upper){
+  const [lg,ug]=simMatch(power(lower),power(upper),false);
+  const [uh,lh]=simMatch(power(upper),power(lower),false);
+  const pen=lg+lh===ug+uh;
+  const winner=pen?(rng()<.5?lower:upper):lg+lh>ug+uh?lower:upper;
+  return {winner,games:[{h:lower,a:upper,gh:lg,ga:ug},{h:upper,a:lower,gh:uh,ga:lh,pen}]};
+}
+function promotionPlan25(code,top,rank){
+  const p=exchangePolicy006(code,Boolean(rank.length));
+  const up=rank.slice(0,p.direct).map(t=>t.id),down=p.total?top.slice(-p.total).map(t=>t.id):[];
+  let playoff=null;
+  if(p.play&&rank.length>=p.direct+p.play){playoff=promotionPlayoff176(rank,p.direct);up.push(playoff.winner);}
+  else if(p.play&&rank[p.direct])up.push(rank[p.direct].id);
+  if(p.relegationTies===2){
+    const ties=[];
+    for(let i=0;i<2;i++){
+      const lower=rank[p.direct+i].id,upper=top[top.length-p.total-1-i].id;
+      const tie=twoLegExchange006(lower,upper);
+      ties.push(tie);
+      if(tie.winner===lower){up.push(lower);down.push(upper);}
+    }
+    playoff={ties,games:ties.flatMap(t=>t.games),relegationTie:true};
+  }else if(p.relegationTies&&rank.length>p.direct&&top.length>p.total){
+    const h=rank[p.direct].id,a=top[top.length-p.total-1].id,[gh,ga]=simMatch(power(h),power(a),true);
+    const winner=gh===ga?(rng()<.5?h:a):gh>ga?h:a;
+    playoff={winner,games:[{h,a,gh,ga,winner,pen:gh===ga}],relegationTie:true};
+    if(winner===h){up.push(h);down.push(a);}
+  }
+  return {up,down,playoff};
+}
+function promotionText25(code,hasSecondTier){
+  const p=exchangePolicy006(code,hasSecondTier);
+  if(!p.direct)return hasSecondTier?'Divizii închise. Nu există promovare sau retrogradare între ele.':'Campionatul are un singur nivel în joc.';
+  if(p.relegationTies===2)return 'Două echipe promovează direct, iar două retrogradează direct. Locurile 3 și 4 din Liga 2 joacă baraje tur-retur cu locurile 8 și 7 din play-out.';
+  if(p.relegationTies)return 'Primele 2 promovează direct. Locul 3 joacă un baraj cu antepenultima din Liga 1.';
+  return `Primele ${p.direct} din Liga 2 promovează direct. Locurile ${p.direct+1}–${p.direct+p.play} joacă baraj pentru ultimul loc. Ultimele ${p.total} din Liga 1 retrogradează.`;
+}
+function leagueRulesText006(code,div,counts){
+  const clubs=`${counts[div-1]} echipe.`;
+  if(code==='ROU'&&div===1&&state.competitionRulesVersion===1)return `${clubs} 30 de etape, apoi play-off de 6 echipe pe 10 etape și play-out de 10 echipe pe 9 etape, cu punctele înjumătățite și rotunjite în sus. ${promotionText25(code,true)}`;
+  if(code==='ROU'&&div===2&&state.competitionRulesVersion===1)return `${clubs} 21 de etape în manșă unică, apoi play-off de 6 și două grupe de play-out de câte 8. Punctele se păstrează. ${promotionText25(code,true)} Ultimele două din fiecare grupă coboară, iar locurile 6 joacă baraj pentru menținere.`;
+  if(code==='ROU'&&div>1)return `${clubs} Tur-retur în formatul jocului. ${div===2?promotionText25(code,true)+' Ultimele două coboară în Liga 3.':div===3?`${state.competitionRulesVersion===1?'Cinci':'Două'} echipe urcă în Liga 2 și două coboară în Liga 4.`:'Două echipe urcă în Liga 3.'}`;
+  if(code==='ROU'&&div===1)return `${clubs} După sezonul regulat, două grupe de câte 8 echipe, cu punctele păstrate. ${promotionText25(code,true)}`;
+  return `${clubs} Tur-retur în formatul jocului. ${promotionText25(code,counts.length>1)}${code==='SUI'&&state.competitionRulesVersion===1?' FC Triesenberg joacă în sistemul elvețian. În realitate, calificarea lui europeană trece prin Cupa Liechtenstein, care rămâne în afara simulării.':''}`;
+}
+function leagueZone006(div,i,counts,policy){
+  const direct=div===3&&policy.relegationTies===2?5:div>2?2:policy.direct;
+  const down=div===1?policy.total:2;
+  if(div>1&&i<direct)return 'pro';
+  if(div===2&&i<direct+(policy.relegationTies||policy.play))return 'promotion176';
+  if(div===2&&policy.relegationTies===2){
+    if(i>=counts[1]-4)return 'rel';
+    if(i>=counts[1]-6)return 'promotion176';
+  }else if(div<counts.length&&i>=counts[div-1]-down)return 'rel';
+  if(div===1&&i>=counts[0]-down-policy.relegationTies&&i<counts[0]-down)return 'promotion176';
+  return '';
+}
 // Financial market: attribute purchases to buyer country/division, not current user's country.
 function priceBucket25(p,fee,buyer){if(!state||!buyer||!ECON25[buyer.cc||activeCode()]||!(fee>0)||!(p.value>0)||p.loanIn||p.kind==='imprumut')return;const key=(buyer.cc||activeCode())+'|'+(buyer.div||1),s=state.marketYear25??={},b=s[key]??={n:0,nominal:0,relative:0,n80:0,nominal80:0,relative80:0,n80prime:0,relative80prime:0};b.n++;b.nominal+=fee;b.relative+=fee/p.value;if(p.ovr>=78&&p.ovr<=82){b.n80++;b.nominal80+=fee;b.relative80+=fee/p.value;if(p.age>=25&&p.age<=28){b.n80prime++;b.relative80prime+=fee/p.value;}}}
 function median25(a){if(!a.length)return null;a.sort((x,y)=>x-y);return a.length%2?a[(a.length-1)/2]:(a[a.length/2-1]+a[a.length/2])/2;}
@@ -422,21 +484,28 @@ function generateSyntheticMarket177(div, prev, promo){
 }
 
 // ---------- Calendar (algoritmul cercului: fiecare cu fiecare, tur + retur) ----------
-function makeFixtures(ids){
-  const n = ids.length, arr = ids.slice(), rounds = [];
-  for (let r=0; r<n-1; r++){
-    const m = [];
-    for (let i=0; i<n/2; i++){
-      const a = arr[i], b = arr[n-1-i];
-      m.push((r + i) % 2 === 0 ? [a,b] : [b,a]);
+function makeFixtures(ids, legs=2){
+  if(ids.length<2)return [];
+  const arr = ids.slice(), rounds = [];
+  if(arr.length%2)arr.splice(arr.length-1,0,null);
+  const n=arr.length;
+  for(let r=0;r<n-1;r++){
+    const matches=[];
+    for(let i=0;i<n/2;i++){
+      const a=arr[i],b=arr[n-1-i];
+      if(a!==null&&b!==null)matches.push((r+i)%2===0?[a,b]:[b,a]);
     }
-    rounds.push(m);
-    arr.splice(1, 0, arr.pop());
+    rounds.push(matches);
+    arr.splice(1,0,arr.pop());
   }
-  return rounds.concat(rounds.map(m => m.map(([a,b]) => [b,a])));
+  return legs===1?rounds:rounds.concat(rounds.map(matches=>matches.map(([a,b])=>[b,a])));
 }
 const divIds = d => state.teams.filter(t => t.div === d).map(t => t.id);
-function makeAllFixtures(){state.split=null;return Object.fromEntries(domesticDivs().map(d=>[d,d===1&&activeCode()==='ROU'?splitSchedule(divIds(d)):makeFixtures(divIds(d))]));}
+function makeAllFixtures(){
+  state.split=null;
+  if(state.competitionRulesVersion===1)state.split2=null;
+  return Object.fromEntries(domesticDivs().map(d=>[d,leagueSchedule006(divIds(d),splitTier006(activeCode(),d))]));
+}
 const seasonLen = () => state.fixtures[myDiv()].length;
 function emptySS(){ return {m:0, gf:0, ga:0, xgf:0, xga:0, shots:0, on:0, poss:0, cs:0}; }
 const emptyRow = () => ({p:0,w:0,d:0,l:0,gf:0,ga:0,pts:0});
@@ -600,7 +669,8 @@ function buildForeignLeagues(){
     if (div === 2 && !d2) return;
     const ids = state.foreign.filter(t => t.country === country && (t.div||1) === div).map(t => t.id);
     const table = {}; ids.forEach(id => {table[id]=emptyRow();if(T(id).pointsPenalty178){table[id].pts-=T(id).pointsPenalty178;T(id).pointsPenalty178=0;}});
-    L[flgKey(country, div)] = {ids, table, round:0,splitEligible:country==='România'&&div===1};   // calendarul se recalculează din ordinea echipelor (nu se salvează)
+    L[flgKey(country, div)] = {ids,table,round:0,splitEligible:country==='România'&&div===1};
+    if(country==='România'&&div===2&&state.competitionRulesVersion===1)L[flgKey(country,div)].splitTier=2;   // calendarul se recalculează din ordinea echipelor (nu se salvează)
   }));
   return L;
 }
@@ -609,14 +679,15 @@ const fxCache = new WeakMap();
 function fxOf(L){
   if (L.fx) return L.fx;   // salvări vechi
   let f = fxCache.get(L);
-  if (!f){ f = L.splitEligible?splitSchedule(L.ids):makeFixtures(L.ids.length % 2 ? [...L.ids, -1] : L.ids);if(L.split)fillSplit(f,L.split);fxCache.set(L, f); }   // -1 = etapă liberă
+  if(!f){f=leagueSchedule006(L.ids,L.splitTier||(L.splitEligible?1:0));if(L.split)fillSplit(f,L.split);fxCache.set(L,f);}
   return f;
 }
 function playForeignUpTo(week){
   for (const L of Object.values(state.flg || {})){
     const FX = fxOf(L), R = FX.length;
     while (L.round < R && Math.ceil((L.round + 1) * seasonLen() / R) <= week){
-      if(L.splitEligible&&L.round===30&&!L.split){L.split=splitGroups(L.ids,L.table);fillSplit(FX,L.split);}
+      const tier=L.splitTier||(L.splitEligible?1:0);
+      if(tier&&L.round===(tier===2?21:30)&&!L.split)L.split=beginSplit006(FX,L.ids,L.table,tier);
       FX[L.round].forEach(([h,a]) => { if (h < 0 || a < 0) return; const [gh, ga] = simMatch(power(h), power(a), false); applyRow(L.table, h, a, gh, ga);updateForm([h,a],{[h]:gh>ga?'w':gh<ga?'l':'d',[a]:ga>gh?'w':ga<gh?'l':'d'}); });
       L.round++;
     }
@@ -630,7 +701,9 @@ function foreignMoves(){
   LEAGUES.forEach(([country, cc,,,, d2]) => {
     if (!d2) return;
     const {up,down,playoff}=promotionPlan25(cc,foreignTable(country,1),foreignTable(country,2));
-    mv[country] = {down,up,playoff,extra:cc==='ROU'?lowerMoves(d=>foreignTable(country,d)):[]};
+    const lower=cc==='ROU'?lowerMoves(d=>foreignTable(country,d),state.flg[flgKey(country,2)].split):null;
+    mv[country]={down,up,playoff,extra:lower?.moves||[]};
+    if(lower?.playoff)mv[country].lowerPlayoff=lower.playoff;
   });
   return mv;
 }
@@ -658,7 +731,7 @@ function createCareerBase177(name, takeover, foundDivision=2){
   const foundLevel=userDiv===4?DIVS[4].avg-2:Math.max(40,DIVS[userDiv].avg-5);
   const cs = takeover ? clubStart(userDiv, userStr) : userDiv!==2?{...clubStart(userDiv,foundLevel),ticketPrice:DIVS[userDiv].ref}:{budget:500000, fans:1500, capacity:3000, trainingLvl:1, academyLvl:0, scoutLvl:1, ticketPrice:12};
   state = {
-    v:2, edition:12, world2917:worldMode2917, country:activeCountry, difficulty:chosenDifficulty, namesFixed:true, season:1, week:0, rs:(Math.random()*4294967296)>>>0, oround:{},
+    v:2, edition:12, world2917:worldMode2917, ...(creating2917?{competitionRulesVersion:1}:{}), country:activeCountry, difficulty:chosenDifficulty, namesFixed:true, season:1, week:0, rs:(Math.random()*4294967296)>>>0, oround:{},
     teams:[
       {id:0, name, str:null, div:userDiv},
       ...d1.map(([n,s]) => ({id:id++, name:n, str:s, bias:ri(-4,4), div:1})),
@@ -1050,7 +1123,11 @@ function applyRow(T, h, a, gh, ga){
 }
 const sortRows = (ids, tbl) => ids.map(id => ({id, name:teamName(id), ...tbl[id]}))
   .sort((x,y) => y.pts-x.pts || (y.gf-y.ga)-(x.gf-x.ga) || y.gf-x.gf);
-const sortedTable = div => div===1&&state.split?splitTable(state.split,state.table):sortRows(divIds(div), state.table);
+function domesticSplit006(div){return div===1?state.split:div===2?state.split2:null;}
+const sortedTable=div=>{
+  const split=domesticSplit006(div);
+  return split?splitTable(split,state.table):sortRows(divIds(div),state.table);
+};
 const tablePos = id => sortedTable(T(id).div).findIndex(x => x.id===id) + 1;
 
 // 2.2: positional tactics. Broad P/F/M/A remain the canonical player market positions.
@@ -1389,12 +1466,16 @@ const coefRanking = () => ALL_COUNTRIES().filter(c=>isEuropean(c)).sort((a,b) =>
 function coefTiers(){ const t = {}; coefRanking().forEach((c,i) => t[c] = directSlots(i)); return t; }
 function addCoef(id, pts){ if (!state.coef) return; const c = state.coef.cur[countryOf(id)]; if (c) c.pts += pts; }
 // Locurile României: campioana ia primul loc, câștigătoarea Cupei primul loc de Cupa Federațiilor (sau ultimul loc rămas).
+function swissRouteEligible006(team){
+  return !(state.competitionRulesVersion===1&&team?.cc==='SUI'&&team.name==='FC Triesenberg'&&(team.id!==0||state.takeover));
+}
 function roQualify(order, cupW, slots){
   const q={CL:[],EL:[],ECL:[]},used=new Set(),direct=slots||[];
+  order=order.filter(id=>swissRouteEligible006(T(id)));
   const champion=order[0],reserve=champion!==undefined&&!direct.includes('CL');
   if(reserve)used.add(champion);
   for(const comp of direct){
-    const cupAvailable=cupW!=null&&!used.has(cupW)&&T(cupW)&&countryOf(cupW)===activeCountry;
+    const cupAvailable=cupW!=null&&!used.has(cupW)&&T(cupW)&&swissRouteEligible006(T(cupW))&&countryOf(cupW)===activeCountry;
     const id=comp==='EL'&&cupAvailable?cupW:order.find(x=>!used.has(x));
     if(id===undefined)continue; used.add(id); q[comp].push(id);
   }
@@ -1405,7 +1486,7 @@ const strOf = id => { if (id !== 0) return T(id).str; const p = teamPower(state.
 // campioanele țărilor mai mici își dispută 6 locuri în Liga de Elită, cele care pierd coboară în Cupa Federațiilor, apoi în Cupa Orizont.
 function allocateEuro(roOrder, cupW, foreignRank, excludeUser){
   const rank = coefRanking(), lists = {CL:[], EL:[], ECL:[]}, pool = {CL:[], EL:[], ECL:[]}, used = new Set(), entrants=new Set(),qualPoints={};
-  const orderOf = c => (c === activeCountry ? roOrder : (foreignRank && foreignRank[c]) || foreignRanking(c)).filter(id => !(excludeUser && id === 0));
+  const orderOf = c => (c === activeCountry ? roOrder : (foreignRank && foreignRank[c]) || foreignRanking(c)).filter(id=>!(excludeUser&&id===0)&&swissRouteEligible006(T(id)));
   rank.forEach((c, i) => {
     const order = orderOf(c), direct = directSlots(i);
     if (c === activeCountry){
@@ -1414,7 +1495,7 @@ function allocateEuro(roOrder, cupW, foreignRank, excludeUser){
     } else direct.forEach(k => { const id = order.find(x => !used.has(x)&&(direct.includes('CL')||x!==order[0])); if (id !== undefined){ lists[k].push(id); used.add(id); } });
     const rest = order.filter(x => !used.has(x));
     if (!direct.includes('CL') && rest[0] !== undefined) pool.CL.push(rest.shift());
-    const cupCandidate=c===activeCountry&&cupW!=null&&!(excludeUser&&cupW===0)&&!used.has(cupW)&&!pool.CL.includes(cupW)&&T(cupW)&&countryOf(cupW)===c?cupW:null;
+    const cupCandidate=c===activeCountry&&cupW!=null&&!(excludeUser&&cupW===0)&&!used.has(cupW)&&!pool.CL.includes(cupW)&&T(cupW)&&swissRouteEligible006(T(cupW))&&countryOf(cupW)===c?cupW:null;
     if(i>=15&&cupCandidate!==null){const ix=rest.indexOf(cupCandidate);if(ix>=0)rest.splice(ix,1);rest.unshift(cupCandidate);}
     if (i >= 15 && i < 30){ if (rest[0] !== undefined) pool.EL.push(rest.shift()); if (rest[0] !== undefined) pool.ECL.push(rest.shift()); }
     else if (i >= 30 && rest[0] !== undefined) pool.ECL.push(rest.shift());
@@ -1431,7 +1512,7 @@ function allocateEuro(roOrder, cupW, foreignRank, excludeUser){
   // dacă tot lipsesc echipe (cazuri rare), completăm cu cele mai puternice cluburi rămase
   EU_KEYS.forEach(k => {
     if (lists[k].length >= 36) { lists[k] = lists[k].slice(0, 36); return; }
-    const extra = [...state.teams,...state.foreign].filter(t => t.div===1&&isEuropean(t.country||activeCountry)&&!used.has(t.id)&&!entrants.has(t.id)&&!(excludeUser&&t.id===0)).sort((a,b)=>strOf(b.id)-strOf(a.id));
+    const extra = [...state.teams,...state.foreign].filter(t => t.div===1&&isEuropean(t.country||activeCountry)&&!used.has(t.id)&&!entrants.has(t.id)&&!(excludeUser&&t.id===0)&&swissRouteEligible006(t)).sort((a,b)=>strOf(b.id)-strOf(a.id));
     while(lists[k].length<36&&extra.length){const t=extra.shift();lists[k].push(t.id);used.add(t.id);entrants.add(t.id);}
   });
   if(cupW!=null&&isEuropean(activeCountry)&&!(excludeUser&&cupW===0)){const key=EU_KEYS.find(k=>lists[k].includes(cupW))||null;const entry={season:state.season,club:teamName(cupW),country:activeCountry,entry:cupEntry||null,qualified:key};(state.qualAudit27??=[]).push(entry);state.qualAudit27=state.qualAudit27.slice(-100);}
@@ -1613,7 +1694,13 @@ function advance(){
   E.pending = false; C.pending = false;
   for (;;){
     const ev = nextEvent();
-    if (!ev || ev.after > state.week) return;
+    if(!ev||ev.after>state.week){
+      if(state.competitionRulesVersion!==1||state.week>=seasonLen())return;
+      ensureDomesticSplit(myDiv(),state.week);
+      if(state.fixtures[myDiv()][state.week].some(pair=>pair.includes(0)))return;
+      playRound();
+      continue;
+    }
     if (ev.type === 'eu'){
       if (userPair(E.round)){ E.pending = true; return; }
       playEuroRound(E.round); E.round++;
@@ -1668,6 +1755,7 @@ function playRound(){
       else { creditGoals(div, h, gh); creditGoals(div, a, ga); if (div === myDiv()) others.push({h,a,gh,ga}); }
     }}
   }
+  if(!mine){finishDomesticWeek006();return;}
   mine.label = `${DIVS[myDiv()].name}, etapa ${S.week+1}`;
   const oppId = mine.h === 0 ? mine.a : mine.h;
   if (mine.derby){ mine.label += ', derby'; S.rivalBoost = 0; }
@@ -1698,6 +1786,11 @@ function playRound(){
   makeOffers();
 
   S.last = {mine, others};
+  finishDomesticWeek006();
+  afterStep();
+}
+function finishDomesticWeek006(){
+  const S=state;
   S.week++;
   if(S.week===winterAt()-1)aiWindow("winter");
   playForeignUpTo(S.week);
@@ -1710,7 +1803,6 @@ function playRound(){
     if (wasOpen) inbox('Fereastra de transferuri s-a închis. Până la următoarea poți semna doar jucători liberi de contract.', 'offer');
     S.market = S.market.filter(p => p.kind === 'liber').concat(genMarket(myDiv(), null).filter(p => p.kind === 'liber')).slice(0, 6);
   }
-  afterStep();
 }
 function playEuroStep(){
   const E = state.euro;
@@ -1921,7 +2013,11 @@ function endSeasonBase177(){
   const profit=c.budget-(c.seasonStart??c.budget)-(S.loanNet||0)-(account176().equity||0);
   if (profit > 0){ const tax = Math.round(profit * taxRate() / 1000) * 1000; if (tax > 0) logFin(`Impozit pe profit (${Math.round(taxRate()*100)}%)`, {tax:-tax}); }
   const {up,down,playoff}=promotionPlan25(activeCode(),t1,t2);if(playoff&&playoff.games.some(m=>m.h===0||m.a===0))inbox('Barajul de promovare: '+playoff.games.filter(m=>m.h===0||m.a===0).map(m=>teamName(m.h)+' '+m.gh+'–'+m.ga+' '+teamName(m.a)+(m.pen?' (penalty-uri)':'')).join('; ')+'.','board');
-  const divMoves=[...up.map(id=>({id,to:1})),...down.map(id=>({id,to:2})),...(activeCode()==='ROU'?lowerMoves(sortedTable):[])];const ownMove=divMoves.find(m=>m.id===0);const move=ownMove?(ownMove.to<div?'up':'down'):null;
+  const lower=activeCode()==='ROU'?lowerMoves(sortedTable,S.split2):null;
+  if(lower?.playoff?.games.some(g=>g.h===0||g.a===0)){
+    inbox('Barajul pentru menținerea în Liga 2 a fost câștigat de '+teamName(lower.playoff.winner)+'.','board');
+  }
+  const divMoves=[...up.map(id=>({id,to:1})),...down.map(id=>({id,to:2})),...(lower?.moves||[])];const ownMove=divMoves.find(m=>m.id===0);const move=ownMove?(ownMove.to<div?'up':'down'):null;
   fanSeason176(pos,mine.length,move);
   const top = [...S.squad].sort((x,y)=>y.st.goals-x.st.goals)[0];
   const uk = userComp(), euRes = uk ? {comp:uk, stage:S.euro.comps[uk].userStage} : null;
@@ -1969,7 +2065,7 @@ function endSeasonBase177(){
     nat: Object.fromEntries(COUNTRIES.map(([country]) => [country, teamName(foreignRank[country][0])]))
   });
   S.lastSeason = {pos, prize, sp, div, move, divMoves, up, down, playoff, champ1:t1[0].name, champ2:t2[0]?.name||null, euroQual, euRes, euWinners,
-                  cupW, won, foreignRank, tiers, roSlots, roOrder, fmoves, board:{ok, delta, conf:B.conf, label:B.obj.label, reward: ok ? B.obj.reward : 0}};
+                  cupW, won, foreignRank, tiers, roSlots, roOrder, fmoves, ...(lower?.playoff?{lowerPlayoff:lower.playoff}:{}), board:{ok, delta, conf:B.conf, label:B.obj.label, reward: ok ? B.obj.reward : 0}};
   S.seasonOver = true;
 }
 function newSeasonBase177(){
@@ -2651,7 +2747,7 @@ function seasonSummary(){
   const winners = (L.euWinners || []).map(x => `${EU[x.k].name}: ${esc(teamName(x.w))}`).join('; ');
   return `${fired}<section class="panel">
     <h2>Sezon încheiat: locul ${L.pos} în ${D.name}</h2>
-    ${won}${moveTxt}${euPast}${euTxt}${L.playoff?`<details><summary>Baraj de promovare · ${esc(teamName(L.playoff.winner))}</summary>${L.playoff.games.map(g=>`<div class="hrow">${esc(teamName(g.h))} ${g.gh}–${g.ga} ${esc(teamName(g.a))}${g.pen?' (pen.)':''}</div>`).join('')}</details>`:''}
+    ${won}${moveTxt}${euPast}${euTxt}${L.playoff?`<details><summary>Baraj de promovare · ${esc(L.playoff.ties?L.playoff.ties.map(t=>teamName(t.winner)).join(', '):teamName(L.playoff.winner))}</summary>${L.playoff.games.map(g=>`<div class="hrow">${esc(teamName(g.h))} ${g.gh}–${g.ga} ${esc(teamName(g.a))}${g.pen?' (pen.)':''}</div>`).join('')}</details>`:''}
     <p>Premiu pentru clasare: ${money(L.prize)}${L.sp ? `, plus ${money(L.sp)} bonus de la sponsor` : ''}.</p>
     ${boardTxt}
     <p class="note">Campioane: ${esc(L.champ1)} în Liga 1${L.champ2?` și ${esc(L.champ2)} în Liga 2`:''}. Cupa Națională: ${L.cupW !== undefined && L.cupW !== null ? esc(teamName(L.cupW)) : '–'}. Promovează ${names(L.up)}; retrogradează ${names(L.down)}.</p>
@@ -3023,8 +3119,10 @@ function viewLeague(){
   const D = DIVS[d], tbl = sortedTable(d);
   // proiecția locurilor europene după clasamentul de acum și câștigătoarea Cupei (dacă e decisă)
   const proj = {}; if (d === 1&&isEuropean(activeCountry)){ const q = roQualify(tbl.map(t=>t.id), state.cup.winner, coefTiers()[activeCountry]); EU_KEYS.forEach(k => q[k].forEach(id => proj[id] = k)); }
+  const counts=domesticDivs().map(tier=>divIds(tier).length);
+  const policy=exchangePolicy006(activeCode(),counts.length>1);
   const rows = tbl.map((t,i) => {
-    const policy=worldMode2917&&WORLD_CLOSED_2917.has(activeCode())?{direct:0,total:0,play:0}:promotionPolicy25(activeCode()),direct=d>2?2:policy.direct,downCount=d===1?policy.total:2;const zone=d>1&&i<direct?'pro':d===2&&i>=direct&&i<direct+(policy.relegationTie?1:policy.play)?'promotion176':d===1&&policy.relegationTie&&i===tbl.length-downCount-1?'promotion176':d<domesticDivs().at(-1)&&i>=tbl.length-downCount?'rel':'';
+    const zone=leagueZone006(d,i,counts,policy);
     const euTag = d===1 && proj[t.id] ? ` <span class="cc">${EU[proj[t.id]].short}</span>` : '';
     return `<tr class="${t.id===0?'me ':''}${zone}">
       <td>${i+1}</td><td><span class="tc">${crest(t.id)}<span>${t.id===0 ? esc(t.name) : `<button class="linkbtn" data-action="analyze" data-id="${esc(t.id)}">${esc(t.name)}</button>`}${euTag}</span></span></td><td>${t.p}</td><td>${t.w}</td><td>${t.d}</td><td>${t.l}</td>
@@ -3032,11 +3130,11 @@ function viewLeague(){
   }).join('');
   return `<section class="panel">
     ${seg}${inner(lopt)}
-    <h2>Clasament ${D.name}${d===1&&state.split?' · Play-off / Play-out':''}${d===myDiv() ? ' <span class="divtag">divizia ta</span>' : ''}</h2>
+    <h2>Clasament ${D.name}${domesticSplit006(d)?' · Play-off / Play-out':''}${d===myDiv() ? ' <span class="divtag">divizia ta</span>' : ''}</h2>
     <div class="tbl-wrap"><table class="ltable">
       <thead><tr><th>#</th><th>Echipa</th><th>M</th><th>V</th><th>E</th><th>Î</th><th>GD</th><th>P</th></tr></thead>
       <tbody>${rows}</tbody></table></div>
-    <p class="note">${d===2 ? promotionText25(activeCode()) : `Locurile europene depind de coeficientul țării (vezi Europa): ${roSlotsText()}. Ultimele ${promotionCount()} (dunga roșie) retrogradează.`} Etichetele LC, LE și LCF arată cine ar merge în Europa dacă sezonul s-ar termina acum. Atinge numele unei echipe ca s-o analizezi. Premii: de la ${money(D.prizes[0])} la ${money(D.prizes[sortedTable(d).length-1])}.</p>
+    <p class="note">${leagueRulesText006(activeCode(),d,counts)} ${d===1&&isEuropean(activeCountry)?roSlotsText():''} Premii: de la ${money(D.prizes[0])} la ${money(D.prizes[tbl.length-1])}.</p>
   </section>${d === myDiv() ? statsPanel() : ''}`;
 }
 function viewCup(){
@@ -3060,16 +3158,17 @@ let fDiv = 1;
 function viewForeign(){
   if (!COUNTRIES.some(x=>x[0]===fCountry))fCountry=COUNTRIES[0][0]; if (!state.flg[flgKey(fCountry,fDiv)]) fDiv = 1;
   const L = state.flg[flgKey(fCountry, fDiv)], tbl = foreignTable(fCountry, fDiv), rk = coefRanking().indexOf(fCountry), slots = fDiv === 1 && rk>=0 ? directSlots(rk) : [];
-  const code=LEAGUES.find(x=>x[0]===fCountry)?.[1], policy=worldMode2917&&WORLD_CLOSED_2917.has(code)?{total:0,direct:0,play:0}:promotionPolicy25(code);
-  const n=tbl.length,mv=fDiv===2?policy.direct:fDiv>2?2:0;
-  const rows = tbl.map((t,i) => `<tr class="${i < slots.length || (fDiv===2 && i < mv) ? 'pro' : ''}${fDiv===1 && hasD2(fCountry) && i >= n - policy.total ? ' rel' : ''}"><td>${i+1}</td><td><span class="tc">${crest(t.id)}<span><button class="linkbtn" data-action="analyze" data-id="${esc(t.id)}">${esc(t.name)}</button>${i < slots.length ? ` <span class="cc">${EU[slots[i]].short}</span>` : ''}</span></span></td><td>${t.p}</td><td>${t.w}</td><td>${t.d}</td><td>${t.l}</td><td>${t.gf-t.ga>0?'+':''}${t.gf-t.ga}</td><td class="pts">${t.pts}</td></tr>`).join('');
+  const code=ccOf(fCountry),counts=Object.entries(state.flg).filter(([key])=>key.startsWith(fCountry+'|')).map(([,league])=>league.ids.length);
+  const policy=exchangePolicy006(code,counts.length>1);
+  const euroSlots=new Map(tbl.filter(t=>swissRouteEligible006(T(t.id))).slice(0,slots.length).map((t,i)=>[t.id,slots[i]]));
+  const rows = tbl.map((t,i) => `<tr class="${leagueZone006(fDiv,i,counts,policy)}"><td>${i+1}</td><td><span class="tc">${crest(t.id)}<span><button class="linkbtn" data-action="analyze" data-id="${esc(t.id)}">${esc(t.name)}</button>${euroSlots.has(t.id)?` <span class="cc">${EU[euroSlots.get(t.id)].short}</span>`:''}</span></span></td><td>${t.p}</td><td>${t.w}</td><td>${t.d}</td><td>${t.l}</td><td>${t.gf-t.ga>0?'+':''}${t.gf-t.ga}</td><td class="pts">${t.pts}</td></tr>`).join('');
   const divSeg = hasD2(fCountry) ? `<div class="seg" style="grid-template-columns:1fr 1fr" role="group" aria-label="Divizia">${(fCountry==='România'?[1,2,3,4]:[1,2]).map(d => `<button data-action="fdiv" data-v="${esc(d)}" aria-pressed="${fDiv===d}">Liga ${d}</button>`).join('')}</div>` : '';
   return `<h2>Campionatele străine</h2>
     <label class="muted" for="ctry">Țara (${COUNTRIES.length} campionate)</label>
     <select id="ctry" style="width:100%;padding:.6rem;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;margin:.3rem 0 .6rem">
       ${COUNTRIES.map(([c]) => `<option value="${esc(c)}" ${c===fCountry?'selected':''}>${esc(c)}</option>`).join('')}
     </select>${divSeg}
-    <p class="note">Etapa ${L.round} din ${fxOf(L).length}. ${fDiv===1 ? (slots.length ? `Cu locul ${rk+1} la coeficient, ${fCountry} are ${slots.length} locuri directe în cupe (etichetele LC, LE, LCF); ` : `${fCountry} nu are locuri directe; `) + 'campioana și următoarele pot intra prin calificări.' : mv?`Primele ${mv} promovează direct în Liga ${fDiv-1}.${fDiv===2&&policy.play?' Alte locuri pot fi decise prin baraj.':''}`:'Nu există promovare automată în prima ligă.'} Atinge o echipă ca să-i vezi lotul și să faci oferte.</p>
+    <p class="note">Etapa ${L.round} din ${fxOf(L).length}. ${leagueRulesText006(code,fDiv,counts)}</p>
     <div class="tbl-wrap"><table class="ltable"><thead><tr><th>#</th><th>Echipa</th><th>M</th><th>V</th><th>E</th><th>Î</th><th>GD</th><th>P</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 let ligaView = 'tab';
@@ -3659,7 +3758,6 @@ const RO_LISTS=[DIV1_TEAMS.map(x=>x.slice()),DIV2_TEAMS.map(x=>x.slice())];
 const RO_ECON=JSON.parse(JSON.stringify(DIVS));
 let activeCountry='România',chosenCountry='România',chosenDifficulty='realist',chosenManager='Manager';
 const activeCode=()=>WORLD.find(l=>l[0]===activeCountry)?.[1]||'ROU';
-const promotionCount=()=>promotionPolicy25(activeCode()).direct;
 function leagueRatings(l,d){if(l[1]==='ROU')return RO_LISTS[d-1].map(x=>x.slice());const a=d===1?[l[2],l[3],l[4]]:l[5];if(!a)return [];return a[2].map((n,i)=>[n,Math.round(a[0]-(a[0]-a[1])*Math.pow(i/Math.max(1,a[2].length-1),.8))]);}
 function configureCountry(country){
   const l=PLAYABLE.find(x=>x[0]===country)||RO_WORLD;activeCountry=l[0];
@@ -3934,7 +4032,9 @@ function assertWriter2915(){if(typeof window!=='undefined'&&typeof window.mfAsse
 function validateDomain2915(s){
  const bad=m=>{throw Error('Salvare invalidă: '+m);};
  const version=v=>String(v||'').match(/^\d+(?:\.\d+){1,3}/)?.[0].split('.').map(Number);
- const a=version(s.release),b=version(GAME_VERSION);if(s.release!=null&&!a)bad('versiune necunoscută');if(a)for(let i=0;i<Math.max(a.length,b.length);i++){if((a[i]||0)>(b[i]||0))bad('versiune mai nouă; actualizează jocul');if((a[i]||0)<(b[i]||0))break;}
+ const a=version(s.release),b=version(RULES_SAVE_VERSION006);if(s.release!=null&&!a)bad('versiune necunoscută');if(a)for(let i=0;i<Math.max(a.length,b.length);i++){if((a[i]||0)>(b[i]||0))bad('versiune mai nouă; actualizează jocul');if((a[i]||0)<(b[i]||0))break;}
+ if(s.competitionRulesVersion!=null&&s.competitionRulesVersion!==1)bad('regulament necunoscut; actualizează jocul');
+ if(s.competitionRulesVersion===1&&s.release!==RULES_SAVE_VERSION006)bad('versiunea regulamentului');
  if(!Number.isInteger(s.season)||s.season<1)bad('sezon');
  const validId=x=>typeof x==='string'&&/^p[0-9a-z]{1,24}$/i.test(x)&&Number.isSafeInteger(parseInt(x.slice(1),36));
  const ids=new Set();
@@ -3950,6 +4050,26 @@ function validateDomain2915(s){
   }
  }
  if(Array.isArray(s.table)||Object.keys(s.table).some(id=>!domesticIds.has(Number(id))))bad('referință invalidă în clasament');
+ if(s.competitionRulesVersion===1){
+  const checkSplit=(groups,ids,tier)=>{
+   if(!groups)return;
+   const arrays=tier===1?[groups.top,groups.bottom]:[groups.top,groups.bottom,groups.groupB];
+   const expected=tier===1?[6,10]:[6,8,8];
+   if(arrays.some((list,i)=>!Array.isArray(list)||list.length!==expected[i]))bad('grupe de campionat');
+   const members=new Set(arrays.flat());
+   if(members.size!==ids.length||ids.some(id=>!members.has(id)))bad('club duplicat sau absent din grupe');
+   if(tier===1&&(!Array.isArray(groups.rounded)||groups.rounded.some(id=>!members.has(id))||new Set(groups.rounded).size!==groups.rounded.length))bad('punctaj rotunjit');
+  };
+  if(s.country==='România'){
+   checkSplit(s.split,s.teams.filter(t=>t.div===1).map(t=>t.id),1);
+   checkSplit(s.split2,s.teams.filter(t=>t.div===2).map(t=>t.id),2);
+  }else if(s.flg){
+   for(const tier of [1,2]){
+    const league=s.flg[flgKey('România',tier)];
+    if(league)checkSplit(league.split,league.ids,tier);
+   }
+  }
+ }
  for(const t of [...s.teams,...s.foreign]){if(typeof t.name!=='string'||t.name.length>200||/<\/?[a-z][^>]*>|[\x00-\x1f]/i.test(t.name))bad('nume club');if(t.id!==0)roster(t.sq,ids,'AI');}
  roster(s.market,new Set(),'piață');if(s.world2917!=null&&![0,1].includes(s.world2917))bad('modelul universului');if(s.loans!=null){if(!Array.isArray(s.loans))bad('împrumuturi');roster(s.loans.map(l=>l?.p),ids,'împrumuturi');}
  for(const table of [s.table,...Object.values(s.flg||{}).map(l=>l.table)]){if(!table||typeof table!=='object')bad('clasament');for(const r of Object.values(table)){for(const k of ['w','d','l','gf','ga'])if(r[k]!=null&&(!Number.isInteger(r[k])||r[k]<0))bad('statistici clasament');if(!Number.isInteger(r.pts)||r.pts>3*r.w+r.d)bad('punctaj');}}
@@ -4110,7 +4230,7 @@ Object.assign(NAMES,{BRA:[['João','Mateus','Lucas','Rafael','Gabriel','Caio','A
 Object.assign(NAME_MAP,{USA:'ENG',AUS:'ENG',NZL:'ENG',MEX:'ESP'});
 // All extra countries are added to old careers without renumbering existing clubs or results.
 function expandWorld(S){if(S.world2917===1)return 0;let added=0;const countries=new Set([...S.teams,...S.foreign].map(t=>t.country||S.country));for(const l of WORLD.filter(l=>!countries.has(l[0])&&!isEuropean(l[0]))){for(const d of [1,2]){for(const [name,str] of leagueRatings(l,d)){const t={id:100+S.foreign.length,name,str,base:str,anchor:str,bias:0,country:l[0],cc:l[1],div:d,lo:d===1?l[3]:l[5][1],hi:d===1?l[2]:l[5][0]};S.foreign.push(t);aiInit(t);genAISquad(t);added++;}}}for(const c of ALL_COUNTRIES()){S.coef.hist[c]??=[0,0,0];S.coef.cur[c]??={pts:0,n:0};}if(added){const f=buildForeignLeagues();S.flg={...f,...S.flg};playForeignUpTo(S.seasonOver?99:S.week);}return added;}
-function init17(S){S.release=GAME_VERSION;S.projects??=[];S.globalHistory??=[];S.globalClubHistory??=[];S.nationalHistory??=[];S.superHistory??=[];S.financeYears??=[];S.academyHistory??=[];S.challenge??='normal';S.club.medical??=0;S.club.ownerType178??='business';S.club.ffpLevel178??=0;S.club.staffPeople??={};S.club.familiarity??=50;S.club.territoryMode??='broadcast';S.club.territoryPeriod??='all';S.club.mentors??={};S.club.scenario??=S.challenge;S.club.financeYear??={revenue:0,costs:0,transfer:0,fees:0,prizes:0};S.club.replaySpeed??=300;}
+function init17(S){S.release=S.competitionRulesVersion===1?RULES_SAVE_VERSION006:GAME_VERSION;S.projects??=[];S.globalHistory??=[];S.globalClubHistory??=[];S.nationalHistory??=[];S.superHistory??=[];S.financeYears??=[];S.academyHistory??=[];S.challenge??='normal';S.club.medical??=0;S.club.ownerType178??='business';S.club.ffpLevel178??=0;S.club.staffPeople??={};S.club.familiarity??=50;S.club.territoryMode??='broadcast';S.club.territoryPeriod??='all';S.club.mentors??={};S.club.scenario??=S.challenge;S.club.financeYear??={revenue:0,costs:0,transfer:0,fees:0,prizes:0};S.club.replaySpeed??=300;}
 function createCareerWorld177(...args){createCareerCountry177(...args);init17(state);state.challenge=selectedChallenge;state.club.scenario=selectedChallenge;applyChallenge();save();};
 function migrateWorld177(){migrateBase177();expandWorld(state);init17(state);save();};
 const pre17Change=changeClub;
@@ -4245,16 +4365,77 @@ const oldPlayer17=playerExtraHTML;playerExtraHTML=function(p,inSquad){let h=oldP
 const oldHandler17=handleE12;handleE12=function(a,t){if(a==='territory'||a==='territoryperiod'){state.club[a==='territory'?'territoryMode':'territoryPeriod']=t.dataset.v;save();render();return true;}if(a==='project'){beginProject(t.dataset.v);render();return true;}if(a==='mentor'){const p=state.squad.find(x=>x.id===t.dataset.id),q=state.squad.find(x=>x.id===t.dataset.v);if(p&&q&&q.age>=29&&p.pos===q.pos){state.club.mentors[p.id]=q.id;save();render();}return true;}if(a==='formation'){if(setFormation22(t.dataset.v)){save();render();}return true;}if(a==='instr'){const [k,v]=(t.dataset.v||'').split(':');if(setInstruction22(k,+v)){save();render();}return true;}if(a==='tactic'){if(!Object.hasOwn(TACTICS,t.dataset.v))return true;if(state.club.tactic===t.dataset.v&&!tc22().profile)return true;ensureTactics22().profile=null;state.club.tactic=t.dataset.v;changeFamiliarity22();save();render();return true;}return oldHandler17(a,t);};
 const oldChange17=handleE12Change;handleE12Change=function(el){if(el.id==='e17challenge'){selectedChallenge=el.value;return true;}if(el.id==='e17national'){if(state.managerCareer.rep>=45){if(!el.value||WORLD.some(x=>x[0]===el.value)){if(state.nationalCoach!==el.value)state.national26=null;state.nationalCoach=el.value||null;save();render();}}return true;}return oldChange17(el);};
 // Avoid unbounded history growth from trace data. Only the current/last match retains the detailed trace.
-// Four Romanian divisions. The fictional first tier has balanced 8+8 playoffs (no point reset).
+// Four Romanian divisions, with a versioned top-tier split.
 RO_LISTS.push([['AS Cetatea Mălinului',50],['FC Arca Nordului',50],['CS Delta Verde',49],['Atletic Siret Nou',48],['FC Lupii Stâncii',48],['AS Vatra Fagului',47],['FC Răsărit Estic',46],['CS Valea Plopilor',46],['Sporting Arini',45],['FC Voința Lacului',44],['AS Măgura Albă',43],['FC Podul Mic',42]], [['AS Lunca Teiului',42],['FC Râpa Verde',42],['CS Stupina',41],['Atletic Drumul Nou',40],['FC Vârful Mic',40],['AS Izvorul Lin',39],['FC Căprioara',39],['CS Poiana Vie',38],['FC Zăvoi Sud',38],['AS Ulmul Roșu',37],['Sportul Bărăgan',36],['FC Pescărușii',35]]);
 for(const d of [3,4]){const base={name:'Liga '+d,tv:d===3?18000:12000,ref:d===3?8:6,spBase:d===3?5000:3500,top3:d===3?100000:45000,top5:d===3?35000:15000,avg:d===3?46:39,prizes:Array.from({length:12},(_,i)=>Math.round((d===3?160000:90000)*Math.pow(.82,i)/1000)*1000),market:[]};DIVS[d]=base;RO_ECON[d]=JSON.parse(JSON.stringify(base));MK_BOUNDS[d]=d===3?[38,58]:[30,50];}
 function domesticDivs(){return activeCode()==='ROU'?[1,2,3,4]:WORLD.find(l=>l[0]===activeCountry)?.[5]?[1,2]:[1];}
-function lowerMoves(get){const a=get(2),b=get(3),c=get(4);if(!a?.length||!b?.length||!c?.length)return [];return [...a.slice(-2).map(t=>({id:t.id,to:3})),...b.slice(0,2).map(t=>({id:t.id,to:2})),...b.slice(-2).map(t=>({id:t.id,to:4})),...c.slice(0,2).map(t=>({id:t.id,to:3}))];}
-function splitSchedule(ids){const f=makeFixtures(ids);if(ids.length===16)f.push(...Array.from({length:14},()=>[]));return f;}
-function splitGroups(ids,table){const rank=sortRows(ids,table).map(x=>x.id);return {top:rank.slice(0,8),bottom:rank.slice(8)};}
-function fillSplit(f,groups){const a=makeFixtures(groups.top),b=makeFixtures(groups.bottom);for(let i=0;i<a.length;i++)f[30+i]=[...a[i],...b[i]];}
-function splitTable(groups,table){return [...sortRows(groups.top,table),...sortRows(groups.bottom,table)];}
-function ensureDomesticSplit(div,rr){if(activeCode()==='ROU'&&div===1&&rr>=30&&state.fixtures[1]?.length===44&&!state.split){state.split=splitGroups(divIds(1),state.table);fillSplit(state.fixtures[1],state.split);}}
+function lowerMoves(get,secondSplit){
+  const a=get(2),b=get(3),c=get(4);
+  if(!a?.length||!b?.length||!c?.length)return {moves:[],playoff:null};
+  let down=a.slice(-2).map(t=>t.id),playoff=null;
+  if(secondSplit?.groupB){
+    const first=a.filter(t=>secondSplit.bottom.includes(t.id)),second=a.filter(t=>secondSplit.groupB.includes(t.id));
+    playoff=twoLegExchange006(first[5].id,second[5].id);
+    const loser=playoff.winner===first[5].id?second[5].id:first[5].id;
+    down=[...first.slice(-2).map(t=>t.id),...second.slice(-2).map(t=>t.id),loser];
+  }
+  return {playoff,moves:[...down.map(id=>({id,to:3})),
+    ...b.slice(0,down.length).map(t=>({id:t.id,to:2})),
+    ...b.slice(-2).map(t=>({id:t.id,to:4})),...c.slice(0,2).map(t=>({id:t.id,to:3}))]};
+}
+function splitTier006(code,div){
+  if(code!=='ROU')return 0;
+  if(div===1)return 1;
+  return div===2&&state.competitionRulesVersion===1?2:0;
+}
+function leagueSchedule006(ids,tier){
+  const regular=makeFixtures(ids,tier===2?1:2);
+  const added=tier===2?10:tier===1?(state.competitionRulesVersion===1?10:14):0;
+  return regular.concat(Array.from({length:added},()=>[]));
+}
+function beginSplit006(fixtures,ids,table,tier){
+  const rank=sortRows(ids,table).map(x=>x.id);
+  if(tier===2){
+    const get=positions=>positions.map(pos=>rank[pos-1]);
+    const groups={top:rank.slice(0,6),bottom:get([7,10,11,14,15,18,19,22]),groupB:get([8,9,12,13,16,17,20,21])};
+    fillSplit(fixtures,groups);
+    return groups;
+  }
+  const revised=state.competitionRulesVersion===1,cut=revised?6:8;
+  const groups={top:rank.slice(0,cut),bottom:rank.slice(cut)};
+  if(revised){
+    groups.rounded=[];
+    for(const id of rank){
+      const pts=table[id].pts;
+      if(pts%2!==0)groups.rounded.push(id);
+      table[id].pts=Math.ceil(pts/2);
+    }
+  }
+  fillSplit(fixtures,groups);
+  return groups;
+}
+function fillSplit(f,groups){
+  const top=makeFixtures(groups.top),bottom=makeFixtures(groups.bottom,groups.rounded||groups.groupB?1:2);
+  const second=groups.groupB?makeFixtures(groups.groupB,1):[];
+  const start=groups.groupB?21:30;
+  for(let i=0;i<Math.max(top.length,bottom.length,second.length);i++){
+    f[start+i]=[...(top[i]||[]),...(bottom[i]||[]),...(second[i]||[])];
+  }
+}
+function splitTable(groups,table){
+  const rounded=new Set(groups.rounded||[]);
+  const order=ids=>sortRows(ids,table).sort((a,b)=>b.pts-a.pts||Number(rounded.has(a.id))-Number(rounded.has(b.id)));
+  const top=order(groups.top),bottom=order(groups.bottom);
+  if(!groups.groupB)return [...top,...bottom];
+  const second=order(groups.groupB);
+  return [...top,...bottom.flatMap((row,i)=>[row,second[i]])];
+}
+function ensureDomesticSplit(div,rr){
+  const tier=splitTier006(activeCode(),div);
+  if(!tier||rr<(tier===2?21:30)||domesticSplit006(div))return;
+  const field=tier===2?'split2':'split';
+  state[field]=beginSplit006(state.fixtures[div],divIds(div),state.table,tier);
+}
 function tierWageFactor(d){return salaryFactor176(activeCode(),d);}
 const clubStartLower17=clubStart;clubStart=function(d,str){if(activeCode()==='ROU'&&d>2){const diff=Math.max(0,str-DIVS[d].avg+2);return {budget:(d===3?300000:180000)+diff*18000,fans:(d===3?1100:650)+diff*80,capacity:(d===3?2200:1400)+diff*100,trainingLvl:1,academyLvl:1,scoutLvl:1,ticketPrice:DIVS[d].ref};}const c=clubStartLower17(d,str);if(!isEuropean(activeCountry))return {...c,budget:Math.round(c.budget*1.35)};return c;};
 const config17=configureCountry;configureCountry=function(country){config17(country);const l=WORLD.find(x=>x[0]===activeCountry);for(const d of [1,2]){const p=econ25(l[1]);DIVS[d].tv=Math.round(DIVS[d].tv*p.income/1000)*1000;DIVS[d].spBase=Math.round(DIVS[d].spBase*p.income/1000)*1000;DIVS[d].prizes=DIVS[d].prizes.map(x=>Math.round(x*p.income/1000)*1000);DIVS[d].top3=Math.round(DIVS[d].top3*p.income);DIVS[d].top5=Math.round(DIVS[d].top5*p.income);}if(!isEuropean(activeCountry)){for(const d of [1,2]){const n=leagueRatings(l,d).length;if(n<2)continue;const fac=(d===1?32:34)/(2*(n-1));DIVS[d].tv=Math.round(DIVS[d].tv*fac*1.10/1000)*1000;DIVS[d].spBase=Math.round(DIVS[d].spBase*fac*1.10/1000)*1000;}}};

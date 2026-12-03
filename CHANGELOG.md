@@ -2,6 +2,14 @@
 
 Istoricul patch-urilor publicate pentru Manager Fotbal, cu modificările, testele executate și linkurile GitHub.
 
+## În test · MF-006 — Regulamentele campionatelor
+
+Build `2.9.17-preview1-mf006`.
+
+- În carierele noi, Liga 1 folosește play-off de șase și play-out de zece, cu punctele înjumătățite. Liga 2 are un sezon regulat de 21 de etape, play-off și două grupe de play-out. Barajele se joacă tur-retur, iar România păstrează patru niveluri.
+- Calendarele pot programa etape libere, iar clasamentele explică formatul și regulile de promovare. Carierele existente păstrează regulile anterioare. Catalogul are 79 de asociații, 155 de ligi și 2.362 de cluburi.
+- [Teste și limite](docs/mf-006.md) · [Matrice și surse](docs/league-rules.md)
+
 ## 2.9.17 Preview 1 · MF-002, MF-003 și MF-005 · 3 decembrie 2026
 
 Build `2.9.17-preview1-mf002-003-005`, commitul codului de joc `673a8fa`.

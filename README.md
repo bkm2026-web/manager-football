@@ -30,7 +30,7 @@ Joc de management fotbalistic cu echipe fictive, cariere solo și acces offline 
 
 - Carierele noi au 79 de asociații jucabile, 155 de ligi și 2.362 de cluburi. În România sunt 62 de cluburi în patru divizii (16/22/12/12). În **Ligi → Străine** apar 78 de țări, deoarece țara în care joci are propria secțiune.
 - 54 asociatii UEFA cu campionate proprii + 25 selectate pe celelalte continente. Liechtenstein nu primeste o liga nationala fictiva; FC Triesenberg apare in sistemul elvetian in universul fictiv.
-- Numarul de cluburi si promovarile sunt aproximari; motorul cu program tur-retur pastreaza numere pare. SUA, Mexic si Australia au ligi fara promovare automata intre niveluri. Gibraltar, San Marino, Canada, Insulele Solomon si Papua Noua Guinee au un nivel in acest preview. Formatele, calendarele, apartenenta la confederatii (inclusiv Australia) si regulamentele internationale nu au fost validate complet fata de realitate.
+- SUA, Mexic și Australia au ligi fără promovare automată între niveluri. Gibraltar, San Marino, Canada, Insulele Solomon și Papua Noua Guinee au un nivel în joc. [Regulamentele și diferențele pe asociații](docs/league-rules.md)
 - Cele 62 de cluburi românești din carierele noi au nume fictive bazate pe localități precum Viscri, Ciocănești, Șirnea și Gărâna. [Registrul catalogului](catalog/README.md)
 - Carierele existente păstrează universul și progresul cu care au fost create. O carieră din universul vechi poate afișa 63 de țări în **Ligi → Străine**.
 - Editor PRO demo, versiunea 1.0, Cloudflare, modul offline si configuratia Drive existente sunt pastrate. Niciun serviciu cu plata nu este adaugat.
