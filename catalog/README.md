@@ -1,6 +1,6 @@
 # Catalog geografic v1
 
-Fiecare dintre cele 2.362 de poziții din cele 79 de asociații are un nume fictiv de club format în jurul unei localități din GeoNames. Setul cuprinde 62 de cluburi românești în divizii de 16, 22, 12 și 12. Selecția românească acordă prioritate satelor precum Viscri, Biertan, Saschiz, Rimetea și Șirnea. Catalogul păstrează diacriticele GeoNames și normalizează formele românești cu virgulă dedesubt.
+Fiecare dintre cele 2.362 de poziții din cele 79 de asociații are un nume fictiv de club format în jurul unei localități din GeoNames. Setul cuprinde 62 de cluburi românești în divizii de 16, 22, 12 și 12. Selecția românească acordă prioritate satelor precum Viscri, Ciocănești, Șirnea, Gărâna și Moieciu de Sus. Catalogul păstrează diacriticele GeoNames și normalizează formele românești cu virgulă dedesubt.
 
 - [Registrul TSV](geonames-v1.tsv) asociază poziția, cheia internă existentă și numele afișat cu țara, localitatea, ID-ul și codul GeoNames, populația, coordonatele, fișierul-sursă și data consultării. Pagina unei localități se găsește la `https://www.geonames.org/<geonames_id>/`.
 - **2.179** de poziții folosesc înregistrări `PPL` cu populație raportată între 1 și 5.000. Acesta este criteriul documentat pentru o localitate mică. Confirmarea clasificării administrative rurale, unde se cere, folosește registrele locale.
