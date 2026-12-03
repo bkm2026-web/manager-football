@@ -3776,9 +3776,16 @@ function shootout23(lr,h,a){const mineHome=h===0,op=T(mineHome?a:h),last=lr.part
 const cacheSlots=new Map();let saveDB=null;
 const savePending176=new Map(), saveRevisions176=new Map(), saveQueues176=new Map(), saveSizes176=new Map();let flushTimer176=null;
 const STORAGE_PREFIX176='gz176:';const MAX_RAW176=96*1024*1024;
+const confirmedSaves176=new Map(), recoveredSaves176=new Set();
+const backupKey176=n=>'mf001-backup:'+n;
+function saveStatus176(){
+ if(saveError)return saveFailureLabel176();
+ if(savePending176.size||saveQueues176.size)return 'Se salvează…';
+ return recoveredSaves176.has(slot)?'Copie anterioară recuperată':'Salvat';
+}
 function reportError176(reason){if(typeof captureError221==='function')captureError221(reason);try{let l=JSON.parse(localStorage.getItem('mf-errors')||'[]');if(!Array.isArray(l))l=[];l.push({time:new Date().toISOString(),version:GAME_VERSION,text:String(reason?.message||reason).slice(0,350)});localStorage.setItem('mf-errors',JSON.stringify(l.slice(-40)));}catch(_){} }
 function getErrors176(){try{const a=JSON.parse(localStorage.getItem('mf-errors')||'[]');return Array.isArray(a)?a.slice(-40).reverse():[];}catch(_){return [];}}
-function saveIndicator176(){const nodes=typeof document!=='undefined'&&document.querySelectorAll?document.querySelectorAll('#save176,.save176status'):[];for(const n of nodes){const label=saveError?saveFailureLabel176():savePending176.size||saveQueues176.size?'Se salvează…':'Salvat';if(n.textContent!==label)n.textContent=label;n.classList.toggle('neg-v',saveError);}}
+function saveIndicator176(){const nodes=typeof document!=='undefined'&&document.querySelectorAll?document.querySelectorAll('#save176,.save176status'):[];for(const n of nodes){const label=saveStatus176();if(n.textContent!==label)n.textContent=label;n.classList.toggle('neg-v',saveError);}for(const button of document.querySelectorAll?.('[data-action="retrySave176"]')||[])button.hidden=!saveFailedRefs176.has(slot)||saveQueues176.has(slot);}
 const saveSnapshots177=new Map(), saveFailedRefs176=new Map(), saveFailures176=new Map(), saveDeleting2915=new Set();
 function markSaveFailure176(n,error){saveFailures176.set(n,String(error?.message||error||'Eroare de stocare'));saveError=true;}
 function clearSaveFailure176(n){saveFailures176.delete(n);saveFailedRefs176.delete(n);saveError=saveFailures176.size>0;}
@@ -3790,35 +3797,90 @@ function codecHash177(str){let h=0;for(const ch of str)h=(h*31+ch.charCodeAt(0))
 function codecDefault177(p,nation,k){switch(k){case 'extra':return Object.fromEntries(['DEC','CAL','REZ','FOR','VIZ','LID','AGR','CTR','DRI','JOC','SUT','PLS'].map(x=>[x,codecHash177(p.id+x)%19-9]));case 'foot':return codecHash177(p.id)%5===0?'Stâng':'Drept';case 'role':return {P:'portar',F:'marcaj',M:'creator',A:'varf'}[p.pos]||'creator';case 'nation':return nation;case 'st':return {apps:0,goals:0,ast:0,rsum:0};case 'career':return {apps:0,goals:0,ast:0,clubs:[]};case 'mor':return 70;case 'fit':return 100;case 'inj':return 0;}}
 function packState177(S,nation){const team=t=>{if(t.id===0||!Array.isArray(t.sq))return t;return {...t,sq:t.sq.map(p=>{const o={...p};let mask=0;for(let i=0;i<CODEC_FIELDS177.length;i++){const k=CODEC_FIELDS177[i];if(Object.prototype.hasOwnProperty.call(p,k)&&JSON.stringify(p[k])===JSON.stringify(codecDefault177(p,t.cc||nation,k))){delete o[k];mask|=1<<i;}}return [mask,o];})};};return {format:'MF177',nation,data:{...S,teams:S.teams.map(team),foreign:S.foreign.map(team)}};}
 function unpackState177(wrapper){const modern=wrapper?.format==='MF177';const S=modern?wrapper.data:wrapper;if(!modern&&!S?.packed18)return S;const nation=modern?wrapper.nation:(WORLD.find(l=>l[0]===S.country)?.[1]||'ROU');if(!S||!Array.isArray(S.teams)||!Array.isArray(S.foreign)||S.teams.length>90||S.foreign.length>3200)throw Error('Structură de salvare invalidă');for(const t of [...S.teams,...S.foreign]){if(t.id===0||!t.sq)continue;if(!Array.isArray(t.sq)||t.sq.length>100)throw Error('Lot împachetat invalid');if(modern)t.sq=t.sq.map(row=>{if(!Array.isArray(row)||row.length!==2||!Number.isInteger(row[0])||row[0]<0||row[0]>=512||!row[1]||typeof row[1].id!=='string')throw Error('Jucător împachetat invalid');const [mask,p]=row;for(let i=0;i<CODEC_FIELDS177.length;i++)if(mask&(1<<i)){const k=CODEC_FIELDS177[i];if(Object.prototype.hasOwnProperty.call(p,k))throw Error('Câmp duplicat');p[k]=codecDefault177(p,t.cc||nation,k);}return p;});else for(const p of t.sq){if(!p.z)continue;delete p.z;for(const k of CODEC_FIELDS177)if(p[k]==null)p[k]=codecDefault177(p,t.cc||nation,k);}}if(!modern)delete S.packed18;return S;}
-function parseCareer177(raw){if(typeof raw!=='string'||raw.length>MAX_RAW176)throw Error('Salvare prea mare');return unpackState177(JSON.parse(raw));}
+function parseCareer177(raw){
+ if(typeof raw!=='string'||raw.length>MAX_RAW176||(raw.length>MAX_RAW176/3&&new TextEncoder().encode(raw).byteLength>MAX_RAW176))throw Error('Salvare prea mare');
+ return unpackState177(JSON.parse(raw));
+}
 function nationFor177(s){return WORLD.find(l=>l[0]===s.country)?.[1]||'ROU';}
 async function snapshotBody177(S,nation){const start=performance.now();const raw=JSON.stringify(S),compact=JSON.stringify(packState177(S,nation));const rawSize=new Blob([raw]).size;const compactSize=new Blob([compact]).size;if(rawSize>MAX_RAW176||compactSize>MAX_RAW176)throw Error('Salvare prea mare');let packed=compact;if(typeof CompressionStream==='function'&&typeof DecompressionStream==='function')packed=await new Response(new Blob([compact]).stream().pipeThrough(new CompressionStream('gzip'))).blob();return {compact,packed,rawSize,compactSize,ms:Math.round(performance.now()-start)};}
 async function snapshot177(s){const nation=nationFor177(s);if(typeof Worker!=='function')return snapshotBody177(s,nation);const source=`const MAX_RAW176=${MAX_RAW176};const CODEC_FIELDS177=${JSON.stringify(CODEC_FIELDS177)};${codecHash177.toString()}\n${codecDefault177.toString()}\n${packState177.toString()}\n${snapshotBody177.toString()}\nself.onmessage=async e=>{try{self.postMessage(await snapshotBody177(e.data.s,e.data.nation));}catch(x){self.postMessage({error:String(x.message||x)})}};`;const url=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));let worker;try{worker=new Worker(url);}catch(e){URL.revokeObjectURL(url);return snapshotBody177(s,nation);}URL.revokeObjectURL(url);try{return await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error('Timp de salvare depășit')),30000);worker.onmessage=e=>{clearTimeout(timer);e.data.error?reject(Error(e.data.error)):resolve(e.data)};worker.onerror=e=>{clearTimeout(timer);reject(Error(e.message||'Worker salvare'))};try{worker.postMessage({s,nation});}catch(e){clearTimeout(timer);reject(e);}});}finally{worker.terminate();}}
 function bytesB64176(a){let s='';for(let i=0;i<a.length;i+=0x6000)s+=String.fromCharCode(...a.subarray(i,i+0x6000));return btoa(s);}
 function fromB64176(s){const str=atob(s),a=new Uint8Array(str.length);for(let i=0;i<str.length;i++)a[i]=str.charCodeAt(i);return a;}
-async function bounded176(stream,max=MAX_RAW176){const reader=stream.getReader(),parts=[];let total=0;try{for(;;){const {value,done}=await reader.read();if(done)break;total+=value.byteLength;if(total>max){await reader.cancel();throw Error('Salvare decomprimată prea mare');}parts.push(value);}return new Blob(parts);}finally{reader.releaseLock();}}
+async function bounded176(stream,max=MAX_RAW176){const reader=stream.getReader(),parts=[];let total=0;try{for(;;){const {value,done}=await reader.read();if(done)break;total+=value.byteLength;if(total>max){try{await reader.cancel();}catch(_){}throw Error('Salvare decomprimată prea mare');}parts.push(value);}return new Blob(parts);}finally{reader.releaseLock();}}
 async function packCareer176(raw){return (await snapshot177(parseCareer177(raw))).packed;}
-async function rawCareer177(value){if(value==null)return null;if(typeof value==='string'&&!value.startsWith(STORAGE_PREFIX176)){if(value.length>MAX_RAW176)throw Error('Salvare prea mare');return value;}if(typeof value==='string'&&value.length>MAX_RAW176*1.4)throw Error('Salvare prea mare');const blob=typeof value==='string'?new Blob([fromB64176(value.slice(STORAGE_PREFIX176.length))]):value instanceof Blob?value:new Blob([value]);if(blob.size>MAX_RAW176)throw Error('Salvare prea mare');const magic=new Uint8Array(await blob.slice(0,2).arrayBuffer());if(magic[0]!==31||magic[1]!==139)return blob.text();if(typeof DecompressionStream==='undefined')throw Error('Browserul nu poate decomprima salvarea');return (await bounded176(blob.stream().pipeThrough(new DecompressionStream('gzip')))).text();}
+async function rawCareer177(value){
+ if(value==null)return null;
+ if(typeof value==='string'&&!value.startsWith(STORAGE_PREFIX176)){
+  if(value.length>MAX_RAW176||(value.length>MAX_RAW176/3&&new Blob([value]).size>MAX_RAW176))throw Error('Salvare prea mare');
+  return value;
+ }
+ if(typeof value==='string'&&value.length>STORAGE_PREFIX176.length+4*Math.ceil(MAX_RAW176/3))throw Error('Salvare prea mare');
+ if(!(typeof value==='string'||value instanceof Blob||ArrayBuffer.isView(value)||value instanceof ArrayBuffer))throw Error('Format de salvare invalid');
+ const blob=typeof value==='string'?new Blob([fromB64176(value.slice(STORAGE_PREFIX176.length))]):value instanceof Blob?value:new Blob([value]);
+ if(blob.size>MAX_RAW176)throw Error('Salvare prea mare');
+ const magic=new Uint8Array(await blob.slice(0,2).arrayBuffer());
+ if(magic[0]!==31||magic[1]!==139)return new TextDecoder('utf-8',{fatal:true}).decode(await blob.arrayBuffer());
+ if(typeof DecompressionStream==='undefined')throw Error('Browserul nu poate decomprima salvarea');
+ const expanded=await bounded176(blob.stream().pipeThrough(new DecompressionStream('gzip')));
+ return new TextDecoder('utf-8',{fatal:true}).decode(await expanded.arrayBuffer());
+}
 async function unpackCareer176(value){const raw=await rawCareer177(value);return raw===null?null:JSON.stringify(parseCareer177(raw));}
 async function exportCode177(){const {packed,compact}=await snapshot177(state);if(typeof packed==='string')return bytesB64176(new TextEncoder().encode(compact));return 'MFZ1:'+bytesB64176(new Uint8Array(await packed.arrayBuffer()));}
-async function decodeCode177(code){code=code.trim().replace(/\s+/g,'');if(code.length>MAX_RAW176*1.4)throw Error('Cod prea mare');const raw=code.startsWith('MFZ1:')?await rawCareer177(STORAGE_PREFIX176+code.slice(5)):new TextDecoder('utf-8',{fatal:true}).decode(fromB64176(code));const s=parseCareer177(raw);validateSave(s);return s;}
-function transaction176(mode,fn){if(mode==='readwrite')assertWriter2915();return new Promise((resolve,reject)=>{const tx=saveDB.transaction('careers',mode);let req;try{req=fn(tx.objectStore('careers'));}catch(e){reject(e);return;}tx.oncomplete=()=>resolve(req?.result);tx.onerror=()=>reject(tx.error||Error('Eroare IndexedDB'));tx.onabort=()=>reject(tx.error||Error('Tranzacție anulată'));});}
+async function decodeCode177(code){if(code.length>MAX_RAW176*1.4)throw Error('Cod prea mare');code=code.trim().replace(/\s+/g,'');if(code.length>MAX_RAW176*1.4)throw Error('Cod prea mare');const raw=code.startsWith('MFZ1:')?await rawCareer177(STORAGE_PREFIX176+code.slice(5)):new TextDecoder('utf-8',{fatal:true}).decode(fromB64176(code));const s=parseCareer177(raw);validateSave(s);return s;}
+function transaction176(mode,fn){if(mode==='readwrite')assertWriter2915();return new Promise((resolve,reject)=>{const tx=saveDB.transaction('careers',mode,mode==='readwrite'?{durability:'strict'}:undefined);let req;try{req=fn(tx.objectStore('careers'));}catch(e){try{tx.abort();}catch(_){}reject(e);return;}tx.oncomplete=()=>resolve(req?.result);tx.onerror=()=>reject(tx.error||Error('Eroare IndexedDB'));tx.onabort=()=>reject(tx.error||Error('Tranzacție anulată'));});}
 function enqueue176(n,task){const prev=saveQueues176.get(n)||Promise.resolve(),p=prev.catch(()=>{}).then(task);saveQueues176.set(n,p);p.catch(e=>{markSaveFailure176(n,e);reportError176(e);}).finally(()=>{if(saveQueues176.get(n)===p)saveQueues176.delete(n);saveIndicator176();});return p;}
-function flushCareer176(){if(flushTimer176!==null){clearTimeout(flushTimer176);flushTimer176=null;}for(const [n,p] of savePending176){savePending176.delete(n);saveSnapshots177.set(n,p);enqueue176(n,async()=>{try{if(saveRevisions176.get(n)!==p.rev)return;const data=await snapshot177(p.ref);if(saveRevisions176.get(n)!==p.rev)return;const packed=data.packed;saveSizes176.set(n,{raw:data.rawSize,compact:data.compactSize,packed:typeof packed==='string'?new Blob([packed]).size:packed.size,ms:data.ms});assertWriter2915();await writeImported2912(n,data);cacheSlots.set(n,data.compact);clearSaveFailure176(n);}catch(err){if(saveRevisions176.get(n)===p.rev)saveFailedRefs176.set(n,p);throw err;}finally{if(saveSnapshots177.get(n)===p)saveSnapshots177.delete(n);}});}saveIndicator176();}
+function flushCareer176(){if(flushTimer176!==null){clearTimeout(flushTimer176);flushTimer176=null;}for(const [n,p] of savePending176){savePending176.delete(n);saveSnapshots177.set(n,p);enqueue176(n,async()=>{try{if(saveRevisions176.get(n)!==p.rev)return;validateSave(p.ref);const data=await snapshot177(p.ref);if(saveRevisions176.get(n)!==p.rev)return;const packed=data.packed;saveSizes176.set(n,{raw:data.rawSize,compact:data.compactSize,packed:typeof packed==='string'?new Blob([packed]).size:packed.size,ms:data.ms});assertWriter2915();await writeImported2912(n,data);cacheSlots.set(n,data.compact);clearSaveFailure176(n);}catch(err){if(saveRevisions176.get(n)===p.rev)saveFailedRefs176.set(n,p);throw err;}finally{if(saveSnapshots177.get(n)===p)saveSnapshots177.delete(n);}});}saveIndicator176();}
 function persistCareer(){try{assertWriter2915();}catch(e){markSaveFailure176(slot,e);saveIndicator176();return;}const n=slot,rev=(saveRevisions176.get(n)||0)+1;saveRevisions176.set(n,rev);savePending176.set(n,{ref:state,rev});try{localStorage.setItem(SLOT_KEY,String(n));}catch(_){}if(flushTimer176===null)flushTimer176=setTimeout(flushCareer176,250);saveIndicator176();}
-function deleteSlot(n){assertWriter2915();if(saveDeleting2915.has(n))return saveQueues176.get(n);saveDeleting2915.add(n);saveRevisions176.set(n,(saveRevisions176.get(n)||0)+1);savePending176.delete(n);saveSnapshots177.delete(n);saveFailedRefs176.delete(n);const revision=saveRevisions176.get(n);return enqueue176(n,async()=>{if(saveRevisions176.get(n)!==revision)return;assertWriter2915();if(saveDB)await transaction176('readwrite',st=>st.delete(n));assertWriter2915();localStorage.removeItem(slotKey(n));localStorage.removeItem(slotKey(n)+'-fallback176');cacheSlots.set(n,null);clearSaveFailure176(n);}).finally(()=>{saveDeleting2915.delete(n);if(typeof render==='function')render();});}
+function deleteSlot(n){assertWriter2915();if(saveDeleting2915.has(n))return saveQueues176.get(n);saveDeleting2915.add(n);saveRevisions176.set(n,(saveRevisions176.get(n)||0)+1);savePending176.delete(n);saveSnapshots177.delete(n);saveFailedRefs176.delete(n);const revision=saveRevisions176.get(n);return enqueue176(n,async()=>{if(saveRevisions176.get(n)!==revision)return;assertWriter2915();if(saveDB)await transaction176('readwrite',st=>{st.delete(backupKey176(n));return st.delete(n);});assertWriter2915();localStorage.removeItem(slotKey(n));localStorage.removeItem(slotKey(n)+'-fallback176');cacheSlots.set(n,null);confirmedSaves176.delete(n);recoveredSaves176.delete(n);clearSaveFailure176(n);}).finally(()=>{saveDeleting2915.delete(n);if(typeof render==='function')render();});}
 async function bootE12(){
  let dbOpenError=null;
  const launch=()=>{state=load();if(state){try{validateSave(state);migrate();}catch(e){reportError176(e);markSaveFailure176(slot,e);state=null;}}render();};
  try{if(typeof indexedDB!=='undefined')saveDB=await new Promise((resolve,reject)=>{let settled=false;const req=indexedDB.open('manager-fotbal-e12',1),finish=(err,value)=>{if(settled){if(value)value.close();return;}settled=true;clearTimeout(timer);err?reject(err):resolve(value);},timer=setTimeout(()=>finish(Error('Deschiderea IndexedDB a durat prea mult')),8000);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('careers'))req.result.createObjectStore('careers');};req.onsuccess=()=>finish(null,req.result);req.onerror=()=>finish(req.error||Error('IndexedDB indisponibil'));req.onblocked=()=>finish(Error('IndexedDB blocat de altă filă'));});}catch(e){dbOpenError=e;reportError176(e);saveDB=null;}
- await Promise.all([1,2,3].map(async n=>{let dbValue=null,fallback=null,preferFallback=false,readError=dbOpenError;try{if(saveDB)dbValue=await transaction176('readonly',st=>st.get(n));}catch(e){readError=e;reportError176(e);}try{fallback=localStorage.getItem(slotKey(n));preferFallback=localStorage.getItem(slotKey(n)+'-fallback176')==='1';}catch(e){readError=e;reportError176(e);}const candidates=preferFallback?[fallback,dbValue]:[dbValue,fallback];for(const value of candidates){if(!value)continue;try{const raw=await rawCareer177(value),expanded=parseCareer177(raw);validateSave(expanded);cacheSlots.set(n,raw);saveSizes176.set(n,{raw:new Blob([JSON.stringify(expanded)]).size,compact:new Blob([raw]).size,packed:typeof value==='string'?new Blob([value]).size:value.size});return;}catch(e){readError=e;reportError176(e);markSaveFailure176(n,e);return;}}if(readError)markSaveFailure176(n,readError);}));launch();
+ await Promise.all([1,2,3].map(n=>loadDurableSlot176(n,dbOpenError)));
+ launch();
+}
+async function loadDurableSlot176(n,readError=null){
+ let preferred=false, local=null;
+ try{
+  local=localStorage.getItem(slotKey(n));
+  preferred=localStorage.getItem(slotKey(n)+'-fallback176')==='1';
+ }catch(error){readError=error;}
+ const fromDB=key=>saveDB?transaction176('readonly',store=>store.get(key)):null;
+ const candidates=preferred
+  ?[()=>local,()=>fromDB(n),()=>fromDB(backupKey176(n))]
+  :[()=>fromDB(n),()=>fromDB(backupKey176(n)),()=>local];
+ for(let i=0;i<candidates.length;i++){
+  try{
+   const value=await candidates[i]();
+   if(value==null)continue;
+   const raw=await rawCareer177(value), expanded=parseCareer177(raw);
+   validateSave(expanded);
+   cacheSlots.set(n,raw);
+   confirmedSaves176.set(n,value);
+   const compact=new Blob([raw]).size;
+   saveSizes176.set(n,{raw:new Blob([JSON.stringify(expanded)]).size,compact,packed:typeof value==='string'?new Blob([value]).size:value.byteLength??value.size});
+   if(readError||(i===1&&!preferred)||(preferred&&i>0))recoveredSaves176.add(n);
+   return;
+  }catch(error){readError=error;reportError176(error);}
+ }
+ if(readError)markSaveFailure176(n,readError);
+}
+
+function retrySave176(n){
+ assertWriter2915();
+ const failed=saveFailedRefs176.get(n);
+ if(!failed||saveQueues176.has(n)||saveDeleting2915.has(n))return;
+ const revision=(saveRevisions176.get(n)||0)+1;
+ saveRevisions176.set(n,revision);
+ savePending176.set(n,{ref:failed.ref,rev:revision});
+ flushCareer176();
 }
 async function downloadCareer(){try{const s=state.season,{packed}=await snapshot177(state),gzip=typeof packed!=='string',a=document.createElement('a'),url=URL.createObjectURL(gzip?packed:new Blob([packed],{type:'application/json'}));a.href=url;a.download='Manager_Fotbal_S'+s+(gzip?'.json.gz':'.json');a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);}catch(e){reportError176(e);alert('Exportul a eșuat. Încearcă din nou.');}}
 let offlineState298='';
 function offlineHint298(){return offlineState298||(location.protocol==='file:'?'Accesul offline nu poate fi pregătit în acest mod.':'Se pregătește accesul offline.');}
 function offlinePaint298(){for(const e of document.querySelectorAll('[data-offline298]'))e.textContent=offlineHint298();}
 async function setupOffline298(){if(typeof window.mfSetupOffline2915==='function')return window.mfSetupOffline2915();}
-function storagePanel176(){if(!developerUI2913)return `<section class="panel"><h2>Salvare și acces offline</h2><p class="note" id="save176">${saveError?esc(saveFailureLabel176()):savePending176.size||saveQueues176.size?'Se salvează…':'Salvat'}</p><p class="note" data-offline298>${esc(offlineHint298())}</p><p class="note">Așteaptă mesajul „Salvat” înainte de a închide jocul. Păstrează periodic o copie a carierei.</p><button class="btn ghost big" type="button" data-report-open>Raportează o problemă</button><p class="note">Versiunea ${esc(GAME_VERSION)}</p></section>`;const size=saveSizes176.get(slot),errors=getErrors176();return `<section class="panel"><div class="row"><h2>Stocare și diagnostic</h2><span class="divtag">${GAME_VERSION}</span></div><p class="note" data-offline298>${esc(offlineHint298())}</p><p class="note" id="save176">${saveError?esc(saveFailureLabel176()):savePending176.size||saveQueues176.size?'Se salvează…':'Salvat'}</p>${size?`<div class="stats"><div><b class="num">${(size.raw/1e6).toFixed(2)} MB</b><span>JSON inițial</span></div><div><b class="num">${(size.packed/1e6).toFixed(2)} MB</b><span>Stocare</span></div><div><b class="num">${Math.round(100*(1-size.packed/Math.max(1,size.raw)))}%</b><span>Reducere</span></div></div>`:''}<p class="note">Salvarea elimină numai valorile identice cu cele reconstructibile; restul rămâne intact. Împachetarea și gzip rulează în fundal dacă browserul permite. Așteaptă mesajul „Salvat” înainte de a închide jocul. Exportă periodic o copie.</p><button class="btn ghost big" type="button" data-report-open>⚑ Raportează o problemă</button><details><summary>Jurnal local de erori (${errors.length})</summary>${errors.map(e=>`<div class="hrow"><small>${esc(e.time)} · ${esc(e.version)}</small><p>${esc(e.text)}</p></div>`).join('')||'<p class="note">Nicio eroare înregistrată.</p>'}<button class="btn ghost small" data-action="clearerrors176">Golește jurnalul</button></details></section>`;}
+function storagePanel176(){if(!developerUI2913)return `<section class="panel"><h2>Salvare și acces offline</h2><p class="note" id="save176">${esc(saveStatus176())}</p><button class="btn ghost" data-action="retrySave176" ${saveFailedRefs176.has(slot)?'':'hidden'}>Reîncearcă salvarea</button><p class="note" data-offline298>${esc(offlineHint298())}</p><p class="note">Așteaptă mesajul „Salvat” înainte de a închide jocul. Păstrează periodic o copie a carierei.</p><button class="btn ghost big" type="button" data-report-open>Raportează o problemă</button><p class="note">Versiunea ${esc(GAME_VERSION)}</p></section>`;const size=saveSizes176.get(slot),errors=getErrors176();return `<section class="panel"><div class="row"><h2>Stocare și diagnostic</h2><span class="divtag">${GAME_VERSION}</span></div><p class="note" data-offline298>${esc(offlineHint298())}</p><p class="note" id="save176">${esc(saveStatus176())}</p><button class="btn ghost" data-action="retrySave176" ${saveFailedRefs176.has(slot)?'':'hidden'}>Reîncearcă salvarea</button>${size?`<div class="stats"><div><b class="num">${(size.raw/1e6).toFixed(2)} MB</b><span>JSON inițial</span></div><div><b class="num">${(size.packed/1e6).toFixed(2)} MB</b><span>Stocare</span></div><div><b class="num">${Math.round(100*(1-size.packed/Math.max(1,size.raw)))}%</b><span>Reducere</span></div></div>`:''}<p class="note">Salvarea elimină numai valorile identice cu cele reconstructibile; restul rămâne intact. Împachetarea și gzip rulează în fundal dacă browserul permite. Așteaptă mesajul „Salvat” înainte de a închide jocul. Exportă periodic o copie.</p><button class="btn ghost big" type="button" data-report-open>⚑ Raportează o problemă</button><details><summary>Jurnal local de erori (${errors.length})</summary>${errors.map(e=>`<div class="hrow"><small>${esc(e.time)} · ${esc(e.version)}</small><p>${esc(e.text)}</p></div>`).join('')||'<p class="note">Nicio eroare înregistrată.</p>'}<button class="btn ghost small" data-action="clearerrors176">Golește jurnalul</button></details></section>`;}
 
 function validateSave(s){if(s?.live?.mode23)validateLive23(s);if(!s||s.v!==2||!s.club||!Array.isArray(s.squad)||!Array.isArray(s.teams)||!Array.isArray(s.foreign)||s.teams.length<8||s.teams.length>90||s.foreign.length>3200||s.squad.length>24||!Number.isFinite(s.club.budget)||!s.teams[0]||s.teams[0].id!==0||!s.fixtures||!s.table)throw Error('Salvare invalidă');if(s.teams.some((t,i)=>t.id!==i)||s.foreign.some((t,i)=>t.id!==100+i)||s.squad.some(p=>!p.id||!Number.isFinite(p.ovr)||!Number.isFinite(p.wage)))throw Error('Date invalide');const scan=[s];let count=0;while(scan.length){const x=scan.pop();if(++count>5000000)throw Error('Salvare prea complexa');if(x&&typeof x==='object'){for(const k of Object.keys(x)){if(k==='__proto__'||k==='prototype'||k==='constructor')throw Error('Cheie interzisa');const v=x[k];if(typeof v==='number'&&!Number.isFinite(v))throw Error('Valoare invalida');if(typeof v==='string'&&v.length>1000000)throw Error('Text prea lung');if(v&&typeof v==='object')scan.push(v);}}}validateDomain2915(s);}
 function assertWriter2915(){if(typeof window!=='undefined'&&typeof window.mfAssertWriter2915==='function')window.mfAssertWriter2915();}
@@ -3831,6 +3893,16 @@ function validateDomain2915(s){
  const ids=new Set();
  function roster(list,seen,kind){if(list==null)return;if(!Array.isArray(list))bad('lot '+kind);for(const q of list){if(!q||!validId(q.id)||seen.has(q.id))bad('identificator jucător invalid sau duplicat');seen.add(q.id);if(!Number.isFinite(q.ovr)||q.ovr<1||q.ovr>99)bad('rating');if(q.pot!=null&&(!Number.isFinite(q.pot)||q.pot<1||q.pot>99))bad('potențial');if(!Number.isFinite(q.wage)||q.wage<0)bad('salariu');if(q.value!=null&&(!Number.isFinite(q.value)||q.value<0))bad('valoare');if(!['P','F','M','A'].includes(q.pos))bad('post');if(!Number.isSafeInteger(q.age)||q.age<14)bad('vârstă');if(q.cy!=null&&(!Number.isInteger(q.cy)||q.cy<0||q.cy>100))bad('contract');if(q.pot!=null&&q.pot<q.ovr)bad('potențial sub rating');if(typeof q.name!=='string'||q.name.length>200||/<\/?[a-z][^>]*>|[\x00-\x1f]/i.test(q.name))bad('nume jucător');}}
  roster(s.squad,ids,'propriu');roster(s.youth,ids,'academie');
+ const domesticIds=new Set(s.teams.map(t=>t.id)), squadIds=new Set(s.squad.map(p=>p.id));
+ if(s.club.lineup!=null&&(!Array.isArray(s.club.lineup)||s.club.lineup.some(id=>!squadIds.has(id))||new Set(s.club.lineup).size!==s.club.lineup.length))bad('titulari invalizi');
+ if(Array.isArray(s.fixtures)||typeof s.fixtures!=='object'||!Array.isArray(s.fixtures[s.teams[0].div]))bad('calendar');
+ for(const rounds of Object.values(s.fixtures)){
+  if(!Array.isArray(rounds))bad('calendar');
+  for(const matches of rounds){
+   if(!Array.isArray(matches)||matches.some(match=>!Array.isArray(match)||match.length!==2||match[0]===match[1]||match.some(id=>id!==-1&&!domesticIds.has(id))))bad('referință invalidă în calendar');
+  }
+ }
+ if(Array.isArray(s.table)||Object.keys(s.table).some(id=>!domesticIds.has(Number(id))))bad('referință invalidă în clasament');
  for(const t of [...s.teams,...s.foreign]){if(typeof t.name!=='string'||t.name.length>200||/<\/?[a-z][^>]*>|[\x00-\x1f]/i.test(t.name))bad('nume club');if(t.id!==0)roster(t.sq,ids,'AI');}
  roster(s.market,new Set(),'piață');if(s.world2917!=null&&![0,1].includes(s.world2917))bad('modelul universului');if(s.loans!=null){if(!Array.isArray(s.loans))bad('împrumuturi');roster(s.loans.map(l=>l?.p),ids,'împrumuturi');}
  for(const table of [s.table,...Object.values(s.flg||{}).map(l=>l.table)]){if(!table||typeof table!=='object')bad('clasament');for(const r of Object.values(table)){for(const k of ['w','d','l','gf','ga'])if(r[k]!=null&&(!Number.isInteger(r[k])||r[k]<0))bad('statistici clasament');if(!Number.isInteger(r.pts)||r.pts>3*r.w+r.d)bad('punctaj');}}
@@ -3848,16 +3920,64 @@ function handleE12(a,t){if(a==='instr'){const [k,v]=t.dataset.v.split(':');state
 function handleE12Change(el){if(!el)return false;if(el.id==='e12country'){chosenCountry=el.value;configureCountry(chosenCountry);render();return true;}if(el.id==='e12difficulty'){chosenDifficulty=el.value;return true;}if(el.id==='e12manager'){chosenManager=el.value.trim().slice(0,36)||'Manager';return true;}if(el.id==='e12speed'){state.club.replaySpeed=+el.value;save();return true;}if(el.id==='e12file'||el.id==='startFile177'){const f=el.files?.[0];if(!f)return true;const n=el.id==='startFile177'?Number(document.getElementById('importSlot177')?.value||1):slot;if(!confirm('Înlocuiești cariera din slotul '+n+'?')){el.value='';return true;}importCareer177(async()=>parseCareer177(await rawCareer177(f)),n).catch(e=>{reportError176(e);alert('Importul a eșuat. Cariera existentă nu a fost înlocuită.');});return true;}return false;}
 
 // 2.9.12: stage, validate and persist the imported career before replacing the active state.
+async function sameStoredSave176(expected, actual){
+ if(typeof expected==='string')return expected===actual;
+ if(!(actual instanceof Blob)||expected.size!==actual.size)return false;
+ const [left,right]=await Promise.all([expected.arrayBuffer(),actual.arrayBuffer()]);
+ const bytes=new Uint8Array(left), readback=new Uint8Array(right);
+ return bytes.every((byte,i)=>byte===readback[i]);
+}
+
 async function writeImported2912(n,data){
  assertWriter2915();
- const key=slotKey(n),flag=key+'-fallback176';let fallback=false,localReadable=true,previousFlag=null;
- try{previousFlag=localStorage.getItem(flag);fallback=previousFlag==='1'&&!!localStorage.getItem(key);}catch(_){localReadable=false;}
- // An active fallback must remain authoritative; never write behind a stale fallback marker.
- if(saveDB&&!fallback){try{await transaction176('readwrite',st=>st.put(data.packed,n));try{localStorage.removeItem(flag);localStorage.removeItem(key);}catch(_){}return 'IndexedDB';}catch(err){reportError176(err);if(!localReadable)throw err;}}
+ const key=slotKey(n),flag=key+'-fallback176';
+ let previousFlag=null,previousLocal=null,localReadable=true;
+ try{
+  previousFlag=localStorage.getItem(flag);
+  previousLocal=localStorage.getItem(key);
+ }catch(_){localReadable=false;}
+
+ if(saveDB&&!(previousFlag==='1'&&previousLocal)){
+  const previous=confirmedSaves176.get(n);
+  let committed=false;
+  try{
+   await transaction176('readwrite',store=>{
+    if(previous!=null)store.put(previous,backupKey176(n));
+    return store.put(data.packed,n);
+   });
+   committed=true;
+   const stored=await transaction176('readonly',store=>store.get(n));
+   if(!await sameStoredSave176(data.packed,stored))throw Error('Salvarea nu a trecut verificarea după scriere');
+   confirmedSaves176.set(n,stored);
+   try{localStorage.removeItem(flag);localStorage.removeItem(key);}catch(_){}
+   return 'IndexedDB';
+  }catch(error){
+   reportError176(error);
+   if(committed){
+    try{
+     await transaction176('readwrite',store=>previous==null?store.delete(n):store.put(previous,n));
+    }catch(rollbackError){reportError176(rollbackError);}
+    throw error;
+   }
+   if(!localReadable)throw error;
+  }
+ }
+
  if(!localReadable)throw Error('Stocarea locală nu este accesibilă');
  const value=typeof data.packed==='string'?data.packed:STORAGE_PREFIX176+bytesB64176(new Uint8Array(await data.packed.arrayBuffer()));
- // The data write is atomic in localStorage. Restore the old marker if the write fails.
- try{assertWriter2915();localStorage.setItem(flag,'1');localStorage.setItem(key,value);}catch(err){try{if(previousFlag===null)localStorage.removeItem(flag);else localStorage.setItem(flag,previousFlag);}catch(_){}throw err;}
+ let wrote=false;
+ try{
+  assertWriter2915();
+  localStorage.setItem(flag,'1');
+  localStorage.setItem(key,value);
+  wrote=true;
+  if(localStorage.getItem(key)!==value||localStorage.getItem(flag)!=='1')throw Error('Salvarea nu a trecut verificarea după scriere');
+ }catch(error){
+  if(wrote)try{if(previousLocal===null)localStorage.removeItem(key);else localStorage.setItem(key,previousLocal);}catch(rollbackError){reportError176(rollbackError);}
+  try{if(previousFlag===null)localStorage.removeItem(flag);else localStorage.setItem(flag,previousFlag);}catch(rollbackError){reportError176(rollbackError);}
+  throw error;
+ }
+ confirmedSaves176.set(n,value);
  return 'localStorage';
 }
 async function importCareer177(get,n,expected){
@@ -3872,7 +3992,7 @@ async function importCareer177(get,n,expected){
  const data=await snapshot177(staged);if(!same())throw Error('Cariera s-a schimbat în timpul pregătirii importului');
  // Do not mark the destination as imported until the write transaction completes.
  const storage=await writeImported2912(n,data);
- saveRevisions176.set(n,(targetRev||0)+1);savePending176.delete(n);saveSnapshots177.delete(n);cacheSlots.set(n,data.compact);saveSizes176.set(n,{raw:data.rawSize,compact:data.compactSize,packed:typeof data.packed==='string'?new Blob([data.packed]).size:data.packed.size,ms:data.ms});clearSaveFailure176(n);
+ saveRevisions176.set(n,(targetRev||0)+1);savePending176.delete(n);saveSnapshots177.delete(n);cacheSlots.set(n,data.compact);saveSizes176.set(n,{raw:data.rawSize,compact:data.compactSize,packed:typeof data.packed==='string'?new Blob([data.packed]).size:data.packed.size,ms:data.ms});clearSaveFailure176(n);recoveredSaves176.delete(n);
  state=staged;slot=n;uidCounter=Math.max(oldUid,nextUid);configureCountry(state.country||'România');try{localStorage.setItem(SLOT_KEY,String(n));}catch(_){}backupBox='';setup171=null;resetNavigation172();tab='meci';if(state.live)route173('meci','raport');render();window.scrollTo(0,0);return {slot:n,storage};
 }
 function transferSlotStamp2912(n){const x=slotInfo(n);return JSON.stringify([n,saveRevisions176.get(n)??null,saveFailures176.has(n),x]);}
@@ -4687,7 +4807,7 @@ function marketTable176(arr){
 }
 function desktopSortLeague176(table,key){if(!desktop176())return;const body=table.querySelector('tbody'),row=[...body.rows],headers=[...table.querySelectorAll('thead th')];if(!headers.length||!row.length)return;const s=tableSort176[key];if(s){const extract=r=>{const t=r.cells[s.i]?.textContent.trim()||'';const n=Number(t.replace(/\s/g,'').replace(',','.'));return t&&Number.isFinite(n)?n:t;};row.sort((a,b)=>{const x=extract(a),y=extract(b);return s.d*(typeof x==='number'&&typeof y==='number'?x-y:String(x).localeCompare(String(y),'ro'));});body.append(...row);}headers.forEach((h,i)=>{const label=h.textContent.trim();h.innerHTML=`<button data-action="sort176" data-v="${key}:${i}">${esc(label)}${s?.i===i?(s.d===1?' ↑':' ↓'):''}</button>`;});table.classList.add('wide176');}
 function seasonHighlights176(){const L=state.lastSeason,f=state.financeYears.at(-1),top=state.history[0]?.top;if(!L)return '';return `<section class="panel season176 ${L.won?.length?'celebrate176':''}"><div class="eyebrow">BILANȚUL SEZONULUI ${state.season}</div><h2>${L.won?.length?'🏆 '+esc(L.won[0]):L.move==='up'?'⬆ Promovare':L.move==='down'?'⬇ Retrogradare':'Sezon încheiat'}</h2><div class="stats"><div><b class="num">${L.pos}</b><span>Loc</span></div><div><b class="num">${state.table[0].pts}</b><span>Puncte</span></div><div><b class="num">${money(state.club.budget)}</b><span>Sold</span></div></div>${top?`<p>Golgheter: <b>${esc(top.name)}</b> · ${top.goals} goluri</p>`:''}${f?`<p class="note">Venituri ${money(f.revenue)} · salarii ${money(f.wages||0)} · suporteri ${state.club.fans.toLocaleString('ro-RO')}</p>`:''}<details><summary>Trofee și momente importante</summary>${(L.won||[]).map(x=>`<p>🏆 ${esc(x)}</p>`).join('')||'<p>Fără trofee în acest sezon.</p>'}<p>${L.move==='up'?'Ai promovat.':L.move==='down'?'Ai retrogradat.':'Ai rămas în divizie.'}</p></details></section>`;}
-function handle176(a,t){if(a==='help177'){openHelp177(t.dataset.target,t.dataset.v);return true;}if(a==='helpclose177'){document.getElementById('help177dialog')?.close();return true;}if(a==='helpmanual177'){document.getElementById('help177dialog')?.close();route173('ghid','reguli');render();return true;}if(a==='sort176'){const [key,index]=t.dataset.v.split(':'),i=+index,old=tableSort176[key];tableSort176[key]={i,d:old?.i===i?-old.d:1};render();return true;}if(a==='clearerrors176'){try{localStorage.removeItem('mf-errors');}catch(_){}render();return true;}if(a==='simend'){simulateSeason176();return true;}if(a==='export'){downloadCareer();return true;}if(a==='exportcode177'){const ref=state,n=slot;exportCode177().then(code=>{if(state!==ref||slot!==n)return;backupBox=`<p class="note">Cod de rezervă: ${Math.round(code.length/1024)} KiB. Copiază integral.</p><textarea id="bkcode" readonly rows="4" aria-label="Cod de rezervă">${esc(code)}</textarea><button class="btn small" data-action="copy">Copiază codul</button><span id="cpmsg" class="note"></span>`;if(tab==='club'&&current173('club')==='setari')render();}).catch(e=>{reportError176(e);alert('Exportul codului a eșuat.');});return true;}return false;}
+function handle176(a,t){if(a==='retrySave176'){retrySave176(slot);return true;}if(a==='help177'){openHelp177(t.dataset.target,t.dataset.v);return true;}if(a==='helpclose177'){document.getElementById('help177dialog')?.close();return true;}if(a==='helpmanual177'){document.getElementById('help177dialog')?.close();route173('ghid','reguli');render();return true;}if(a==='sort176'){const [key,index]=t.dataset.v.split(':'),i=+index,old=tableSort176[key];tableSort176[key]={i,d:old?.i===i?-old.d:1};render();return true;}if(a==='clearerrors176'){try{localStorage.removeItem('mf-errors');}catch(_){}render();return true;}if(a==='simend'){simulateSeason176();return true;}if(a==='export'){downloadCareer();return true;}if(a==='exportcode177'){const ref=state,n=slot;exportCode177().then(code=>{if(state!==ref||slot!==n)return;backupBox=`<p class="note">Cod de rezervă: ${Math.round(code.length/1024)} KiB. Copiază integral.</p><textarea id="bkcode" readonly rows="4" aria-label="Cod de rezervă">${esc(code)}</textarea><button class="btn small" data-action="copy">Copiază codul</button><span id="cpmsg" class="note"></span>`;if(tab==='club'&&current173('club')==='setari')render();}).catch(e=>{reportError176(e);alert('Exportul codului a eșuat.');});return true;}return false;}
 
 // Contextual help: a native dialog keeps the view, scroll, and replay intact.
 function helpLessons177(t,v){const exact=manual175.filter(a=>a[2]===t&&a[3]===v);if(exact.length)return exact;const related=manual175.filter(a=>a[2]===t);return related.length?related:manual175.slice(0,2);}

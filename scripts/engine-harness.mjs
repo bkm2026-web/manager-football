@@ -20,7 +20,7 @@ export function createEngineContext(source) {
   });
   vm.runInContext(source, context, { filename: 'js/engine.js', timeout: 10_000 });
   vm.runInContext(`
-    function startSyntheticCareer({ name, country, difficulty, seed }) {
+    function startSyntheticCareer({ name, country, difficulty, seed, takeover = true }) {
       render = () => {};
       noSave = true;
       // The game normally initializes player IDs from Date.now().
@@ -29,7 +29,7 @@ export function createEngineContext(source) {
         seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
         return seed / 4294967296;
       };
-      newGame(name, true, country, difficulty);
+      newGame(name, takeover, country, difficulty);
     }
   `, context);
   return context;
