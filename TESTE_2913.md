@@ -80,3 +80,16 @@ Nu este un test exhaustiv. Nu au fost validate IndexedDB real, PWA reala instala
 - Chromium izolat: 104 randari de meniuri, redenumire PRO, meci, recitire, import, stergere, validatori si worker de simulare; 0 erori observate.
 - Node: SW 14/14 resurse, refuz instalare incompleta, fallback offline, separarea versiunilor si activare explicita; Drive verifica revizia, asteapta salvarea, nu suprascrie conflictul si nu confirma esecul de retea.
 - Stocare, lock si servicii simulate. Testele nu substituie testarea HTTPS pe dispozitiv real.
+
+---
+
+# 2.9.16 R2 - World Editor PRO
+
+- R1 reprodus: modificarea OVR 40 -> 85 / POT 99 a fost persistata in test, dar mesajul de asteptare nu s-a actualizat. Nu a fost reprodusa o pierdere a modificarii in R1; cauza exacta pe telefonul utilizatorului ramane neconfirmata.
+- R2 PASS: potential 43 -> 99, rating pastrat la 40; apoi rating 40 -> 85, recitire directa din copia comprimata; salariul/contractul neschimbate; jucatorul selectat si eticheta OVR actualizate.
+- PASS: valori invalide (rating 100 si potential sub rating) respinse; aplicare fara modificari semnalata.
+- PASS: eroare de stocare simulata, copia veche pastrata, fara mesaj fals de succes; retry a confirmat noua valoare.
+- PASS: editare AI, rating/potential si coordonata interna AI coerente; salariu/contract pastrate. Redenumire club si Liga 2, reset numai denumiri; recitire, validare si meci complet.
+- PASS: layout mobil 390x844 in ambele teme, 320x568 in tema inchisa, antet si confirmare in viewport. 0 erori JS neprevazute in testele finale.
+- PASS: SW simulat, 14 resurse, instalare incompleta respinsa, fallback offline si activare explicita. Drive simulat: asteapta salvarea, verifica revizia si detecteaza conflictul, eroare de retea fara confirmare falsa.
+- Limitari: Chromium navigare blocata de mediu, teste in document izolat cu localStorage simulat; nu IndexedDB/Google Drive/PWA reale.

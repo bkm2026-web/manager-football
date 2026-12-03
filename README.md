@@ -1,10 +1,20 @@
-# Manager Fotbal 2.9.16 - Rural Football World (R1)
+# Manager Fotbal 2.9.16 - Rural Football World (R2)
 
 Patch cumulativ complet (18 fisiere la radacina), bazat pe 2.9.15 Stability & Security S1. Motorul sportiv este identic cu cel din 2.9.15, cu exceptia numarului versiunii. Google Drive, Cloudflare, salvarea locala, PRO demo, versiunea 1.0 si interfata fara sunete sunt pastrate.
 
+
+## R2 - Corectie World Editor PRO
+
+- Ratingul actual si potentialul sunt afisate separat. Modificarea potentialului nu mareste instant ratingul, iar dezvoltarea depinde si de varsta. Regulile de antrenament nu sunt schimbate.
+- Dupa aplicare, editorul asteapta finalizarea scrierii locale si verifica valorile din copia confirmata a slotului; afiseaza valorile vechi/noi, o eroare explicita sau mesaj de lipsa a modificarilor. La esec exista buton de reincercare. Confirmarea este LOCALA, nu confirma incarcarea Google Drive.
+- Pe mobil, editorul ocupa ecranul; antetul si inchiderea raman vizibile, iar continutul deruleaza separat. Confirmarea ramane vizibila jos. Resetarea numelor nu apare in fila Jucatori.
+- Motorul sportiv, catalogul rural, formatul salvarilor, Google Drive, Cloudflare, PRO demo si 1.0 sunt pastrate. Numarul motorului ramane 2.9.16; identificatorul cache-ului si al paginii este R2.
+- Actualizare: incarca cele 18 fisiere, verifica deploymentul, deschide `start2916r2.html` si testeaza editorul. Dupa confirmare elimina `worldeditor2916r1.js`, `stability2916r1.js`, `style2913silent1.css`, `start2916.html`. Nu sterge datele site-ului; exporta inainte carierele importante.
+- Testare: Chromium izolat cu localStorage simulat, inclusiv recitire, eroare de scriere si retry; service worker si Drive simulate. IndexedDB real, telefonul fizic si Google Drive real nu sunt validate in R2.
+
 ## Catalogul rural
 
-446 de cluburi standard din cele 17 tari jucabile primesc denumiri de sate, comune, catune si localitati rurale echivalente. Lista este explicita, in `worldeditor2916r1.js`, nu generata aleatoriu. Numele de localitati sunt reale, cu transliterari latine acolo unde este cazul; cluburile, loturile, siglele si rezultatele simulate sunt fictive si nu reprezinta cluburi reale sau afilierea acestora. Nu a fost realizata o verificare juridica exhaustiva a denumirilor rezultate; unele pot coincide cu cluburi reale. Inainte de publicarea comerciala, verifica denumirile si eventualele marci.
+446 de cluburi standard din cele 17 tari jucabile primesc denumiri de sate, comune, catune si localitati rurale echivalente. Lista este explicita, in `worldeditor2916r2.js`, nu generata aleatoriu. Numele de localitati sunt reale, cu transliterari latine acolo unde este cazul; cluburile, loturile, siglele si rezultatele simulate sunt fictive si nu reprezinta cluburi reale sau afilierea acestora. Nu a fost realizata o verificare juridica exhaustiva a denumirilor rezultate; unele pot coincide cu cluburi reale. Inainte de publicarea comerciala, verifica denumirile si eventualele marci.
 
 | Tara | Cluburi | Format | Exemplu |
 |---|---:|---|---|
