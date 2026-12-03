@@ -2,13 +2,15 @@
 
 Istoricul patch-urilor pentru Manager Fotbal, cu modificările, testele executate și linkurile GitHub.
 
-## 2.9.17 Preview 1 · MF-009 — Transferurile AI · în testare
+## 2.9.17 Preview 1 · MF-009 — Transferurile AI · 3 decembrie 2026
 
-Build `2.9.17-preview1-mf009`, bază `336a280`.
+Build `2.9.17-preview1-mf009`, commitul codului de joc `764e6fa`.
 
 - Cluburile AI caută întăriri pe toate posturile, în funcție de formație. Pot alege un titular, o rezervă mai bună sau un jucător de perspectivă.
 - Un club AI păstrează titularul dacă prima rezervă este prea slabă. Achizițiile respectă bugetul, rezerva de numerar și plafonul salarial.
 - Motivul apare în **Piață → Transferuri AI**, în detaliile tranzacției. Patru cariere de test au încheiat câte trei sezoane fără erori. [Teste și limite](docs/mf-009.md)
+
+[PR #9](https://github.com/bkm2026-web/manager-football/pull/9) · [Publicare GitHub Pages](https://github.com/bkm2026-web/manager-football/deployments/github-pages)
 
 ## 2.9.17 Preview 1 · MF-007 și MF-008 · 3 decembrie 2026
 
