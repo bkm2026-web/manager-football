@@ -1,3 +1,4 @@
+<!-- File naming migration: Preview 1; gameplay unchanged. -->
 # Manager Fotbal 2.9.17 - World Football Expansion PREVIEW 1
 
 **TEST ONLY / NU PUBLICA IN RAMURA MAIN.** Catalogul extins este incomplet: 1604 dintre cele 2362 de nume sunt placeholder-e fictive. Nu reprezinta localitati reale. GeoNames nu a putut fi descarcat in mediul de lucru. Celelalte 758 de denumiri provin din catalogul anterior si din liste curate manual, fara verificare exhaustiva a statutului rural sau a marcilor. Nu construi o cariera importanta in aceasta editie; compatibilitatea cu viitorul catalog final nu este garantata.
@@ -170,7 +171,7 @@ Patch complet (16 fisiere). Inlocuieste propunerea Supabase; nu necesita SQL, se
 
 ## Validare si limite
 
-Vezi TESTE_2913.md. Testele au folosit Chromium izolat, stocare si Google OAuth/Drive REST simulate; service worker simulat in Node. Nu s-au efectuat autentificare Google reala, uploaduri reale in Drive, teste Android fizic, IndexedDB real, publicare GitHub sau verificare a facturarii. Trebuie pilotat cu doua dispozitive si doua conturi independente. Inainte de Play Store: autentificare nativa/browser compatibil, revocare si stergere date, politica de confidentialitate, validarea permisiunilor si OAuth, audit XSS/CSP, licenta PRO reala, teste de sincronizare si cariere mari. Nu este o certificare de securitate.
+Vezi docs/tests.md. Testele au folosit Chromium izolat, stocare si Google OAuth/Drive REST simulate; service worker simulat in Node. Nu s-au efectuat autentificare Google reala, uploaduri reale in Drive, teste Android fizic, IndexedDB real, publicare GitHub sau verificare a facturarii. Trebuie pilotat cu doua dispozitive si doua conturi independente. Inainte de Play Store: autentificare nativa/browser compatibil, revocare si stergere date, politica de confidentialitate, validarea permisiunilor si OAuth, audit XSS/CSP, licenta PRO reala, teste de sincronizare si cariere mari. Nu este o certificare de securitate.
 
 Documentatie oficiala:
 - https://developers.google.com/identity/oauth2/web/guides/use-token-model
@@ -218,7 +219,7 @@ Pachet cumulativ complet, 14 fisiere, pornind de la Silent R1. Versiunea interna
 
 Versiunea scrie release 2.9.13. Un export din aceasta versiune poate fi refuzat de importatorul 2.9.12, care respinge versiuni mai noi. Nu reveni la R1 folosind o cariera editata fara backup. Versiunile intermediare au fost eliminate din acest pachet; numai resursele active sunt incarcate de index. Nicio schimbare intentionata a algoritmilor de joc/economie; editarea ratingurilor afecteaza evident simularea acelei cariere.
 
-Vezi TESTE_2913.md pentru testele preview-ului si limitele lor. Istoricul intermediar ramane in istoricul Git si in exportul original al repository-ului.
+Vezi docs/tests.md pentru testele preview-ului si limitele lor. Istoricul intermediar ramane in istoricul Git si in exportul original al repository-ului.
 
 ## Istoric: revizie Analytics 1 (inainte de Silent R1)
 
@@ -232,7 +233,7 @@ Vezi TESTE_2913.md pentru testele preview-ului si limitele lor. Istoricul interm
 
 - `index.html`: versiunea activa 2.9.13 World Editor + Analytics 1, neschimbata impreuna cu toate cele 11 resurse din cache (inclusiv index.html) si `sw.js`. `audio2912.js` si `interface2913.js` sunt dependente active, chiar daca numele lor nu contin a1.
 - `index1.0.html`: prima versiune, prototipul original, pastrata la calea existenta. Singura modificare: cele trei chei de baza localStorage au prefixul `manager-fotbal-archive-1.0-` pentru a evita citirea, rescrierea sau stergerea salvarilor jocului actual. Vechile salvari 1.0 nu se importa automat in acest spatiu separat. Prototipul foloseste fonturi Google externe; nu face parte din cache-ul PWA actual.
-- `README.md` si `TESTE_2913.md`: documentatia versiunii active.
+- `README.md` si `docs/tests.md`: documentatia versiunii active.
 - Publica modificarile si stergerile intr-un singur commit. Pastreaza repository-ul, branch-ul si calea de publicare. Exporta carierele inainte, inchide filele vechi si deschide din nou jocul online. Nu sterge datele site-ului. Linkurile directe catre versiunile intermediare eliminate nu vor mai functiona.
 - Curatenia nu schimba formatul salvarilor actuale, cache-ul existent sau tokenul Cloudflare. PRO este in continuare demo, nu o achizitie comerciala.
 
@@ -245,3 +246,16 @@ Vezi TESTE_2913.md pentru testele preview-ului si limitele lor. Istoricul interm
 - Chromium izolat: comparatie R2/R3 la 16 configurari de viewport si 112 randari de meniu per versiune, cu modificari repetate de inaltime a antetului: 40 avertismente ResizeObserver in R2, 0 in R3; valori CSS corecte, datele carierei pastrate. Test explicit de avertismente: fara banner, o inregistrare de diagnostic; o eroare obisnuita ramane vizibila. Meci si salvare: trecute.
 - Limite: stocare simulata, nu retestare pe dispozitiv fizic sau deploy HTTPS; acest hotfix nu remediaza separat derularea dialogului cloud sau validarea extinsa a importului.
 - Instalare: toate fisierele din ZIP, apoi start2916r3.html. Dupa verificare, se pot elimina engine2916r1.js, interface2915s1.js, stability2916r2.js si start2916r2.html. Nu sterge datele browserului.
+
+
+## Conventie de denumire (repo1)
+
+- `js/`: module JavaScript cu nume permanente, in engleza.
+- `css/game.css`: stiluri; `docs/tests.md`: istoric de testare.
+- `index.html`: intrarea principala; `start.html`: intrare alternativa.
+- `start2917p1.html`: redirect pentru linkurile vechi; `index1.0.html`: versiunea originala.
+- Manifestul, iconitele si `sw.js` raman la radacina.
+- Fisierele folosesc lowercase/kebab-case, fara versiune in nume.
+- La fiecare release, actualizeaza `mf-release` si `?v=` din ambele pagini, `RELEASE` / `CACHE_SUFFIX` din `js/stability.js` si identificatorul/verificarea din `sw.js`. Daca apar resurse noi, actualizeaza ambele liste offline.
+- Nu modifica ID-urile de salvare, cheile IndexedDB/localStorage sau configuratia OAuth pentru o simpla redenumire.
+- Instructiunile istorice de mai sus pot contine cai vechi; nu sunt instructiuni pentru repo1.

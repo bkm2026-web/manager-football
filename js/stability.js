@@ -1,8 +1,8 @@
 /* MF 2.9.17: one writer per browser, safe save drain, explicit PWA updates. */
 (() => {
 'use strict';
-const RELEASE='2.9.17-preview1', CACHE_SUFFIX='2.9.17-preview1', LOCK='manager-fotbal-e12-writer', LEASE='mf-writer2915-lease';
-const FILES=['index.html','start2917p1.html','style2917p1.css','engine2917p1.js','interface2917p1.js','worldeditor2917p1.js','drive-config2914g1.js','stability2917p1.js','drive2917p1.js','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable-512.png','apple-touch-icon.png'];
+const RELEASE='2.9.17-preview1-repo1', CACHE_SUFFIX='2.9.17-preview1-repo1', LOCK='manager-fotbal-e12-writer', LEASE='mf-writer2915-lease';
+const FILES=['index.html','start.html','css/game.css','js/engine.js','js/ui.js','js/world-editor.js','js/drive-config.js','js/stability.js','js/cloud-save.js','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable-512.png','apple-touch-icon.png'];
 let writer=false, leaseToken=null, updating=false, booted=false, reg=null, banner=null, updateTimer=null;
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 function showBlocked(text){
