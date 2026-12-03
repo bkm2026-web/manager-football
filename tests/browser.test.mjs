@@ -269,3 +269,74 @@ test('confirms import/export to a different slot from the exported gzip data', {
   assert.deepEqual(observed.destination, observed.before);
   assert.deepEqual(errors, []);
 });
+
+test('opens the game menu and display preferences before selecting a career on desktop', { timeout: 45_000 }, async t => {
+  const { page, errors } = await isolatedPage(t, { width: 1280, height: 800 });
+  await page.goto(origin + '/?error=isolated-test');
+  await page.getByRole('button', { name: 'Meniu joc', exact: true }).click();
+  await page.getByRole('heading', { name: 'Joc', exact: true }).waitFor();
+  assert.equal(await page.locator('#gameMenuTitle:focus').count(), 1);
+  await page.getByRole('button', { name: /Despre joc/ }).click();
+  const release = await page.locator('meta[name="mf-release"]').getAttribute('content');
+  await page.getByText(release, { exact: true }).waitFor();
+  await page.getByRole('button', { name: 'Raportează o problemă' }).click();
+  const report = page.getByRole('dialog', { name: 'Raportează o problemă' });
+  await report.waitFor();
+  await report.getByRole('button', { name: 'Închide raportul' }).click();
+  await page.getByRole('button', { name: /Meniu joc/ }).filter({ hasText: '‹' }).click();
+  await page.getByRole('button', { name: /Afișare/ }).click();
+  await page.getByRole('button', { name: 'Extinsă', exact: true }).click();
+  assert.equal(await page.getByRole('button', { name: 'Extinsă', exact: true }).getAttribute('aria-pressed'), 'true');
+  await page.getByRole('button', { name: 'Performanță', exact: true }).click();
+  assert.equal(await page.locator('html').evaluate(node => node.classList.contains('perf29economy')), true);
+  await page.getByRole('button', { name: /Meniu joc/ }).filter({ hasText: '‹' }).click();
+  await page.getByRole('button', { name: /Înapoi la sloturi/ }).click();
+  assert.equal(await page.getByRole('button', { name: 'Carieră nouă' }).count(), 3);
+  assert.deepEqual(errors, []);
+});
+
+test('puts account, editor and saves in Joc and keeps team identity in Club on mobile', { timeout: 90_000 }, async t => {
+  const { page, errors } = await isolatedPage(t, { width: 320, height: 568 });
+  const clubName = await createCanadianCareer(page);
+  await page.locator('.tabs [data-tab="club"]').click();
+  const view = page.locator('#view');
+  await view.getByRole('button', { name: /Identitatea clubului/ }).click();
+  await view.getByRole('heading', { name: 'Culorile clubului' }).waitFor();
+  assert.equal(await view.locator('[data-mf-cloud-open], [data-mf-open], [data-transfer2912], #save176').count(), 0);
+
+  const game = page.locator('#top').getByRole('button', { name: 'Joc', exact: true });
+  await game.click();
+  await view.getByRole('button', { name: /Contul meu/ }).click();
+  const account = page.getByRole('dialog', { name: 'Contul meu' });
+  await account.waitFor();
+  await account.getByRole('button', { name: 'Închide', exact: true }).click();
+
+  await game.click();
+  await view.getByRole('button', { name: /Editor carieră/ }).click();
+  const editor = page.getByRole('dialog', { name: 'Editor PRO' });
+  await editor.waitFor();
+  await editor.getByRole('button', { name: 'Închide', exact: true }).click();
+
+  await game.click();
+  await view.getByRole('button', { name: /Salvări și sloturi/ }).click();
+  await view.getByRole('heading', { name: 'Salvare și acces offline' }).waitFor();
+  await view.getByRole('button', { name: 'Resetează cariera', exact: true }).click();
+  await view.getByText('Sigur ștergi cariera curentă?').waitFor();
+  await view.getByRole('button', { name: 'Renunță', exact: true }).click();
+  await view.getByRole('button', { name: 'Importă cariera', exact: true }).click();
+  const transfer = page.getByRole('dialog', { name: 'Importă de pe alt dispozitiv' });
+  await transfer.waitFor();
+  await transfer.getByRole('button', { name: 'Închide', exact: true }).click();
+  await game.click();
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+  await view.getByRole('button', { name: /Înapoi la carieră/ }).click();
+  await view.getByRole('heading', { name: 'Culorile clubului' }).waitFor();
+  assert.equal((await page.locator('#clubName').textContent()).trim(), clubName);
+  assert.equal(await page.evaluate(() => slot), 2);
+
+  await game.click();
+  await view.getByRole('button', { name: /Salvări și sloturi/ }).click();
+  await view.getByRole('button', { name: /Schimbă cariera/ }).click();
+  await view.locator('[data-action="slotplay"][data-slot="2"]').waitFor();
+  assert.deepEqual(errors, []);
+});
