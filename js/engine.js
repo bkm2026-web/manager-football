@@ -48,7 +48,10 @@ function openingPayroll007(squad,gross,ops,rate){
   return factor;
 }
 function surplusDistribution007(cash,profit,revenue,reserve){
-  return Math.max(0,Math.floor(Math.min(cash-Math.max(reserve,3*revenue),profit*.32)));
+  if(revenue<=0||profit<=0)return 0;
+  const excess=cash-Math.max(reserve,3*revenue);
+  const rate=.32+.68*clamp(cash/revenue-3,0,1);
+  return Math.max(0,Math.floor(Math.min(excess,profit*rate)));
 }
 function estimatedAIRevenue178(t){const e=countryEcon(t),matches=state?.expansionRulesVersion===1?domesticMatchCount007(t.cc,e.d,e.n):t.cc==='ROU'&&e.d===1?44:2*(e.n-1),gate=(t.capacity||2500)*.67*e.ref*matches/2,rank=.88+.35*(1-clamp(t.lastRank??.5,0,1)),commercial=(RO_ECON[e.d].spBase*e.fac+(t.capacity||2500)*1.9)*matches*rank*(1+(t.commercialGrowth178||0)),brand=Math.max(0,Math.exp(((t.anchor||t.str)-62)*.145)-1)*1100000*rank,prizes=RO_ECON[e.d].prizes.reduce((a,b)=>a+b,0)/e.n*e.fac;return Math.max(1,Math.min(domesticCap176(t.cc,e.d),Math.round(e.tv*matches+gate+commercial+brand+prizes))+(t.euroGuarantee179||0)+(t.parachute178?support178(t.parachute178.old,t.parachute178.next,t.parachute178.age):0));}
 function wageQuote179(p,code,div,revenue,level,extra=1){const weight=clamp(Math.exp((p.ovr-level)*.105),.32,2.7),pool=Math.max(0,revenue)*.54/52/22,market=clubWage176(p,code,div),local=pool*weight,globalFloor=Math.min(market*clamp((p.ovr-69)*.038,0,.76),local*(div>1?1.5:2.1));return Math.max(div>=3?50:100,Math.round(Math.max(globalFloor,local*.82+clamp(market,local*.4,local*1.7)*.18)*extra/50)*50);}

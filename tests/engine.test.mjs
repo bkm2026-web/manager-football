@@ -116,6 +116,7 @@ test('starting budgets retain affordable wages and charge surplus only above res
       affordable:openingPayroll007(affordable,50000,5000,.50),wages:affordable.map(p=>p.wage),
       expensive:openingPayroll007(expensive,50000,20000,.50),revised:expensive.map(p=>p.wage),
       dividends:[surplusDistribution007(290000,80000,100000,100000),
+        surplusDistribution007(350000,40000,100000,100000),
         surplusDistribution007(1000000,80000,100000,100000),
         surplusDistribution007(1000000,-5000,100000,100000)],
     };
@@ -123,7 +124,7 @@ test('starting budgets retain affordable wages and charge surplus only above res
   assert.equal(values.affordable, 1);
   assert.deepEqual(values.wages, [100, 100]);
   assert.ok(values.expensive < 1 && 52 * values.revised.reduce((a, b) => a + b, 0) <= 25_000);
-  assert.deepEqual(values.dividends, [0, 25_600, 0]);
+  assert.deepEqual(values.dividends, [0, 26_400, 80_000, 0]);
 });
 
 test('old and new confederations are versioned and World Cup places cover all regions', () => {
