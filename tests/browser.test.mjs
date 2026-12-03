@@ -120,6 +120,15 @@ test('creates a career in slot 2 and restores it from IndexedDB after a reload',
   }
   assert.equal((await club.textContent()).trim(), clubName);
   assert.deepEqual(await page.evaluate(() => ({ country: state.country, slot })), { country: 'Canada', slot: 2 });
+  const reason = await page.evaluate(() => state.aiTransfers[0]?.reason);
+  const labels = { starter: 'Titular', depth: 'Întărirea băncii', prospect: 'Jucător de perspectivă' };
+  assert.ok(labels[reason], 'a transfer reason survives the save and reload');
+  await page.locator('.tabs [data-tab="piata"]').click();
+  await page.getByRole('navigation', { name: 'Subsecțiuni desktop' })
+    .getByRole('button', { name: 'Transferuri AI', exact: true }).click();
+  const transfer = page.locator('#view .transfer174').first();
+  await transfer.locator('summary').click();
+  await transfer.getByText('Motivul transferului · ' + labels[reason]).waitFor();
   await page.locator('.tabs [data-tab="lot"]').click();
   await page.locator('.tabs [data-tab="lot"][aria-current="page"]').waitFor();
   assert.deepEqual(errors, []);
@@ -281,7 +290,7 @@ test('opens the game menu and display preferences before selecting a career on d
   await page.getByRole('button', { name: /Despre joc/ }).click();
   const release = await page.locator('meta[name="mf-release"]').getAttribute('content');
   await page.getByText(release, { exact: true }).waitFor();
-  await page.getByText('Economie recalibrată. Cupe organizate pe confederații.', { exact: true }).waitFor();
+  await page.getByText('Cluburile AI transferă după nevoile lotului.', { exact: true }).waitFor();
   await page.getByRole('button', { name: 'Raportează o problemă' }).click();
   const report = page.getByRole('dialog', { name: 'Raportează o problemă' });
   await report.waitFor();
