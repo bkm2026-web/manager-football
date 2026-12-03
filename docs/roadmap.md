@@ -9,7 +9,7 @@ Preview 1 are 79 de asociații jucabile și 1.604 denumiri provizorii. Milestone
 | MF-003 | Performanță | MF-013 |
 | MF-004 | Actualizări PWA | MF-001, MF-013 |
 | MF-005 | Catalog geografic complet | — |
-| MF-006 | Regulamentele campionatelor | MF-005 |
+| MF-006 | Regulamentele campionatelor · [patch publicat și criterii deschise](mf-006.md) | MF-005 |
 | MF-007 | Echilibru economic | MF-006, MF-003 |
 | MF-008 | Competiții internaționale | MF-006 |
 | MF-009 | Inteligența artificială | MF-007 |

@@ -9,6 +9,7 @@ const currentSource = readFileSync(new URL('../js/engine.js', import.meta.url), 
 const revisions = [
   ['2.9.15 S1', '14ab5b78366421ab5862f1b0e23afd74b0dbc403:engine2915s1.js', 0],
   ['2.9.16 R2', 'c5338d78ee733e0ce3fd2dc5c48ea4d1f68f15a7:engine2916r1.js', 0],
+  ['2.9.17 MF-002/003/005', 'd653ab041afbe162bca594118fbf7204741b11fd:js/engine.js', 1],
   ['2.9.17 Preview 1', '243a75ffd514564ba4ebba9eb9ec16dfe1a2c032:js/engine.js', 1],
 ];
 const evaluate = (context, script) => vm.runInContext(script, context, { timeout: 45_000 });
@@ -39,6 +40,8 @@ for (const [label, revision, expectedUniverse] of revisions) {
         team: s.teams[0].name,
         editor: s.worldEditor2913,
         results: s.table,
+        fixtures: s.fixtures,
+        rules: s.competitionRulesVersion ?? null,
         players: s.squad.map(({ id, name, age, ovr, pot, wage }) => ({ id, name, age, ovr, pot, wage })),
       });
       state = parseCareer177(fixture);
@@ -52,5 +55,6 @@ for (const [label, revision, expectedUniverse] of revisions) {
     `));
     assert.deepEqual(result.after, result.before);
     assert.equal(result.universe ?? 0, expectedUniverse);
+    assert.equal(result.after.rules, null);
   });
 }
