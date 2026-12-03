@@ -2,13 +2,15 @@
 
 Istoricul patch-urilor publicate pentru Manager Fotbal, cu modificările, testele executate și linkurile GitHub.
 
-## În test · MF-007 și MF-008
+## 2.9.17 Preview 1 · MF-007 și MF-008 · 3 decembrie 2026
 
-Build `2.9.17-preview1-mf007-008`.
+Build `2.9.17-preview1-mf007-008`, commitul codului de joc `f786768`.
 
 - Economia folosește venituri și costuri mai apropiate de calendarul clubului. Abonamentele se încasează o singură dată, iar cluburile AI foarte îndatorate pot trece prin restructurare.
 - Cupele folosesc confederațiile sportive în carierele noi. Australia concurează în Asia, iar Mondialul fictiv are locuri rezervate tuturor celor șase confederații.
-- **Joc → Despre joc** afișează versiunea patch-ului și un rezumat scurt. [Teste și limite](docs/mf-007-008.md)
+- **Joc → Despre joc** afișează versiunea patch-ului și un rezumat scurt. Auditul a comparat 79 de asociații și a încheiat o carieră completă de 100 de sezoane. Proba de 500 de ani izolează modelul financiar AI. [Teste și limite](docs/mf-007-008.md)
+
+[PR #8](https://github.com/bkm2026-web/manager-football/pull/8) · [Publicare GitHub Pages](https://github.com/bkm2026-web/manager-football/deployments/github-pages)
 
 ## 2.9.17 Preview 1 · MF-006 — Regulamentele campionatelor · 3 decembrie 2026
 
