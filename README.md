@@ -1,6 +1,6 @@
 # Manager Fotbal 2.9.17 · World Football Expansion Preview 1
 
-Joc de management fotbalistic cu echipe fictive, cariere solo și acces offline după pregătirea resurselor. Versiunea publică este `2.9.17-preview1-mf002-003-005`.
+Joc de management fotbalistic cu echipe fictive, cariere solo și acces offline după pregătirea resurselor. Versiunea publică este `2.9.17-preview1-mf006`.
 
 [Joacă pe GitHub Pages](https://bkm2026-web.github.io/manager-football/) · [Changelog](CHANGELOG.md) · [Dezvoltare și lansare](docs/development.md) · [Planul v2.9.17](docs/roadmap.md)
 
@@ -18,6 +18,7 @@ Joc de management fotbalistic cu echipe fictive, cariere solo și acces offline 
 
 ## Patch-uri publicate
 
+- **MF-006** introduce play-off și play-out în Liga 1 și Liga 2 pentru carierele noi, cu baraje tur-retur. [Regulamente și teste](docs/mf-006.md)
 - **MF-002, MF-003 și MF-005** aduc stări Google Drive pe slot, citirea mai rapidă a salvărilor și denumiri de club bazate pe localități GeoNames în carierele noi. Proprietarul a verificat salvarea Google Drive și transferul între două dispozitive reale. [Raport](docs/mf-002-003-005.md) · [Catalog și surse](catalog/README.md)
 - **MF-004** verifică toate cele 14 resurse înainte de actualizarea PWA, păstrează o copie offline anterioară și confirmă salvările locale înainte de activare.
 - **Meniul Joc** grupează contul, editorul, salvările, afișarea și versiunea.
