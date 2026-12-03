@@ -58,3 +58,15 @@ Nu este un test exhaustiv. Nu au fost validate IndexedDB real, PWA reala instala
 - Service worker testat in Node cu cache/fetch simulate: respinge index vechi, instaleaza 10 resurse locale, elimina cache-ul vechi al aceleiasi aplicatii, pastreaza cache strain, livreaza index Silent R1 din cache.
 - Scanare cod: fara referinte la redare sau setari audio in fisierele active. Arhiva 1.0, editorul, manifestul, iconitele si tokenul Cloudflare sunt neschimbate fata de repo-ul curatat.
 - Limitari: IndexedDB, actualizare PWA si colectarea Analytics nu au fost testate pe GitHub Pages sau telefoane fizice in aceasta sesiune. Nu s-au rulat simulari multisezon. PRO ramane demo.
+
+
+## 2.9.15 S1 - verificări executate
+
+- Sintaxa JS: toate fișierele .js.
+- Chromium izolat: pornire 2.9.15, carieră nouă, meci, recitire din localStorage simulat, import în alt slot, ștergere, 104 randări de meniu (52 mobil / 52 desktop), fără excepții JS în testele raportate.
+- Opt cazuri de date invalide respinse: rating, potențial, salariu, ID duplicat, ID cu injecție HTML, versiune viitoare, rating AI, salariu piață. Testul de atribut HTML injectat este negativ după escapare.
+- Migrare din carieră creată efectiv cu 2.9.14: sezon, etapă, buget și ID-uri jucători păstrate. Refuzul lock-ului simulat nu deschide cariera și nu inițiază stocarea.
+- Validator: cariere nou-create în toate cele 17 țări. Audit România: un sezon complet, 22 meciuri, fără erori structurale în rularea finală raportată. Worker de simulare: a avansat cariera și a revenit fără eroare JS (oprire la un eveniment de joc).
+- Node VM: service worker 14/14 resurse, refuz instalare parțială, navigare online verificată, fallback offline, refuz amestec release viitor, activare explicită. Drive simulat: copie neschimbată verificată remote, salvare pending finalizată înainte de upload, conflict remote fără overwrite, eșec de rețea fără confirmare falsă.
+- Audit extins: Anglia, dificultate Accesibil, 100/100 sezoane încheiate, 3.909 meciuri ale clubului, zero erori structurale și zero avertismente raportate de laborator în această rulare.
+- Nefinalizat: verificare la 200 de sezoane, audit economic statistic în toate țările, securitate exhaustivă, PWA/IndexedDB/Web Locks și OAuth/Drive real pe site publicat.

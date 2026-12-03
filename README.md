@@ -1,3 +1,31 @@
+# Manager Fotbal 2.9.15 - Stability & Security (S1)
+
+Patch cumulativ complet pentru 2.9.14 Google Drive Beta 1. Include 18 fișiere la rădăcină. Versiunea 1.0, editorul PRO demonstrativ, configurația OAuth publică și Cloudflare au fost păstrate. Fără sunete și fără Supabase.
+
+## Instalare sigură pe GitHub Pages
+
+1. Exportă carierele importante și păstrează o copie a repo-ului anterior. Nu șterge datele site-ului.
+2. Închide toate celelalte file/ferestre Manager Fotbal, inclusiv aplicația PWA instalată.
+3. Extrage arhiva și încarcă toate cele 18 fișiere în rădăcina ramurii main, ideal într-un singur commit. Așteaptă confirmarea Pages în Actions.
+4. Prima dată deschide `https://bkm2026-web.github.io/manager-football/start2915.html` în același browser în care ai carierele. Această adresă nouă evită intrarea veche păstrată în cache de workerul 2.9.14. Confirmă că în Club > Setări și salvări apare Versiunea 2.9.15.
+5. Dacă apare butonul Actualizează, închide celelalte ferestre, oprește simularea și apasă-l. Jocul așteaptă finalizarea salvării locale înainte de a activa workerul pregătit. Apoi folosește adresa obișnuită a jocului.
+6. Verifică o carieră existentă și testează Google cu o carieră de probă. Nu șterge fișierele vechi până după această verificare.
+7. După confirmare, poți elimina engine2914drive1.js, interface2913clean1.js, drive2914g1.js și paginile temporare start2914.html, reparare-mf2914.html (dacă există). Nu elimina worldeditor2914drive1.js, drive-config2914g1.js sau style2913silent1.css: încă sunt dependențe. Păstrează start2915.html, necesar cache-ului actual.
+
+## Remedieri și limite
+
+- Service worker: intrarea HTML verificată online înainte de fallback offline; o versiune diferită nu se amestecă cu fișierele versiunii curente. Activarea este explicită, după salvare. Cache-ul actual conține 14 resurse. Se păstrează temporar și cache-ul precedent. Nu este necesară ștergerea IndexedDB sau localStorage.
+- Protecție la scriere: Web Locks în browserele compatibile; o singură filă 2.9.15 poate deschide și modifica carierele. Fallback cu lease local consultativ în browsere vechi, nu echivalent cu blocarea atomică. Versiunile anterioare nu respectă lock-ul; închide-le înainte de pornire. Ștergerea unui slot în curs de procesare blochează reutilizarea acestuia.
+- Salvări: așteptare până la golirea cozii; autosave folosește aceeași rutină de persistență ca importul. O copie autoritativă necitibilă este marcată indisponibilă, nu înlocuită automat cu o copie veche. Validarea limitează ratinguri/potențial, salarii, identificatori, dubluri în loturi și versiuni din viitor. Atributele HTML dinamice vizate sunt escapate; CSP limitează executarea scripturilor și handlerelor inline. Nu este audit de securitate exhaustiv.
+- Google Drive: se verifică revizia remote și când copia locală nu s-a modificat; se așteaptă salvarea locală înainte de upload; mesajele nu confirmă o copie nevalidată. Conflictele păstrează progresul local și copiile cloud. Recuperarea unei copii diferite necesită încă un slot local liber. Limita cloud este încă 4 MiB; limita decomprimată locală rămâne 64 MiB. Nu sunt introduse funcții cu plată sau modificări în Google Cloud.
+- Google OAuth real a fost confirmat de utilizator pe 2.9.14, nu retestat pe 2.9.15. Testează autentificarea, upload-ul și recuperarea reală după publicare. CSP, IndexedDB, Web Locks și Service Worker trebuie validate pe originea HTTPS reală; mediul de testare a blocat navigarea la server. Chromium izolat și simulările Node au folosit stocare, API și lock simulate. Nu promitem absența tuturor bugurilor. PRO rămâne demo.
+
+## Audit multisezon
+
+Anglia, dificultate Accesibil: 100 de sezoane finalizate, 3.909 meciuri ale clubului, zero erori structurale și zero avertismente la pragurile urmărite de laborator în această rulare. Testul s-a executat în Chromium izolat, fără modificarea salvărilor. Nu reprezintă o validare statistică a tuturor țărilor sau a 200 de sezoane.
+
+## Istoric (documentație anterioară, păstrată pentru referință)
+
 # Manager Fotbal 2.9.14 - Google Drive Cloud Save Beta 1
 
 Patch complet (16 fisiere). Inlocuieste propunerea Supabase; nu necesita SQL, server propriu, cheie secreta, Firebase, SMTP sau facturare. PRO ramane demo. Nu este inca un build comercial Android.
