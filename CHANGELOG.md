@@ -2,6 +2,15 @@
 
 Istoricul patch-urilor publicate pentru Manager Fotbal, cu modificările, testele executate și linkurile GitHub.
 
+## În test · MF-002, MF-003 și MF-005
+
+Build `2.9.17-preview1-mf002-003-005`.
+
+- **MF-002** afișează starea Drive pentru fiecare slot și validează răspunsul înainte să confirme o copie. Limita de 4 MiB include corpul cererii multipart. Erorile temporare amână cererile următoare și divergențele păstrează ambele copii.
+- **MF-003** reutilizează cariera deja validată la pornire și rezumatele sloturilor. Benchmarkul urmărește crearea, citirea, filtrarea transferurilor, avansarea, simularea, salvarea și exportul.
+- **MF-005** adaugă 2.362 de nume de club fictive, legate de localități GeoNames, pentru carierele noi. Numele proprii și carierele existente își păstrează identitatea.
+- Validarea pe Android și Drive real, precum și confirmarea rurală a celor 152 de localități marcate, rămân de făcut. [Dovezi și limite](docs/mf-002-003-005.md)
+
 ## 2.9.17 Preview 1 · MF-004 — Actualizări PWA · 3 decembrie 2026
 
 Build `2.9.17-preview1-mf004`, commit de producție `d22b256`.

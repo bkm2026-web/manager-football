@@ -700,22 +700,39 @@ const slotKey = n => n === 1 ? SAVE_KEY : `${SAVE_KEY}-s${n}`;
 let noSave = false;
 let saveError=false;
 function save(){evaluate171();if(!state||noSave)return;persistCareer();}
+const slotSummaries176=new Map();
+function summarizeSlot176(s){
+  const first=s.teams[0];
+  const name=typeof mfSlotName2913==='function'?mfSlotName2913(s,first.name):(!s.fictional&&s.takeover?(LEGACY_BRANDS[hashHue(first.name)]||first.name):first.name);
+  return {country:s.country||'România',name,season:s.season,div:first.div,budget:s.club.budget};
+}
 function slotInfo(n){
-  try{ const pending=savePending176.get(n)||saveSnapshots177.get(n)||saveFailedRefs176.get(n);const raw=pending?null:readSlot(n);if(!pending&&!raw)return null;const packed=pending?pending.ref:JSON.parse(raw);const s=packed?.format==='MF177'?packed.data:packed;
-       return {country:s.country||'România',name:typeof mfSlotName2913==='function'?mfSlotName2913(s,s.teams[0].name):(!s.fictional&&s.takeover?(LEGACY_BRANDS[hashHue(s.teams[0].name)]||s.teams[0].name):s.teams[0].name), season:s.season, div:s.teams[0].div, budget:s.club.budget}; }catch(_){ return null; }
+  try{
+    const pending=savePending176.get(n)||saveSnapshots177.get(n)||saveFailedRefs176.get(n);
+    if(pending)return summarizeSlot176(pending.ref);
+    const raw=readSlot(n);
+    if(!raw){slotSummaries176.delete(n);return null;}
+    const cached=slotSummaries176.get(n);
+    if(cached?.raw===raw)return cached.summary;
+    const packed=JSON.parse(raw);
+    const summary=summarizeSlot176(packed?.format==='MF177'?packed.data:packed);
+    slotSummaries176.set(n,{raw,summary});
+    return summary;
+  }catch(_){return null;}
+}
+function prepareLoadedCareer176(s){
+  if(!s||s.v!==2)return null;
+  if(!s.wfix){
+    s.squad.forEach(p=>{p.wage=Math.max(500,Math.round(p.value/150*0.6/100)*100);});
+    s.wfix=true;
+  }
+  return s;
 }
 function load(n){
   try{
-    const raw = readSlot(n||slot);
-    if (!raw) return null;
-    const s = parseCareer177(raw);
-    if (!s || s.v !== 2) return null;
-    if (!s.wfix){
-      s.squad.forEach(p => { p.wage = Math.max(500, Math.round(p.value/150*0.6/100)*100); });
-      s.wfix = true;
-    }
-    return s;
-  }catch(e){ return null; }
+    const raw=readSlot(n||slot);
+    return raw?prepareLoadedCareer176(parseCareer177(raw)):null;
+  }catch(_){return null;}
 }
 // Salvările de dinainte de cupele europene primesc competițiile din sezonul curent, recuperând rundele deja trecute.
 function migrateBase177(){
@@ -3799,7 +3816,25 @@ function readSlot(n){const p=savePending176.get(n)||saveSnapshots177.get(n)||sav
 const CODEC_FIELDS177=['extra','foot','role','nation','st','career','mor','fit','inj'];
 function codecHash177(str){let h=0;for(const ch of str)h=(h*31+ch.charCodeAt(0))>>>0;return h;}
 function codecDefault177(p,nation,k){switch(k){case 'extra':return Object.fromEntries(['DEC','CAL','REZ','FOR','VIZ','LID','AGR','CTR','DRI','JOC','SUT','PLS'].map(x=>[x,codecHash177(p.id+x)%19-9]));case 'foot':return codecHash177(p.id)%5===0?'Stâng':'Drept';case 'role':return {P:'portar',F:'marcaj',M:'creator',A:'varf'}[p.pos]||'creator';case 'nation':return nation;case 'st':return {apps:0,goals:0,ast:0,rsum:0};case 'career':return {apps:0,goals:0,ast:0,clubs:[]};case 'mor':return 70;case 'fit':return 100;case 'inj':return 0;}}
-function packState177(S,nation){const team=t=>{if(t.id===0||!Array.isArray(t.sq))return t;return {...t,sq:t.sq.map(p=>{const o={...p};let mask=0;for(let i=0;i<CODEC_FIELDS177.length;i++){const k=CODEC_FIELDS177[i];if(Object.prototype.hasOwnProperty.call(p,k)&&JSON.stringify(p[k])===JSON.stringify(codecDefault177(p,t.cc||nation,k))){delete o[k];mask|=1<<i;}}return [mask,o];})};};return {format:'MF177',nation,data:{...S,teams:S.teams.map(team),foreign:S.foreign.map(team)}};}
+function packState177(S,nation){
+ const team=t=>{
+  if(t.id===0||!Array.isArray(t.sq))return t;
+  const code=t.cc||nation;
+  return {...t,sq:t.sq.map(p=>{
+   const o={...p};
+   let mask=0;
+   for(let i=0;i<CODEC_FIELDS177.length;i++){
+    const k=CODEC_FIELDS177[i];
+    if(!Object.prototype.hasOwnProperty.call(p,k))continue;
+    const fallback=codecDefault177(p,code,k);
+    const same=typeof fallback==='object'?JSON.stringify(p[k])===JSON.stringify(fallback):p[k]===fallback;
+    if(same){delete o[k];mask|=1<<i;}
+   }
+   return [mask,o];
+  })};
+ };
+ return {format:'MF177',nation,data:{...S,teams:S.teams.map(team),foreign:S.foreign.map(team)}};
+}
 function unpackState177(wrapper){const modern=wrapper?.format==='MF177';const S=modern?wrapper.data:wrapper;if(!modern&&!S?.packed18)return S;const nation=modern?wrapper.nation:(WORLD.find(l=>l[0]===S.country)?.[1]||'ROU');if(!S||!Array.isArray(S.teams)||!Array.isArray(S.foreign)||S.teams.length>90||S.foreign.length>3200)throw Error('Structură de salvare invalidă');for(const t of [...S.teams,...S.foreign]){if(t.id===0||!t.sq)continue;if(!Array.isArray(t.sq)||t.sq.length>100)throw Error('Lot împachetat invalid');if(modern)t.sq=t.sq.map(row=>{if(!Array.isArray(row)||row.length!==2||!Number.isInteger(row[0])||row[0]<0||row[0]>=512||!row[1]||typeof row[1].id!=='string')throw Error('Jucător împachetat invalid');const [mask,p]=row;for(let i=0;i<CODEC_FIELDS177.length;i++)if(mask&(1<<i)){const k=CODEC_FIELDS177[i];if(Object.prototype.hasOwnProperty.call(p,k))throw Error('Câmp duplicat');p[k]=codecDefault177(p,t.cc||nation,k);}return p;});else for(const p of t.sq){if(!p.z)continue;delete p.z;for(const k of CODEC_FIELDS177)if(p[k]==null)p[k]=codecDefault177(p,t.cc||nation,k);}}if(!modern)delete S.packed18;return S;}
 function parseCareer177(raw){
  if(typeof raw!=='string'||raw.length>MAX_RAW176||(raw.length>MAX_RAW176/3&&new TextEncoder().encode(raw).byteLength>MAX_RAW176))throw Error('Salvare prea mare');
@@ -3833,17 +3868,18 @@ async function exportCode177(){const {packed,compact}=await snapshot177(state);i
 async function decodeCode177(code){if(code.length>MAX_RAW176*1.4)throw Error('Cod prea mare');code=code.trim().replace(/\s+/g,'');if(code.length>MAX_RAW176*1.4)throw Error('Cod prea mare');const raw=code.startsWith('MFZ1:')?await rawCareer177(STORAGE_PREFIX176+code.slice(5)):new TextDecoder('utf-8',{fatal:true}).decode(fromB64176(code));const s=parseCareer177(raw);validateSave(s);return s;}
 function transaction176(mode,fn){if(mode==='readwrite')assertWriter2915();return new Promise((resolve,reject)=>{const tx=saveDB.transaction('careers',mode,mode==='readwrite'?{durability:'strict'}:undefined);let req;try{req=fn(tx.objectStore('careers'));}catch(e){try{tx.abort();}catch(_){}reject(e);return;}tx.oncomplete=()=>resolve(req?.result);tx.onerror=()=>reject(tx.error||Error('Eroare IndexedDB'));tx.onabort=()=>reject(tx.error||Error('Tranzacție anulată'));});}
 function enqueue176(n,task){const prev=saveQueues176.get(n)||Promise.resolve(),p=prev.catch(()=>{}).then(task);saveQueues176.set(n,p);p.catch(e=>{markSaveFailure176(n,e);reportError176(e);}).finally(()=>{if(saveQueues176.get(n)===p)saveQueues176.delete(n);saveIndicator176();});return p;}
-function flushCareer176(){if(flushTimer176!==null){clearTimeout(flushTimer176);flushTimer176=null;}for(const [n,p] of savePending176){savePending176.delete(n);saveSnapshots177.set(n,p);enqueue176(n,async()=>{try{if(saveRevisions176.get(n)!==p.rev)return;validateSave(p.ref);const data=await snapshot177(p.ref);if(saveRevisions176.get(n)!==p.rev)return;const packed=data.packed;saveSizes176.set(n,{raw:data.rawSize,compact:data.compactSize,packed:typeof packed==='string'?new Blob([packed]).size:packed.size,ms:data.ms});assertWriter2915();await writeImported2912(n,data);cacheSlots.set(n,data.compact);clearSaveFailure176(n);}catch(err){if(saveRevisions176.get(n)===p.rev)saveFailedRefs176.set(n,p);throw err;}finally{if(saveSnapshots177.get(n)===p)saveSnapshots177.delete(n);}});}saveIndicator176();}
+function flushCareer176(){if(flushTimer176!==null){clearTimeout(flushTimer176);flushTimer176=null;}for(const [n,p] of savePending176){savePending176.delete(n);saveSnapshots177.set(n,p);enqueue176(n,async()=>{try{if(saveRevisions176.get(n)!==p.rev)return;validateSave(p.ref);const data=await snapshot177(p.ref);if(saveRevisions176.get(n)!==p.rev)return;const packed=data.packed;saveSizes176.set(n,{raw:data.rawSize,compact:data.compactSize,packed:typeof packed==='string'?new Blob([packed]).size:packed.size,ms:data.ms});assertWriter2915();await writeImported2912(n,data);cacheSlots.set(n,data.compact);slotSummaries176.delete(n);clearSaveFailure176(n);}catch(err){if(saveRevisions176.get(n)===p.rev)saveFailedRefs176.set(n,p);throw err;}finally{if(saveSnapshots177.get(n)===p)saveSnapshots177.delete(n);}});}saveIndicator176();}
 function persistCareer(){try{assertWriter2915();}catch(e){markSaveFailure176(slot,e);saveIndicator176();return;}const n=slot,rev=(saveRevisions176.get(n)||0)+1;saveRevisions176.set(n,rev);savePending176.set(n,{ref:state,rev});try{localStorage.setItem(SLOT_KEY,String(n));}catch(_){}if(flushTimer176===null)flushTimer176=setTimeout(flushCareer176,250);saveIndicator176();}
 function deleteSlot(n){assertWriter2915();if(saveDeleting2915.has(n))return saveQueues176.get(n);saveDeleting2915.add(n);saveRevisions176.set(n,(saveRevisions176.get(n)||0)+1);savePending176.delete(n);saveSnapshots177.delete(n);saveFailedRefs176.delete(n);const revision=saveRevisions176.get(n);return enqueue176(n,async()=>{if(saveRevisions176.get(n)!==revision)return;assertWriter2915();if(saveDB)await transaction176('readwrite',st=>{st.delete(backupKey176(n));return st.delete(n);});assertWriter2915();localStorage.removeItem(slotKey(n));localStorage.removeItem(slotKey(n)+'-fallback176');cacheSlots.set(n,null);confirmedSaves176.delete(n);recoveredSaves176.delete(n);clearSaveFailure176(n);}).finally(()=>{saveDeleting2915.delete(n);if(typeof render==='function')render();});}
 async function bootE12(){
  let dbOpenError=null;
- const launch=()=>{state=load();if(state){try{validateSave(state);migrate();}catch(e){reportError176(e);markSaveFailure176(slot,e);state=null;}}render();};
+ const launch=career=>{state=prepareLoadedCareer176(career);if(state){try{migrate();}catch(e){reportError176(e);markSaveFailure176(slot,e);state=null;}}render();};
  try{if(typeof indexedDB!=='undefined')saveDB=await new Promise((resolve,reject)=>{let settled=false;const req=indexedDB.open('manager-fotbal-e12',1),finish=(err,value)=>{if(settled){if(value)value.close();return;}settled=true;clearTimeout(timer);err?reject(err):resolve(value);},timer=setTimeout(()=>finish(Error('Deschiderea IndexedDB a durat prea mult')),8000);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('careers'))req.result.createObjectStore('careers');};req.onsuccess=()=>finish(null,req.result);req.onerror=()=>finish(req.error||Error('IndexedDB indisponibil'));req.onblocked=()=>finish(Error('IndexedDB blocat de altă filă'));});}catch(e){dbOpenError=e;reportError176(e);saveDB=null;}
- await Promise.all([1,2,3].map(n=>loadDurableSlot176(n,dbOpenError)));
- launch();
+ const selected=slot;
+ const careers=await Promise.all([1,2,3].map(n=>loadDurableSlot176(n,dbOpenError,n===selected)));
+ launch(careers[selected-1]);
 }
-async function loadDurableSlot176(n,readError=null){
+async function loadDurableSlot176(n,readError=null,keepCareer=false){
  let preferred=false, local=null;
  try{
   local=localStorage.getItem(slotKey(n));
@@ -3861,10 +3897,10 @@ async function loadDurableSlot176(n,readError=null){
    validateSave(expanded);
    cacheSlots.set(n,raw);
    confirmedSaves176.set(n,value);
-   const compact=new Blob([raw]).size;
-   saveSizes176.set(n,{raw:new Blob([JSON.stringify(expanded)]).size,compact,packed:typeof value==='string'?new Blob([value]).size:value.byteLength??value.size});
+   slotSummaries176.set(n,{raw,summary:summarizeSlot176(expanded)});
+   saveSizes176.set(n,{packed:typeof value==='string'?new Blob([value]).size:value.byteLength??value.size});
    if(readError||(i===1&&!preferred)||(preferred&&i>0))recoveredSaves176.add(n);
-   return;
+   return keepCareer?expanded:null;
   }catch(error){readError=error;reportError176(error);}
  }
  if(readError)markSaveFailure176(n,readError);
@@ -3884,7 +3920,14 @@ let offlineState298='';
 function offlineHint298(){return offlineState298||(location.protocol==='file:'?'Accesul offline nu poate fi pregătit în acest mod.':'Se pregătește accesul offline.');}
 function offlinePaint298(){for(const e of document.querySelectorAll('[data-offline298]'))e.textContent=offlineHint298();}
 async function setupOffline298(){if(typeof window.mfSetupOffline2915==='function')return window.mfSetupOffline2915();}
-function storagePanel176(){if(!developerUI2913)return `<section class="panel"><h2>Salvare și acces offline</h2><p class="note" id="save176">${esc(saveStatus176())}</p><button class="btn ghost" data-action="retrySave176" ${saveFailedRefs176.has(slot)?'':'hidden'}>Reîncearcă salvarea</button><p class="note" data-offline298>${esc(offlineHint298())}</p><button type="button" class="btn ghost" data-pwa-check>Verifică actualizările</button><p class="note">Așteaptă mesajul „Salvat” înainte de a închide jocul. Păstrează periodic o copie a carierei.</p></section>`;const size=saveSizes176.get(slot),errors=getErrors176();return `<section class="panel"><div class="row"><h2>Stocare și diagnostic</h2></div><p class="note" data-offline298>${esc(offlineHint298())}</p><button type="button" class="btn ghost" data-pwa-check>Verifică actualizările</button><p class="note" id="save176">${esc(saveStatus176())}</p><button class="btn ghost" data-action="retrySave176" ${saveFailedRefs176.has(slot)?'':'hidden'}>Reîncearcă salvarea</button>${size?`<div class="stats"><div><b class="num">${(size.raw/1e6).toFixed(2)} MB</b><span>JSON inițial</span></div><div><b class="num">${(size.packed/1e6).toFixed(2)} MB</b><span>Stocare</span></div><div><b class="num">${Math.round(100*(1-size.packed/Math.max(1,size.raw)))}%</b><span>Reducere</span></div></div>`:''}<p class="note">Salvarea elimină numai valorile identice cu cele reconstructibile; restul rămâne intact. Împachetarea și gzip rulează în fundal dacă browserul permite. Așteaptă mesajul „Salvat” înainte de a închide jocul. Exportă periodic o copie.</p><details><summary>Jurnal local de erori (${errors.length})</summary>${errors.map(e=>`<div class="hrow"><small>${esc(e.time)} · ${esc(e.version)}</small><p>${esc(e.text)}</p></div>`).join('')||'<p class="note">Nicio eroare înregistrată.</p>'}<button class="btn ghost small" data-action="clearerrors176">Golește jurnalul</button></details></section>`;}
+function diagnosticSaveSize176(n){
+ const size=saveSizes176.get(n),raw=cacheSlots.get(n);
+ if(size&&size.raw===undefined&&raw){
+  try{size.raw=new Blob([JSON.stringify(parseCareer177(raw))]).size;}catch(_){return null;}
+ }
+ return size?.raw===undefined?null:size;
+}
+function storagePanel176(){if(!developerUI2913)return `<section class="panel"><h2>Salvare și acces offline</h2><p class="note" id="save176">${esc(saveStatus176())}</p><button class="btn ghost" data-action="retrySave176" ${saveFailedRefs176.has(slot)?'':'hidden'}>Reîncearcă salvarea</button><p class="note" data-offline298>${esc(offlineHint298())}</p><button type="button" class="btn ghost" data-pwa-check>Verifică actualizările</button><p class="note">Așteaptă mesajul „Salvat” înainte de a închide jocul. Păstrează periodic o copie a carierei.</p></section>`;const size=diagnosticSaveSize176(slot),errors=getErrors176();return `<section class="panel"><div class="row"><h2>Stocare și diagnostic</h2></div><p class="note" data-offline298>${esc(offlineHint298())}</p><button type="button" class="btn ghost" data-pwa-check>Verifică actualizările</button><p class="note" id="save176">${esc(saveStatus176())}</p><button class="btn ghost" data-action="retrySave176" ${saveFailedRefs176.has(slot)?'':'hidden'}>Reîncearcă salvarea</button>${size?`<div class="stats"><div><b class="num">${(size.raw/1e6).toFixed(2)} MB</b><span>JSON inițial</span></div><div><b class="num">${(size.packed/1e6).toFixed(2)} MB</b><span>Stocare</span></div><div><b class="num">${Math.round(100*(1-size.packed/Math.max(1,size.raw)))}%</b><span>Reducere</span></div></div>`:''}<p class="note">Salvarea elimină numai valorile identice cu cele reconstructibile; restul rămâne intact. Împachetarea și gzip rulează în fundal dacă browserul permite. Așteaptă mesajul „Salvat” înainte de a închide jocul. Exportă periodic o copie.</p><details><summary>Jurnal local de erori (${errors.length})</summary>${errors.map(e=>`<div class="hrow"><small>${esc(e.time)} · ${esc(e.version)}</small><p>${esc(e.text)}</p></div>`).join('')||'<p class="note">Nicio eroare înregistrată.</p>'}<button class="btn ghost small" data-action="clearerrors176">Golește jurnalul</button></details></section>`;}
 
 function validateSave(s){if(s?.live?.mode23)validateLive23(s);if(!s||s.v!==2||!s.club||!Array.isArray(s.squad)||!Array.isArray(s.teams)||!Array.isArray(s.foreign)||s.teams.length<8||s.teams.length>90||s.foreign.length>3200||s.squad.length>24||!Number.isFinite(s.club.budget)||!s.teams[0]||s.teams[0].id!==0||!s.fixtures||!s.table)throw Error('Salvare invalidă');if(s.teams.some((t,i)=>t.id!==i)||s.foreign.some((t,i)=>t.id!==100+i)||s.squad.some(p=>!p.id||!Number.isFinite(p.ovr)||!Number.isFinite(p.wage)))throw Error('Date invalide');const scan=[s];let count=0;while(scan.length){const x=scan.pop();if(++count>5000000)throw Error('Salvare prea complexa');if(x&&typeof x==='object'){for(const k of Object.keys(x)){if(k==='__proto__'||k==='prototype'||k==='constructor')throw Error('Cheie interzisa');const v=x[k];if(typeof v==='number'&&!Number.isFinite(v))throw Error('Valoare invalida');if(typeof v==='string'&&v.length>1000000)throw Error('Text prea lung');if(v&&typeof v==='object')scan.push(v);}}}validateDomain2915(s);}
 function assertWriter2915(){if(typeof window!=='undefined'&&typeof window.mfAssertWriter2915==='function')window.mfAssertWriter2915();}
@@ -3996,7 +4039,7 @@ async function importCareer177(get,n,expected){
  const data=await snapshot177(staged);if(!same())throw Error('Cariera s-a schimbat în timpul pregătirii importului');
  // Do not mark the destination as imported until the write transaction completes.
  const storage=await writeImported2912(n,data);
- saveRevisions176.set(n,(targetRev||0)+1);savePending176.delete(n);saveSnapshots177.delete(n);cacheSlots.set(n,data.compact);saveSizes176.set(n,{raw:data.rawSize,compact:data.compactSize,packed:typeof data.packed==='string'?new Blob([data.packed]).size:data.packed.size,ms:data.ms});clearSaveFailure176(n);recoveredSaves176.delete(n);
+ saveRevisions176.set(n,(targetRev||0)+1);savePending176.delete(n);saveSnapshots177.delete(n);cacheSlots.set(n,data.compact);slotSummaries176.delete(n);saveSizes176.set(n,{raw:data.rawSize,compact:data.compactSize,packed:typeof data.packed==='string'?new Blob([data.packed]).size:data.packed.size,ms:data.ms});clearSaveFailure176(n);recoveredSaves176.delete(n);
  state=staged;slot=n;uidCounter=Math.max(oldUid,nextUid);configureCountry(state.country||'România');try{localStorage.setItem(SLOT_KEY,String(n));}catch(_){}backupBox='';setup171=null;resetNavigation172();tab='meci';if(state.live)route173('meci','raport');render();window.scrollTo(0,0);return {slot:n,storage};
 }
 function transferSlotStamp2912(n){const x=slotInfo(n);return JSON.stringify([n,saveRevisions176.get(n)??null,saveFailures176.has(n),x]);}
@@ -5112,7 +5155,7 @@ function chooseWorld2917(expanded){const m=expanded?1:0;if(worldMode2917===m)ret
 // Restore original model until a new wizard or expanded career chooses the new one.
 RO_LISTS.splice(0,RO_LISTS.length,...JSON.parse(JSON.stringify(LEGACY_RO_2917)));
 const prevCountry2917=configureCountry;configureCountry=function(country){chooseWorld2917(creating2917||!state||state.world2917===1);return prevCountry2917(country);};
-const prevNew2917=newGame;newGame=function(...args){creating2917=true;try{chooseWorld2917(true);return prevNew2917(...args);}finally{creating2917=false;}};
+const prevNew2917=newGame;newGame=function(...args){creating2917=true;try{chooseWorld2917(true);const result=prevNew2917(...args);state.geographyVersion=1;return result;}finally{creating2917=false;}};
 // New-career wizard lists the new world even if a legacy career is still open.
 function wizardWorld2917(){return WORLD_DRAFT_2917;}
 

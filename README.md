@@ -25,6 +25,10 @@ Joc de management fotbalistic cu echipe fictive, cariere solo și acces offline 
 
 [Vezi commiturile, publicările și testele fiecărui patch](CHANGELOG.md)
 
+## Pachetul de test MF-002, MF-003 și MF-005
+
+Build `2.9.17-preview1-mf002-003-005`. Pachetul verifică sincronizarea Drive în profiluri simulate, îmbunătățește citirea celor trei sloturi și introduce nume de club bazate pe localități GeoNames în carierele noi. [Raport de verificare](docs/mf-002-003-005.md) · [Catalog și surse](catalog/README.md)
+
 ## Catalog și compatibilitate
 
 - Carierele noi au 79 de asociații jucabile, 155 de ligi și 2.362 de cluburi. În România sunt 62 de cluburi în patru divizii (16/22/12/12). În **Ligi → Străine** apar 78 de țări, deoarece țara în care joci are propria secțiune.
