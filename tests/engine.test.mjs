@@ -127,6 +127,60 @@ test('starting budgets retain affordable wages and charge surplus only above res
   assert.deepEqual(values.dividends, [0, 26_400, 80_000, 0]);
 });
 
+test('AI recruitment distinguishes starters, depth and prospects without releasing its best young reserve', () => {
+  const actual = JSON.parse(evaluate(`JSON.stringify((()=>{
+    const make=(ovr,age=27,pot=ovr)=>({ovr,age,pot});
+    const players=[make(70),make(66),make(60),make(58,19,69),make(59)];
+    const target=aiRecruitment009({players,starters:2});
+    return {
+      released:target.replace.ovr,
+      reasons:[make(68),make(64),make(60,19,71),make(60)].map(p=>aiTransferScore009(p,target,.1)?.reason??null),
+    };
+  })())`));
+  assert.equal(actual.released, 59);
+  assert.deepEqual(actual.reasons, ['starter', 'depth', 'prospect', null]);
+});
+
+test('AI transfer keeps an uncovered starter, then settles one affordable deal when cover exists', () => {
+  const actual = JSON.parse(evaluate(`JSON.stringify((()=>{
+    const original=state,originalRng=rng;
+    try {
+      const keeper=(id,ovr)=>({id,name:id,ovr,pot:ovr,age:26,pos:'P',value:100000,wage:100,cy:3});
+      const team=(id,sq)=>({...original.teams[id],sq,money:5e6,base:65,str:65,
+        manager:{formation:'4-4-2',style:'echilibrat'}});
+      const buyer=team(1,[keeper('starter-buy',60),keeper('reserve-buy',57),keeper('fringe-buy',54)]);
+      const seller=team(2,[keeper('starter-sell',70),keeper('reserve-sell',55),keeper('fringe-sell',54)]);
+      state={...original,teams:[original.teams[0],buyer,seller],foreign:[],aiWindowKey:null,
+        club:{...original.club,financeYear:{}},marketYear25:{},sellOn176:{},
+        aiTransfers:[],aiTransfersTotal:0,inbox:[]};
+      rng=()=>.75;
+      aiWindow('summer');
+      const before=state.aiTransfersTotal;
+      seller.sq[1].ovr=68;
+      buyer.ffpLevel178=3;
+      aiWindow('winter');
+      const blocked=state.aiTransfersTotal;
+      buyer.ffpLevel178=0;
+      state.season++;
+      aiWindow('summer');
+      aiWindow('summer');
+      return {
+        before,blocked,after:state.aiTransfersTotal,record:state.aiTransfers[0],
+        money:[buyer.money,seller.money],squads:[buyer,seller].map(t=>t.sq.map(p=>p.id)),
+      };
+    } finally {state=original;rng=originalRng;}
+  })())`));
+  assert.deepEqual([actual.before, actual.blocked, actual.after], [0, 0, 1]);
+  assert.equal(actual.record.pid, 'starter-sell');
+  assert.equal(actual.record.reason, 'starter');
+  assert.equal(actual.record.fee, 112_000);
+  assert.deepEqual(actual.money, [4_883_520, 5_112_000]);
+  assert.deepEqual(actual.squads[0], ['starter-buy', 'reserve-buy', 'starter-sell']);
+  assert.equal(actual.squads[1].length, 3);
+  assert.ok(actual.squads[1].includes('reserve-sell'));
+  assert.ok(!actual.squads[1].includes('starter-sell'));
+});
+
 test('old and new confederations are versioned and World Cup places cover all regions', () => {
   const actual = JSON.parse(evaluate(`JSON.stringify((()=>{
     const revised=['Australia','Israel','Kazahstan'].map(c=>[regionOf(c),competitionRegion008(c)]);

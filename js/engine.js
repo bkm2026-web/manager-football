@@ -3728,38 +3728,80 @@ function aiChangeManagers(){
     if(S.season-old.since>=2&&rng()<clamp(.06+Math.max(0,(t.lastRank??.5)-(t.expectedRank??.5))*.55,.06,.42)){delete t.manager;const m=managerFor(t);m.style=pick(AI_STYLES.filter(k=>k!==old.style));m.formation=AI_SHAPES[m.style];m.since=S.season;aiAlumnus27(t,m);if(t.sq)syncAISquad(t);if(t.id<100)inbox(`${t.name} a numit un nou antrenor: ${m.name}, stil ${TACTICS[m.style].label.toLowerCase()}.`,'press',{team:t.id});}
   }
 }
+function aiRosterLines009(team){
+  const shape=FORMATIONS[team.manager?.formation]||FORMATIONS['4-4-2'];
+  return Object.entries(shape.need).map(([pos,starters])=>({
+    pos,starters,players:(team.sq||[]).filter(p=>p.pos===pos).sort((a,b)=>b.ovr-a.ovr),
+  }));
+}
+function aiSquadValue009(p){
+  return p.ovr+(p.age<=23?clamp((p.pot??p.ovr)-p.ovr,0,12)*.35:0);
+}
+function aiRecruitment009(line){
+  const {players,starters}=line;
+  const fringe=players.slice(starters+1);
+  const replace=fringe.reduce((weak,p)=>aiSquadValue009(p)<aiSquadValue009(weak)?p:weak,fringe[0])||players.at(-1);
+  if(!replace)return null;
+  return {replace,starter:players[starters-1]?.ovr??replace.ovr,cover:players[starters]?.ovr??replace.ovr};
+}
+function aiTransferScore009(p,target,feeShare){
+  const firstTeam=p.ovr-target.starter,depth=p.ovr-target.cover;
+  if(firstTeam>=2)return {reason:'starter',score:4+firstTeam*3-feeShare*4};
+  if(depth>=2&&aiSquadValue009(p)>=aiSquadValue009(target.replace)+2){
+    return {reason:'depth',score:depth*1.6-feeShare*4};
+  }
+  const future=aiSquadValue009(p)-aiSquadValue009(target.replace);
+  if(p.age<=23&&p.ovr>=target.replace.ovr&&p.pot>=target.starter+2&&future>=2){
+    return {reason:'prospect',score:future*.9-feeShare*4};
+  }
+  return null;
+}
 function aiWindow(kind){
   const S=state,key=`${S.season}:${kind}`;if(S.aiWindowKey===key)return;S.aiWindowKey=key;
   S.aiTransfers=S.aiTransfers||[];S.aiTransfersTotal=S.aiTransfersTotal||0;
   const domestic=S.teams.filter(t=>t.id!==0),foreign=S.foreign;
-  // Persist the three key players per foreign club; fill the missing key players on demand.
   const pool=[...domestic,...foreign];
   pool.forEach(t=>{aiInit(t);if(!t.sq)ensureSq(t);});
   const buyers=shuffle(pool).slice(0,kind==='summer'?Math.ceil(pool.length*.36):Math.ceil(pool.length*.17));
+  const rosterLines=new Map();
+  const lines=team=>{
+    if(!rosterLines.has(team.id))rosterLines.set(team.id,aiRosterLines009(team));
+    return rosterLines.get(team.id);
+  };
   const sold=new Set();let made=0;
   for(const buyer of buyers){
-    const slots=buyer.sq||[];if(!slots.length||buyer.money<80000)continue;
-    const weakest=slots.filter(p=>p.age>=21).sort((a,b)=>a.ovr-b.ovr)[0]||slots[0];
-    const candidates=pool.filter(t=>t.id!==buyer.id&&(t.id<100||buyer.id<100||t.cc===buyer.cc||Math.abs(t.str-buyer.str)<=9));
+    if(!buyer.sq?.length||buyer.money<80000)continue;
+    const targets=Object.fromEntries(lines(buyer).map(line=>[line.pos,aiRecruitment009(line)]));
+    const candidates=pool.filter(t=>t.id!==buyer.id&&t.str<=buyer.str+7&&
+      (t.id<100||buyer.id<100||t.cc===buyer.cc||Math.abs(t.str-buyer.str)<=9));
     if(!candidates.length)continue;
     let best=null;
     for(const seller of shuffle(candidates).slice(0,14)){
-      for(const p of seller.sq||[]){if(p.pos!==weakest.pos||p.ovr<weakest.ovr+2||p.ovr>buyer.str+8||p.age>30||sold.has(p.id))continue;
-        const fee=Math.max(10000,Math.round(p.value*(isKey(seller,p)?1.05:.82)/1000)*1000);
-        if(fee>buyer.money*.62||seller.str>buyer.str+7)continue;if(!aiCanSign178(buyer,p,weakest,fee))continue;
-        const score=(p.ovr-weakest.ovr)*3+(p.pot-p.ovr)*.3-(fee/buyer.money)*3;
-        if(!best||score>best.score)best={seller,p,fee,score};
+      for(const {pos,players,starters} of lines(seller)){
+        const target=targets[pos];
+        if(!target)continue;
+        for(const [rank,p] of players.entries()){
+          if(p.ovr>buyer.str+8||p.age>30||sold.has(p.id))continue;
+          const starter=rank<starters;
+          if(starter&&(!players[starters]||p.ovr-players[starters].ovr>3))continue;
+          const fee=Math.max(10000,Math.round(p.value*(starter?1.12:.85)/1000)*1000);
+          if(fee>buyer.money*.62)continue;
+          const fit=aiTransferScore009(p,target,fee/buyer.money);
+          if(!fit||fit.score<=(best?.score??0)||!aiCanSign178(buyer,p,target.replace,fee))continue;
+          best={seller,p,fee,replace:target.replace,...fit};
+        }
       }
     }
     if(!best)continue;
-    const {seller,p,fee}=best;chargeAITransfer25(buyer,fee);seller.money+=fee;settleSellOn176(p,fee,seller);
+    const {seller,p,fee,replace,reason}=best;chargeAITransfer25(buyer,fee);seller.money+=fee;settleSellOn176(p,fee,seller);
     seller.sq=seller.sq.filter(x=>x!==p);
-    // Replace the departing player with a youth prospect; the buyer releases its weakest player to avoid growing squads forever.
+    // Both clubs keep the same squad size and positional depth.
     const replacement=aiPlayer(seller,p.pos,ri(-8,-3),ri(18,22));replacement.wage=aiQuote179(seller,replacement);seller.sq.push(replacement);
-    buyer.sq=buyer.sq.filter(x=>x!==weakest);
+    buyer.sq=buyer.sq.filter(x=>x!==replace);
     p.rel=p.ovr-buyer.base;p.cy=ri(2,4);p.wage=aiQuote179(buyer,p);buyer.sq.push(p);sold.add(p.id);
     syncAISquad(seller);syncAISquad(buyer);
-    const r={season:S.season,week:S.week,window:kind,from:seller.id,to:buyer.id,player:p.name,pid:p.id,fee};
+    rosterLines.delete(seller.id);rosterLines.delete(buyer.id);
+    const r={season:S.season,week:S.week,window:kind,from:seller.id,to:buyer.id,player:p.name,pid:p.id,fee,reason};
     recordFee177(p,fee,buyer);S.aiTransfers.unshift(r);S.aiTransfersTotal++;made++;
     if((seller.id<100||buyer.id<100)&&made<=2)inbox(`${buyer.name} l-a transferat pe ${p.name} de la ${seller.name} pentru ${money(fee)}.`,'press',{tab:'piata'});
   }
@@ -3780,7 +3822,16 @@ function canCommit(fee,wage){
   return Number.isFinite(fee)&&fee>=0&&c.budget-fee>=reserve;
 }
 function sellable(p){return !!p&&!p.loanIn&&(!p.freeSigned||p.signedSeason<state.season)&&(p.signedStep===undefined||state.stepN-p.signedStep>=4);}
-function transferNews(){const r=(state.aiTransfers||[]).slice(0,8);return `<details class="panel news"><summary>Transferuri între cluburi <span class="divtag">${state.aiTransfersTotal||0}</span></summary>${r.length?r.map(x=>{const from=clubName174(x.from),to=clubName174(x.to);return `<details class="hrow transfer174"><summary><b>${esc(x.player)}</b><span>${clubBadge174(from)} → ${clubBadge174(to)}</span><span class="pmeta">${money(x.fee)} · S${x.season}</span></summary><div class="pmeta">${esc(from||'Club neprecizat')} → ${esc(to||'Club neprecizat')}</div></details>`;}).join(''):'<p class="note">Primele transferuri apar în fereastra de vară.</p>'}</details>`;}
+function transferNews(){
+  const recent=(state.aiTransfers||[]).slice(0,8);
+  const reasons=new Map([['starter','Titular'],['depth','Întărirea băncii'],['prospect','Jucător de perspectivă']]);
+  return `<details class="panel news"><summary>Transferuri între cluburi <span class="divtag">${state.aiTransfersTotal||0}</span></summary>${
+    recent.length?recent.map(x=>{
+      const from=clubName174(x.from),to=clubName174(x.to),reason=reasons.get(x.reason);
+      return `<details class="hrow transfer174"><summary><b>${esc(x.player)}</b><span>${clubBadge174(from)} → ${clubBadge174(to)}</span><span class="pmeta">${money(x.fee)} · S${x.season}</span></summary><div class="pmeta">${esc(from||'Club neprecizat')} → ${esc(to||'Club neprecizat')}${reason?`<br>Motivul transferului · ${reason}`:''}</div></details>`;
+    }).join(''):'<p class="note">Primele transferuri apar în fereastra de vară.</p>'
+  }</details>`;
+}
 
 // Match centre: visual representation of generated chances, not a physics engine.
 function subState(){if(state?.live?.mode23){const l=state.live;return {used:l.used23,out:new Set(l.out23),last:new Set(l.roster23)};}const parts=state?.live?.parts||[];if(!parts.length)return {used:0,out:new Set(),last:new Set()};const out=new Set();let last=new Set(parts[0].ids),used=0;for(const part of parts.slice(1)){const next=new Set(part.ids);for(const id of last)if(!next.has(id))out.add(id);for(const id of next)if(!last.has(id))used++;last=next;}return {used,out,last};}
@@ -5064,7 +5115,7 @@ function viewGame173(){
    </div></section>`+perfHTML29();
  }else if(section==='despre'){
   const release=document.querySelector('meta[name="mf-release"]')?.content||GAME_VERSION;
-  content=`<section class="panel"><h2>Manager Fotbal</h2><p>Versiune <strong>${esc(release)}</strong></p><p>Economie recalibrată. Cupe organizate pe confederații.</p>
+  content=`<section class="panel"><h2>Manager Fotbal</h2><p>Versiune <strong>${esc(release)}</strong></p><p>Cluburile AI transferă după nevoile lotului.</p>
   <button class="btn ghost" type="button" data-report-open>Raportează o problemă</button></section>`;
  }else content=menu173('joc');
  return header+content;
