@@ -17,9 +17,9 @@ Dacă ai deja Chromium instalat, folosește `CHROMIUM_EXECUTABLE=/cale/către/ch
 | `npm run check:static` | Fișiere și legături locale, sintaxă JS, manifest, identificatori de versiune, liste offline și integritatea fișierelor protejate. |
 | `npm run test:unit` | Validarea unei cariere sintetice, ID-uri duplicate, vârstă invalidă și penalizare în clasament. |
 | `npm run test:engine` | Node VM cu stocare simulată. Un sezon complet în România, Anglia și Canada. Seed 2917, dificultate Accesibil. |
-| `npm run test:browser` | Chromium cu server HTTP local și date sintetice. Aliasul Preview 1 pe mobil, creare carieră pe desktop, salvare în IndexedDB și restaurare după reîncărcare. |
+| `npm run test:browser` | Chromium cu date sintetice. Navigare și salvări prin HTTP local. Instalare, actualizare și funcționare offline PWA prin HTTPS/HTTP2 local. |
 
-Browserul blochează cererile externe și service workers. Testul IndexedDB folosește implementarea browserului. Instalarea și actualizarea PWA, Android fizic și Google OAuth/Drive real necesită validare separată cu proprietarul. Notează rezultatele pe SHA-ul verificat, folosind **PASS**, **FAIL**, **BLOCKED** sau **NOT RUN**.
+Testele de interfață blochează cererile externe și service worker-ul. Testele PWA pornesc un Chromium separat cu service worker și IndexedDB reale. Testul de upgrade pornește cu fișierele din producția anterioară și pregătește secvențial cache-ul vechi pentru a simula o instalare deja completă. Pentru crearea certificatului HTTPS temporar, instalează OpenSSL. Instalarea PWA pe Android fizic și Google OAuth/Drive real necesită validare separată cu proprietarul. Notează rezultatele pe SHA-ul verificat, folosind **PASS**, **FAIL**, **BLOCKED** sau **NOT RUN**.
 
 Pentru extinderea auditului de motor poți genera un raport JSON separat de repository:
 
@@ -43,3 +43,10 @@ Deschide un PR de revert pentru commitul de release, verifică din nou CI și ca
 Verificările de migrare generează cariere sintetice din motoarele istorice păstrate în Git. Rulează testele dintr-un checkout cu istoricul complet (`git fetch --unshallow` dacă checkout-ul este superficial). Suitele folosesc 2.9.15 S1, 2.9.16 R2 și 2.9.17 Preview 1. Arhiva exactă 2.9.16 R3 rămâne necesară pentru testarea acelei versiuni.
 
 În IndexedDB, tranzacția păstrează o copie confirmată anterioară în același depozit. Jocul recitește și compară noua copie înainte să confirme salvarea. Dacă la pornire copia principală este deteriorată, încearcă copia anterioară și informează jucătorul. Mesajul de eroare permite reîncercarea din panoul **Salvare și acces offline**. Exportul periodic rămâne util, inclusiv pentru dispozitivele care folosesc fallback-ul localStorage.
+
+
+## Resurse PWA și actualizări
+
+Când modifici o resursă a jocului, folosește un identificator nou pentru versiune în ambele pagini HTML și în adresele resurselor din HTML și manifest. Rulează `npm run pwa:generate` pentru a actualiza lista de amprente SHA-256 din `sw.js`, apoi `npm test`. CI verifică aceeași listă și versiunile din legături.
+
+Worker-ul verifică toate resursele înainte să ofere actualizarea. Jocul așteaptă confirmarea salvărilor locale înainte de activarea din interfață și păstrează o copie offline completă a versiunii anterioare. Dacă descărcarea eșuează, folosește **Joc → Salvări și sloturi → Verifică actualizările** după reconectare.

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- MF-004 verifică toate resursele înainte de a instala o actualizare PWA și păstrează o versiune offline funcțională dacă descărcarea e incompletă.
+
 - Meniul Joc grupează contul, salvările, editorul, afișarea și versiunea. Club păstrează opțiunile sportive, financiare și identitatea echipei.
 
 - MF-001 verifică recitirea salvării locale, păstrează în IndexedDB ultima copie confirmată și permite reîncercarea după o eroare de stocare.
