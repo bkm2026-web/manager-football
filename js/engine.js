@@ -3161,7 +3161,7 @@ function viewForeign(){
   const code=ccOf(fCountry),counts=Object.entries(state.flg).filter(([key])=>key.startsWith(fCountry+'|')).map(([,league])=>league.ids.length);
   const policy=exchangePolicy006(code,counts.length>1);
   const euroSlots=new Map(tbl.filter(t=>swissRouteEligible006(T(t.id))).slice(0,slots.length).map((t,i)=>[t.id,slots[i]]));
-  const rows = tbl.map((t,i) => `<tr class="${leagueZone006(fDiv,i,counts,policy)}"><td>${i+1}</td><td><span class="tc">${crest(t.id)}<span><button class="linkbtn" data-action="analyze" data-id="${esc(t.id)}">${esc(t.name)}</button>${euroSlots.has(t.id)?` <span class="cc">${EU[euroSlots.get(t.id)].short}</span>`:''}</span></span></td><td>${t.p}</td><td>${t.w}</td><td>${t.d}</td><td>${t.l}</td><td>${t.gf-t.ga>0?'+':''}${t.gf-t.ga}</td><td class="pts">${t.pts}</td></tr>`).join('');
+  const rows = tbl.map((t,i) => `<tr class="${leagueZone006(fDiv,i,counts,policy)||(euroSlots.has(t.id)?'pro':'')}"><td>${i+1}</td><td><span class="tc">${crest(t.id)}<span><button class="linkbtn" data-action="analyze" data-id="${esc(t.id)}">${esc(t.name)}</button>${euroSlots.has(t.id)?` <span class="cc">${EU[euroSlots.get(t.id)].short}</span>`:''}</span></span></td><td>${t.p}</td><td>${t.w}</td><td>${t.d}</td><td>${t.l}</td><td>${t.gf-t.ga>0?'+':''}${t.gf-t.ga}</td><td class="pts">${t.pts}</td></tr>`).join('');
   const divSeg = hasD2(fCountry) ? `<div class="seg" style="grid-template-columns:1fr 1fr" role="group" aria-label="Divizia">${(fCountry==='România'?[1,2,3,4]:[1,2]).map(d => `<button data-action="fdiv" data-v="${esc(d)}" aria-pressed="${fDiv===d}">Liga ${d}</button>`).join('')}</div>` : '';
   return `<h2>Campionatele străine</h2>
     <label class="muted" for="ctry">Țara (${COUNTRIES.length} campionate)</label>

@@ -616,6 +616,7 @@ test('keeps the cancellation control responsive during background simulation', {
   assert.equal(measured.responsive, true);
   assert.equal(measured.workerStopped, true);
   assert.equal(measured.before, measured.after);
+  await page.evaluate(() => render());
   await page.locator('.tabs [data-tab="liga"]').click();
   await page.locator('#view [data-action="ux173go"][data-target="liga"][data-v="1"]').click();
   await page.getByText(/play-off de 6 echipe pe 10 etape/).waitFor({ state: 'attached' });
