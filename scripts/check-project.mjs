@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
+import { buildPwaWorkerBlock, pwaAssets, readPwaRelease } from './pwa-release.mjs';
 const root = path.resolve(process.argv[2] || '.');
 let failures = 0, checks = 0;
 function check(ok, description) { checks++; console.log(`${ok ? 'PASS' : 'FAIL'} ${description}`); if (!ok) failures++; }
@@ -18,17 +19,12 @@ function target(ref, base = 'index.html') {
   if (f.startsWith('../') || p.startsWith('/')) throw Error(`Unexpected absolute/outside reference: ${ref}`);
   return f;
 }
-function getList(text, name) {
-  const raw = text.match(new RegExp(`\\b${name}\\s*=\\s*(\\[[^\\]]*\\])`))?.[1];
-  if (!raw) throw Error(`Cannot locate ${name}; update this check with the implementation.`);
-  return JSON.parse(raw.replaceAll("'", '"')).map(s => target(s));
-}
 try {
   const required = ['index.html','start.html','index1.0.html','start2917p1.html','sw.js','manifest.webmanifest','css/game.css','js/engine.js','js/ui.js','js/world-editor.js','js/drive-config.js','js/stability.js','js/cloud-save.js','icon-192.png','icon-512.png','icon-maskable-512.png','apple-touch-icon.png'];
   for (const f of required) assertFile(f);
   const pages = ['index.html','start.html'];
-  const release = read(pages[0]).match(/name="mf-release"\s+content="([^"]+)"/)?.[1];
-  check(Boolean(release), `Release: ${release || '(missing)'}`);
+  const release = readPwaRelease(root);
+  check(Boolean(release), `Release: ${release}`);
   for (const page of pages) {
     const html = read(page);
     check(html.includes(`name="mf-release" content="${release}"`), `${page} release matches`);
@@ -36,22 +32,27 @@ try {
       if (!local(m[1])) continue;
       const f = target(m[1], page);
       assertFile(f);
-      if (/\.(js|css)$/.test(f)) check(new URL(m[1], 'https://example.invalid/').searchParams.get('v') === release, `${page}: ${f} cache version`);
+      if (/\.(?:js|css|webmanifest|png|svg|ico)$/i.test(f)) {
+        check(pwaAssets.includes(f), `${page}: ${f} is included in the offline inventory`);
+        check(new URL(m[1], 'https://example.invalid/').searchParams.get('v') === release, `${page}: ${f} cache version`);
+      }
     }
   }
-  const sw = read('sw.js'), stability = read('js/stability.js');
-  const assets = getList(sw,'ASSETS'), files = getList(stability,'FILES');
-  check(assets.length > 0 && new Set(assets).size === assets.length, 'Unique offline assets');
-  check(JSON.stringify(assets) === JSON.stringify(files), 'Service worker and stability asset lists match');
-  for (const f of assets) assertFile(f);
-  check(required.filter(f=>!['index1.0.html','start2917p1.html','sw.js'].includes(f)).every(f=>assets.includes(f)), 'Required runtime files in offline list');
-  check(Boolean(release) && sw.includes(`CACHE=PREFIX+'${release}'`) && sw.includes(`name="mf-release" content="${release}"`), 'Service worker release/cache matches');
-  check(stability.includes(`RELEASE='${release}'`) && stability.includes(`CACHE_SUFFIX='${release}'`), 'Stability release/cache matches');
+  const sw = read('sw.js');
+  check(pwaAssets.length > 0 && new Set(pwaAssets).size === pwaAssets.length, 'Unique offline assets');
+  check(sw.includes(buildPwaWorkerBlock(root)), 'Generated worker release and SHA-256 digests match; run npm run pwa:generate after editing runtime assets');
+  for (const f of pwaAssets) assertFile(f);
+  check(required.filter(f=>!['index1.0.html','start2917p1.html','sw.js'].includes(f)).every(f=>pwaAssets.includes(f)), 'Required runtime files in offline list');
+  check(read('js/stability.js').includes("document.querySelector('meta[name=\"mf-release\"]')?.content"), 'Update UI reads the HTML release');
   const manifest = JSON.parse(read('manifest.webmanifest'));
   check(manifest.scope === './' && manifest.start_url === './', 'Manifest scope and start URL');
   check(manifest.display === 'standalone', 'PWA standalone mode');
   check(Array.isArray(manifest.icons) && manifest.icons.length > 0, 'Manifest icons');
-  for (const i of manifest.icons || []) assertFile(target(i.src, 'manifest.webmanifest'));
+  for (const icon of manifest.icons || []) {
+    const file = target(icon.src, 'manifest.webmanifest');
+    assertFile(file);
+    check(pwaAssets.includes(file) && new URL(icon.src, 'https://example.invalid/').searchParams.get('v') === release, `Manifest icon: ${file} cache version`);
+  }
   const alias = read('start2917p1.html');
   check(alias.includes('./index.html'), 'Legacy Preview 1 entry redirects');
   for (const f of ['sw.js', ...fs.readdirSync(path.join(root,'js')).filter(f=>f.endsWith('.js')).map(f=>`js/${f}`)]) {
