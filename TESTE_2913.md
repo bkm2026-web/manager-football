@@ -1,3 +1,103 @@
+# 2.9.17 Preview 1 - teste efectuate
+
+- Node VM: 79/79 tari, fiecare cate un sezon complet; 2468 meciuri ale cluburilor gestionate; zero erori structurale raportate de runAudit29; validator accepta carierele rezultate. Avertismente de sold negativ in 29/79 tari (echilibrare economica necesara). Rulari individuale, dificultate Accesibil, nu certificare statistica.
+- Chromium izolat: 2362/2362 optiuni de club in wizard; Romania, Canada si Argentina - sezon complet; SUA si Gibraltar - prima etapa; fara erori de pagina.
+- Snapshot initial Romania: 51960 jucatori, 24940083 bytes brut, 10888671 compact, 1500691 GZIP, aprox. 1.43 MiB. Limita Drive 4 MiB pe payload; carierele lungi nu sunt validate.
+- Migrare din arhiva R3: 1050 cluburi, atributele lotului, sezonul, etapa, bugetul, personalizarea neschimbate; redenumire PRO pastrata.
+- Imprumut intr-o tara cu o singura liga (Canada), validare trecuta. Test de crestere: 25-29 ani sansa nenula in noul univers; 30 ani zero.
+- Validator: varsta negativa, contract negativ, potential sub rating, imprumut duplicat si punctaj pozitiv imposibil respinse. Punctaj negativ poate reprezenta sanctiuni.
+- Dialog cloud la 390x844: continut 1310px, zona vizibila 729px, scroll 581px, butonul de deconectare a devenit vizibil.
+- Drive mock: copie neschimbata verifica online; drenare salvare; detectare conflict; slot inactiv atasat fara schimbarea carierei; eroare de retea nu confirma sincronizarea.
+- Service worker mock: 14/14 resurse; refuz release partial; revalidare online; fallback offline; respingere release diferit; activare explicita.
+- Trecere in sezonul 2 confirmata in Romania si Brazilia; testul suplimentar pentru alte tari a fost intrerupt de limita de timp.
+- Testele nu includ OAuth/Drive real, IndexedDB real, PWA instalata pe telefon fizic sau benchmark complet de memorie pe telefoane. Nu este versiune finala.
+
+| Cod | Tara | Meciuri | Avertismente |
+|---|---|---:|---|
+| ALB | Albania | 23 | Sold negativ: 15 |
+| ALG | Algeria | 63 | Sold negativ: 10 |
+| AND | Andorra | 15 | Sold negativ: 15 |
+| ARG | Argentina | 72 | - |
+| ARM | Armenia | 27 | Sold negativ: 19 |
+| AUS | Australia | 31 | - |
+| AUT | Austria | 31 | - |
+| AZE | Azerbaidjan | 20 | - |
+| BEL | Belgia | 31 | - |
+| BIH | Bosnia și Herțegovina | 32 | Sold negativ: 10 |
+| BLR | Belarus | 35 | Sold negativ: 27 |
+| BRA | Brazilia | 39 | - |
+| BUL | Bulgaria | 39 | Sold negativ: 20 |
+| CAN | Canada | 16 | - |
+| CHI | Chile | 31 | - |
+| CHN | China | 32 | - |
+| COL | Columbia | 31 | - |
+| CRC | Costa Rica | 32 | - |
+| CRO | Croația | 23 | - |
+| CYP | Cipru | 32 | - |
+| CZE | Cehia | 31 | - |
+| DEN | Danemarca | 23 | - |
+| EGY | Egipt | 35 | - |
+| ENG | Anglia | 47 | - |
+| ESP | Spania | 43 | - |
+| EST | Estonia | 21 | Sold negativ: 2 |
+| FIJ | Fiji | 16 | - |
+| FIN | Finlanda | 20 | - |
+| FRA | Franța | 35 | - |
+| FRO | Insulele Feroe | 19 | Sold negativ: 9 |
+| GEO | Georgia | 19 | Sold negativ: 8 |
+| GER | Germania | 35 | - |
+| GIB | Gibraltar | 20 | Sold negativ: 15 |
+| GRE | Grecia | 39 | - |
+| HON | Honduras | 39 | Sold negativ: 3 |
+| HUN | Ungaria | 31 | - |
+| IRL | Irlanda | 20 | - |
+| IRN | Iran | 35 | - |
+| ISL | Islanda | 23 | Sold negativ: 5 |
+| ISR | Israel | 32 | - |
+| ITA | Italia | 41 | - |
+| JPN | Japonia | 40 | - |
+| KAZ | Kazahstan | 32 | Sold negativ: 12 |
+| KOR | Coreea de Sud | 27 | - |
+| KOS | Kosovo | 40 | Sold negativ: 32 |
+| KSA | Arabia Saudită | 35 | - |
+| LAT | Letonia | 27 | Sold negativ: 17 |
+| LTU | Lituania | 31 | Sold negativ: 23 |
+| LUX | Luxemburg | 33 | Sold negativ: 23 |
+| MAR | Maroc | 31 | - |
+| MDA | Republica Moldova | 24 | Sold negativ: 8 |
+| MEX | Mexic | 32 | - |
+| MKD | Macedonia de Nord | 31 | Sold negativ: 23 |
+| MLT | Malta | 31 | Sold negativ: 21 |
+| MNE | Muntenegru | 19 | Sold negativ: 9 |
+| NED | Olanda | 39 | - |
+| NGA | Nigeria | 39 | - |
+| NIR | Irlanda de Nord | 23 | Sold negativ: 13 |
+| NOR | Norvegia | 32 | - |
+| NZL | Noua Zeelandă | 31 | Sold negativ: 11 |
+| PNG | Papua Noua Guinee | 19 | Sold negativ: 17 |
+| POL | Polonia | 35 | - |
+| POR | Portugalia | 35 | - |
+| ROU | România | 45 | - |
+| RSA | Africa de Sud | 31 | - |
+| RUS | Rusia | 35 | - |
+| SCO | Scoția | 19 | - |
+| SMR | San Marino | 31 | Sold negativ: 30 |
+| SOL | Insulele Solomon | 23 | Sold negativ: 21 |
+| SRB | Serbia | 31 | - |
+| SUI | Elveția | 20 | - |
+| SVK | Slovacia | 31 | Sold negativ: 4 |
+| SVN | Slovenia | 31 | - |
+| SWE | Suedia | 31 | - |
+| TUR | Turcia | 39 | - |
+| UKR | Ucraina | 31 | - |
+| URU | Uruguay | 27 | - |
+| USA | SUA | 47 | - |
+| WAL | Țara Galilor | 31 | Sold negativ: 31 |
+
+---
+
+## Teste istorice, versiuni precedente
+
 # Validare 2.9.14 Google Drive Cloud Save Beta 1
 
 Rulari efectuate in Chromium izolat cu localStorage simulat, Google Identity Services si REST Drive simulate. SHA-256 in harness, deoarece documentul izolat nu este HTTPS. Aceste teste nu confirma un login real sau comportamentul real al serverelor Google.
@@ -93,3 +193,13 @@ Nu este un test exhaustiv. Nu au fost validate IndexedDB real, PWA reala instala
 - PASS: layout mobil 390x844 in ambele teme, 320x568 in tema inchisa, antet si confirmare in viewport. 0 erori JS neprevazute in testele finale.
 - PASS: SW simulat, 14 resurse, instalare incompleta respinsa, fallback offline si activare explicita. Drive simulat: asteapta salvarea, verifica revizia si detecteaza conflictul, eroare de retea fara confirmare falsa.
 - Limitari: Chromium navigare blocata de mediu, teste in document izolat cu localStorage simulat; nu IndexedDB/Google Drive/PWA reale.
+
+
+## 2.9.16 R3 - Desktop Resize Fix
+
+- Hotfix de interfata peste R2: masurarea antetului si dock-ului este programata prin requestAnimationFrame, cu scriere CSS numai cand valorile se schimba.
+- Avertismentele specifice ResizeObserver raman in diagnosticul local o data pe pagina, fara banner rosu. Alte erori nu sunt filtrate.
+- Motorul sportiv si formatul salvarilor nu sunt modificate. Catalogul, editorul PRO, Google Drive si Analytics sunt pastrate.
+- Chromium izolat: comparatie R2/R3 la 16 configurari de viewport si 112 randari de meniu per versiune, cu modificari repetate de inaltime a antetului: 40 avertismente ResizeObserver in R2, 0 in R3; valori CSS corecte, datele carierei pastrate. Test explicit de avertismente: fara banner, o inregistrare de diagnostic; o eroare obisnuita ramane vizibila. Meci si salvare: trecute.
+- Limite: stocare simulata, nu retestare pe dispozitiv fizic sau deploy HTTPS; acest hotfix nu remediaza separat derularea dialogului cloud sau validarea extinsa a importului.
+- Instalare: toate fisierele din ZIP, apoi start2916r3.html. Dupa verificare, se pot elimina engine2916r1.js, interface2915s1.js, stability2916r2.js si start2916r2.html. Nu sterge datele browserului.

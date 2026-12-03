@@ -1,3 +1,29 @@
+# Manager Fotbal 2.9.17 - World Football Expansion PREVIEW 1
+
+**TEST ONLY / NU PUBLICA IN RAMURA MAIN.** Catalogul extins este incomplet: 1604 dintre cele 2362 de nume sunt placeholder-e fictive. Nu reprezinta localitati reale. GeoNames nu a putut fi descarcat in mediul de lucru. Celelalte 758 de denumiri provin din catalogul anterior si din liste curate manual, fara verificare exhaustiva a statutului rural sau a marcilor. Nu construi o cariera importanta in aceasta editie; compatibilitatea cu viitorul catalog final nu este garantata.
+
+## Structura
+- 79 de asociatii jucabile, 155 ligi, 2362 cluburi (62 in Romania: 16/22/12/12).
+- 54 asociatii UEFA cu campionate proprii + 25 selectate pe celelalte continente. Liechtenstein nu primeste o liga nationala fictiva; FC Triesenberg apare in sistemul elvetian in universul fictiv.
+- Numarul de cluburi si promovarile sunt aproximari; motorul cu program tur-retur pastreaza numere pare. SUA, Mexic si Australia au ligi fara promovare automata intre niveluri. Gibraltar, San Marino, Canada, Insulele Solomon si Papua Noua Guinee au un nivel in acest preview. Formatele, calendarele, apartenenta la confederatii (inclusiv Australia) si regulamentele internationale nu au fost validate complet fata de realitate.
+- 62 de denumiri romanesti propuse, inclusiv Snagov, Bran, Corbeanca, Chiajna, Mogosoaia si Tunari. Denumirile si siglele nu reprezinta cluburi reale intentionat; conflictele de nume trebuie verificate.
+- Flagul world2917 separa universul vechi de cel nou; nu extinde automat carierele existente. Progresul, denumirile personalizate si identitatea cluburilor vechi se pastreaza in testul de migrare.
+- Editor PRO demo, versiunea 1.0, Cloudflare, modul offline si configuratia Drive existente sunt pastrate. Niciun serviciu cu plata nu este adaugat.
+
+## Remedieri
+- Fluxul ResizeObserver din R3 pastrat; dialogul Contul meu are antet, continut derulabil si zona de stare separate.
+- Activarea cloud pentru un slot local inactiv fara schimbarea carierei curente; sincronizarea manuala proceseaza sloturile deja asociate. Se verifica slotul si revizia inaintea scrierii. Limita cloud de 4 MiB ramane.
+- In carierele extinse, progresul antrenamentului pana la 29 ani scade cu varsta; regulile vechi raman pentru carierele vechi.
+- Validari pentru varste, contracte, potential, dubluri de imprumut si statistici; se accepta punctaj negativ din motive de sanctiuni. Nu este o certificare de securitate.
+- Adaptari ale programului, cupei, imprumuturilor si clasamentelor la o singura liga si la ligi cu dimensiuni diferite.
+
+## Verificare inainte de o lansare
+Catalogul final, calibrarea economica (inclusiv avertismentele de sold negativ), competitiile internationale si piata de transferuri nu sunt finalizate ca audit. Nu au fost testate cariere de 100-500 sezoane in acest univers. Testele browserului folosesc stocare simulata; Drive si PWA testate separat prin mock-uri. Nu publica pe adresa principala; pentru test foloseste un proiect separat, fara cariere importante. Nu sterge datele browserului sau fisierele din repo-ul de productie. Daca schimbi originea web, Google OAuth necesita configuratie separata. Nu folosi contul Google real pentru testul acestui preview.
+
+---
+
+## Documentatia istorica R2/R3 (nu reprezinta instructiunile de instalare ale preview-ului)
+
 # Manager Fotbal 2.9.16 - Rural Football World (R2)
 
 Patch cumulativ complet (18 fisiere la radacina), bazat pe 2.9.15 Stability & Security S1. Motorul sportiv este identic cu cel din 2.9.15, cu exceptia numarului versiunii. Google Drive, Cloudflare, salvarea locala, PRO demo, versiunea 1.0 si interfata fara sunete sunt pastrate.
@@ -209,3 +235,13 @@ Vezi TESTE_2913.md pentru testele preview-ului si limitele lor. Istoricul interm
 - `README.md` si `TESTE_2913.md`: documentatia versiunii active.
 - Publica modificarile si stergerile intr-un singur commit. Pastreaza repository-ul, branch-ul si calea de publicare. Exporta carierele inainte, inchide filele vechi si deschide din nou jocul online. Nu sterge datele site-ului. Linkurile directe catre versiunile intermediare eliminate nu vor mai functiona.
 - Curatenia nu schimba formatul salvarilor actuale, cache-ul existent sau tokenul Cloudflare. PRO este in continuare demo, nu o achizitie comerciala.
+
+
+## 2.9.16 R3 - Desktop Resize Fix
+
+- Hotfix de interfata peste R2: masurarea antetului si dock-ului este programata prin requestAnimationFrame, cu scriere CSS numai cand valorile se schimba.
+- Avertismentele specifice ResizeObserver raman in diagnosticul local o data pe pagina, fara banner rosu. Alte erori nu sunt filtrate.
+- Motorul sportiv si formatul salvarilor nu sunt modificate. Catalogul, editorul PRO, Google Drive si Analytics sunt pastrate.
+- Chromium izolat: comparatie R2/R3 la 16 configurari de viewport si 112 randari de meniu per versiune, cu modificari repetate de inaltime a antetului: 40 avertismente ResizeObserver in R2, 0 in R3; valori CSS corecte, datele carierei pastrate. Test explicit de avertismente: fara banner, o inregistrare de diagnostic; o eroare obisnuita ramane vizibila. Meci si salvare: trecute.
+- Limite: stocare simulata, nu retestare pe dispozitiv fizic sau deploy HTTPS; acest hotfix nu remediaza separat derularea dialogului cloud sau validarea extinsa a importului.
+- Instalare: toate fisierele din ZIP, apoi start2916r3.html. Dupa verificare, se pot elimina engine2916r1.js, interface2915s1.js, stability2916r2.js si start2916r2.html. Nu sterge datele browserului.

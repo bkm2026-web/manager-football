@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' https://accounts.google.com https://static.cloudflareinsights.com 'sha256-sLO5+QSUAVbihh9V8z1zN2bekl3TUIKtNfH0J9DHbWg='; script-src-attr 'none'; object-src 'none'; base-uri 'none'; frame-src https://accounts.google.com; worker-src 'self' blob:; form-action 'self' https://accounts.google.com">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Manager Fotbal</title>
+<meta name="mf-release" content="2.9.17-preview1">
+<link rel="stylesheet" href="./style2917p1.css">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#1d6a3a">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Manager Fotbal">
+</head>
+<body>
+<header class="top" id="top" hidden>
+  <div><div style="min-width:0"><h1 id="clubName" style="display:flex;align-items:center;gap:.5rem"></h1><small id="subline"></small></div></div>
+  <div><div class="money" id="budget"></div><small class="save176status" aria-live="polite">Salvare locală</small></div>
+  <button type="button" class="report221trigger" data-report-open aria-label="Raportează o problemă" title="Raportează o problemă">!</button>
+</header>
+<div id="report221home"><button class="btn ghost small" type="button" data-report-open>⚑ Raportează o problemă</button></div>
+<main id="view"></main>
+<div class="dock" id="dock" hidden>
+  <div class="playbar" id="playbar"></div>
+  <nav class="tabs" aria-label="Secțiuni">
+    <button data-tab="meci"><span class="ic" aria-hidden="true">⚽</span>Meci</button>
+    <button data-tab="lot"><span class="ic" aria-hidden="true">👥</span>Lot</button>
+    <button data-tab="piata"><span class="ic" aria-hidden="true">🔁</span>Piață</button>
+    <button data-tab="liga"><span class="ic" aria-hidden="true">🏆</span>Ligi</button>
+    <button data-tab="club"><span class="ic" aria-hidden="true">🏟️</span>Club</button>
+    <button data-tab="mesaje" id="tabMsg"><span class="ic" aria-hidden="true">📨</span><span id="msgLbl">Mesaje</span></button>
+    <button data-tab="ghid"><span class="ic" aria-hidden="true">📖</span>Ghid</button>
+  </nav>
+</div>
+
+<dialog id="report221dialog" aria-labelledby="report221title">
+ <div class="report221head"><h2 id="report221title">Raportează o problemă</h2><button class="btn ghost small" type="button" data-report-close aria-label="Închide raportul">✕</button></div>
+ <p class="note">Ai întâmpinat o problemă? Descrie ce s-a întâmplat.</p>
+ <label for="report221kind">Tipul raportului</label><select id="report221kind"><option value="bug">Eroare / funcție blocată</option><option value="balance">Echilibru / realism</option><option value="tactics">Meci / tactică</option><option value="save">Salvare / încărcare</option><option value="ui">Interfață / navigare</option><option value="suggestion">Sugestie / altceva</option></select>
+ <label for="report221desc">Ce s-a întâmplat? (obligatoriu)</label><textarea id="report221desc" rows="3" maxlength="3000" placeholder="Ex.: Am schimbat formația la pauză, apoi..."></textarea>
+ <label for="report221expected">Ce trebuia să se întâmple? (opțional)</label><textarea id="report221expected" rows="2" maxlength="1500" placeholder="Rezultat așteptat, pași de reproducere..."></textarea>
+ <label class="report221check"><input type="checkbox" id="report221include" checked> <span>Include detalii tehnice (ultimele 60 de acțiuni, erori, carieră și browser)</span></label>
+ <p class="note" id="report221count"></p><p class="note">Raportul nu include salvarea completă sau câmpurile din joc. Verifică datele înainte de partajare. Nimic nu se trimite automat.</p>
+ <details id="report221details"><summary>Vezi exact ce vei trimite</summary><textarea id="report221preview" readonly rows="8" aria-label="Previzualizarea raportului JSON"></textarea><button class="btn ghost small" type="button" data-report-clear>Șterge istoricul de diagnostic</button></details>
+ <div class="report221actions"><button class="btn" id="report221share" type="button" data-report-mode="share">Partajează</button><button class="btn" type="button" data-report-mode="download">Descarcă raportul</button><button class="btn ghost" type="button" data-report-mode="copy">Copiază</button></div><p class="note" id="report221status" role="status" aria-live="polite"></p>
+ </dialog>
+<script id="mf-engine" src="./engine2917p1.js"></script>
+<script src="./interface2917p1.js"></script>
+<script src="./worldeditor2917p1.js"></script>
+<script src="./drive-config2914g1.js"></script>
+<script src="./stability2917p1.js"></script>
+<script src="./drive2917p1.js"></script>
+<!-- Cloudflare Web Analytics -->
+<script>
+// Do not send an OAuth callback URL to the analytics provider.
+if (!new URLSearchParams(location.search).has('code') && !new URLSearchParams(location.search).has('error') && !location.hash.includes('access_token=')) {
+  const beacon=document.createElement('script');beacon.type='module';beacon.async=true;beacon.src='https://static.cloudflareinsights.com/beacon.min.js';beacon.setAttribute('data-cf-beacon','{"token": "49df57bb4d2841c2b829dc3998ea52b5"}');document.body.append(beacon);
+}
+</script>
+<!-- End Cloudflare Web Analytics -->
+</body>
+</html>
