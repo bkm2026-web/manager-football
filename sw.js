@@ -1,18 +1,18 @@
 /* Manager Fotbal — cache of verified, complete PWA releases. */
 // BEGIN GENERATED PWA RELEASE
-const RELEASE = "2.9.17-preview1-mf006";
-const SIGNATURE = "a1f97692a14a2291580a8d0b90e7ff490bfb099dc0e9f3e658d5edc78c9e7a6b";
+const RELEASE = "2.9.17-preview1-mf007-008";
+const SIGNATURE = "60bba30ee41540b394c83ba9929ea058489ae2ba617609fe67eeb0ad7271a2e5";
 const ASSET_HASHES = {
-  "index.html": "3e12549a7e3291d1def5d3e6934c40bb7fc5be5bd8f583630e1d7da76edda85b",
-  "start.html": "3e12549a7e3291d1def5d3e6934c40bb7fc5be5bd8f583630e1d7da76edda85b",
+  "index.html": "15c878ebdc0259406b33837bada027468eecb9fa18bb6563a10f72cb95f3b959",
+  "start.html": "15c878ebdc0259406b33837bada027468eecb9fa18bb6563a10f72cb95f3b959",
   "css/game.css": "c4581a0e414c8141a4abf67f7ac0319cca529d1f16b73ad966892c5cf240b771",
-  "js/engine.js": "1a8521eea6e9296f34f9820502ed8928c31a30ed86eda698d11bd31aaf88acd7",
-  "js/ui.js": "b4c1a7d2113a28805fdc0f4d7730c73a6356e62ed558eeddd1bf29519ae33406",
+  "js/engine.js": "3bf04fccd805fdc900b1fcfe73fe745fc3ed1146dcaada399f85b14636170d00",
+  "js/ui.js": "616672ae090d135dc3ab878af233ee2b7f55ab05c2e84a7a9566d3734d00ecef",
   "js/world-editor.js": "780fcfe12ea7bde621af0a2cc25e6a58f86714365012973477b310cd66e0b86f",
   "js/drive-config.js": "70c6c806f00fce626162215e3d5f8ed788aac8de5e4b12225574dacf1bb43684",
   "js/stability.js": "e83f126f6f7ec705e1803987fdf0656d6688e2077a59ed9c7da985a9983e341a",
   "js/cloud-save.js": "1b081a1d0e8ac8d5f189a6dec8a3d83a36137e1d511ad409d2951dbc733b387e",
-  "manifest.webmanifest": "eb77ab9130bf29732ba9525607bb34d204cb9f7654b3611c887fe6ea7c7b58a6",
+  "manifest.webmanifest": "ff1cb8eadf62419aeaff20d3763922bf98d707796421820e21c154f9e19c1a66",
   "icon-192.png": "6200b2ed28b344ae89cfb5947538f60b14b130236a3055212020e75f07411946",
   "icon-512.png": "08fac2acc4cc0a439bf0c72748dd2b29aa8dc91b77303a22bca71df2d76b0343",
   "icon-maskable-512.png": "42315fc9a1d00a970e68944c3d944a89e4e0755efd22e0654b0d55253383fe2f",
