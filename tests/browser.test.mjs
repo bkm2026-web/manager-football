@@ -93,7 +93,9 @@ async function createCanadianCareer(page) {
   const club = page.locator('#clubName');
   await club.waitFor();
   const clubName = (await club.textContent()).trim();
-  assert.ok(clubName);
+  assert.match(clubName, / Ridge FC$/);
+  assert.equal(await page.evaluate(() => state.geographyVersion), 1);
+  assert.notEqual(clubName, await page.evaluate(() => state.teams[0].name));
   assert.equal(await page.evaluate(() => { validateSave(state); return state.country; }), 'Canada');
 
   await page.evaluate(() => window.mfAwaitLocal2915());
@@ -338,5 +340,281 @@ test('puts account, editor and saves in Joc and keeps team identity in Club on m
   await view.getByRole('button', { name: /Salvări și sloturi/ }).click();
   await view.getByRole('button', { name: /Schimbă cariera/ }).click();
   await view.locator('[data-action="slotplay"][data-slot="2"]').waitFor();
+  assert.deepEqual(errors, []);
+});
+
+test('Drive keeps three slots and account boundaries through failures and restore across browser profiles', { timeout: 240_000 }, async t => {
+  const files = [];
+  let requestError = null;
+  let listMode = null;
+  let writes = 0;
+  let maxBytes = 0;
+  const drive = async route => {
+    const request = route.request();
+    const url = new URL(request.url());
+    const account = request.headers().authorization?.slice('Bearer mock-'.length);
+    if (!account) return route.fulfill({ status: 401 });
+    if (url.pathname.endsWith('/about')) {
+      return route.fulfill({ json: { user: { permissionId: account, emailAddress: account + '@example.test' } } });
+    }
+    const owned = files.filter(f => f.account === account);
+    if (request.method() === 'POST' && url.pathname === '/upload/drive/v3/files') {
+      const boundary = request.headers()['content-type'].split('boundary=')[1];
+      const body = request.postDataBuffer();
+      maxBytes = Math.max(maxBytes, body.length);
+      const parts = body.toString().split('--' + boundary);
+      const content = part => part.slice(part.indexOf('\r\n\r\n') + 4, -2);
+      const metadata = JSON.parse(content(parts[1]));
+      const payload = content(parts[2]);
+      assert.deepEqual(metadata.parents, ['appDataFolder']);
+      const file = {
+        id: 'mock-' + (++writes), name: metadata.name,
+        appProperties: metadata.appProperties, size: Buffer.byteLength(payload),
+        createdTime: '2026-12-03T00:00:00Z',
+      };
+      files.push({ account, file, payload });
+      return route.fulfill({ json: { id: file.id } });
+    }
+    if (url.pathname === '/drive/v3/files' && request.method() === 'GET') {
+      if (requestError === 'network') {
+        requestError = null;
+        return route.abort('failed');
+      }
+      if (requestError) {
+        const status = requestError;
+        requestError = null;
+        return route.fulfill({ status, headers: { 'Retry-After': '60' } });
+      }
+      assert.equal(url.searchParams.get('spaces'), 'appDataFolder');
+      const items = owned.map(f => f.file);
+      if (listMode === 'incomplete') return route.fulfill({ json: { incompleteSearch: true, files: [] } });
+      if (listMode === 'duplicate') return route.fulfill({ json: { files: [...items, items[0]] } });
+      if (items.length > 1 && !url.searchParams.has('pageToken')) {
+        return route.fulfill({ json: { files: items.slice(0, 1), nextPageToken: 'next' } });
+      }
+      return route.fulfill({ json: { files: url.searchParams.has('pageToken') ? items.slice(1) : items } });
+    }
+    const file = owned.find(f => url.pathname.endsWith('/' + f.file.id));
+    if (file && request.method() === 'GET' && url.searchParams.get('alt') === 'media') {
+      return route.fulfill({ body: file.payload });
+    }
+    return route.fulfill({ status: 404 });
+  };
+  async function profile() {
+    const { page, errors } = await isolatedPage(t, { width: 390, height: 844 });
+    await page.context().route('https://www.googleapis.com/**', drive);
+    await page.addInitScript(() => {
+      window.mockAccount = 'first';
+      window.google = { accounts: { oauth2: { initTokenClient: options => ({
+        requestAccessToken: () => options.callback({
+          access_token: 'mock-' + window.mockAccount, expires_in: 3600, scope: options.scope,
+        }),
+      }) } } };
+    });
+    let accept = true;
+    const confirmations = [];
+    page.on('dialog', dialog => {
+      confirmations.push(dialog.message());
+      return accept ? dialog.accept() : dialog.dismiss();
+    });
+    await page.goto(origin);
+    await page.getByRole('button', { name: 'Carieră nouă' }).first().waitFor();
+    return { page, errors, confirmations, confirm: value => { accept = value; } };
+  }
+  const action = (page, name, n) => page.locator(
+    n === undefined ? `[data-cloud-action="${name}"]` : `[data-cloud-action="${name}"][data-n="${n}"]`,
+  );
+  const message = (page, value) => page.locator('[data-cloud-message]').getByText(value).waitFor();
+  async function open(page) {
+    await page.evaluate(() => {
+      const opener = document.createElement('button');
+      opener.dataset.mfCloudOpen = '1';
+      document.body.append(opener);
+      opener.click();
+      opener.remove();
+    });
+    await page.getByRole('dialog', { name: 'Contul meu' }).waitFor();
+  }
+  const login = async page => {
+    await action(page, 'google').click();
+    await message(page, 'Contul Google este conectat.');
+  };
+  const logout = async page => {
+    await action(page, 'logout').click();
+    await message(page, /Te-ai deconectat/);
+  };
+
+  const a = await profile();
+  await a.page.evaluate(async () => {
+    const clubs = wizardWorld2917().find(row => row[1] === 'CAN')[4];
+    let seed = 2917;
+    const random = Math.random;
+    Math.random = () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296);
+    try {
+      for (let n = 1; n <= 3; n++) {
+        slot = n;
+        newGame(clubs[n - 1], true, 'Canada', 'accesibil');
+        state.club.budget += n * 117;
+        save();
+        await window.mfAwaitLocal2915();
+      }
+    } finally { Math.random = random; }
+  });
+  await open(a.page);
+  await login(a.page);
+  for (const n of [1, 2, 3]) {
+    await action(a.page, 'attach', n).click();
+    await message(a.page, /Cariera este salvată în cloud/);
+    await action(a.page, 'detach', n).waitFor();
+  }
+  assert.equal(await a.page.evaluate(() => slot), 3);
+  assert.deepEqual(files.map(f => f.file.appProperties.slot), ['1', '2', '3']);
+  assert.ok(maxBytes > 0 && maxBytes < 4 * 1024 * 1024);
+  await a.page.evaluate(async () => {
+    for (const n of [1, 2, 3]) {
+      slot = n;
+      state = load(n);
+      state.club.budget += 500;
+      save();
+      await window.mfAwaitLocal2915();
+    }
+  });
+  const expectedBudget = await a.page.evaluate(() => slotInfo(1).budget);
+  await action(a.page, 'sync').click();
+  await message(a.page, 'Progres sincronizat.');
+  assert.deepEqual(files.slice(3).map(f => f.file.appProperties.slot), ['1', '2', '3']);
+  await action(a.page, 'sync').click();
+  await message(a.page, /Copiile online au fost verificate/);
+  assert.equal(await a.page.getByText('Copie confirmată în Google Drive', { exact: false }).count(), 3);
+  let baselineWrites = writes;
+
+  for (const [mode, pattern] of [
+    ['incomplete', /Lista Drive nu este completă/],
+    ['duplicate', /Există copii duplicate/],
+  ]) {
+    listMode = mode;
+    await action(a.page, 'sync').click();
+    await message(a.page, pattern);
+    assert.ok(await a.page.getByText(/Eroare ·/).count() >= 1);
+    assert.equal(writes, baselineWrites);
+  }
+  listMode = null;
+  for (const [status, pattern] of [
+    [403, /Drive a refuzat accesul/],
+    ['network', /Conexiunea sau operațiunea nu a reușit/],
+    [429, /Drive a limitat cererile/],
+    [503, /Drive este temporar indisponibil/],
+    [401, /Conectarea Google a expirat/],
+  ]) {
+    requestError = status;
+    await action(a.page, 'list').click();
+    await message(a.page, pattern);
+    assert.equal(writes, baselineWrites);
+    if (status === 429 || status === 503) {
+      requestError = 403;
+      await action(a.page, 'list').click();
+      await message(a.page, /Drive a cerut o pauză/);
+      assert.equal(requestError, 403);
+      requestError = null;
+      await logout(a.page);
+      await login(a.page);
+    }
+  }
+  await login(a.page);
+  await a.page.context().setOffline(true);
+  await a.page.getByText(/Offline · progres local/).first().waitFor();
+  await a.page.evaluate(async () => {
+    state.club.budget += 200;
+    save();
+    await window.mfAwaitLocal2915();
+  });
+  assert.equal(writes, baselineWrites);
+  await a.page.context().setOffline(false);
+  await message(a.page, 'Progres sincronizat.');
+  assert.equal(writes, ++baselineWrites);
+  assert.equal(files.at(-1).file.appProperties.slot, '3');
+
+  const first = files.findLast(f => f.file.appProperties.slot === '1');
+  const b = await profile();
+  await open(b.page);
+  await login(b.page);
+  b.confirm(false);
+  const prompt = b.page.waitForEvent('dialog');
+  await action(b.page, 'restore', first.file.appProperties.revision).click();
+  assert.match((await prompt).message(), /slotul local 1/);
+  assert.equal(await b.page.evaluate(() => slotInfo(1)), null);
+  b.confirm(true);
+  await action(b.page, 'restore', first.file.appProperties.revision).click();
+  await message(b.page, /Cariera a fost recuperată/);
+  assert.equal(await b.page.evaluate(() => slotInfo(1).budget), expectedBudget);
+
+  const branch = structuredClone(first);
+  branch.file.id = 'external-branch';
+  branch.file.appProperties.parent = first.file.appProperties.revision;
+  branch.file.appProperties.revision = '29170000-0000-4000-8000-000000000001';
+  files.push(branch);
+  await action(a.page, 'sync').click();
+  await message(a.page, /Există o altă copie în cloud/);
+  assert.match(await a.page.locator('[data-cloud-content]').innerText(), /Copii diferite/);
+  assert.equal(await a.page.evaluate(() => slotInfo(1).budget), expectedBudget);
+  await action(a.page, 'detach', 1).click();
+  await message(a.page, /Sincronizarea a fost oprită/);
+  await action(a.page, 'restore', branch.file.appProperties.revision).click();
+  await message(a.page, /Ai nevoie de un slot local liber/);
+  assert.ok(files.includes(first) && files.includes(branch));
+
+  await logout(a.page);
+  await a.page.evaluate(() => { window.mockAccount = 'second'; });
+  await login(a.page);
+  await a.page.getByText('Nu există copii online.').waitFor();
+  assert.equal(await a.page.getByText('Asociat altui cont', { exact: false }).count(), 2);
+  assert.equal(await a.page.evaluate(() => slotInfo(1).budget), expectedBudget);
+  assert.equal(writes, baselineWrites);
+  assert.deepEqual(a.errors, []);
+  assert.deepEqual(b.errors, []);
+});
+
+test('keeps the cancellation control responsive during background simulation', { timeout: 90_000 }, async t => {
+  const { page, errors } = await isolatedPage(t, { width: 390, height: 844 });
+  await page.addInitScript(() => {
+    let seed = 2917;
+    Math.random = () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296);
+  });
+  const bootStarted = performance.now();
+  await page.goto(origin);
+  await page.getByRole('button', { name: 'Carieră nouă' }).first().waitFor();
+  const coldStart = performance.now() - bootStarted;
+  const measured = await page.evaluate(async () => {
+    slot = 1;
+    const began = performance.now();
+    newGame(RO_DRAFT_2917[0][0][0], true, 'România', 'accesibil');
+    await window.mfAwaitLocal2915();
+    const createAndSave = performance.now() - began;
+    const flushTimes = [];
+    for (let n = 0; n < 5; n++) {
+      const start = performance.now();
+      state.club.budget += 100;
+      save();
+      await window.mfAwaitLocal2915();
+      flushTimes.push(performance.now() - start);
+    }
+    const script = document.getElementById('mf-engine');
+    if (!workerSource176) workerSource176 = buildWorker176(await (await fetch(script.src)).text());
+    let responsive = false;
+    const before = state.stepN;
+    simulateSeason176();
+    await new Promise(resolve => setTimeout(() => {
+      responsive = Boolean(document.getElementById('sim176overlay') && seasonWorker176);
+      document.getElementById('sim176cancel')?.click();
+      resolve();
+    }, 75));
+    return { createAndSave, flushTimes, responsive, after: state.stepN, before, workerStopped: !seasonWorker176 };
+  });
+  const sorted = measured.flushTimes.toSorted((a, b) => a - b);
+  t.diagnostic(JSON.stringify({ coldStartMs: coldStart, createAndSaveMs: measured.createAndSave,
+    durableMs: { p50: sorted[2], p95: sorted[4], samples: sorted.length } }));
+  assert.equal(measured.responsive, true);
+  assert.equal(measured.workerStopped, true);
+  assert.equal(measured.before, measured.after);
   assert.deepEqual(errors, []);
 });

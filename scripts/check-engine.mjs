@@ -25,8 +25,32 @@ check(leagues===155,'155 leagues (preview baseline target; adjust only after doc
 check(allNames.length===2362 && new Set(allNames).size===2362,'2362 unique club names (preview baseline target)');
 check(JSON.stringify(cat.countries.find(c=>c.code==='ROU').divisions.map(d=>d.length))==='[16,22,12,12]','Romania has 4 divisions: 16/22/12/12');
 check([...provisional].every(n=>allNames.includes(n)),'Provisional names refer to catalog clubs');
-console.log(`Catalog: ${provisional.size} provisional club names; other names are not automatically verified rural localities.`);
-if(args.includes('--strict-catalog'))check(provisional.size===0,'Release gate: zero provisional names');
+const geographicPath = path.join(root, 'catalog/geonames-v1.tsv');
+let geographic = null;
+if (fs.existsSync(geographicPath)) {
+  const [header, ...lines] = fs.readFileSync(geographicPath, 'utf8').trimEnd().split('\n');
+  const columns = header.split('\t');
+  const nameColumn = columns.indexOf('engine_name');
+  const statusColumn = columns.indexOf('status');
+  const entries = lines.map(line => line.split('\t'));
+  const keys = new Set(entries.map(row => row[nameColumn]));
+  geographic = {
+    covered: allNames.filter(name => keys.has(name)).length,
+    pendingRural: entries.filter(row => row[statusColumn] === 'rural_status_pending').length,
+  };
+  console.log(`GeoNames display catalog: ${geographic.covered}/${allNames.length} clubs covered; ${geographic.pendingRural} localities need rural status review.`);
+  console.log(`Legacy engine keys: ${provisional.size} provisional identifiers preserved for existing careers.`);
+} else {
+  console.log(`Catalog: ${provisional.size} provisional club names; other names are not automatically verified rural localities.`);
+}
+if (args.includes('--strict-catalog')) {
+  if (geographic) {
+    check(geographic.covered === allNames.length, 'Release gate: all standard clubs have sourced display names');
+    check(geographic.pendingRural === 0, 'Release gate: zero pending rural classifications');
+  } else {
+    check(provisional.size === 0, 'Release gate: zero provisional names');
+  }
+}
 if(args.includes('--catalog-json')) {
   fs.writeFileSync(opt('--catalog-json'),JSON.stringify({description:'Preview 1 snapshot, not an externally verified locality database. Position is a catalog position, not a save ID.',countries:cat.countries.map(c=>({...c,divisions:c.divisions.map((d,i)=>({division:i+1,clubs:d.map((name,j)=>({position:j+1,name,status:provisional.has(name)?'provisional':'requires_source_review'}))}))}))},null,2)+'\n');
 }
@@ -45,5 +69,5 @@ if(!args.includes('--catalog-only')){
     }catch(e){results.push({code:country.code,...config,error:e.message});check(false,`${country.code}: ${e.message}`);}
   }
 }
-if(args.includes('--report')) fs.writeFileSync(opt('--report'),JSON.stringify({test:'Node VM, not production/browser',seed,seasons,difficulty,provisional:provisional.size,results,failures},null,2)+'\n');
+if(args.includes('--report')) fs.writeFileSync(opt('--report'),JSON.stringify({test:'Node VM, not production/browser',seed,seasons,difficulty,provisional:provisional.size,geographic,results,failures},null,2)+'\n');
 process.exitCode=failures?1:0;

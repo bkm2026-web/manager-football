@@ -2,6 +2,17 @@
 
 Istoricul patch-urilor publicate pentru Manager Fotbal, cu modificările, testele executate și linkurile GitHub.
 
+## 2.9.17 Preview 1 · MF-002, MF-003 și MF-005 · 3 decembrie 2026
+
+Build `2.9.17-preview1-mf002-003-005`, commitul codului de joc `673a8fa`.
+
+- **MF-002** afișează starea Drive pentru fiecare slot și validează răspunsul înainte să confirme o copie. Limita de 4 MiB include corpul cererii multipart. Erorile temporare amână cererile următoare și divergențele păstrează ambele copii.
+- **MF-003** reutilizează cariera deja validată la pornire și rezumatele sloturilor. Benchmarkul urmărește crearea, citirea, filtrarea transferurilor, avansarea, simularea, salvarea și exportul.
+- **MF-005** adaugă 2.362 de nume de club fictive, legate de localități GeoNames, pentru carierele noi. Numele proprii și carierele existente își păstrează identitatea.
+- Proprietarul a confirmat salvarea în Google Drive și transferul carierei între două dispozitive reale. Testele automate au verificat și sincronizarea celor trei sloturi, restaurarea și păstrarea copiilor divergente. Măsurătorile pe Android și după 100 și 500 de sezoane simulate integral, precum și confirmarea rurală a celor 152 de localități marcate, rămân deschise. [Dovezi și limite](docs/mf-002-003-005.md)
+
+[PR #6](https://github.com/bkm2026-web/manager-football/pull/6) · [Publicare GitHub Pages](https://github.com/bkm2026-web/manager-football/deployments/github-pages)
+
 ## 2.9.17 Preview 1 · MF-004 — Actualizări PWA · 3 decembrie 2026
 
 Build `2.9.17-preview1-mf004`, commit de producție `d22b256`.
