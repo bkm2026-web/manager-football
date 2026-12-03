@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- MF-001 verifică recitirea salvării locale, păstrează în IndexedDB ultima copie confirmată și permite reîncercarea după o eroare de stocare.
+
 - MF-013 adds reproducible static, engine and Chromium checks and a pull-request CI workflow. See [development and release instructions](docs/development.md).
 
 ## 2.9.17 Preview 1

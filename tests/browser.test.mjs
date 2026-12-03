@@ -77,8 +77,7 @@ test('opens the current game through the legacy preview alias on mobile', { time
   assert.deepEqual(errors, []);
 });
 
-test('creates a career in slot 2 and restores it from IndexedDB after a reload', { timeout: 90_000 }, async t => {
-  const { page, errors } = await isolatedPage(t, { width: 1280, height: 800 });
+async function createCanadianCareer(page) {
   await page.goto(`${origin}/?error=isolated-test`);
   await page.locator('[data-action="w171open"][data-slot="2"]').click();
   for (let step = 1; step <= 5; step++) {
@@ -98,6 +97,13 @@ test('creates a career in slot 2 and restores it from IndexedDB after a reload',
   assert.equal(await page.evaluate(() => { validateSave(state); return state.country; }), 'Canada');
 
   await page.evaluate(() => window.mfAwaitLocal2915());
+  return clubName;
+}
+
+test('creates a career in slot 2 and restores it from IndexedDB after a reload', { timeout: 90_000 }, async t => {
+  const { page, errors } = await isolatedPage(t, { width: 1280, height: 800 });
+  const clubName = await createCanadianCareer(page);
+  const club = page.locator('#clubName');
   const occupiedSlots = await page.evaluate(async () => {
     const keys = await transaction176('readonly', store => store.getAllKeys());
     return keys.sort();
@@ -114,5 +120,152 @@ test('creates a career in slot 2 and restores it from IndexedDB after a reload',
   assert.deepEqual(await page.evaluate(() => ({ country: state.country, slot })), { country: 'Canada', slot: 2 });
   await page.locator('.tabs [data-tab="lot"]').click();
   await page.locator('.tabs [data-tab="lot"][aria-current="page"]').waitFor();
+  assert.deepEqual(errors, []);
+});
+
+test('keeps the previous durable save on interrupted writes and quota errors, then retries', { timeout: 90_000 }, async t => {
+  const { page, errors } = await isolatedPage(t, { width: 1280, height: 800 });
+  await createCanadianCareer(page);
+
+  const observed = await page.evaluate(async () => {
+    const readBudget = async key => parseCareer177(await rawCareer177(
+      await transaction176('readonly', store => store.get(key)),
+    )).club.budget;
+    const before = await readBudget(2);
+    const put = IDBObjectStore.prototype.put;
+    const setItem = Storage.prototype.setItem;
+    let interrupted = false;
+    IDBObjectStore.prototype.put = function (value, key) {
+      const request = put.call(this, value, key);
+      if (key === 2) {
+        this.transaction.abort();
+        interrupted = true;
+      }
+      return request;
+    };
+    Storage.prototype.setItem = function (key, value) {
+      if (key === slotKey(2)) throw new DOMException('Test quota', 'QuotaExceededError');
+      return setItem.call(this, key, value);
+    };
+    try {
+      state.club.budget += 1234;
+      save();
+      let rejected = false;
+      try { await window.mfAwaitLocal2915(); } catch (_) { rejected = true; }
+      return { before, after: await readBudget(2), interrupted, rejected };
+    } finally {
+      IDBObjectStore.prototype.put = put;
+      Storage.prototype.setItem = setItem;
+    }
+  });
+  assert.equal(observed.interrupted, true);
+  assert.equal(observed.rejected, true);
+  assert.equal(observed.after, observed.before);
+  assert.match(await page.locator('.save176status').textContent(), /Salvare eșuată/);
+
+  await page.evaluate(async () => {
+    retrySave176(2);
+    await window.mfAwaitLocal2915();
+  });
+  assert.equal(await page.locator('.save176status').textContent(), 'Salvat');
+  const budgets = await page.evaluate(async () => {
+    const readBudget = async key => parseCareer177(await rawCareer177(
+      await transaction176('readonly', store => store.get(key)),
+    )).club.budget;
+    return [await readBudget(2), await readBudget(backupKey176(2))];
+  });
+  assert.deepEqual(budgets, [observed.before + 1234, observed.before]);
+
+  const rejectedReadback = await page.evaluate(async () => {
+    const get = IDBObjectStore.prototype.get;
+    IDBObjectStore.prototype.get = function (key) {
+      return get.call(this, key === 2 ? 'missing-readback-test' : key);
+    };
+    try {
+      state.club.budget += 1;
+      save();
+      await window.mfAwaitLocal2915();
+      return false;
+    } catch (error) {
+      return /salvare locală nu a reușit/i.test(error.message);
+    } finally {
+      IDBObjectStore.prototype.get = get;
+    }
+  });
+  assert.equal(rejectedReadback, true);
+  assert.match(await page.locator('.save176status').textContent(), /Salvare eșuată/);
+  const lastConfirmed = await page.evaluate(async () => {
+    const stored = await transaction176('readonly', store => store.get(2));
+    return parseCareer177(await rawCareer177(stored)).club.budget;
+  });
+  assert.equal(lastConfirmed, observed.before + 1234);
+
+  await page.evaluate(() => transaction176('readwrite', store => store.put('{"trunchiat":', 2)));
+  await page.reload();
+  await page.locator('#clubName').waitFor();
+  assert.equal(await page.evaluate(() => state.club.budget), lastConfirmed);
+  await page.evaluate(() => window.mfAwaitLocal2915());
+  assert.equal(await page.locator('.save176status').textContent(), 'Copie anterioară recuperată');
+  assert.deepEqual(errors, []);
+});
+
+test('rejects a truncated import and excludes a second writer in the same profile', { timeout: 90_000 }, async t => {
+  const { page, errors } = await isolatedPage(t, { width: 1280, height: 800 });
+  await createCanadianCareer(page);
+  const rejected = await page.evaluate(async () => {
+    const compressed = new Blob(['date prea lungi']).stream().pipeThrough(new CompressionStream('gzip'));
+    const decompressed = compressed.pipeThrough(new DecompressionStream('gzip'));
+    try {
+      await bounded176(decompressed, 4);
+      return false;
+    } catch (error) {
+      if (!/decomprimată prea mare/.test(error.message)) throw error;
+    }
+    try {
+      await importCareer177(() => readTransferFile2912(new File(['{"trunchiat":'], 'invalid.json')), 2);
+    } catch (error) {
+      return error instanceof SyntaxError;
+    }
+    return false;
+  });
+  assert.equal(rejected, true);
+
+  const second = await page.context().newPage();
+  await second.goto(origin + '/?error=isolated-test');
+  const blocked = second.getByRole('alert');
+  await blocked.waitFor();
+  assert.match(await blocked.textContent(), /deja deschis în altă filă/);
+  const career = await page.evaluate(async () => {
+    const stored = await transaction176('readonly', store => store.get(2));
+    return parseCareer177(await rawCareer177(stored)).country;
+  });
+  assert.equal(career, 'Canada');
+  assert.deepEqual(errors, []);
+});
+
+test('confirms import/export to a different slot from the exported gzip data', { timeout: 90_000 }, async t => {
+  const { page, errors } = await isolatedPage(t, { width: 1280, height: 800 });
+  await createCanadianCareer(page);
+  const observed = await page.evaluate(async () => {
+    const identity = career => ({
+      country: career.country,
+      team: career.teams[0].name,
+      budget: career.club.budget,
+      universe: career.world2917,
+      players: career.squad.map(({ id }) => id),
+    });
+    const before = identity(state);
+    const { packed } = await snapshot177(state);
+    if (!(packed instanceof Blob)) throw Error('Expected gzip export');
+    const blob = new File([packed], 'cariera.json.gz', { type: 'application/gzip' });
+    const result = await importCareer177(() => readTransferFile2912(blob), 3);
+    const fromSlot = async n => identity(parseCareer177(await rawCareer177(
+      await transaction176('readonly', store => store.get(n)),
+    )));
+    return { before, result, source: await fromSlot(2), destination: await fromSlot(3) };
+  });
+  assert.deepEqual(observed.result, { slot: 3, storage: 'IndexedDB' });
+  assert.deepEqual(observed.source, observed.before);
+  assert.deepEqual(observed.destination, observed.before);
   assert.deepEqual(errors, []);
 });

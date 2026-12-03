@@ -37,3 +37,9 @@ node scripts/check-engine.mjs --countries all --seasons 1 --seed 2917 --report /
 ## Revenire la versiunea anterioară
 
 Deschide un PR de revert pentru commitul de release, verifică din nou CI și caută eventuale incompatibilități de salvare între versiuni. Dacă o versiune anterioară nu poate deschide o salvare nouă, păstrează exportul nou și folosește backup-ul compatibil într-un slot liber. După aprobare, verifică rularea Pages și versiunea servită. Păstrează datele din browser.
+
+## Salvări MF-001
+
+Verificările de migrare generează cariere sintetice din motoarele istorice păstrate în Git. Rulează testele dintr-un checkout cu istoricul complet (`git fetch --unshallow` dacă checkout-ul este superficial). Suitele folosesc 2.9.15 S1, 2.9.16 R2 și 2.9.17 Preview 1. Arhiva exactă 2.9.16 R3 rămâne necesară pentru testarea acelei versiuni.
+
+În IndexedDB, tranzacția păstrează o copie confirmată anterioară în același depozit. Jocul recitește și compară noua copie înainte să confirme salvarea. Dacă la pornire copia principală este deteriorată, încearcă copia anterioară și informează jucătorul. Mesajul de eroare permite reîncercarea din panoul **Salvare și acces offline**. Exportul periodic rămâne util, inclusiv pentru dispozitivele care folosesc fallback-ul localStorage.
