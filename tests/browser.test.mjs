@@ -292,7 +292,7 @@ test('opens the game menu and display preferences before selecting a career on d
   assert.equal(await page.locator('#gameMenuTitle:focus').count(), 1);
   await page.getByRole('link', { name: /Despre joc/ }).click();
   const release = await page.locator('meta[name="mf-release"]').getAttribute('content');
-  assert.equal(release, '2.9.5-des01-beta');
+  assert.equal(release, '2.9.5-des02-beta');
   await page.getByText(release.replace(/-beta$/, ' beta'), { exact: true }).waitFor();
   await page.getByText('Pornire stabilă fără carieră deschisă.', { exact: true }).waitFor();
   await page.getByRole('button', { name: 'Raportează o problemă' }).click();
@@ -848,7 +848,7 @@ test('opens precise navigation links on Android-sized and desktop layouts', { ti
 test('ignores a stale match-start action after returning to the career slots', { timeout: 90_000 }, async t => {
   const { page, errors } = await isolatedPage(t, { width: 390, height: 844 });
   await createCanadianCareer(page);
-  await page.locator('#playbar [data-action="play"]').waitFor();
+  await page.locator(':is(#playbar,.st-command) [data-action="play"]').filter({ visible:true }).waitFor();
   await page.locator('#top .gameMenuTrigger').click();
   await page.getByRole('link', { name: /Salvări și sloturi/ }).click();
   await page.getByRole('button', { name: /Schimbă cariera/ }).click();
@@ -885,7 +885,7 @@ test('ignores a stale match-start action after returning to the career slots', {
 
   await page.goto(origin);
   const localCareer = page.locator('[data-action="slotplay"][data-slot="2"]');
-  const startMatch = page.locator('#playbar [data-action="play"]');
+  const startMatch = page.locator(':is(#playbar,.st-command) [data-action="play"]').filter({ visible:true });
   await localCareer.or(startMatch).filter({ visible: true }).waitFor();
   if (await localCareer.isVisible()) await localCareer.click();
   await startMatch.click();

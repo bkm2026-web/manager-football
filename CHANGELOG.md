@@ -2,6 +2,12 @@
 
 Istoricul patch-urilor pentru Manager Fotbal, cu modificările, testele executate și linkurile GitHub.
 
+## DES-02 · Centrul de comandă · 4 decembrie 2026
+
+Build `2.9.5-des02-beta`.
+
+- Cardul meciului are o comandă principală. Lista de pregătire se bazează pe situația carierei și duce direct la secțiunile relevante.
+
 ## DES-01 · Navigare pe mobil · 4 decembrie 2026
 
 Build `2.9.5-des01-beta`.

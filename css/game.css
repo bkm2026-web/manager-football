@@ -719,3 +719,31 @@ a:focus-visible, summary:focus-visible, select:focus-visible {
   .top .gameMenuTrigger { padding-inline: .4rem; }
   .top .money { font-size: clamp(.85rem, 3.2vw, 1.12rem); white-space: normal; }
 }
+
+.st-command-grid { display:grid; gap:1rem; }
+.st-command-grid > * { min-width:0; }
+.st-command-meta,.st-command-plan,.st-command-rank,.st-strength { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.4rem; }
+.st-command-meta,.st-command-plan { color:var(--muted); font-size:.86rem; }
+.st-command-teams { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:.6rem; padding:.75rem 0; text-align:center; }
+.st-command-teams > div { display:grid; justify-items:center; gap:.25rem; overflow-wrap:anywhere; }
+.st-command-teams > strong { font-family:var(--st-display); font-size:1.55rem; }
+.st-form { display:flex; flex-wrap:wrap; justify-content:center; gap:.2rem; }
+.st-form span { display:grid; place-items:center; width:1.2rem; height:1.2rem; border:1px solid var(--line); font-size:.72rem; line-height:1; border-radius:4px; }
+.st-form-w { color:var(--good); }
+.st-form-l { color:var(--bad); }
+.st-strengths { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.65rem; }
+.st-strength meter { width:calc(50% - .25rem); height:.5rem; }
+.st-command-plan { margin:.5rem 0; }
+.st-command-actions { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.55rem; }
+.st-command-actions .btn { min-height:44px; }
+.st-prep ul,.st-command-near { padding:0; list-style:none; }
+.st-prep li+li,.st-command-near li+li { border-top:1px solid var(--line); }
+.st-prep-link { display:flex; align-items:center; justify-content:space-between; width:100%; min-height:44px; padding:.65rem .8rem; color:var(--ink); text-align:left; background:none; text-decoration:none; }
+.st-prep-link small { display:block; color:var(--muted); }
+.st-command-near { display:none; }
+.st-command-menu .ux173tile { min-height:52px; }
+@media (min-width:1100px) {
+  .st-command-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .st-command-near { display:block; width:100%; margin:0; }
+  .st-command-near li { display:grid; grid-template-columns:2rem minmax(0,1fr) auto; padding:.4rem; }
+}

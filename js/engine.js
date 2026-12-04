@@ -5549,7 +5549,54 @@ function metrics28(){
  </div>`;
 }
 function brief28(){const rank=sortedTable(myDiv()),pos=rank.findIndex(x=>x.id===0),near=rank.slice(Math.max(0,Math.min(pos-2,rank.length-5)),Math.max(0,Math.min(pos-2,rank.length-5))+5);const a=pressArchive28()[0];return `<div class="im28desktopbrief im28desktoptable"><section class="panel"><div class="row"><h2>Clasament rapid</h2>${action173('liga',String(myDiv()),'Vezi liga')}</div><div class="tbl-wrap"><table><thead><tr><th>#</th><th>Club</th><th>Pct</th></tr></thead><tbody>${near.map(x=>`<tr class="${x.id===0?'me':''}"><td>${rank.indexOf(x)+1}</td><td>${crest(x.id)}${x.id===0?action173('club',HOME173,x.name,'linkbtn'):`<button class="linkbtn" data-action="analyze" data-id="${esc(x.id)}">${esc(x.name)}</button>`}</td><td class="pts">${x.pts}</td></tr>`).join('')}</tbody></table></div></section><section class="panel"><div class="eyebrow">MF SPORT</div><h2>Ultima oră</h2>${a?`<h3>${esc(a.headline)}</h3><p class="note">${esc(a.body)}</p>`:'<p class="note">Prima cronică apare după următorul meci jucat.</p>'}${state.press?'<p class="check">Ai o întrebare de la presă.</p>':''}${action173('mesaje','presa','Deschide presa','btn big')}</section></div>`;}
-const viewMatch28=viewMatch;viewMatch=function(){let html=viewMatch28();const v=current173('meci');if(v===HOME173){const marker=html.indexOf('</header>');if(marker>=0)html=html.slice(0,marker+9)+metrics28()+html.slice(marker+9);const f=html173(html),left=f.querySelector('.matchgrid176>div:first-child');if(left){left.append(html173(brief28()));return out173(f);}return html+brief28();}if(v==='raport'){const f=html173(html),board=f.querySelector('.board');if(board){const flag=document.createElement('div');flag.className='im28scoretag';flag.innerHTML=`<i class="im28dot ${state.live?'live':''}"></i>${state.live?'MECI LIVE':'REZUMAT · FINAL'} · MF SPORT`;board.prepend(flag);const key=board.querySelector('#keyLive');if(key){key.insertAdjacentHTML('afterend',matchExtras28(state.live?nextFixture():state?.last?.mine,state.live));const pitch=board.querySelector('.e17match,.pitchview');if(state.live&&pitch)pitch.before(key);}return out173(f);}}return html;};
+function matchPrepRowsSt(S = state) {
+ const due = S.squad.filter(player => !player.loanIn && player.cy <= 1).length;
+ const injuries = S.squad.filter(player => player.inj).length;
+ const bans = S.squad.filter(player => player.ban).length;
+ const offers = S.offers.length;
+ return [
+  !S.club.sponsor && ['sponsor','Alege sponsorul sezonului','Primești venit la fiecare etapă','club','sponsor'],
+  due && ['contracte',due === 1 ? 'Un contract expiră în vară' : due + ' contracte expiră în vară','Verifică jucătorii înainte să plece liberi','lot','contracte'],
+  (injuries || bans) && ['lot','Verifică jucătorii indisponibili',injuries + ' accidentați · ' + bans + ' suspendați','lot','jucatori'],
+  offers && ['oferte',offers === 1 ? 'Ai o ofertă de transfer' : 'Ai ' + offers + ' oferte de transfer','Verifică termenul și suma','piata','primite'],
+ ].filter(Boolean);
+}
+function commandCentreSt() {
+ const S = state, c = S.club, m = nextFixture();
+ const rank = sortedTable(myDiv());
+ const place = rank.findIndex(team => team.id === 0);
+ const league = DIVS[myDiv()].name;
+ const competition = m.type === 'dom' ? league : m.type === 'cup' ? 'Cupa Națională' : EU[m.comp].name;
+ const round = m.type === 'dom' ? 'Etapa ' + (S.week + 1) : m.type === 'cup' ? cupName(m.round) : euRoundName(m.round);
+ const where = m.home === null ? 'Teren neutru' : m.home ? 'Acasă' : 'În deplasare';
+ const own = teamAttDef(0), opponent = teamAttDef(m.opp);
+ const nextTitle = m.type === 'dom' ? 'Joacă etapa ' + (S.week + 1) : 'Joacă meciul';
+ const form = rows => rows.slice(-5).map(result => {
+  const marker = result === 'w' ? 'V' : result === 'd' ? 'E' : 'Î';
+  const label = result === 'w' ? 'Victorie' : result === 'd' ? 'Egal' : 'Înfrângere';
+  return `<span aria-label="${label}" class="st-form-${result}">${marker}</span>`;
+ }).join('') || '<span aria-label="Fără rezultate">–</span>';
+ const strength = (label, a, b) => `<div class="st-strength"><span>${label}</span><b>${Math.round(a)} – ${Math.round(b)}</b><meter min="0" max="100" value="${clamp(a,0,100)}" aria-label="${label} echipa ta"></meter><meter min="0" max="100" value="${clamp(b,0,100)}" aria-label="${label} adversar"></meter></div>`;
+ const rows = matchPrepRowsSt();
+ const before = !rows.length ? '' : `<section class="st-prep" aria-labelledby="st-prep-title"><h2 id="st-prep-title">Înainte de meci</h2><ul class="panel">${rows.map(([key,title,detail,tab,view])=>`<li data-prep="${key}"><button type="button" class="st-prep-link" ${menuTarget173(tab,view)}><span><b>${esc(title)}</b><small>${esc(detail)}</small></span><span aria-hidden="true">›</span></button></li>`).join('')}</ul></section>`;
+ const last = S.last?.mine;
+ const lastResult = last ? action173('meci','raport',teamName(last.h)+' '+last.gh+'–'+last.ga+' '+teamName(last.a),'btn ghost') : '';
+ const nearby = rank.slice(Math.max(0,place-2), Math.max(5,place+3));
+ return header173('meci')+`<div class="st-command-grid"><div>
+  <section class="panel st-command" aria-label="Următorul meci">
+   <div class="st-command-meta"><span>${esc(round)} · ${esc(where)}</span><b>${esc(competition)}</b></div>
+   <div class="st-command-teams"><div>${crest(0,'lg')}<b>${esc(teamName(0))}</b><div class="st-form">${form(S.form || [])}</div></div><strong>VS</strong><div>${crest(m.opp,'lg')}<b>${esc(teamName(m.opp))}</b><div class="st-form">${form(teamResults(m.opp).map(row=>row.res))}</div></div></div>
+   <div class="st-strengths">${strength('Atac',own.att,opponent.att)}${strength('Apărare',own.def,opponent.def)}</div>
+   <div class="st-command-plan"><span>${esc(c.formation)} · ${esc(tacticLabel22())} · familiaritate ${Math.round(c.familiarity ?? 50)}%</span>${action173('meci','tactica','Tactică','linkbtn')}</div>
+   <div class="st-command-actions"><button type="button" class="btn st-primary" data-action="play">${esc(nextTitle)}</button><button type="button" class="btn ghost" data-action="simone">Simulează</button></div>
+  </section>${before}</div><aside class="st-command-side">
+  <section class="panel st-command-rank"><div><h2>${esc(league)}</h2><p>Locul ${place+1} · ${rank[place]?.pts||0} puncte</p></div>${action173('liga',String(myDiv()),'Clasament','btn ghost small')}
+  <ol class="st-command-near">${nearby.map(team=>`<li><span>${rank.indexOf(team)+1}</span><b>${esc(team.name)}</b><strong>${team.pts}</strong></li>`).join('')}</ol></section>
+  ${lastResult?`<section class="panel"><h2>Ultimul meci</h2>${lastResult}</section>`:''}
+  <section class="panel"><h2>Conducerea · ${Math.round(S.board.conf)}%</h2><p class="note">${esc(S.board.obj?.label||'Obiectivul sezonului')}</p>${action173('club','conducere','Vezi obiectivul')}</section>
+  </aside></div><section class="st-command-menu"><h2>Secțiunile meciului</h2>${menu173('meci')}</section>${assistantHTML177()}`;
+}
+const viewMatch28=viewMatch;viewMatch=function(){const v=current173('meci');if(v===HOME173&&!state.live&&!state.seasonOver&&!state.fired)return commandCentreSt();let html=viewMatch28();if(v===HOME173){const marker=html.indexOf('</header>');if(marker>=0)html=html.slice(0,marker+9)+metrics28()+html.slice(marker+9);const f=html173(html),left=f.querySelector('.matchgrid176>div:first-child');if(left){left.append(html173(brief28()));return out173(f);}return html+brief28();}if(v==='raport'){const f=html173(html),board=f.querySelector('.board');if(board){const flag=document.createElement('div');flag.className='im28scoretag';flag.innerHTML=`<i class="im28dot ${state.live?'live':''}"></i>${state.live?'MECI LIVE':'REZUMAT · FINAL'} · MF SPORT`;board.prepend(flag);const key=board.querySelector('#keyLive');if(key){key.insertAdjacentHTML('afterend',matchExtras28(state.live?nextFixture():state?.last?.mine,state.live));const pitch=board.querySelector('.e17match,.pitchview');if(state.live&&pitch)pitch.before(key);}return out173(f);}}return html;};
 const handler28=handleE12;handleE12=function(a,t){if(a==='im28pressfilter'){if(['all','match','response'].includes(t.dataset.v))pressFilter28=t.dataset.v;pages173.press299=0;render();return true;}return handler28(a,t);};
 const handleLive28=handleLive23;handleLive23=function(a,t){const old=state?.live,minute=old?.minute23||0,step=state?.stepN;const res=handleLive28(a,t);if(res&&['play','live23start','live23advance','live23finish'].includes(a)){const now=state?.live,done=state?.stepN!==step,at=done?90:now?.minute23??minute;if(!old&&now&&at===0)presentMatchEvents28([],0);else if(at>minute){const fs=framesOf(done?state.last?.mine?.parts:now?.parts).filter(f=>f.min>minute);presentMatchEvents28(fs,at,{finish:a==='live23finish',summary:at-minute>1});animateBall28();}}return res;};
 function animateBall28(){if(reduced29())return;const f=state?.live?.parts?.at(-1)?.trace?.at(-1)||state?.last?.mine?.parts?.at(-1)?.trace?.at(-1),ball=document.querySelector('#e17field .e17ball');if(!f?.ticks?.length||!ball?.animate||f.ticks.length<2)return;const end=f.ticks.at(-1),frames=f.ticks.map((t,i)=>({transform:`translate(${(t[1]-end[1])*3}px,${(t[2]-end[2])*1.65}px)`,offset:i/(f.ticks.length-1)}));ball.animate(frames,{duration:Math.max(150,Math.min(800,liveSpeed23*.85)),easing:'linear'});}

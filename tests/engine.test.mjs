@@ -306,3 +306,19 @@ test('ignores a match start when no career is open', () => {
   })()`);
   assert.equal(remainsClosed, true);
 });
+
+test('pre-match rows reflect sponsorship, contracts, injuries, suspensions and offers', () => {
+  const keys = JSON.parse(evaluate(`JSON.stringify((() => {
+    const squad = [{cy: 1}, {cy: 2, inj: 2}, {cy: 3, ban: 1}];
+    const cases = [
+      {club: {}, squad: [], offers: []},
+      {club: {sponsor: {}}, squad: [{cy: 1}], offers: []},
+      {club: {sponsor: {}}, squad: squad.slice(1), offers: []},
+      {club: {sponsor: {}}, squad: [], offers: [{}]},
+      {club: {sponsor: {}}, squad: [], offers: []},
+      {club: {}, squad, offers: [{}]},
+    ];
+    return cases.map(career => matchPrepRowsSt(career).map(([id]) => id));
+  })())`));
+  assert.deepEqual(keys,[['sponsor'],['contracte'],['lot'],['oferte'],[],['sponsor','contracte','lot','oferte']]);
+});
