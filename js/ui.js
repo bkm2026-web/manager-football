@@ -7,8 +7,18 @@ document.addEventListener('click', e => {
   if(replayControl172(t.dataset.action,t))return;
   if(!['skipreplay','more'].includes(t.dataset.action))stopReplay();
   if(state?.live && ['buy','sell','bid','offer','loanout','promote','release'].includes(t.dataset.action)){return;}
-  if (t.dataset.tab){ direct173(t);navStack172=[];pending = null; tab = t.dataset.tab; if (t.dataset.sub) clubSub = t.dataset.sub; if (state && state.tut && tab === 'lot') state.tut.lot = true; render(); window.scrollTo(0,0); return; }
-  const a = t.dataset.action, c = state && state.club; if(handleTactics22(a,t)||handleE12(a,t))return;
+  if (t.dataset.tab){
+    direct173(t);navStack172=[];pending=null;tab=t.dataset.tab;
+    if(t.dataset.sub)clubSub=t.dataset.sub;
+    if(state?.tut&&tab==='lot')state.tut.lot=true;
+    render();window.scrollTo(0,0);
+    if(e.detail===0)$('#view').focus({preventScroll:true});
+    return;
+  }
+  const a = t.dataset.action, c = state && state.club; if(handleTactics22(a,t)||handleE12(a,t)){
+    if(a==='ux173go'&&t.dataset.target!=='joc'&&e.detail===0)$('#view').focus({preventScroll:true});
+    return;
+  }
   // cheltuieli mari: confirmare în doi pași
   if (a==='buy'){
     const p = state.market.find(x => x.id === t.dataset.id), price = p ? (p.price ?? p.value) : 0, key = 'buy:' + t.dataset.id;
@@ -417,8 +427,6 @@ const SUB2911={raport:'doc',tactica:'board',adversar:'target',calendar:'cal',rez
 function svg2911(k){return '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(I2911[k]||'')+'</svg>';}
 // 2.9.11: pe desktop (≥1100 px), intrarea în Lot sau Piață din meniu deschide direct prima listă,
 // fiindcă meniul lateral arată deja toate secțiunile; butonul „‹ Înapoi” duce în continuare la hub.
-let auto2911=null;
-document.addEventListener('click',e=>{const b=e.target.closest('.tabs [data-tab],[data-tab]');if(b&&['lot','piata'].includes(b.dataset.tab))auto2911=b.dataset.tab;},true);
 function icon2910(k){return '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(icons2910[k]||'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8m-8 5h8"/>')+'</svg>';}
 function polishMatch2910(r){const stage=r.querySelector('.match294stage'),board=stage?.querySelector(':scope > .board'),control=stage?.querySelector(':scope > .live23controls');const active=!!state?.live&&state.live.mode23&&!!control&&!!board&&window.innerWidth<1100;r.classList.toggle('polish2910live',active);document.body.classList.toggle('polish2910match',active);if(!active){if(board&&state?.live){const e17=board.querySelector('.e17match'),pitch=e17?.querySelector('.pitchview');if(pitch)e17.prepend(pitch);r.classList.toggle('polish2910desktop',!!pitch&&window.innerWidth>=1100);}else r.classList.remove('polish2910desktop');return;}r.classList.remove('polish2910desktop');
  const pitch=board.querySelector('.pitchview'),e17=board.querySelector('.e17match'),buttons=control.querySelector('.live23buttons'),links=control.querySelector('.live23links');if(!pitch||!buttons)return;
@@ -430,7 +438,7 @@ function polishMatch2910(r){const stage=r.querySelector('.match294stage'),board=
  const duplicate=control.querySelector(':scope > .row:first-child');if(duplicate)duplicate.classList.add('polish2910duplicate');const info=control.querySelector(':scope > p.note:last-child');if(info)fold299([info],'Reguli ale meciului');
  const progress=control.querySelector('.live23progress');if(progress)progress.classList.add('polish2910duplicate');
 }
-const enhance2910Base=enhance;enhance=function(){enhance2910Base();const r=$('#view');polishMatch2910(r);if(auto2911&&auto2911===tab&&window.innerWidth>=1100){const first=r.querySelector('.ux173menu [data-action="ux173go"][data-v]');auto2911=null;if(first){setTimeout(()=>{if(first.isConnected)first.click();},0);}}else if(auto2911&&auto2911!==tab)auto2911=null;for(const b of document.querySelectorAll('.tabs button[data-tab]')){const i=b.querySelector('.ic');if(i&&!i.querySelector('svg'))i.innerHTML=icon2910(b.dataset.tab);}for(const i of r.querySelectorAll('.ux173ico')){const v=i.closest('[data-v]')?.dataset.v;i.innerHTML=v&&SUB2911[v]?svg2911(SUB2911[v]):icon2910(i.closest('[data-target]')?.dataset.target||tab);}for(const el of r.querySelectorAll('button:disabled')){if(!el.title){const context=el.closest('.e17card,.ux299rowdetail,.facility297card,.staff297card,details');const reason=context?.querySelector('.check,.note,.pmeta');if(reason&&reason.textContent.trim().length<220)el.title=reason.textContent.trim();}}};
+const enhance2910Base=enhance;enhance=function(){enhance2910Base();const r=$('#view');polishMatch2910(r);for(const b of document.querySelectorAll('.tabs button[data-tab]')){const i=b.querySelector('.ic');if(i&&!i.querySelector('svg'))i.innerHTML=icon2910(b.dataset.tab);}for(const i of r.querySelectorAll('.ux173ico')){const v=i.closest('[data-v]')?.dataset.v;i.innerHTML=v&&SUB2911[v]?svg2911(SUB2911[v]):icon2910(i.closest('[data-target]')?.dataset.target||tab);}for(const el of r.querySelectorAll('button:disabled')){if(!el.title){const context=el.closest('.e17card,.ux299rowdetail,.facility297card,.staff297card,details');const reason=context?.querySelector('.check,.note,.pmeta');if(reason&&reason.textContent.trim().length<220)el.title=reason.textContent.trim();}}};
 const render2910Base=render;render=function(){if(!state){document.body.classList.remove('polish2910match');$('#view').classList.remove('polish2910live');}render2910Base();};
 // Refresh responsive composition only when the layout threshold actually changes.
 window.addEventListener('beforeunload',e=>{if(!noSave&&(savePending176.size||saveQueues176.size||saveFailedRefs176.size)){e.preventDefault();e.returnValue='';}});

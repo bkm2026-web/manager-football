@@ -290,7 +290,7 @@ test('opens the game menu and display preferences before selecting a career on d
   await page.getByRole('button', { name: /Despre joc/ }).click();
   const release = await page.locator('meta[name="mf-release"]').getAttribute('content');
   await page.getByText(release, { exact: true }).waitFor();
-  await page.getByText('Simulare de sezon în PRO. Nume de club simplificate.', { exact: true }).waitFor();
+  await page.getByText('Progres la antrenament. Navigare unitară pe mobil și desktop.', { exact: true }).waitFor();
   await page.getByRole('button', { name: 'Raportează o problemă' }).click();
   const report = page.getByRole('dialog', { name: 'Raportează o problemă' });
   await report.waitFor();
@@ -350,6 +350,47 @@ test('puts account, editor and saves in Joc and keeps team identity in Club on m
   await view.getByRole('button', { name: /Salvări și sloturi/ }).click();
   await view.getByRole('button', { name: /Schimbă cariera/ }).click();
   await view.locator('[data-action="slotplay"][data-slot="2"]').waitFor();
+  assert.deepEqual(errors, []);
+});
+
+test('shares the same Lot and Piață navigation and shows saved development on mobile and desktop', { timeout: 90_000 }, async t => {
+  const { page, errors } = await isolatedPage(t, { width: 320, height: 568 });
+  await createCanadianCareer(page);
+  const player = await page.evaluate(async () => {
+    for (let i = 0; i < 5 && !state.squad.some(p => developmentProgress010(p) > 0); i++) runStep();
+    const p = state.squad.filter(canDevelop010)
+      .sort((a, b) => developmentProgress010(b) - developmentProgress010(a))[0];
+    await window.mfAwaitLocal2915();
+    return { name: p.name, progress: developmentProgress010(p) };
+  });
+  assert.ok(player.progress > 0);
+  await page.reload();
+  await page.locator('#clubName > span:not([aria-hidden])').waitFor();
+  await page.keyboard.press('Tab');
+  await page.locator('.skipGameContent:focus').waitFor();
+  await page.keyboard.press('Enter');
+  await page.locator('main:focus').waitFor();
+
+  for (const width of [320, 768, 1280]) {
+    await page.setViewportSize({ width, height: 768 });
+    const view = page.locator('#view');
+    await page.locator('.tabs [data-tab="piata"]').click();
+    await view.getByRole('heading', { name: 'Piață', exact: true }).waitFor();
+    await view.getByRole('button', { name: /Transferuri AI/ }).waitFor();
+    await page.locator('.tabs [data-tab="lot"]').focus();
+    await page.keyboard.press('Enter');
+    await page.locator('main:focus').waitFor();
+    await view.getByRole('heading', { name: 'Lot', exact: true }).waitFor();
+    await view.getByRole('button', { name: /Antrenament/ }).focus();
+    await page.keyboard.press('Enter');
+    await page.locator('main:focus').waitFor();
+    const progress = view.locator('.developmentList li').filter({ hasText: player.name });
+    assert.equal(await progress.getByRole('progressbar').getAttribute('value'), String(player.progress));
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+    await progress.getByRole('button', { name: player.name, exact: true }).click();
+    await view.getByRole('heading', { name: 'Dezvoltare', exact: true }).waitFor();
+    assert.equal(await view.getByRole('progressbar').getAttribute('value'), String(player.progress));
+  }
   assert.deepEqual(errors, []);
 });
 

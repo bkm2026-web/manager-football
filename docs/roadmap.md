@@ -13,8 +13,8 @@ Preview 1 are 79 de asociații jucabile și 1.604 denumiri provizorii. Milestone
 | MF-007 | Echilibru economic · [patch publicat și criterii deschise](mf-007-008.md) | MF-006, MF-003 |
 | MF-008 | Competiții internaționale · [patch publicat și criterii deschise](mf-007-008.md) | MF-006 |
 | MF-009 | Inteligența artificială · [recrutarea cluburilor și criterii deschise](mf-009.md) | MF-007 |
-| MF-010 | Dezvoltarea jucătorilor | MF-009 |
-| MF-011 | Interfață mobil și desktop | MF-004 |
+| MF-010 | Dezvoltarea jucătorilor · [progresul la antrenament, în testare](mf-010-011.md) | MF-009 |
+| MF-011 | Interfață mobil și desktop · [navigare și acces cu tastatura, în testare](mf-010-011.md) | MF-004 |
 | MF-012 | Editor PRO | MF-001, MF-011 |
 | MF-013 | Infrastructură GitHub și teste de bază | — |
 | MF-014 | Testare finală | MF-001–MF-013 |
