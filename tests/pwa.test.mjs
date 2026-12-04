@@ -274,7 +274,7 @@ test('rejects mixed and incomplete updates, retries slowly and preserves three s
   await page.evaluate(async version => {
     await window.mfAwaitLocal2915();
     const cache = await caches.open('mf-cache-' + encodeURIComponent(new URL('./', location.href).href) + '-' + version);
-    if (!await cache.delete(new URL('./css/game.css', location.href))) throw Error('Missing test resource');
+    if (!await cache.delete(new URL('./fonts/Barlow/Barlow-Regular.ttf', location.href))) throw Error('Missing test font');
   }, release);
   await context.setOffline(true);
   await page.reload();
@@ -289,7 +289,7 @@ test('rejects mixed and incomplete updates, retries slowly and preserves three s
 
   await context.setOffline(false);
   await page.reload();
-  await page.waitForFunction(async version => Boolean(await caches.match(new URL('./css/game.css', location.href), {
+  await page.waitForFunction(async version => Boolean(await caches.match(new URL('./fonts/Barlow/Barlow-Regular.ttf', location.href), {
     cacheName: 'mf-cache-' + encodeURIComponent(new URL('./', location.href).href) + '-' + version,
   })), release);
   await page.reload();

@@ -30,8 +30,16 @@ const url = path => new URL(path, scope).href;
 const PREFIX = 'mf-cache-' + encodeURIComponent(scope) + '-';
 const CACHE = PREFIX + RELEASE;
 const marker = url('./.mf-release-cache');
+const inventoryMarker = url('./.mf-release-inventory');
 const fallbackMarker = url('./.mf-previous-cache');
 const assets = new Map(Object.entries(ASSET_HASHES).map(([file, hash]) => [url(file), hash]));
+// Workers released before inventory metadata stored these entries.
+const legacyAssets = [
+  'index.html', 'start.html', 'css/game.css', 'js/engine.js', 'js/ui.js',
+  'js/world-editor.js', 'js/drive-config.js', 'js/stability.js', 'js/cloud-save.js',
+  'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png',
+  'apple-touch-icon.png',
+].map(url);
 const entry = url('index.html');
 const fallbackClients = new Set();
 const navigations = new Map([
@@ -61,8 +69,23 @@ async function verifiedFetch(asset) {
 async function complete(name) {
   if (!await caches.has(name)) return false;
   const cache = await caches.open(name);
-  const responses = await Promise.all([...assets.keys()].map(asset => cache.match(asset)));
+  let required = [...assets.keys()];
+  if (name !== CACHE) {
+    const inventory = await cache.match(inventoryMarker);
+    try {
+      required = inventory ? await inventory.json() : legacyAssets;
+    } catch (_) {
+      return false;
+    }
+    if (!Array.isArray(required) || !required.includes(entry)) return false;
+  }
+  const responses = await Promise.all(required.map(asset => cache.match(asset)));
   return responses.every(Boolean);
+}
+
+async function recordRelease(cache) {
+  await cache.put(inventoryMarker, new Response(JSON.stringify([...assets.keys()])));
+  await cache.put(marker, new Response(SIGNATURE));
 }
 
 let repairTask;
@@ -75,7 +98,7 @@ function repairRelease() {
     ));
     const entries = await Promise.all(missing.filter(Boolean).map(async asset => [asset, await verifiedFetch(asset)]));
     await Promise.all(entries.map(([asset, response]) => cache.put(asset, response)));
-    await cache.put(marker, new Response(SIGNATURE));
+    await recordRelease(cache);
     return cache;
   })().finally(() => { repairTask = null; });
   return repairTask;
@@ -85,7 +108,10 @@ async function installRelease() {
   const installed = await caches.match(marker, { cacheName: CACHE });
   if (installed) {
     if (await installed.text() !== SIGNATURE) throw Error('Identificator de versiune reutilizat');
-    if (await complete(CACHE)) return;
+    if (await complete(CACHE)) {
+      await recordRelease(await caches.open(CACHE));
+      return;
+    }
     // A worker using this version may still control tabs. Repair only via verified responses.
     await repairRelease();
     return;
@@ -96,7 +122,7 @@ async function installRelease() {
   const cache = await caches.open(CACHE);
   try {
     await Promise.all(entries.map(([asset, response]) => cache.put(asset, response)));
-    await cache.put(marker, new Response(SIGNATURE));
+    await recordRelease(cache);
   } catch (error) {
     await caches.delete(CACHE);
     throw error;
