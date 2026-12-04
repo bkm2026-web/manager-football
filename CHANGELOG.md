@@ -2,6 +2,12 @@
 
 Istoricul patch-urilor pentru Manager Fotbal, cu modificările, testele executate și linkurile GitHub.
 
+## DES-03 · Echipa · 4 decembrie 2026
+
+Build `2.9.5-des03-beta`.
+
+- Primul 11 apare pe teren pe formația curentă, cu posturile adaptate și cele fixate. Fișele jucătorilor se deschid din teren sau din liste.
+
 ## DES-02 · Centrul de comandă · 4 decembrie 2026
 
 Build `2.9.5-des02-beta`.

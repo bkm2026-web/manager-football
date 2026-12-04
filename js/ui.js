@@ -487,6 +487,7 @@ const SUB2911={raport:'doc',tactica:'board',adversar:'target',calendar:'cal',rez
  '1':'trophy','2':'trophy','3':'trophy','4':'trophy',cup:'medal',eu:'stars',ext:'globe',world:'globe',national296:'flag',statistici:'chart',
  finante:'coins',redresare:'buoy',bilete:'ticket',facilitati:'build',responsabilitati:'check',staff:'badge',cariera:'brief',istoric:'clock',patrimoniu:'landmark',realizari:'medal',setari:'gear',
  actiuni:'bolt',cautare:'search',reguli:'book',diagnostic:'pulse'};
+I2911.pin='<path d="m8 7 9 9m-3 1-7-7 3-1 2-4 7 7-4 2zM9 15l-4 4"/>';
 function svg2911(k){return '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(I2911[k]||'')+'</svg>';}
 // 2.9.11: pe desktop (≥1100 px), intrarea în Lot sau Piață din meniu deschide direct prima listă,
 // fiindcă meniul lateral arată deja toate secțiunile; butonul „‹ Înapoi” duce în continuare la hub.

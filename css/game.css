@@ -747,3 +747,35 @@ body:has(.st-command [data-action="play"]) #playbar { display: none !important; 
   .st-command-near { display:block; width:100%; margin:0; }
   .st-command-near li { display:grid; grid-template-columns:2rem minmax(0,1fr) auto; padding:.4rem; }
 }
+
+.st-team-layout { display:grid; gap:.75rem; margin:.75rem 0; }
+.st-team-layout > * { min-width:0; }
+.st-team-head { display:flex; justify-content:space-between; align-items:center; }
+.st-pitch {
+  display:flex; flex-direction:column; justify-content:space-between; position:relative;
+  gap:.25rem; min-height:270px; padding:.7rem; border-radius:12px; color:#f0f4ec;
+  background:linear-gradient(transparent 49.75%,#9fb5a4 50%,transparent 50.25%),#1c5a40;
+  border:1px solid #91aa96;
+}
+.st-pitch::before { content:""; position:absolute; inset:.45rem; border:1px solid #91aa96; border-radius:5px; pointer-events:none; }
+.st-pitch-row { display:flex; align-items:center; justify-content:space-evenly; gap:.12rem; }
+.st-pitch-player,.st-pitch-empty {
+  position:relative; z-index:1; display:flex; flex:1 1 0; flex-direction:column;
+  align-items:center; justify-content:center; min-width:44px; min-height:44px;
+  max-width:110px; gap:.1rem; text-decoration:none; text-align:center;
+  color:#f0f4ec; font-size:.72rem; line-height:1.15; overflow-wrap:anywhere;
+}
+.st-pitch-player b { background:#f0f4ec; color:#0b3325; border-radius:50%; padding:.22rem .32rem; font-size:1rem; }
+.st-pitch-adapted b { border:2px dashed #f0f4ec; background:#0b3325; color:#f0f4ec; }
+.st-pitch-player small { display:flex; align-items:center; gap:.1rem; }
+.st-pitch-player svg { width:.85rem; height:.85rem; }
+.st-lineup-lists ul { padding:0; list-style:none; margin:0; }
+.st-lineup-lists li { display:flex; justify-content:space-between; gap:.35rem; align-items:center; border-bottom:1px solid var(--line); }
+.st-lineup-lists .linkbtn { min-height:44px; }
+.st-lineup-lists span { color:var(--muted); font-size:.8rem; }
+.st-starting-list { display:none; }
+@media (min-width:1100px) {
+  .st-team-layout { grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr); }
+  .st-starting-list { display:block; }
+  .st-pitch { min-height:350px; }
+}
