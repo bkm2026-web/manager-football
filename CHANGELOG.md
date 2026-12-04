@@ -2,6 +2,13 @@
 
 Istoricul patch-urilor pentru Manager Fotbal, cu modificările, testele executate și linkurile GitHub.
 
+## 2.9.17 Preview 1 · MF-015 hotfix 1 · 4 decembrie 2026
+
+Build `2.9.17-preview1-mf015-hotfix1`, bază `d11004c`.
+
+- **Sezon încheiat → Trofee** afișează Supercupa câștigată în sezonul curent, inclusiv în cariere deja salvate la final de sezon. Trofeul apare o singură dată. [Issue #14](https://github.com/bkm2026-web/manager-football/issues/14)
+- Regresia a fost verificată cu și fără trofeul în sezonul curent. Suita de motor a încheiat câte un sezon în România, Anglia și Canada cu seed 2917.
+
 ## 2.9.17 Preview 1 · MF-015 — Rapoarte și recuperare · 4 decembrie 2026
 
 Build `2.9.17-preview1-mf015`, commitul codului de joc `d68669d`.
