@@ -2,7 +2,7 @@
 
 Joc de management fotbalistic cu echipe fictive, cariere solo și acces offline după pregătirea resurselor. Versiunea publică **2.9.3 beta** respectă selecția manuală a titularilor și păstrează posturile între meciuri. [Detaliile patch-ului](docs/primul-11.md)
 
-[Joacă pe GitHub Pages](https://bkm2026-web.github.io/manager-football/) · [Changelog](CHANGELOG.md) · [Dezvoltare și lansare](docs/development.md) · [Planul v2.9.17](docs/roadmap.md)
+[Joacă pe GitHub Pages](https://bkm2026-web.github.io/manager-football/) · [Changelog](CHANGELOG.md) · [Dezvoltare și lansare](docs/development.md) · [Roadmap](docs/roadmap.md) · [Planul Google Play](docs/play-store.md)
 
 MF-009 actualizează recrutarea cluburilor AI. Motivele tranzacțiilor sunt vizibile în **Piață → Transferuri AI**. [Detaliile patch-ului](docs/mf-009.md)
 

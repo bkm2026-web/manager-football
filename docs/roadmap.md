@@ -23,3 +23,8 @@ Preview 1 are 79 de asociații jucabile și 1.604 denumiri provizorii. Milestone
 Începem cu MF-013, apoi MF-001 și MF-004. MF-003 poate porni după CI. MF-005 poate porni după inventarierea ID-urilor. MF-014 încheie acceptarea cu teste pe toate asociațiile, cariere lungi și verificări pe dispozitive și conturi de test.
 
 Pachetul MF-002, MF-003 și MF-005 este inclus în build-ul Preview 1 `2.9.17-preview1-mf002-003-005`. [Implementare, măsurători și criterii încă deschise](mf-002-003-005.md)
+
+
+## Lansare în Google Play
+
+Există șase etape pentru distribuția Android, cu sarcinile PLAY-01–PLAY-16. Pregătirea jocului și clarificarea contului și a domeniului pot începe în paralel. Validarea pe telefon și cerințele din Play Console stabilesc când se poate cere acces la producție. [Roadmap Google Play](play-store.md) · [Evaluarea externă 2.9.2 beta](evaluare-2.9.2-beta.md)
