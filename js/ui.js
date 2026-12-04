@@ -501,7 +501,7 @@ function polishMatch2910(r){const stage=r.querySelector('.match294stage'),board=
  const duplicate=control.querySelector(':scope > .row:first-child');if(duplicate)duplicate.classList.add('polish2910duplicate');const info=control.querySelector(':scope > p.note:last-child');if(info)fold299([info],'Reguli ale meciului');
  const progress=control.querySelector('.live23progress');if(progress)progress.classList.add('polish2910duplicate');
 }
-const enhance2910Base=enhance;enhance=function(){enhance2910Base();const r=$('#view');polishMatch2910(r);for(const b of document.querySelectorAll('.tabs [data-tab]')){const i=b.querySelector('.ic');if(i&&!i.querySelector('svg'))i.innerHTML=icon2910(b.dataset.tab);}for(const i of r.querySelectorAll('.ux173ico')){const v=i.closest('[data-v]')?.dataset.v;i.innerHTML=v&&SUB2911[v]?svg2911(SUB2911[v]):icon2910(i.closest('[data-target]')?.dataset.target||tab);}for(const el of r.querySelectorAll('button:disabled')){if(!el.title){const context=el.closest('.e17card,.ux299rowdetail,.facility297card,.staff297card,details');const reason=context?.querySelector('.check,.note,.pmeta');if(reason&&reason.textContent.trim().length<220)el.title=reason.textContent.trim();}}};
+const enhance2910Base=enhance;enhance=function(){enhance2910Base();const r=$('#view');polishMatch2910(r);for(const b of document.querySelectorAll('.tabs [data-tab],.st-head-link')){const i=b.querySelector('.ic');if(i&&!i.querySelector('svg'))i.innerHTML=icon2910(b.dataset.tab||b.dataset.target);}for(const i of r.querySelectorAll('.ux173ico')){const v=i.closest('[data-v]')?.dataset.v;i.innerHTML=v&&SUB2911[v]?svg2911(SUB2911[v]):icon2910(i.closest('[data-target]')?.dataset.target||tab);}for(const el of r.querySelectorAll('button:disabled')){if(!el.title){const context=el.closest('.e17card,.ux299rowdetail,.facility297card,.staff297card,details');const reason=context?.querySelector('.check,.note,.pmeta');if(reason&&reason.textContent.trim().length<220)el.title=reason.textContent.trim();}}};
 const render2910Base=render;render=function(){if(!state){document.body.classList.remove('polish2910match');$('#view').classList.remove('polish2910live');}render2910Base();};
 // Refresh responsive composition only when the layout threshold actually changes.
 window.addEventListener('beforeunload',e=>{if(!noSave&&(savePending176.size||saveQueues176.size||saveFailedRefs176.size)){e.preventDefault();e.returnValue='';}});
@@ -658,6 +658,7 @@ render = function () {
   }
  }
  linkInfoButtons($('#dock').querySelector('.tabs'));
+ if (state) linkInfoButtons($('#top'));
  renderBeforeInfoLinks();
  linkInfoButtons($('#view'));
  const sidebar = $('#im28subnav');

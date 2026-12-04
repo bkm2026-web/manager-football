@@ -2750,6 +2750,16 @@ function render(){
   renderPlaybar();
   const views = {meci:viewMatch, lot:viewSquad, piata:viewMarket, liga:viewLeague, club:viewClub, joc:viewGame173, ghid:viewGuide, adv:viewAdv, mesaje:viewInbox, jucator:viewPlayer};
   const un = unreadCount()+delegationPending241().length; $('#msgLbl').textContent = 'Mesaje'; try{ const tm = $('#tabMsg'); if (tm){ const d = tm.querySelector('.dot'); if (d) d.remove(); if (un) tm.insertAdjacentHTML('beforeend', `<span class="dot">${un > 9 ? '9+' : un}</span>`); } }catch(_){}
+  for (const link of document.querySelectorAll('.st-head-link')) {
+    if (link.dataset.target === tab) link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
+    const badge = link.querySelector('[data-st-unread]');
+    if (badge) {
+      badge.hidden = !un;
+      badge.textContent = un > 9 ? '9+' : String(un);
+      link.setAttribute('aria-label', un ? 'Mesaje, ' + un + ' necitite sau de aprobat' : 'Mesaje');
+    }
+  }
   try{
     $('#view').innerHTML = (saveError?`<div class="warn">${esc(saveFailureLabel176())}. Pentru slotul afectat, exportă o copie din Joc → Salvări și sloturi înainte de a închide jocul.</div>`:'')+(state.club.budget < 0 ? `<div class="warn">Bugetul este negativ. Pentru a debloca achizițiile, consultă ${action173('club','redresare','redresarea financiară','linkbtn')}.</div>` : '') + views[tab]();
   }catch(err){
@@ -5190,9 +5200,9 @@ let gameReturn173='meci';
 let routes173={}, pages173={}, lotPos173='all', msgKind173='all', guideQuery173='',staffGroup173='tech',facilityGroup173='sport',contractUrgent173='all',financeView173='forecast';
 const nav173={
  meci:{title:'Meci',desc:'Pregătește următoarea etapă.',items:[['raport','Meci live și raport','⚽','Scor, teren și intervenții'],['analiza','Analiză tactică','↗','Ocazii, perioade și jucători'],['schimbari','Schimbări live','⇄','Rezerve, energie, marcaj'],['tactica','Tactică','▦','Sistem, instrucțiuni, primul 11'],['adversar','Adversar','◎','Analiză și scouting'],['calendar','Calendar','▤','Meciurile următoare'],['rezultate','Rezultate','≡','Meciurile și scorurile tale'],['simulare','Simulare rapidă','»','Un meci fără comentariu']]},
- lot:{title:'Lot',desc:'Jucătorii și dezvoltarea lor.',items:[['jucatori','Lot principal','♟','Titulari, rezerve, rating'],['contracte','Contracte','▤','Salarii, vânzări și prelungiri'],['vestiar','Vestiar','♥','Lideri, moral, promisiuni'],['antrenament','Antrenament','↗','Priorități și pregătire'],['academie','Academie','✦','Juniori și promovări'],['imprumuturi','Împrumuturi','⇄','Jucători plecați temporar']]},
+ lot:{title:'Echipă',desc:'Jucătorii și dezvoltarea lor.',items:[['jucatori','Lot principal','♟','Titulari, rezerve, rating'],['contracte','Contracte','▤','Salarii, vânzări și prelungiri'],['vestiar','Vestiar','♥','Lideri, moral, promisiuni'],['antrenament','Antrenament','↗','Priorități și pregătire'],['academie','Academie','✦','Juniori și promovări'],['imprumuturi','Împrumuturi','⇄','Jucători plecați temporar']]},
  piata:{title:'Piață',desc:'Construiește lotul potrivit.',items:[['oferte','Jucători disponibili','＋','Cumpără, scoutează, împrumută'],['primite','Oferte primite','✉','Negociază vânzările'],['stiri','Transferuri AI','⇄','Mișcările din univers']]},
- liga:{title:'Ligi',desc:'Campionate, cupe și clasamente.',items:[]},
+ liga:{title:'Competiții',desc:'Campionate, cupe și clasamente.',items:[]},
  club:{title:'Club',desc:'Administrează echipa, finanțele și identitatea clubului.',items:[['sponsor','Sponsori','▣','Contractul sezonului'],['conducere','Conducere','◎','Obiectivele sezonului și încrederea'],['finante','Finanțe','€','Buget, credite și prognoză'],['redresare','Redresare financiară','⚖','Datorii, salarii și restructurare'],['bilete','Bilete','▤','Preț și încasări'],['facilitati','Facilități','▥','Stadion, academie și investiții'],['staff','Staff','♟','Echipa tehnică și administrativă'],['cariera','Manager','★','Reputație și oferte de job'],['istoric','Palmares','🏆','Trofee, recorduri, sezoane'],['patrimoniu','Patrimoniu','★','Legende, rivalități, generații și istorie mondială'],['realizari','Realizări','✦','Obiective și medalii'],['setari','Identitatea clubului','⚙','Numele și culorile clubului']]},
  joc:{title:'Joc',desc:'Cont, cariere și setări generale.',items:[
   ['cont','Contul meu','◎','Google și sincronizare în cloud'],

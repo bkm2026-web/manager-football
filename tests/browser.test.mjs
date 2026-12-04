@@ -292,7 +292,7 @@ test('opens the game menu and display preferences before selecting a career on d
   assert.equal(await page.locator('#gameMenuTitle:focus').count(), 1);
   await page.getByRole('link', { name: /Despre joc/ }).click();
   const release = await page.locator('meta[name="mf-release"]').getAttribute('content');
-  assert.equal(release, '2.9.5-beta');
+  assert.equal(release, '2.9.5-des01-beta');
   await page.getByText(release.replace(/-beta$/, ' beta'), { exact: true }).waitFor();
   await page.getByText('Pornire stabilă fără carieră deschisă.', { exact: true }).waitFor();
   await page.getByRole('button', { name: 'Raportează o problemă' }).click();
@@ -393,7 +393,7 @@ test('shares the same Lot and Piață navigation and shows saved development on 
     await page.locator('.tabs [data-tab="lot"]').focus();
     await page.keyboard.press('Enter');
     await page.locator('main:focus').waitFor();
-    await view.getByRole('heading', { name: 'Lot', exact: true }).waitFor();
+    await view.getByRole('heading', { name: 'Echipă', exact: true }).waitFor();
     await view.getByRole('link', { name: /Antrenament/ }).focus();
     await page.keyboard.press('Enter');
     await page.locator('main:focus').waitFor();
@@ -817,7 +817,7 @@ test('opens precise navigation links on Android-sized and desktop layouts', { ti
   await page.locator('#budget').click();
   assert.equal(new URL(page.url()).hash, '#mf/club/finante');
   await view.getByRole('heading', { name: 'Prognoză pe 12 luni' }).waitFor();
-  await page.locator('.tabs [data-tab="mesaje"]').click();
+  await page.locator('.st-head-link[data-target="mesaje"]').click();
   await view.getByRole('link', { name: /Corespondență/ }).click();
   const academy = view.getByRole('link', { name: 'Academie', exact: true });
   assert.equal(await academy.getAttribute('href'), '#mf/lot/academie');

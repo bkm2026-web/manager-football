@@ -1,18 +1,18 @@
 /* Manager Fotbal — cache of verified, complete PWA releases. */
 // BEGIN GENERATED PWA RELEASE
-const RELEASE = "2.9.5-beta";
-const SIGNATURE = "663234272b307ac0fd9b1b5989f893dfe68d67dc8ad24f29b30a67df625b857d";
+const RELEASE = "2.9.5-des01-beta";
+const SIGNATURE = "8d189ae453aacdcffe3bc8a27e2a86c0e4672aca7a5609436f0d8a96da5d8629";
 const ASSET_HASHES = {
-  "index.html": "ed85a3d53969c3db3be61487054a44ef2b805fa229b0f7779ec4cf3d3c1dc2a6",
-  "start.html": "ed85a3d53969c3db3be61487054a44ef2b805fa229b0f7779ec4cf3d3c1dc2a6",
-  "css/game.css": "4a2acd2ac7bf20fc4b9f7d562564655d9e2d23fe459ba3c0ad5f3134e037c53f",
-  "js/engine.js": "56952ee505ebe870ee0eb4a113d2a76d2e852d91e8f55cfc944fa9b4592ac2fb",
-  "js/ui.js": "5c9ca657f6452a37b8829d9bc2c4b9b2d7a9e77dd519cfa432fd432b5df28626",
+  "index.html": "788214b34daf9350154980a1634ba56a64f5a82062b08edd6a86fabc06514bb3",
+  "start.html": "788214b34daf9350154980a1634ba56a64f5a82062b08edd6a86fabc06514bb3",
+  "css/game.css": "f40f5b6caed570878fd5914194e34e84c1229dfdac2e651e8fe0a35f2031de32",
+  "js/engine.js": "6c4c5b02d3134846efdc4cf3b3912980842edb8b772c54d28a9392829601219a",
+  "js/ui.js": "66a83f32312743e0de843113c0621a1d42b0e36da81e4fb1980f1473a6b6690b",
   "js/world-editor.js": "e1eb3fc79459be1281a397fcfe0761207a109dd584aa60fa924bbb87fb231b8a",
   "js/drive-config.js": "70c6c806f00fce626162215e3d5f8ed788aac8de5e4b12225574dacf1bb43684",
   "js/stability.js": "e83f126f6f7ec705e1803987fdf0656d6688e2077a59ed9c7da985a9983e341a",
   "js/cloud-save.js": "1b081a1d0e8ac8d5f189a6dec8a3d83a36137e1d511ad409d2951dbc733b387e",
-  "manifest.webmanifest": "111d41e945d9476d3047099995177230d51359a99c906eabdd27da5d682bd18e",
+  "manifest.webmanifest": "c8b899956f2c9e112a18a2e4909551bf79b6a31bc1ce85a2e1d62b0535f83063",
   "icon-192.png": "6200b2ed28b344ae89cfb5947538f60b14b130236a3055212020e75f07411946",
   "icon-512.png": "08fac2acc4cc0a439bf0c72748dd2b29aa8dc91b77303a22bca71df2d76b0343",
   "icon-maskable-512.png": "42315fc9a1d00a970e68944c3d944a89e4e0755efd22e0654b0d55253383fe2f",

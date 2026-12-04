@@ -2,6 +2,12 @@
 
 Istoricul patch-urilor pentru Manager Fotbal, cu modificările, testele executate și linkurile GitHub.
 
+## DES-01 · Navigare pe mobil · 4 decembrie 2026
+
+Build `2.9.5-des01-beta`.
+
+- Bara mobilă are cinci secțiuni. Mesajele cu insignă și Ghidul sunt în antet. Desktop păstrează bara laterală completă.
+
 ## 2.9.5 beta · Tema „Nocturnă de stadion” · 4 decembrie 2026
 
 Build `2.9.5-beta`, bază `2.9.4-beta`. Doar stil, în `css/game.css`: structura paginilor, datele și salvările nu se schimbă.

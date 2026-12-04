@@ -699,3 +699,23 @@ a:focus-visible, summary:focus-visible, select:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 3px;
 }
+
+.st-head-nav { display: none; }
+@media (max-width: 1099px) {
+  .st-head-nav { display: flex; flex: none; gap: .12rem; }
+  .st-head-link {
+    position: relative; display: grid; place-items: center;
+    width: 44px; min-height: 44px; border: 1px solid var(--line); border-radius: 9px;
+    background: transparent; color: var(--ink);
+  }
+  .st-head-link[aria-current="page"] { background: var(--chip); }
+  .st-head-link .dot { position: absolute; top: 0; right: 0; }
+  .st-head-link [hidden] { display: none; }
+  .tabs { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .tabs [data-tab="mesaje"], .tabs [data-tab="ghid"] { display: none; }
+  .tabs [data-tab] { min-height: 44px; }
+  body:has(.st-command [data-action="play"]) #playbar { display: none !important; }
+  .top { gap: .26rem; }
+  .top .gameMenuTrigger { padding-inline: .4rem; }
+  .top .money { font-size: clamp(.85rem, 3.2vw, 1.12rem); white-space: normal; }
+}
