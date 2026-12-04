@@ -292,7 +292,7 @@ test('opens the game menu and display preferences before selecting a career on d
   assert.equal(await page.locator('#gameMenuTitle:focus').count(), 1);
   await page.getByRole('link', { name: /Despre joc/ }).click();
   const release = await page.locator('meta[name="mf-release"]').getAttribute('content');
-  assert.equal(release, '2.9.5-des03-beta');
+  assert.equal(release, '2.9.5-des04-beta');
   await page.getByText(release.replace(/-beta$/, ' beta'), { exact: true }).waitFor();
   await page.getByText('Pornire stabilă fără carieră deschisă.', { exact: true }).waitFor();
   await page.getByRole('button', { name: 'Raportează o problemă' }).click();

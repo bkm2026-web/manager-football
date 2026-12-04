@@ -779,3 +779,37 @@ body:has(.st-command [data-action="play"]) #playbar { display: none !important; 
   .st-starting-list { display:block; }
   .st-pitch { min-height:350px; }
 }
+
+@media (max-width:1099px) {
+  #view.polish2910live > .ux173crumb { display:none; }
+  .polish2910live .st-live-board {
+    padding:.45rem .55rem; margin:.1rem 0 .4rem; display:grid;
+    gap:.3rem; text-align:left; background:var(--surface); color:var(--ink);
+  }
+  .st-live-nav,.st-live-time { display:flex; gap:.45rem; align-items:center; justify-content:space-between; }
+  .st-live-nav .linkbtn { min-height:44px; }
+  .st-live-nav span { font-size:.75rem; color:var(--muted); text-align:right; }
+  .st-live-score { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:.35rem; text-align:center; }
+  .st-live-score b { overflow-wrap:anywhere; font-size:.83rem; }
+  .st-live-score strong { font-family:var(--st-display); font-size:2rem; }
+  .st-live-time .live23progress { flex:1; margin:0; }
+  .st-live-board .pitchview { margin:0; padding:0; }
+  .st-live-board .pitchview svg { width:100%; height:130px; }
+  .st-live-board .live23buttons,.st-live-board .live23links { gap:.25rem; margin:0; }
+  .st-live-board :is(.live23buttons,.live23links) .btn,.st-live-board .live23finish { min-height:44px; }
+  .st-live-board .btn:not(.st-primary) { color:var(--ink); border-color:var(--line); }
+  .st-live-board .stats { gap:.25rem; }
+  .st-live-board .stats > div { padding:.28rem .15rem; }
+  .st-live-board .stats .num { font-size:1.04rem; }
+  .st-live-events { padding:0; margin:0; list-style:none; font-size:.74rem; }
+  .st-live-events li { display:block; line-height:1.25; padding:.15rem 0; overflow-wrap:anywhere; }
+  .st-live-events li + li { border-top:1px solid var(--line); }
+  .st-live-board .live23finish { width:100%; margin:0; }
+  .st-live-more { margin:0; }
+  .st-live-more > summary { cursor:pointer; padding:.2rem 0; font-size:.8rem; }
+  .st-live-board:not(:has(.st-live-more[open])) #e17field > :not(svg) { display:none; }
+  .st-live-board .st-live-score strong { line-height:1.04; }
+  @media (max-height:850px) {
+    .st-live-board .pitchview #e17field > svg { height:127px !important; }
+  }
+}

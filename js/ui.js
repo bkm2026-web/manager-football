@@ -492,15 +492,53 @@ function svg2911(k){return '<svg viewBox="0 0 24 24" width="20" height="20" fill
 // 2.9.11: pe desktop (≥1100 px), intrarea în Lot sau Piață din meniu deschide direct prima listă,
 // fiindcă meniul lateral arată deja toate secțiunile; butonul „‹ Înapoi” duce în continuare la hub.
 function icon2910(k){return '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(icons2910[k]||'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8m-8 5h8"/>')+'</svg>';}
-function polishMatch2910(r){const stage=r.querySelector('.match294stage'),board=stage?.querySelector(':scope > .board'),control=stage?.querySelector(':scope > .live23controls');const active=!!state?.live&&state.live.mode23&&!!control&&!!board&&window.innerWidth<1100;r.classList.toggle('polish2910live',active);document.body.classList.toggle('polish2910match',active);if(!active){if(board&&state?.live){const e17=board.querySelector('.e17match'),pitch=e17?.querySelector('.pitchview');if(pitch)e17.prepend(pitch);r.classList.toggle('polish2910desktop',!!pitch&&window.innerWidth>=1100);}else r.classList.remove('polish2910desktop');return;}r.classList.remove('polish2910desktop');
- const pitch=board.querySelector('.pitchview'),e17=board.querySelector('.e17match'),buttons=control.querySelector('.live23buttons'),links=control.querySelector('.live23links');if(!pitch||!buttons)return;
+function stadiumLiveSt(stage,board,control,pitch,buttons,links) {
+ const live=state.live, m=nextFixture(), minute=liveMinute23(live);
+ const teams=board.querySelector('.teams');
+ const finish=control.querySelector('.live23finish');
+ const progress=control.querySelector('.live23progress');
+ const stats=control.querySelector(':scope > .stats');
+ const notice=control.querySelector('.live23status');
+ const extra=document.createElement('details');
+ extra.className='st-live-more';
+ extra.innerHTML='<summary>Viteză, vizualizări și raport complet</summary>';
+ extra.append(...board.childNodes);
+ if (teams) teams.remove();
+ const duplicate=control.querySelector(':scope > .row:first-child');
+ duplicate?.remove();
+ const comp=m.type==='dom' ? DIVS[myDiv()].name : m.type==='cup' ? 'Cupa Națională' : EU[m.comp].name;
+ board.classList.add('st-live-board');
+ board.innerHTML=`<nav class="st-live-nav" aria-label="Navigare meci">${action173('meci',HOME173,'‹ Centru','linkbtn')}<span>${esc(comp)} · ${esc(liveLabel23(live))}</span></nav>
+  <div class="st-live-score"><b>${esc(teamName(m.h))}</b><strong>${live.score.join('–')}</strong><b>${esc(teamName(m.a))}</b></div>
+  <div class="st-live-time"><b>${minute}′</b></div>`;
+ const auto=buttons.querySelector('[data-action="live23auto"]');
+ if(auto){auto.classList.add('st-primary');auto.textContent=liveAuto23?'Pauză':'Automat';}
+ const events=live.comm.filter(line=>/^\d+′/.test(line)).slice(-3).reverse();
+ const list=document.createElement('ol');
+ list.className='st-live-events';
+ list.setAttribute('aria-label','Ultimele faze');
+ for(const line of events){
+  const row=document.createElement('li');
+  row.textContent=line;
+  list.append(row);
+ }
+ const changes=links?.querySelector('[data-v="schimbari"]');
+ if(changes) changes.textContent='Schimbări ('+Math.max(0,5-live.used23)+')';
+ if (progress) board.querySelector('.st-live-time').append(progress);
+ if (stats) stats.querySelector('span')?.replaceChildren('Goluri așteptate');
+ board.append(pitch,buttons);
+ if(stats) board.append(stats);
+ if(notice) board.append(notice);
+ board.append(list);
+ if(links) board.append(links);
+ if(finish) board.append(finish);
+ extra.append(control);
  stage.prepend(board);
- if(e17){e17.prepend(pitch);const switches=[...e17.querySelectorAll(':scope > .e17switch')];if(switches.length){const d=fold299(switches,'Vizualizări tactice');if(d)d.classList.add('polish2910views');}const notes=[e17.querySelector(':scope > .e17muted'),e17.querySelector('#e17timeline')].filter(Boolean);if(notes.length)fold299(notes,'Presiune și teritoriu');}
- const command=document.createElement('div');command.className='polish2910commands';command.append(buttons);if(links)command.append(links);pitch.after(command);
- const key=board.querySelector('#keyLive');if(key)command.after(key);
- const extra=[...board.children].filter(x=>!x.matches('.im28scoretag,.teams,.meta:first-of-type,.verdict,.e17match,.pitchview,.polish2910commands,#keyLive')&&!x.matches('.stadium295overlay')&&x!==board.querySelector(':scope > .meta'));if(extra.length){const d=fold299(extra,'Raport și faze');if(d)d.classList.add('polish2910report');}
- const duplicate=control.querySelector(':scope > .row:first-child');if(duplicate)duplicate.classList.add('polish2910duplicate');const info=control.querySelector(':scope > p.note:last-child');if(info)fold299([info],'Reguli ale meciului');
- const progress=control.querySelector('.live23progress');if(progress)progress.classList.add('polish2910duplicate');
+ board.append(extra);
+}
+function polishMatch2910(r){const stage=r.querySelector('.match294stage'),board=stage?.querySelector(':scope > .board'),control=stage?.querySelector(':scope > .live23controls');const active=!!state?.live&&state.live.mode23&&!!control&&!!board&&window.innerWidth<1100;r.classList.toggle('polish2910live',active);document.body.classList.toggle('polish2910match',active);if(!active){if(board&&state?.live){const e17=board.querySelector('.e17match'),pitch=e17?.querySelector('.pitchview');if(pitch)e17.prepend(pitch);r.classList.toggle('polish2910desktop',!!pitch&&window.innerWidth>=1100);}else r.classList.remove('polish2910desktop');return;}r.classList.remove('polish2910desktop');
+ const pitch=board.querySelector('.pitchview'),buttons=control.querySelector('.live23buttons'),links=control.querySelector('.live23links');if(!pitch||!buttons)return;
+ stadiumLiveSt(stage,board,control,pitch,buttons,links);
 }
 const enhance2910Base=enhance;enhance=function(){enhance2910Base();const r=$('#view');polishMatch2910(r);for(const b of document.querySelectorAll('.tabs [data-tab],.st-head-link')){const i=b.querySelector('.ic');if(i&&!i.querySelector('svg'))i.innerHTML=icon2910(b.dataset.tab||b.dataset.target);}for(const i of r.querySelectorAll('.ux173ico')){const v=i.closest('[data-v]')?.dataset.v;i.innerHTML=v&&SUB2911[v]?svg2911(SUB2911[v]):icon2910(i.closest('[data-target]')?.dataset.target||tab);}for(const el of r.querySelectorAll('button:disabled')){if(!el.title){const context=el.closest('.e17card,.ux299rowdetail,.facility297card,.staff297card,details');const reason=context?.querySelector('.check,.note,.pmeta');if(reason&&reason.textContent.trim().length<220)el.title=reason.textContent.trim();}}};
 const render2910Base=render;render=function(){if(!state){document.body.classList.remove('polish2910match');$('#view').classList.remove('polish2910live');}render2910Base();};

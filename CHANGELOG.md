@@ -2,6 +2,12 @@
 
 Istoricul patch-urilor pentru Manager Fotbal, cu modificările, testele executate și linkurile GitHub.
 
+## DES-04 · Meci live · 4 decembrie 2026
+
+Build `2.9.5-des04-beta`.
+
+- Ecranul live mobil prioritizează tabela, terenul, cele trei faze recente și comenzile existente. Viteza, vizualizările și raportul complet sunt în panoul de detalii.
+
 ## DES-03 · Echipa · 4 decembrie 2026
 
 Build `2.9.5-des03-beta`.
