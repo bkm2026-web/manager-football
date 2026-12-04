@@ -292,9 +292,9 @@ test('opens the game menu and display preferences before selecting a career on d
   assert.equal(await page.locator('#gameMenuTitle:focus').count(), 1);
   await page.getByRole('link', { name: /Despre joc/ }).click();
   const release = await page.locator('meta[name="mf-release"]').getAttribute('content');
-  assert.equal(release, '2.9.2-beta');
-  await page.getByText('2.9.2 beta', { exact: true }).waitFor();
-  await page.getByText('Navigare directă și interfață adaptată pentru mobil și desktop.', { exact: true }).waitFor();
+  assert.equal(release, '2.9.3-beta');
+  await page.getByText('2.9.3 beta', { exact: true }).waitFor();
+  await page.getByText('Primul 11 · selecție manuală și posturi stabile.', { exact: true }).waitFor();
   await page.getByRole('button', { name: 'Raportează o problemă' }).click();
   const report = page.getByRole('dialog', { name: 'Raportează o problemă' });
   await report.waitFor();

@@ -2,6 +2,16 @@
 
 Istoricul patch-urilor pentru Manager Fotbal, cu modificările, testele executate și linkurile GitHub.
 
+## 2.9.3 beta · Primul 11 · 4 decembrie 2026
+
+Build `2.9.3-beta`, bază `c78d2a5` (2.9.2 beta).
+
+- În modul **Manual**, jucătorii aleși și disponibili au prioritate la locurile rămase după fixările din Tactică. Pot juca și în afara postului. Locurile libere se completează automat.
+- Titularii păstrează postul natural de la meciul precedent, dacă formația și fixările permit. Jocul memorează posturile efective la primul fluier.
+- Pozițiile fixate în **Tactică → Primul 11** nu mai sunt șterse când stafful alege titularii.
+- **Lot → Lot principal** arată când Primul 11 este delegat staffului și ce jucători sunt în afara postului.
+- Teste noi în `tests/lineup.test.mjs`. Salvările vechi se încarcă fără modificări. [Detalii și limite](docs/primul-11.md)
+
 ## 2.9.2 beta · Interfață și navigare · 4 decembrie 2026
 
 Build `2.9.2-beta`, bază `c7f0cd3`.
