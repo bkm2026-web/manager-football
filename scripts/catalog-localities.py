@@ -17,19 +17,6 @@ COUNTRY = dict(zip(
 BRITAIN = dict(ENG='ENG', SCO='SCT', WAL='WLS', NIR='NIR')
 FULL = set('RO FO XK MT GI AD SM EG NG KR FJ SB DZ SA'.split())
 MICRO = set('GI AD SM MT'.split())
-PREFIXES = {
-    'ROU': 'Voința {}', 'ENG': '{} Vale FC', 'SCO': '{} Brae FC',
-    'NIR': '{} Rovers FC', 'WAL': '{} Bryn AFC', 'ESP': 'UD {} del Valle',
-    'ITA': 'AS Borgo {}', 'GER': 'SV {} Hain', 'AUT': 'SV {} Aue',
-    'SUI': 'FC {} Hang', 'FRA': 'US Vallon de {}', 'POR': 'GD Vale de {}',
-    'NED': 'VV {} Veld', 'BEL': 'KSC {} Dal', 'TUR': '{} Yamaç SK',
-    'BRA': 'EC Raízes de {}', 'ARG': 'CA Senderos de {}',
-    'URU': 'CA Arroyos de {}', 'COL': 'CD Senderos de {}',
-    'CHI': 'CD Quebrada de {}', 'MEX': 'CD Lomas de {}',
-    'CRC': 'AD Senderos de {}', 'HON': 'CD Senderos de {}',
-    'USA': '{} Trail FC', 'CAN': '{} Ridge FC', 'AUS': '{} Creek FC',
-    'NZL': '{} Ridge AFC', 'JPN': '{} Hills SC', 'KOR': '{} Valley SC',
-}
 ROMANIA = '''
 Viscri|Biertan|Saschiz|Rimetea|Ciocănești|Cacica|Șirnea|Peștera|Măgura|Brebu Nou|
 Gărâna|Luncani|Sâmbăta de Sus|Moieciu de Sus|Fundata|Hărman|Prejmer|Sânpetru|
@@ -49,6 +36,16 @@ Mila 23|Murighiol|Dunavățu de Jos|Enisala|Niculițel|Greci|Peceneaga
 def fold(value):
     decomposed = unicodedata.normalize('NFKD', value.casefold())
     return ''.join(ch for ch in decomposed if ch.isalnum())
+
+
+def club_label(place, reserved):
+    for prefix in ('FC', 'AFC', 'SC'):
+        label = f'{prefix} {place}'
+        canonical = fold(label)
+        if canonical not in reserved:
+            reserved.add(canonical)
+            return label
+    raise ValueError(f'No unique club label for {place}')
 
 
 def digest(path):
@@ -76,12 +73,50 @@ def rank(row, preferred):
     return (2, data[7] == 'PPLC', size or 0, int(data[0]))
 
 
+CATALOG = ROOT / 'catalog/geonames-v1.tsv'
+COLUMNS = ['association', 'country', 'division', 'position', 'engine_name', 'display_name', 'locality',
+           'geonames_id', 'feature_code', 'population', 'admin1', 'latitude', 'longitude',
+           'source_archive', 'consulted', 'status']
+
+
+def write_catalog(provenance):
+    reserved = {fold(row[4]) for row in provenance}
+    for row in provenance:
+        row[5] = club_label(row[6], reserved)
+    aliases = {row[4]: row[5] for row in provenance}
+    with CATALOG.open('w', encoding='utf-8', newline='') as f:
+        writer = csv.writer(f, delimiter='\t', lineterminator='\n')
+        writer.writerow(COLUMNS)
+        writer.writerows(provenance)
+    editor = ROOT / 'js/world-editor.js'
+    js = editor.read_text(encoding='utf-8')
+    start = '// BEGIN GENERATED GEONAMES ALIASES'
+    end = '// END GENERATED GEONAMES ALIASES'
+    entries = '\n'.join('  ' + json.dumps([k, v], ensure_ascii=False) + ',' for k, v in aliases.items())
+    block = start + '\nconst geographic = new Map([\n' + entries + '\n]);\n' + end
+    js = re.sub(re.escape(start) + r'.*?' + re.escape(end), lambda _: block, js, flags=re.S)
+    if start not in js:
+        raise ValueError('Missing generated aliases block in world editor')
+    editor.write_text(js, encoding='utf-8')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('geonames', type=Path, help='Directory containing the dated extracts and countryInfo.txt')
-    parser.add_argument('inventory', type=Path, help='Catalog JSON from check-engine.mjs --catalog-only --catalog-json FILE')
-    parser.add_argument('--date', required=True, help='Source consultation date (YYYY-MM-DD)')
+    parser.add_argument('geonames', nargs='?', type=Path, help='Directory containing the dated extracts and countryInfo.txt')
+    parser.add_argument('inventory', nargs='?', type=Path, help='Catalog JSON from check-engine.mjs --catalog-only --catalog-json FILE')
+    parser.add_argument('--date', help='Source consultation date (YYYY-MM-DD)')
+    parser.add_argument('--relabel', action='store_true', help='Keep the checked-in localities and rewrite only club labels')
     args = parser.parse_args()
+    if args.relabel:
+        with CATALOG.open(encoding='utf-8', newline='') as f:
+            reader = csv.reader(f, delimiter='\t')
+            if next(reader) != COLUMNS:
+                raise ValueError('Unexpected locality catalog columns')
+            provenance = list(reader)
+        write_catalog(provenance)
+        return
+    if not (args.geonames and args.inventory and args.date):
+        parser.error('geonames, inventory and --date are required when sourcing localities')
     source = args.geonames
     inventory = json.loads(args.inventory.read_text(encoding='utf-8'))['countries']
     with (source / 'countryInfo.txt').open(encoding='utf-8') as f:
@@ -90,9 +125,7 @@ def main():
     global_rows = {}
     for row, name in records(source / 'cities500.zip', 'cities500.txt'):
         global_rows.setdefault(row[8], []).append((row, name))
-    reserved = {fold(club['name']) for c in inventory for d in c['divisions'] for club in d['clubs']}
     ids = set()
-    aliases = {}
     provenance = []
     for association in inventory:
         code = association['code']
@@ -106,45 +139,25 @@ def main():
         for division in association['divisions']:
             for club in division['clubs']:
                 for row, place in ranked:
-                    label = PREFIXES.get(code, '{} Arca FC').format(place)
-                    canonical = fold(label)
-                    if row[0] in ids or fold(place) in used_localities or canonical in reserved:
+                    if row[0] in ids or fold(place) in used_localities:
                         continue
                     status = ('small_populated_place' if row[7] == 'PPL' and 0 < int(row[14]) <= 5000 else
                               'microstate_locality' if cc in MICRO else 'rural_status_pending')
-                    if len(label) <= 48:
-                        break
+                    break
                 else:
                     raise ValueError(f'No eligible locality: {code}, {club["position"]}')
                 ids.add(row[0])
                 used_localities.add(fold(place))
-                reserved.add(canonical)
-                aliases[club['name']] = label
-                provenance.append([code, cc, division['division'], club['position'], club['name'], label, place,
+                provenance.append([code, cc, division['division'], club['position'], club['name'], '', place,
                                    row[0], row[7], row[14], row[10], row[4], row[5], archive, args.date, status])
-    with (ROOT / 'catalog/geonames-v1.tsv').open('w', encoding='utf-8', newline='') as f:
-        writer = csv.writer(f, delimiter='\t', lineterminator='\n')
-        writer.writerow(['association', 'country', 'division', 'position', 'engine_name', 'display_name', 'locality',
-                         'geonames_id', 'feature_code', 'population', 'admin1', 'latitude', 'longitude',
-                         'source_archive', 'consulted', 'status'])
-        writer.writerows(provenance)
+    write_catalog(provenance)
     sources = {p.name: digest(p) for p in sorted(source.iterdir()) if p.name in
                {'countryInfo.txt', 'cities500.zip', *(cc + '.zip' for cc in FULL)}}
     (ROOT / 'catalog/geonames-v1-sources.json').write_text(json.dumps({
         'consulted': args.date, 'baseUrl': 'https://download.geonames.org/export/dump/',
         'license': 'CC BY 4.0', 'sha256': sources,
     }, indent=2) + '\n', encoding='utf-8')
-    editor = ROOT / 'js/world-editor.js'
-    js = editor.read_text(encoding='utf-8')
-    start = '// BEGIN GENERATED GEONAMES ALIASES'
-    end = '// END GENERATED GEONAMES ALIASES'
-    entries = '\n'.join('  ' + json.dumps([k, v], ensure_ascii=False) + ',' for k, v in aliases.items())
-    block = start + '\nconst geographic = new Map([\n' + entries + '\n]);\n' + end
-    js = re.sub(re.escape(start) + r'.*?' + re.escape(end), lambda _: block, js, flags=re.S)
-    if start not in js:
-        raise ValueError('Missing generated aliases block in world editor')
-    editor.write_text(js, encoding='utf-8')
-    print(f'{len(aliases)} club labels, {len(ids)} unique GeoNames IDs')
+    print(f'{len(provenance)} club labels, {len(ids)} unique GeoNames IDs')
     for status in sorted({p[-1] for p in provenance}):
         rows = [p for p in provenance if p[-1] == status]
         print(status, len(rows), sorted({p[0] for p in rows}))

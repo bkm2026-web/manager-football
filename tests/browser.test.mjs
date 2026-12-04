@@ -90,10 +90,10 @@ async function createCanadianCareer(page) {
     await page.getByRole('button', { name: 'Continuă', exact: true }).click();
   }
   await page.getByRole('button', { name: 'Începe cariera', exact: true }).click();
-  const club = page.locator('#clubName');
+  const club = page.locator('#clubName > span:not([aria-hidden])');
   await club.waitFor();
   const clubName = (await club.textContent()).trim();
-  assert.match(clubName, / Ridge FC$/);
+  assert.equal(clubName, 'FC Port Hood');
   assert.equal(await page.evaluate(() => state.geographyVersion), 1);
   assert.notEqual(clubName, await page.evaluate(() => state.teams[0].name));
   assert.equal(await page.evaluate(() => { validateSave(state); return state.country; }), 'Canada');
@@ -105,7 +105,7 @@ async function createCanadianCareer(page) {
 test('creates a career in slot 2 and restores it from IndexedDB after a reload', { timeout: 90_000 }, async t => {
   const { page, errors } = await isolatedPage(t, { width: 1280, height: 800 });
   const clubName = await createCanadianCareer(page);
-  const club = page.locator('#clubName');
+  const club = page.locator('#clubName > span:not([aria-hidden])');
   const occupiedSlots = await page.evaluate(async () => {
     const keys = await transaction176('readonly', store => store.getAllKeys());
     return keys.sort();
@@ -213,7 +213,7 @@ test('keeps the previous durable save on interrupted writes and quota errors, th
 
   await page.evaluate(() => transaction176('readwrite', store => store.put('{"trunchiat":', 2)));
   await page.reload();
-  await page.locator('#clubName').waitFor();
+  await page.locator('#clubName > span:not([aria-hidden])').waitFor();
   assert.equal(await page.evaluate(() => state.club.budget), lastConfirmed);
   await page.evaluate(() => window.mfAwaitLocal2915());
   assert.equal(await page.locator('.save176status').textContent(), 'Copie anterioară recuperată');
@@ -290,7 +290,7 @@ test('opens the game menu and display preferences before selecting a career on d
   await page.getByRole('button', { name: /Despre joc/ }).click();
   const release = await page.locator('meta[name="mf-release"]').getAttribute('content');
   await page.getByText(release, { exact: true }).waitFor();
-  await page.getByText('Cluburile AI transferă după nevoile lotului.', { exact: true }).waitFor();
+  await page.getByText('Simulare de sezon în PRO. Nume de club simplificate.', { exact: true }).waitFor();
   await page.getByRole('button', { name: 'Raportează o problemă' }).click();
   const report = page.getByRole('dialog', { name: 'Raportează o problemă' });
   await report.waitFor();
@@ -343,7 +343,7 @@ test('puts account, editor and saves in Joc and keeps team identity in Club on m
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
   await view.getByRole('button', { name: /Înapoi la carieră/ }).click();
   await view.getByRole('heading', { name: 'Culorile clubului' }).waitFor();
-  assert.equal((await page.locator('#clubName').textContent()).trim(), clubName);
+  assert.equal((await page.locator('#clubName > span:not([aria-hidden])').textContent()).trim(), clubName);
   assert.equal(await page.evaluate(() => slot), 2);
 
   await game.click();
@@ -584,7 +584,7 @@ test('Drive keeps three slots and account boundaries through failures and restor
   assert.deepEqual(b.errors, []);
 });
 
-test('keeps the cancellation control responsive during background simulation', { timeout: 90_000 }, async t => {
+test('gates season simulation to PRO and cancels without advancing the career', { timeout: 90_000 }, async t => {
   const { page, errors } = await isolatedPage(t, { width: 390, height: 844 });
   await page.addInitScript(() => {
     let seed = 2917;
@@ -610,23 +610,36 @@ test('keeps the cancellation control responsive during background simulation', {
     }
     const script = document.getElementById('mf-engine');
     if (!workerSource176) workerSource176 = buildWorker176(await (await fetch(script.src)).text());
-    let responsive = false;
-    const before = state.stepN;
     simulateSeason176();
-    await new Promise(resolve => setTimeout(() => {
-      responsive = Boolean(document.getElementById('sim176overlay') && seasonWorker176);
-      document.getElementById('sim176cancel')?.click();
-      resolve();
-    }, 75));
-    return { createAndSave, flushTimes, responsive, after: state.stepN, before, workerStopped: !seasonWorker176 };
+    return { createAndSave, flushTimes, step: state.stepN, freeStartedWorker: Boolean(seasonWorker176) };
   });
   const sorted = measured.flushTimes.toSorted((a, b) => a - b);
   t.diagnostic(JSON.stringify({ coldStartMs: coldStart, createAndSaveMs: measured.createAndSave,
     durableMs: { p50: sorted[2], p95: sorted[4], samples: sorted.length } }));
-  assert.equal(measured.responsive, true);
-  assert.equal(measured.workerStopped, true);
-  assert.equal(measured.before, measured.after);
+  assert.equal(measured.freeStartedWorker, false);
   await page.evaluate(() => render());
+  assert.equal((await page.locator('#clubName > span:not([aria-hidden])').textContent()).trim(), 'AFC Viscri');
+  await page.locator('.tabs [data-tab="meci"]').click();
+  await page.locator('#view').getByRole('button', { name: /Simulare rapidă/ }).click();
+  await page.getByRole('button', { name: 'Simulează un meci', exact: true }).waitFor();
+  assert.equal(await page.getByRole('button', { name: /finalul sezonului/ }).count(), 0);
+
+  await page.locator('#top').getByRole('button', { name: 'Joc', exact: true }).click();
+  await page.locator('#view').getByRole('button', { name: /Editor carieră/ }).click();
+  const editor = page.getByRole('dialog', { name: 'Editor PRO' });
+  const season = editor.getByRole('button', { name: 'Simulare sezon', exact: true });
+  assert.equal(await season.count(), 0);
+  await editor.getByRole('button', { name: 'Activează PRO demo', exact: true }).click();
+  await season.click();
+  await editor.getByRole('button', { name: 'FREE', exact: true }).click();
+  assert.equal(await season.count(), 0);
+  await editor.getByRole('button', { name: 'Activează PRO demo', exact: true }).click();
+  await season.click();
+  await editor.getByRole('button', { name: 'Simulează până la finalul sezonului', exact: true }).click();
+  const progress = page.locator('#sim176overlay');
+  await progress.getByRole('button', { name: 'Anulează', exact: true }).click();
+  await progress.waitFor({ state: 'detached' });
+  assert.deepEqual(await page.evaluate(() => [Boolean(seasonWorker176), state.stepN]), [false, measured.step]);
   await page.locator('.tabs [data-tab="liga"]').click();
   await page.locator('#view [data-action="ux173go"][data-target="liga"][data-v="1"]').click();
   await page.getByText(/play-off de 6 echipe pe 10 etape/).waitFor({ state: 'attached' });

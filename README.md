@@ -1,6 +1,6 @@
 # Manager Fotbal 2.9.17 · World Football Expansion Preview 1
 
-Joc de management fotbalistic cu echipe fictive, cariere solo și acces offline după pregătirea resurselor. Versiunea publică este `2.9.17-preview1-mf009`.
+Joc de management fotbalistic cu echipe fictive, cariere solo și acces offline după pregătirea resurselor. Versiunea publică este `2.9.17-preview1-mf009-hotfix1`.
 
 [Joacă pe GitHub Pages](https://bkm2026-web.github.io/manager-football/) · [Changelog](CHANGELOG.md) · [Dezvoltare și lansare](docs/development.md) · [Planul v2.9.17](docs/roadmap.md)
 
@@ -13,6 +13,7 @@ MF-009 actualizează recrutarea cluburilor AI. Motivele tranzacțiilor sunt vizi
 | Fondează un club | Într-un slot liber, alege **Carieră nouă → Carieră liberă**. După dificultate și țară, apasă **Fondează** la pasul **Alege clubul**. |
 | Schimbă cariera sau mută salvarea | **Joc → Salvări și sloturi**. Aici găsești schimbarea slotului, importul și exportul. |
 | Deschide contul sau editorul | **Joc → Contul meu** pentru sincronizarea Google Drive și **Joc → Editor carieră** pentru personalizare în PRO demo. |
+| Simulează un meci sau restul sezonului | **Meci → Simulare rapidă** pentru un meci. **Joc → Editor carieră → PRO demo → Simulare sezon** pentru restul sezonului. |
 | Verifică versiunea și actualizările | Versiunea apare în **Joc → Despre joc**. Comanda **Verifică actualizările** este în **Joc → Salvări și sloturi**. În aplicația instalată, apasă **Actualizează** când apare notificarea. |
 | Raportează o problemă | **Joc → Despre joc → Raportează o problemă** sau **Ghid → Ajutor și feedback**. Poți partaja, copia sau descărca raportul ca să îl trimiți dezvoltatorului. |
 

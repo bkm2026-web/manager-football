@@ -36,7 +36,7 @@ test('GeoNames catalog covers every standard club using unchanged engine keys', 
     const label = normalize(row.display_name);
     assert.ok(!seen.has(label) && !initialNames.has(label));
     seen.add(label);
-    assert.ok(row.locality && row.display_name.includes(row.locality));
+    assert.ok(row.locality && ['FC', 'AFC', 'SC'].some(prefix => row.display_name === prefix + ' ' + row.locality));
     assert.match(sources.sha256[row.source_archive], /^[a-f0-9]{64}$/);
     assert.equal(row.consulted, sources.consulted);
     assert.ok(Number.isFinite(+row.latitude) && Math.abs(+row.latitude) <= 90);

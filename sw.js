@@ -1,18 +1,18 @@
 /* Manager Fotbal — cache of verified, complete PWA releases. */
 // BEGIN GENERATED PWA RELEASE
-const RELEASE = "2.9.17-preview1-mf009";
-const SIGNATURE = "733031f93ec112bfa13a80586f6569e727a08476aad42ef554234e2c214cd417";
+const RELEASE = "2.9.17-preview1-mf009-hotfix1";
+const SIGNATURE = "1937fa8f3e9cbb564e14285f61f71fa8b8b715fa037110348219ba0dc96d28b6";
 const ASSET_HASHES = {
-  "index.html": "e0c037872c0cad30b4bfd4ffc09a0e7601842f65c849799b0e60c95d77f35554",
-  "start.html": "e0c037872c0cad30b4bfd4ffc09a0e7601842f65c849799b0e60c95d77f35554",
+  "index.html": "0ea17589de5c3bbdf59105fd9f73d2507fd8e7c8600dc846e193f0bfe5a2492c",
+  "start.html": "0ea17589de5c3bbdf59105fd9f73d2507fd8e7c8600dc846e193f0bfe5a2492c",
   "css/game.css": "c4581a0e414c8141a4abf67f7ac0319cca529d1f16b73ad966892c5cf240b771",
-  "js/engine.js": "bcb8b73977c9a77a2cdb478e8a47882c30ac9d5f6c7c955a74d7b0f70c1e209a",
-  "js/ui.js": "616672ae090d135dc3ab878af233ee2b7f55ab05c2e84a7a9566d3734d00ecef",
-  "js/world-editor.js": "780fcfe12ea7bde621af0a2cc25e6a58f86714365012973477b310cd66e0b86f",
+  "js/engine.js": "5e83b08a9848823af7004659d2c02e6ea72ded660f750b6135059d5a116799cc",
+  "js/ui.js": "1108cbbc8e1843385e0c0fc521c5c85d50d22f97d5e850f12a20ddf1a78c3f0e",
+  "js/world-editor.js": "fcfeeb66053a56792fe43e4cf5c1029edc50d3ade0961f2760838633cbafd780",
   "js/drive-config.js": "70c6c806f00fce626162215e3d5f8ed788aac8de5e4b12225574dacf1bb43684",
   "js/stability.js": "e83f126f6f7ec705e1803987fdf0656d6688e2077a59ed9c7da985a9983e341a",
   "js/cloud-save.js": "1b081a1d0e8ac8d5f189a6dec8a3d83a36137e1d511ad409d2951dbc733b387e",
-  "manifest.webmanifest": "3e33e1627ab549b10ac54b0b3bf43e01917364488d4a84c75583b2cfd568a55e",
+  "manifest.webmanifest": "fb4aa7e4f41fa98f5314deeaebdc19e07a0b703b8edd92ec501a0ce90c8da031",
   "icon-192.png": "6200b2ed28b344ae89cfb5947538f60b14b130236a3055212020e75f07411946",
   "icon-512.png": "08fac2acc4cc0a439bf0c72748dd2b29aa8dc91b77303a22bca71df2d76b0343",
   "icon-maskable-512.png": "42315fc9a1d00a970e68944c3d944a89e4e0755efd22e0654b0d55253383fe2f",
