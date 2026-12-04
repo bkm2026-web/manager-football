@@ -2,6 +2,64 @@
 
 Istoricul patch-urilor pentru Manager Fotbal, cu modificările, testele executate și linkurile GitHub.
 
+## DES-08 · Fonturi incluse · 4 decembrie 2026
+
+Build `2.9.5-des08-beta`.
+
+- Big Shoulders și Barlow sunt incluse cu licența OFL și se încarcă inclusiv offline.
+
+## DES-07 · Facilități · 4 decembrie 2026
+
+Build `2.9.5-des07-beta`.
+
+- Stadionul are un plan cu extinderea marcată. Facilitățile sunt grupate, iar lucrările, treptele și motivele blocării sunt afișate lângă acțiuni.
+
+## DES-06 · Club și finanțe · 4 decembrie 2026
+
+Build `2.9.5-des06-beta`.
+
+- Clubul arată conducerea, prognoza pe un an și limita salarială din aceleași calcule ca Finanțe. Toate secțiunile sunt disponibile într-o listă.
+
+## DES-05 · Clasament · 4 decembrie 2026
+
+Build `2.9.5-des05-beta`.
+
+- Clasamentul evidențiază clubul, locurile de promovare directă și obiectivul conducerii. Pe mobil apar cele patru coloane esențiale.
+
+## DES-04 · Meci live · 4 decembrie 2026
+
+Build `2.9.5-des04-beta`.
+
+- Ecranul live mobil prioritizează tabela, terenul, cele trei faze recente și comenzile existente. Viteza, vizualizările și raportul complet sunt în panoul de detalii.
+
+## DES-03 · Echipa · 4 decembrie 2026
+
+Build `2.9.5-des03-beta`.
+
+- Primul 11 apare pe teren pe formația curentă, cu posturile adaptate și cele fixate. Fișele jucătorilor se deschid din teren sau din liste.
+
+## DES-02 · Centrul de comandă · 4 decembrie 2026
+
+Build `2.9.5-des02-beta`.
+
+- Cardul meciului are o comandă principală. Lista de pregătire se bazează pe situația carierei și duce direct la secțiunile relevante.
+
+## DES-01 · Navigare pe mobil · 4 decembrie 2026
+
+Build `2.9.5-des01-beta`.
+
+- Bara mobilă are cinci secțiuni. Mesajele cu insignă și Ghidul sunt în antet. Desktop păstrează bara laterală completă.
+
+## 2.9.5 beta · Tema „Nocturnă de stadion” · 4 decembrie 2026
+
+Build `2.9.5-beta`, bază `2.9.4-beta`. Doar stil, în `css/game.css`: structura paginilor, datele și salvările nu se schimbă.
+
+- Culori noi pentru modul întunecat (gazon închis, text „cretă”) și pentru modul luminos.
+- Un singur accent, galbenul reflectoarelor, pentru acțiunea principală: bara „Intră în meci”, butoanele principale și rândul clubului tău în clasament.
+- Antetul nu mai e o bară verde plină; navigarea de jos și bara laterală de pe desktop marchează secțiunea activă.
+- Font condensat pentru cifre și titluri, cu fonturi de sistem ca rezervă; jocul nu încarcă fonturi din rețea.
+- [Tokenii, fonturile și fazele următoare (DES-01–DES-08)](docs/design.md)
+
 ## 2.9.4 beta · Pornirea meciului · 4 decembrie 2026
 
 Build `2.9.4-beta`.

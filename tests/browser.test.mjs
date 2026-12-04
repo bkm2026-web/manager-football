@@ -14,6 +14,7 @@ const mimeTypes = {
   '.js': 'text/javascript; charset=utf-8',
   '.webmanifest': 'application/manifest+json',
   '.png': 'image/png',
+  '.ttf': 'font/ttf',
 };
 
 let browser;
@@ -292,8 +293,8 @@ test('opens the game menu and display preferences before selecting a career on d
   assert.equal(await page.locator('#gameMenuTitle:focus').count(), 1);
   await page.getByRole('link', { name: /Despre joc/ }).click();
   const release = await page.locator('meta[name="mf-release"]').getAttribute('content');
-  assert.equal(release, '2.9.4-beta');
-  await page.getByText('2.9.4 beta', { exact: true }).waitFor();
+  assert.equal(release, '2.9.5-des08-beta');
+  await page.getByText(release.replace(/-beta$/, ' beta'), { exact: true }).waitFor();
   await page.getByText('Pornire stabilă fără carieră deschisă.', { exact: true }).waitFor();
   await page.getByRole('button', { name: 'Raportează o problemă' }).click();
   const report = page.getByRole('dialog', { name: 'Raportează o problemă' });
@@ -393,7 +394,7 @@ test('shares the same Lot and Piață navigation and shows saved development on 
     await page.locator('.tabs [data-tab="lot"]').focus();
     await page.keyboard.press('Enter');
     await page.locator('main:focus').waitFor();
-    await view.getByRole('heading', { name: 'Lot', exact: true }).waitFor();
+    await view.getByRole('heading', { name: 'Echipă', exact: true }).waitFor();
     await view.getByRole('link', { name: /Antrenament/ }).focus();
     await page.keyboard.press('Enter');
     await page.locator('main:focus').waitFor();
@@ -817,7 +818,7 @@ test('opens precise navigation links on Android-sized and desktop layouts', { ti
   await page.locator('#budget').click();
   assert.equal(new URL(page.url()).hash, '#mf/club/finante');
   await view.getByRole('heading', { name: 'Prognoză pe 12 luni' }).waitFor();
-  await page.locator('.tabs [data-tab="mesaje"]').click();
+  await page.locator('.st-head-link[data-target="mesaje"]').click();
   await view.getByRole('link', { name: /Corespondență/ }).click();
   const academy = view.getByRole('link', { name: 'Academie', exact: true });
   assert.equal(await academy.getAttribute('href'), '#mf/lot/academie');
@@ -834,10 +835,12 @@ test('opens precise navigation links on Android-sized and desktop layouts', { ti
   await page.goto(origin + '/' + playerHref);
   await view.getByRole('heading', { name: playerName, exact: true }).waitFor();
   await page.locator('.tabs [data-tab="meci"]').click();
-  await view.locator('.im28desktopmetrics').getByRole('link', { name: /Conducere/ }).click();
+  assert.equal(await page.locator('#playbar').isVisible(), false);
+  assert.equal(await view.locator('.st-command [data-action="play"]').isVisible(), true);
+  await view.locator('.st-command-side').getByRole('link', { name: 'Vezi obiectivul' }).click();
   await view.getByRole('heading', { name: 'Conducerea', exact: true }).waitFor();
   await page.locator('.tabs [data-tab="meci"]').click();
-  await view.locator('.im28desktopmetrics').getByRole('link', { name: /Buget disponibil/ }).click();
+  await view.locator('.st-command-side').getByRole('link', { name: 'Vezi bugetul disponibil' }).click();
   assert.equal(new URL(page.url()).hash, '#mf/club/finante');
   await page.locator('#top .gameMenuTrigger').click();
   await page.locator('#im28subnav').getByRole('button', { name: 'Contul meu' }).click();
@@ -845,10 +848,36 @@ test('opens precise navigation links on Android-sized and desktop layouts', { ti
   assert.deepEqual(errors, []);
 });
 
+test('keeps facility filters and project rules on the redesigned facilities route', { timeout: 90_000 }, async t => {
+  const { page, errors } = await isolatedPage(t, { width: 390, height: 844 });
+  await createCanadianCareer(page);
+  await page.locator('.tabs [data-tab="club"]').click();
+  await page.locator('.st-club-sections').getByRole('link', { name: /Facilități/ }).click();
+  assert.equal(new URL(page.url()).hash, '#mf/club/facilitati');
+  const stadium = page.locator('.st-stadium');
+  await stadium.getByRole('img', { name: /Plan stadion/ }).waitFor();
+  const actual = await stadium.locator('button[data-action="project"]').evaluate(button => {
+    const spec = facilitySpecs(state.club).find(candidate => candidate.key === button.dataset.v);
+    return {
+      matchesCost: button.previousElementSibling.textContent === money(spec.cost),
+      matchesAvailability: button.disabled === !canProject178(spec),
+      explainsUnavailable: !button.disabled || Boolean(button.closest('article').querySelector('.note')?.textContent),
+    };
+  });
+  assert.deepEqual(actual, { matchesCost: true, matchesAvailability: true, explainsUnavailable: true });
+  await page.locator('#dept297facility').selectOption('sport');
+  assert.equal(await stadium.count(), 0);
+  await page.getByRole('heading', { name: 'Pregătire și dezvoltare' }).waitFor();
+  await page.locator('#dept297facility').selectOption('stadium');
+  await stadium.getByRole('img', { name: /Plan stadion/ }).waitFor();
+  await page.getByRole('button', { name: /Activează|Oprește/ }).waitFor();
+  assert.deepEqual(errors, []);
+});
+
 test('ignores a stale match-start action after returning to the career slots', { timeout: 90_000 }, async t => {
   const { page, errors } = await isolatedPage(t, { width: 390, height: 844 });
   await createCanadianCareer(page);
-  await page.locator('#playbar [data-action="play"]').waitFor();
+  await page.locator(':is(#playbar,.st-command) [data-action="play"]').filter({ visible:true }).waitFor();
   await page.locator('#top .gameMenuTrigger').click();
   await page.getByRole('link', { name: /Salvări și sloturi/ }).click();
   await page.getByRole('button', { name: /Schimbă cariera/ }).click();
@@ -885,7 +914,7 @@ test('ignores a stale match-start action after returning to the career slots', {
 
   await page.goto(origin);
   const localCareer = page.locator('[data-action="slotplay"][data-slot="2"]');
-  const startMatch = page.locator('#playbar [data-action="play"]');
+  const startMatch = page.locator(':is(#playbar,.st-command) [data-action="play"]').filter({ visible:true });
   await localCareer.or(startMatch).filter({ visible: true }).waitFor();
   if (await localCareer.isVisible()) await localCareer.click();
   await startMatch.click();

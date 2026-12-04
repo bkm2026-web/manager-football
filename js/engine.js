@@ -2750,6 +2750,16 @@ function render(){
   renderPlaybar();
   const views = {meci:viewMatch, lot:viewSquad, piata:viewMarket, liga:viewLeague, club:viewClub, joc:viewGame173, ghid:viewGuide, adv:viewAdv, mesaje:viewInbox, jucator:viewPlayer};
   const un = unreadCount()+delegationPending241().length; $('#msgLbl').textContent = 'Mesaje'; try{ const tm = $('#tabMsg'); if (tm){ const d = tm.querySelector('.dot'); if (d) d.remove(); if (un) tm.insertAdjacentHTML('beforeend', `<span class="dot">${un > 9 ? '9+' : un}</span>`); } }catch(_){}
+  for (const link of document.querySelectorAll('.st-head-link')) {
+    if (link.dataset.target === tab) link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
+    const badge = link.querySelector('[data-st-unread]');
+    if (badge) {
+      badge.hidden = !un;
+      badge.textContent = un > 9 ? '9+' : String(un);
+      link.setAttribute('aria-label', un ? 'Mesaje, ' + un + ' necitite sau de aprobat' : 'Mesaje');
+    }
+  }
   try{
     $('#view').innerHTML = (saveError?`<div class="warn">${esc(saveFailureLabel176())}. Pentru slotul afectat, exportă o copie din Joc → Salvări și sloturi înainte de a închide jocul.</div>`:'')+(state.club.budget < 0 ? `<div class="warn">Bugetul este negativ. Pentru a debloca achizițiile, consultă ${action173('club','redresare','redresarea financiară','linkbtn')}.</div>` : '') + views[tab]();
   }catch(err){
@@ -3271,17 +3281,21 @@ function viewLeague(){
   const proj = {}; if (d === 1&&isEuropean(activeCountry)){ const q = roQualify(tbl.map(t=>t.id), state.cup.winner, coefTiers()[activeCountry]); EU_KEYS.forEach(k => q[k].forEach(id => proj[id] = k)); }
   const counts=domesticDivs().map(tier=>divIds(tier).length);
   const policy=exchangePolicy006(activeCode(),counts.length>1);
+  const target = d === myDiv() ? state.board?.obj?.maxPos : null;
+  const hasTarget = Number.isInteger(target) && target > 0 && target <= tbl.length;
+  const hasPromotion = tbl.some((_,i)=>leagueZone006(d,i,counts,policy)==='pro');
   const rows = tbl.map((t,i) => {
     const zone=leagueZone006(d,i,counts,policy);
     const euTag = d===1 && proj[t.id] ? ` <span class="cc">${EU[proj[t.id]].short}</span>` : '';
-    return `<tr class="${t.id===0?'me ':''}${zone}">
-      <td>${i+1}</td><td><span class="tc">${crest(t.id)}<span>${t.id===0 ? esc(t.name) : `<button class="linkbtn" data-action="analyze" data-id="${esc(t.id)}">${esc(t.name)}</button>`}${euTag}</span></span></td><td>${t.p}</td><td>${t.w}</td><td>${t.d}</td><td>${t.l}</td>
+    return `<tr class="${t.id===0?'me ':''}${zone}${hasTarget && i+1===target?' st-objective-row':''}">
+      <td>${zone==='pro'?'<span class="st-promotion-mark" aria-label="Promovare directă"></span>':''}${i+1}</td><td><span class="tc">${crest(t.id)}<span>${t.id===0 ? esc(t.name) : `<button class="linkbtn" data-action="analyze" data-id="${esc(t.id)}">${esc(t.name)}</button>`}${euTag}${hasTarget && i+1===target?`<small class="st-objective-label">Obiectiv: locul ${target}</small>`:''}</span></span></td><td>${t.p}</td><td>${t.w}</td><td>${t.d}</td><td>${t.l}</td>
       <td>${t.gf-t.ga>0?'+':''}${t.gf-t.ga}</td><td class="pts">${t.pts}</td></tr>`;
   }).join('');
   return `<section class="panel">
     ${seg}${inner(lopt)}
     <h2>Clasament ${D.name}${domesticSplit006(d)?' · Play-off / Play-out':''}${d===myDiv() ? ' <span class="divtag">divizia ta</span>' : ''}</h2>
-    <div class="tbl-wrap"><table class="ltable">
+    ${hasPromotion?'<p class="st-league-legend"><span class="st-promotion-mark" aria-hidden="true"></span> Promovare directă</p>':''}
+    <div class="tbl-wrap"><table class="ltable st-league-table">
       <thead><tr><th>#</th><th>Echipa</th><th>M</th><th>V</th><th>E</th><th>Î</th><th>GD</th><th>P</th></tr></thead>
       <tbody>${rows}</tbody></table></div>
     <p class="note">${leagueRulesText006(activeCode(),d,counts)} ${d===1&&isEuropean(activeCountry)?roSlotsText():''} Premii: de la ${money(D.prizes[0])} la ${money(D.prizes[tbl.length-1])}.</p>
@@ -5190,9 +5204,9 @@ let gameReturn173='meci';
 let routes173={}, pages173={}, lotPos173='all', msgKind173='all', guideQuery173='',staffGroup173='tech',facilityGroup173='sport',contractUrgent173='all',financeView173='forecast';
 const nav173={
  meci:{title:'Meci',desc:'Pregătește următoarea etapă.',items:[['raport','Meci live și raport','⚽','Scor, teren și intervenții'],['analiza','Analiză tactică','↗','Ocazii, perioade și jucători'],['schimbari','Schimbări live','⇄','Rezerve, energie, marcaj'],['tactica','Tactică','▦','Sistem, instrucțiuni, primul 11'],['adversar','Adversar','◎','Analiză și scouting'],['calendar','Calendar','▤','Meciurile următoare'],['rezultate','Rezultate','≡','Meciurile și scorurile tale'],['simulare','Simulare rapidă','»','Un meci fără comentariu']]},
- lot:{title:'Lot',desc:'Jucătorii și dezvoltarea lor.',items:[['jucatori','Lot principal','♟','Titulari, rezerve, rating'],['contracte','Contracte','▤','Salarii, vânzări și prelungiri'],['vestiar','Vestiar','♥','Lideri, moral, promisiuni'],['antrenament','Antrenament','↗','Priorități și pregătire'],['academie','Academie','✦','Juniori și promovări'],['imprumuturi','Împrumuturi','⇄','Jucători plecați temporar']]},
+ lot:{title:'Echipă',desc:'Jucătorii și dezvoltarea lor.',items:[['jucatori','Lot principal','♟','Titulari, rezerve, rating'],['contracte','Contracte','▤','Salarii, vânzări și prelungiri'],['vestiar','Vestiar','♥','Lideri, moral, promisiuni'],['antrenament','Antrenament','↗','Priorități și pregătire'],['academie','Academie','✦','Juniori și promovări'],['imprumuturi','Împrumuturi','⇄','Jucători plecați temporar']]},
  piata:{title:'Piață',desc:'Construiește lotul potrivit.',items:[['oferte','Jucători disponibili','＋','Cumpără, scoutează, împrumută'],['primite','Oferte primite','✉','Negociază vânzările'],['stiri','Transferuri AI','⇄','Mișcările din univers']]},
- liga:{title:'Ligi',desc:'Campionate, cupe și clasamente.',items:[]},
+ liga:{title:'Competiții',desc:'Campionate, cupe și clasamente.',items:[]},
  club:{title:'Club',desc:'Administrează echipa, finanțele și identitatea clubului.',items:[['sponsor','Sponsori','▣','Contractul sezonului'],['conducere','Conducere','◎','Obiectivele sezonului și încrederea'],['finante','Finanțe','€','Buget, credite și prognoză'],['redresare','Redresare financiară','⚖','Datorii, salarii și restructurare'],['bilete','Bilete','▤','Preț și încasări'],['facilitati','Facilități','▥','Stadion, academie și investiții'],['staff','Staff','♟','Echipa tehnică și administrativă'],['cariera','Manager','★','Reputație și oferte de job'],['istoric','Palmares','🏆','Trofee, recorduri, sezoane'],['patrimoniu','Patrimoniu','★','Legende, rivalități, generații și istorie mondială'],['realizari','Realizări','✦','Obiective și medalii'],['setari','Identitatea clubului','⚙','Numele și culorile clubului']]},
  joc:{title:'Joc',desc:'Cont, cariere și setări generale.',items:[
   ['cont','Contul meu','◎','Google și sincronizare în cloud'],
@@ -5325,8 +5339,25 @@ viewSquad=function(){const S=state,c=S.club,v=current173('lot'),f=html173(oldSqu
  if(v==='imprumuturi')return page173('lot',v,loans?out173(loans):empty173('Împrumuturi','Nu ai jucători împrumutați altor cluburi.'));
  if(v==='antrenament'){const h=main.querySelector('h3'),seg=h.nextElementSibling,p=seg.nextElementSibling;seg.classList.add('wrappedOptions');return page173('lot',v,`<section class="panel"><h2>Prioritate la antrenament</h2>${out173(seg)}${out173(p)}<p class="note">Pregătire tactică: ${Math.round(c.familiarity??50)}%</p>${action173('club','facilitati','Baza de antrenament')}</section>${trainingProgress010(S.squad)}`);}
  const starters=flatten24(bestXI(S.squad)),ids=new Set(starters.map(x=>x.p.id)),sel=new Set(c.lineup),filters=[['all','Toate posturile'],['P','Portari'],['F','Fundași'],['M','Mijlocași'],['A','Atacanți']];let arr=S.squad.filter(p=>lotPos173==='all'||p.pos===lotPos173);if(v==='contracte'&&contractUrgent173==='urgent')arr=arr.filter(p=>!p.loanIn&&p.cy<=2);if(v==='contracte')arr=arr.slice().sort((a,b)=>(a.loanIn?99:a.cy)-(b.loanIn?99:b.cy)||b.wage-a.wage);else{const order={P:0,F:1,M:2,A:3},sorts={post:(a,b)=>order[a.pos]-order[b.pos]||b.ovr-a.ovr,rating:(a,b)=>b.ovr-a.ovr,varsta:(a,b)=>a.age-b.age,contract:(a,b)=>a.cy-b.cy,forma:(a,b)=>a.fit-b.fit};arr.sort(sorts[lotSort]||sorts.post);}
- const p=pager173(v==='contracte'?'contracts':'squad',arr.length,v==='contracte'?(compact299()?4:5):7);const modes=v==='jucatori'?`<div class="seg" style="grid-template-columns:1fr 1fr" aria-label="Alegerea titularilor"><button data-action="mode" data-v="auto" aria-pressed="${!c.manual}">Automat</button><button data-action="mode" data-v="manual" aria-pressed="${c.manual}">Manual</button></div><p class="note">${c.manual?`Jucători aleși: ${sel.size}/11. Apasă pe rating pentru a selecta. Fixările din Tactică au prioritate, iar locurile libere se completează automat.`:`Titularii sunt selectați automat · ${c.formation}`}</p>${lineupNote29(starters)}`:'';return page173('lot',v,`<section class="panel"><h2>${v==='contracte'?'Contracte și salarii':'Lot principal'} <span class="divtag">${arr.length}</span></h2>${modes}<div class="ux173filters"><label>Post<select id="ux173lotpos">${filters.map(([k,l])=>`<option value="${esc(k)}" ${lotPos173===k?'selected':''}>${l}</option>`).join('')}</select></label>${v==='jucatori'?`<label>Sortare<select id="ux173lotsort">${tables292()&&tableSort176['squad-jucatori']?'<option value="header292" selected disabled>Sortare din antetul tabelului</option>':''}${[['post','Post'],['rating','Rating'],['varsta','Vârstă'],['contract','Contract'],['forma','Formă']].map(([k,l])=>`<option value="${esc(k)}" ${lotSort===k&&!(tables292()&&tableSort176['squad-jucatori'])?'selected':''}>${l}</option>`).join('')}</select></label>`:`<label>Contract<select id="ux173urgent"><option value="all" ${contractUrgent173==='all'?'selected':''}>Toate</option><option value="urgent" ${contractUrgent173==='urgent'?'selected':''}>Expiră în 1–2 ani</option></select></label>`}</div>${tables292()?squadTable176(arr,ids,sel,v):`<ul class="plist ${v==='contracte'?'ux173contractlist':'ux173squadlist'}">${arr.slice(p.from,p.to).map(x=>v==='jucatori'?compactPlayer173(x,c.manual?sel.has(x.id):ids.has(x.id),c.manual):playerRow(x,c.manual?sel.has(x.id):ids.has(x.id),squadActs(x,S.squad.length>13),false)).join('')||'<li class="muted">Niciun jucător.</li>'}</ul>${p.html}`}<details class="ux173explain"><summary>Reguli lot și contracte</summary><p class="note">${esc(main.querySelector('h3:nth-of-type(2)')?.nextElementSibling?.nextElementSibling?.textContent||'Contractele pot fi prelungite în ultimii doi ani. Lotul minim este de 13 jucători.')}</p></details></section>`);
+ const p=pager173(v==='contracte'?'contracts':'squad',arr.length,v==='contracte'?(compact299()?4:5):7);const modes=v==='jucatori'?`<div class="seg" style="grid-template-columns:1fr 1fr" aria-label="Alegerea titularilor"><button data-action="mode" data-v="manual" aria-pressed="${c.manual}">Aleg eu</button><button data-action="mode" data-v="auto" aria-pressed="${!c.manual}">Alege stafful</button></div><p class="note">${c.manual?`Jucători aleși: ${sel.size}/11. Apasă pe rating pentru a selecta. Fixările din Tactică au prioritate, iar locurile libere se completează automat.`:`Titularii sunt selectați automat · ${c.formation}`}</p>${lineupNote29(starters)}${squadPitchSt(starters)}`:'';return page173('lot',v,`<section class="panel"><h2>${v==='contracte'?'Contracte și salarii':'Lot principal'} <span class="divtag">${arr.length}</span></h2>${modes}<div class="ux173filters"><label>Post<select id="ux173lotpos">${filters.map(([k,l])=>`<option value="${esc(k)}" ${lotPos173===k?'selected':''}>${l}</option>`).join('')}</select></label>${v==='jucatori'?`<label>Sortare<select id="ux173lotsort">${tables292()&&tableSort176['squad-jucatori']?'<option value="header292" selected disabled>Sortare din antetul tabelului</option>':''}${[['post','Post'],['rating','Rating'],['varsta','Vârstă'],['contract','Contract'],['forma','Formă']].map(([k,l])=>`<option value="${esc(k)}" ${lotSort===k&&!(tables292()&&tableSort176['squad-jucatori'])?'selected':''}>${l}</option>`).join('')}</select></label>`:`<label>Contract<select id="ux173urgent"><option value="all" ${contractUrgent173==='all'?'selected':''}>Toate</option><option value="urgent" ${contractUrgent173==='urgent'?'selected':''}>Expiră în 1–2 ani</option></select></label>`}</div>${tables292()?squadTable176(arr,ids,sel,v):`<ul class="plist ${v==='contracte'?'ux173contractlist':'ux173squadlist'}">${arr.slice(p.from,p.to).map(x=>v==='jucatori'?compactPlayer173(x,c.manual?sel.has(x.id):ids.has(x.id),c.manual):playerRow(x,c.manual?sel.has(x.id):ids.has(x.id),squadActs(x,S.squad.length>13),false)).join('')||'<li class="muted">Niciun jucător.</li>'}</ul>${p.html}`}<details class="ux173explain"><summary>Reguli lot și contracte</summary><p class="note">${esc(main.querySelector('h3:nth-of-type(2)')?.nextElementSibling?.nextElementSibling?.textContent||'Contractele pot fi prelungite în ultimii doi ani. Lotul minim este de 13 jucători.')}</p></details></section>`);
 };
+function squadPitchSt(starters) {
+ const shape = slots22(), byPosition = new Map(starters.map(player => [player.slot,player]));
+ const starterIds = new Set(starters.map(player => player.p.id));
+ const pitch = [...new Set(shape.map(slot => slot.r))].reverse().map(row => `<div class="st-pitch-row">${shape.filter(slot=>slot.r===row).map(slot => {
+  const x = byPosition.get(slot.id);
+  if (!x) return `<span class="st-pitch-empty" aria-label="${esc(slot.pos)} liber">${esc(slot.pos)}</span>`;
+  const pinned = slotConfig22(slot).player === x.p.id;
+  const surname = x.p.name.split(' ').at(-1);
+  return `<button type="button" class="st-pitch-player${x.off?' st-pitch-adapted':''}" data-action="pcard" data-id="${esc(x.p.id)}" data-st-slot="${esc(slot.id)}" aria-label="${esc(x.p.name)}, ${esc(slot.pos)}${x.off?', adaptat':''}${pinned?', post fixat':''}">
+   <b>${x.p.ovr}</b><span>${esc(surname)}</span><small>${esc(slot.pos)}${x.off?' · adaptat':''}${pinned?' · '+svg2911('pin'):''}</small>
+  </button>`;
+ }).join('')}</div>`).join('');
+ const rows = players => players.map(p => `<li><button type="button" class="linkbtn" data-action="pcard" data-id="${esc(p.id)}">${esc(p.name)}</button><span>${esc(p.pos)} · ${p.ovr}${p.inj?' · Accidentat':p.ban?' · Suspendat':''}</span></li>`).join('') || '<li>Niciun jucător</li>';
+ const reserves = state.squad.filter(p=>!starterIds.has(p.id));
+ return `<div class="st-team-layout"><section aria-label="Primul 11 pe teren"><div class="st-team-head"><strong>${esc(state.club.formation)}</strong>${action173('meci','tactica','Tactică','linkbtn')}</div>
+  <div class="st-pitch">${pitch}</div></section><aside class="st-lineup-lists"><section class="st-starting-list"><h3>Titulari</h3><ul>${rows(starters.map(x=>x.p))}</ul></section><section><h3>Rezerve</h3><ul>${rows(reserves)}</ul></section></aside></div>`;
+}
 function compactPlayer173(p,inXi,toggle){const status=p.inj?`Accidentat · ${p.inj} meciuri`:p.loanIn?'Împrumutat':`Formă ${p.fit}% · moral ${moodTxt(p.mor)}`;return `<li>${toggle?`<button class="ovr${inXi?' xi':''}" data-action="pick" data-id="${esc(p.id)}" aria-pressed="${inXi}" aria-label="${inXi?'Titular':'Rezervă'}: ${esc(p.name)}">${p.ovr}</button>`:`<div class="ovr${inXi?' xi':''}" title="${esc(inXi?'Titular':'Rezervă')}">${p.ovr}</div>`}<div><div class="pname"><span class="pos">${p.pos}</span><button class="linkbtn" data-action="pcard" data-id="${esc(p.id)}">${esc(p.name)}</button></div><div class="pmeta">${p.age} ani${p.pot>p.ovr?' · pot. '+Math.round(p.pot):''} · <span class="${p.inj?'neg-v':''}">${status}</span></div></div><button class="btn ghost small ux173profilebtn" data-action="pcard" data-id="${esc(p.id)}" aria-label="Fișa ${esc(p.name)}">›</button></li>`;}
 function inboxPanel173(type){const f=html173(oldInbox173());return [...f.children].filter(x=>x.querySelector('h2')?.textContent.startsWith(type));}
 viewMarket=function(){const v=current173('piata');if(v===HOME173)return header173('piata')+`<section class="panel"><div class="stats"><div><b class="num">${money(state.club.budget)}</b><span>buget</span></div><div><b class="num">${state.squad.length}/24</b><span>lot</span></div><div><b class="num">${state.offers.length}</b><span>oferte primite</span></div></div><div class="check ${isWindow()?'ok':''}">${esc(windowText())}</div>${signBlocked176()}</section>`+menu173('piata');if(v==='primite')return page173('piata',v,inboxPanel173('Oferte').map(out173).join('')||empty173('Oferte primite','Nicio ofertă de transfer momentan.'));if(v==='stiri'){const f=html173(transferNews());f.querySelector('details').open=true;return page173('piata',v,out173(f));}const f=html173(oldMarket173());f.querySelector('.news')?.remove();const strip=f.querySelector('[aria-label=Postul]'),kind=f.querySelector('.market-filters');const sel=html173(`<div class="ux173filters"><label>Post<select id="ux173marketpos">${[['all','Toate'],['P','Portari'],['F','Fundași'],['M','Mijlocași'],['A','Atacanți']].map(([k,l])=>`<option value="${esc(k)}" ${mktPos===k?'selected':''}>${l}</option>`).join('')}</select></label><label>Tip ofertă<select id="ux173marketkind">${[['all','Toate'],['afford','Accesibile'],['liber','Libere de contract'],['imprumut','Împrumuturi'],['young','Tineri']].map(([k,l])=>`<option value="${esc(k)}" ${mktFilter===k?'selected':''}>${l}</option>`).join('')}</select></label></div>`);strip.replaceWith(sel);kind.remove();if(tables292()){const list=state.market.filter(p=>(mktPos==='all'||p.pos===mktPos)&&(mktFilter==='all'||(mktFilter==='afford'&&canSign176(Math.round((p.price??p.value)*1.04),p.wage)&&(isWindow()||p.kind==='liber'))||(mktFilter==='young'&&p.age<=21)||mktFilter===p.kind));f.querySelector('.market-list')?.replaceWith(html173(marketTable176(list)));}else slice173(f,'.market-list > li','market',5);return page173('piata',v,signBlocked176()+out173(f));};
@@ -5334,7 +5365,31 @@ viewLeague=function(){const v=current173('liga');if(v==='national296')return pag
 function foldH3173(panel,openTitle){if(!panel)return;for(const h of [...panel.querySelectorAll(':scope > h3')]){const nodes=[];for(let e=h.nextElementSibling;e&&e.tagName!=='H3';e=e.nextElementSibling)nodes.push(e);const d=document.createElement('details');d.className='ux173profile';const title=h.textContent;d.innerHTML=`<summary>${esc(title)}</summary>`;h.replaceWith(d);d.append(...nodes);d.open=title===openTitle;}}
 function clubPanels173(){return [...html173(viewClubAll()).children];}
 function clubPanel173(prefix){return clubPanels173().find(x=>x.querySelector('h2')?.textContent.startsWith(prefix));}
-viewClub=function(){const v=current173('club'),c=state.club;if(v===HOME173){const f=projectedFinance();return header173('club')+`<section class="panel"><div class="stats"><div><b class="num">${state.board.conf}%</b><span>încredere</span></div><div><b class="num ${f.cash<0?'neg-v':'pos-v'}">${money(f.cash)}</b><span>sold estimat / an</span></div><div><b class="num">${state.projects.length}</b><span>lucrări</span></div></div><p class="note">Obiectiv: ${esc(state.board.obj.label)}</p></section>`+menu173('club');}
+function clubOverviewSt() {
+ const S=state, c=S.club, f=projectedFinance(), rule=payrollRule176(), account=account176();
+ const ratio=Number.isFinite(rule.ratio) ? Math.round(rule.ratio*100) : null;
+ const ratioText=ratio===null?'Venit eligibil indisponibil':ratio+'% din venitul eligibil';
+ const urgent = key => (key==='sponsor' && !c.sponsor && !S.seasonOver) ||
+   (key==='finante' && rule.blocked) || (key==='responsabilitati' && delegationPending241().length>0);
+ const entries=items173('club').map(([key,title,,detail])=>`<li><button type="button" class="st-club-link" ${menuTarget173('club',key)}>
+  ${urgent(key)?'<span class="st-action-dot" aria-label="Cere atenție"></span>':''}<span><b>${esc(title)}</b><small>${esc(detail)}</small></span><span aria-hidden="true">›</span>
+ </button></li>`).join('');
+ return header173('club')+`<div class="st-club-grid"><div>
+  <section class="panel"><div class="st-club-line"><h2>Conducerea</h2><strong>${Math.round(S.board.conf)}%</strong></div>
+   <progress class="st-board-meter" max="100" value="${clamp(S.board.conf,0,100)}" aria-label="Încrederea conducerii"></progress>
+   <p class="note">${esc(S.board.obj?.label||'Obiectivul sezonului')}</p>${action173('club','conducere','Vezi obiectivul','linkbtn')}
+  </section>
+  <section class="panel st-budget-overview"><h2>Bani pe un an</h2><dl>
+   <div><dt>Venituri recurente</dt><dd>${money(f.rev)}</dd></div><div><dt>Salarii</dt><dd>${money(f.annual)}</dd></div></dl>
+   <div class="st-club-line"><b>Salarii · ${ratioText}</b><small>Limită fair-play 70%</small></div>
+   <div class="st-budget-meter"><meter min="0" max="100" value="${clamp(ratio||0,0,100)}" high="70" optimum="50" aria-label="Salarii raportate la venitul eligibil">${ratioText}</meter><span aria-hidden="true"></span></div>
+   ${rule.blocked?'<p class="note">Plafon depășit. Achizițiile sunt blocate.</p>':''}
+   <dl><div><dt>Rezervă de șase luni</dt><dd>${money(f.reserve)}</dd></div><div><dt>Sold estimat pe an</dt><dd>${money(f.cash)}</dd></div></dl>
+   <p class="note">Venituri înregistrate în sezon: ${money(account.revenue)}.</p>${action173('club','finante','Prognoza pe 12 luni','linkbtn')}
+  </section></div>
+  <nav class="panel st-club-sections" aria-label="Secțiunile clubului"><ul>${entries}</ul></nav></div>`;
+}
+viewClub=function(){const v=current173('club'),c=state.club;if(v===HOME173)return clubOverviewSt();
  if(v==='redresare')return page173('club',v,recoveryHTML27());
  if(v==='patrimoniu')return page173('club',v,legacyHTML27());
  if(v==='responsabilitati')return page173('club',v,delegationHTML241());
@@ -5348,7 +5403,7 @@ viewClub=function(){const v=current173('club'),c=state.club;if(v===HOME173){cons
  if(v==='istoric'){for(const el of [...f.children])if(el.querySelector('.eyebrow')?.textContent.includes('CARIERA MANAGERULUI')||el.querySelector('h2')?.textContent.startsWith('Provocare:'))el.remove();const panel=f.querySelector('section.panel');if(panel){const h=[...panel.querySelectorAll('h3')].find(x=>x.textContent==='Sezon cu sezon');if(h){const arr=[];for(let e=h.nextElementSibling;e;e=e.nextElementSibling)arr.push(e);const p=pager173('history',arr.length,6);arr.forEach((e,i)=>{if(i<p.from||i>=p.to)e.remove();});if(p.html)panel.append(html173(p.html));}foldH3173(panel,'Sezon cu sezon');}}
  if(v==='realizari'){const cats=f.querySelector('.ach171cats'),fil=f.querySelector('.ach171filter');cats.replaceWith(html173(`<div class="ux173filters"><label>Categorie<select id="ux173achcat">${cats171.map(k=>`<option value="${esc(k)}" ${achCategory171===k?'selected':''}>${esc(k)}</option>`).join('')}</select></label><label>Stare<select id="ux173achstatus">${[['all','Toate'],['open','În lucru'],['done','Obținute']].map(([k,l])=>`<option value="${esc(k)}" ${achFilter171===k?'selected':''}>${l}</option>`).join('')}</select></label></div>`));fil.remove();slice173(f,'.ach171item','achievements',6);}
  if(v==='staff'){const sections=[...f.querySelectorAll('section.e17cards')];sections.forEach((e,i)=>{if((staffGroup173==='tech'?0:1)!==i)e.remove();});slice173(f,'.e17card','staff241-'+staffGroup173,4);f.prepend(html173(`<div class="ux173filters ux173single"><label>Departament<select id="ux173staffgroup"><option value="tech" ${staffGroup173==='tech'?'selected':''}>Tehnic</option><option value="admin" ${staffGroup173==='admin'?'selected':''}>Administrativ</option></select></label></div>`));}
- if(v==='facilitati'){const cards=[...f.querySelectorAll('.e17card')],specs=facilitySpecs(c),sport=['training','academy','scoutnet','medical'];cards.forEach((el,i)=>{const k=specs[i]?.key||'tickets';if((facilityGroup173==='sport')!==sport.includes(k))el.remove();});f.prepend(html173(`<div class="ux173filters ux173single"><label>Tip de facilitate<select id="ux173facilitygroup"><option value="sport" ${facilityGroup173==='sport'?'selected':''}>Sportiv · pregătire și academie</option><option value="stadium" ${facilityGroup173==='stadium'?'selected':''}>Stadion și comerț</option></select></label></div>`));}
+
  return page173('club',v,(v==='staff'?staffLink241()+staffProgressHTML26():'')+out173(f));
 };
 viewInbox=function(){const v=current173('mesaje');if(v===HOME173)return header173('mesaje')+`<section class="panel"><div class="stats"><div><b class="num">${state.offers.length}</b><span>oferte</span></div><div><b class="num">${state.press?1:0}</b><span>presă</span></div><div><b class="num">${unreadCount()}</b><span>necitite</span></div></div></section>`+menu173('mesaje');const f=html173(oldInbox173());const panels=[...f.children];if(v==='actiuni')return page173('mesaje',v,staffApprovals241()+panels.filter(x=>x.querySelector('h2')?.textContent!=='Mesaje').map(out173).join('')||empty173('Ești la zi','Nu ai decizii urgente.'));const p=panels.find(x=>x.querySelector('h2')?.textContent==='Mesaje');const kinds=[['all','Toate'],['offer','Transferuri'],['med','Medical'],['mor','Vestiar'],['con','Contracte'],['aca','Academie'],['board','Conducere'],['ach','Realizări'],['press','Presă']];for(const row of p.querySelectorAll('[data-msg173]'))if(msgKind173!=='all'&&row.dataset.kind173!==msgKind173)row.remove();p.querySelector('h2').after(html173(`<label class="ux173filter">Categorie<select id="ux173msgkind">${kinds.map(([k,l])=>`<option value="${esc(k)}" ${msgKind173===k?'selected':''}>${l}</option>`).join('')}</select></label>`));if(!p.querySelector('[data-msg173]')&&state.inbox.length)p.append(html173('<p class="note">Niciun mesaj în această categorie.</p>'));slice173(p,'[data-msg173]','messages',6);return page173('mesaje',v,out173(p));};
@@ -5539,7 +5594,55 @@ function metrics28(){
  </div>`;
 }
 function brief28(){const rank=sortedTable(myDiv()),pos=rank.findIndex(x=>x.id===0),near=rank.slice(Math.max(0,Math.min(pos-2,rank.length-5)),Math.max(0,Math.min(pos-2,rank.length-5))+5);const a=pressArchive28()[0];return `<div class="im28desktopbrief im28desktoptable"><section class="panel"><div class="row"><h2>Clasament rapid</h2>${action173('liga',String(myDiv()),'Vezi liga')}</div><div class="tbl-wrap"><table><thead><tr><th>#</th><th>Club</th><th>Pct</th></tr></thead><tbody>${near.map(x=>`<tr class="${x.id===0?'me':''}"><td>${rank.indexOf(x)+1}</td><td>${crest(x.id)}${x.id===0?action173('club',HOME173,x.name,'linkbtn'):`<button class="linkbtn" data-action="analyze" data-id="${esc(x.id)}">${esc(x.name)}</button>`}</td><td class="pts">${x.pts}</td></tr>`).join('')}</tbody></table></div></section><section class="panel"><div class="eyebrow">MF SPORT</div><h2>Ultima oră</h2>${a?`<h3>${esc(a.headline)}</h3><p class="note">${esc(a.body)}</p>`:'<p class="note">Prima cronică apare după următorul meci jucat.</p>'}${state.press?'<p class="check">Ai o întrebare de la presă.</p>':''}${action173('mesaje','presa','Deschide presa','btn big')}</section></div>`;}
-const viewMatch28=viewMatch;viewMatch=function(){let html=viewMatch28();const v=current173('meci');if(v===HOME173){const marker=html.indexOf('</header>');if(marker>=0)html=html.slice(0,marker+9)+metrics28()+html.slice(marker+9);const f=html173(html),left=f.querySelector('.matchgrid176>div:first-child');if(left){left.append(html173(brief28()));return out173(f);}return html+brief28();}if(v==='raport'){const f=html173(html),board=f.querySelector('.board');if(board){const flag=document.createElement('div');flag.className='im28scoretag';flag.innerHTML=`<i class="im28dot ${state.live?'live':''}"></i>${state.live?'MECI LIVE':'REZUMAT · FINAL'} · MF SPORT`;board.prepend(flag);const key=board.querySelector('#keyLive');if(key){key.insertAdjacentHTML('afterend',matchExtras28(state.live?nextFixture():state?.last?.mine,state.live));const pitch=board.querySelector('.e17match,.pitchview');if(state.live&&pitch)pitch.before(key);}return out173(f);}}return html;};
+function matchPrepRowsSt(S = state) {
+ const due = S.squad.filter(player => !player.loanIn && player.cy <= 1).length;
+ const injuries = S.squad.filter(player => player.inj).length;
+ const bans = S.squad.filter(player => player.ban).length;
+ const offers = S.offers.length;
+ return [
+  !S.club.sponsor && ['sponsor','Alege sponsorul sezonului','Primești venit la fiecare etapă','club','sponsor'],
+  due && ['contracte',due === 1 ? 'Un contract expiră în vară' : due + ' contracte expiră în vară','Verifică jucătorii înainte să plece liberi','lot','contracte'],
+  (injuries || bans) && ['lot','Verifică jucătorii indisponibili',injuries + ' accidentați · ' + bans + ' suspendați','lot','jucatori'],
+  offers && ['oferte',offers === 1 ? 'Ai o ofertă de transfer' : 'Ai ' + offers + ' oferte de transfer','Verifică termenul și suma','piata','primite'],
+ ].filter(Boolean);
+}
+function commandCentreSt() {
+ const S = state, c = S.club, m = nextFixture();
+ const rank = sortedTable(myDiv());
+ const place = rank.findIndex(team => team.id === 0);
+ const league = DIVS[myDiv()].name;
+ const competition = m.type === 'dom' ? league : m.type === 'cup' ? 'Cupa Națională' : EU[m.comp].name;
+ const round = m.type === 'dom' ? 'Etapa ' + (S.week + 1) : m.type === 'cup' ? cupName(m.round) : euRoundName(m.round);
+ const where = m.home === null ? 'Teren neutru' : m.home ? 'Acasă' : 'În deplasare';
+ const own = teamAttDef(0), opponent = teamAttDef(m.opp);
+ const nextTitle = m.type === 'dom' ? 'Joacă etapa ' + (S.week + 1) : 'Joacă meciul';
+ const form = rows => rows.slice(-5).map(result => {
+  const marker = result === 'w' ? 'V' : result === 'd' ? 'E' : 'Î';
+  const label = result === 'w' ? 'Victorie' : result === 'd' ? 'Egal' : 'Înfrângere';
+  return `<span aria-label="${label}" class="st-form-${result}">${marker}</span>`;
+ }).join('') || '<span aria-label="Fără rezultate">–</span>';
+ const strength = (label, a, b) => `<div class="st-strength"><span>${label}</span><b>${Math.round(a)} – ${Math.round(b)}</b><meter min="0" max="100" value="${clamp(a,0,100)}" aria-label="${label} echipa ta"></meter><meter min="0" max="100" value="${clamp(b,0,100)}" aria-label="${label} adversar"></meter></div>`;
+ const rows = matchPrepRowsSt();
+ const before = !rows.length ? '' : `<section class="st-prep" aria-labelledby="st-prep-title"><h2 id="st-prep-title">Înainte de meci</h2><ul class="panel">${rows.map(([key,title,detail,tab,view])=>`<li data-prep="${key}"><button type="button" class="st-prep-link" ${menuTarget173(tab,view)}><span><b>${esc(title)}</b><small>${esc(detail)}</small></span><span aria-hidden="true">›</span></button></li>`).join('')}</ul></section>`;
+ const last = S.last?.mine;
+ const lastResult = last ? action173('meci','raport',teamName(last.h)+' '+last.gh+'–'+last.ga+' '+teamName(last.a),'btn ghost') : '';
+ const nearby = rank.slice(Math.max(0,place-2), Math.max(5,place+3));
+ return header173('meci')+`<div class="st-command-grid"><div>
+  <section class="panel st-command" aria-label="Următorul meci">
+   <div class="st-command-meta"><span>${esc(round)} · ${esc(where)}</span><b>${esc(competition)}</b></div>
+   <div class="st-command-teams"><div>${crest(0,'lg')}<b>${esc(teamName(0))}</b><div class="st-form">${form(S.form || [])}</div></div><strong>VS</strong><div>${crest(m.opp,'lg')}<b>${esc(teamName(m.opp))}</b><div class="st-form">${form(teamResults(m.opp).map(row=>row.res))}</div></div></div>
+   <div class="st-strengths">${strength('Atac',own.att,opponent.att)}${strength('Apărare',own.def,opponent.def)}</div>
+   <div class="st-command-plan"><span>${esc(c.formation)} · ${esc(tacticLabel22())} · familiaritate ${Math.round(c.familiarity ?? 50)}%</span>${action173('meci','tactica','Tactică','linkbtn')}</div>
+   <div class="st-command-actions"><button type="button" class="btn st-primary" data-action="play">${esc(nextTitle)}</button><button type="button" class="btn ghost" data-action="simone">Simulează</button></div>
+  </section>${before}</div><aside class="st-command-side">
+  <section class="panel st-command-rank"><div><h2>${esc(league)}</h2><p>Locul ${place+1} · ${rank[place]?.pts||0} puncte</p></div>${action173('liga',String(myDiv()),'Clasament','btn ghost small')}
+  <ol class="st-command-near">${nearby.map(team=>`<li><span>${rank.indexOf(team)+1}</span><b>${esc(team.name)}</b><strong>${team.pts}</strong></li>`).join('')}</ol></section>
+  ${lastResult?`<section class="panel"><h2>Ultimul meci</h2>${lastResult}</section>`:''}
+  <section class="panel"><h2>Conducerea · ${Math.round(S.board.conf)}%</h2><p class="note">${esc(S.board.obj?.label||'Obiectivul sezonului')}</p><button type="button" class="btn ghost small" ${menuTarget173('club','conducere')}>Vezi obiectivul</button></section>
+  <section class="panel"><h2>Buget disponibil</h2><p class="num">${esc(money(c.budget))}</p><button type="button" class="btn ghost small" ${menuTarget173('club','finante')}>Vezi bugetul disponibil</button></section>
+  </aside></div><section class="st-command-menu"><h2>Secțiunile meciului</h2>${menu173('meci')}</section>${assistantHTML177()}`;
+}
+const viewMatch28=viewMatch;viewMatch=function(){const v=current173('meci');if(v===HOME173&&!state.live&&!state.seasonOver&&!state.fired)return commandCentreSt();let html=viewMatch28();if(v===HOME173){const marker=html.indexOf('</header>');if(marker>=0)html=html.slice(0,marker+9)+metrics28()+html.slice(marker+9);const f=html173(html),left=f.querySelector('.matchgrid176>div:first-child');if(left){left.append(html173(brief28()));return out173(f);}return html+brief28();}if(v==='raport'){const f=html173(html),board=f.querySelector('.board');if(board){const flag=document.createElement('div');flag.className='im28scoretag';flag.innerHTML=`<i class="im28dot ${state.live?'live':''}"></i>${state.live?'MECI LIVE':'REZUMAT · FINAL'} · MF SPORT`;board.prepend(flag);const key=board.querySelector('#keyLive');if(key){key.insertAdjacentHTML('afterend',matchExtras28(state.live?nextFixture():state?.last?.mine,state.live));const pitch=board.querySelector('.e17match,.pitchview');if(state.live&&pitch)pitch.before(key);}return out173(f);}}return html;};
 const handler28=handleE12;handleE12=function(a,t){if(a==='im28pressfilter'){if(['all','match','response'].includes(t.dataset.v))pressFilter28=t.dataset.v;pages173.press299=0;render();return true;}return handler28(a,t);};
 const handleLive28=handleLive23;handleLive23=function(a,t){const old=state?.live,minute=old?.minute23||0,step=state?.stepN;const res=handleLive28(a,t);if(res&&['play','live23start','live23advance','live23finish'].includes(a)){const now=state?.live,done=state?.stepN!==step,at=done?90:now?.minute23??minute;if(!old&&now&&at===0)presentMatchEvents28([],0);else if(at>minute){const fs=framesOf(done?state.last?.mine?.parts:now?.parts).filter(f=>f.min>minute);presentMatchEvents28(fs,at,{finish:a==='live23finish',summary:at-minute>1});animateBall28();}}return res;};
 function animateBall28(){if(reduced29())return;const f=state?.live?.parts?.at(-1)?.trace?.at(-1)||state?.last?.mine?.parts?.at(-1)?.trace?.at(-1),ball=document.querySelector('#e17field .e17ball');if(!f?.ticks?.length||!ball?.animate||f.ticks.length<2)return;const end=f.ticks.at(-1),frames=f.ticks.map((t,i)=>({transform:`translate(${(t[1]-end[1])*3}px,${(t[2]-end[2])*1.65}px)`,offset:i/(f.ticks.length-1)}));ball.animate(frames,{duration:Math.max(150,Math.min(800,liveSpeed23*.85)),easing:'linear'});}

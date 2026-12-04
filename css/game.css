@@ -612,3 +612,264 @@ a.budgetLink {
     line-height: 1.15;
   }
 }
+
+/* ==========================================================================
+   2.9.5 · Tema „Nocturnă de stadion”
+   Sursa: canvasul „Manager Fotbal – redesign mobil și desktop”.
+   Gazon închis în loc de negru, cretă pentru text și linii, un singur accent
+   (galbenul reflectoarelor) pentru acțiunea principală și momentele live.
+   Doar stil: nu schimbă structura paginilor, datele sau salvările.
+   ========================================================================== */
+:root{
+  --st-display:"Big Shoulders","Bahnschrift SemiCondensed","Bahnschrift","Avenir Next Condensed","Roboto Condensed","sans-serif-condensed","Arial Narrow",system-ui,sans-serif;
+  --st-text:"Barlow",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --st-accent:#F4C53D; --st-accent-ink:#0B3325;
+  /* zi: cretă pe alb, text de gazon */
+  --bg:#EEF3EC; --surface:#FFFFFF; --ink:#0B3325; --muted:#4A6656; --line:#D2DED5;
+  --pitch:#1D6A44; --pitch-ink:#FFFFFF; --board:#0B3325; --board-ink:#F4C53D;
+  --good:#1C7A44; --bad:#B4492A; --chip:#E3ECE5; --st-deep:#E3ECE5;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0B3325; --surface:#10412F; --ink:#F0F4EC; --muted:#A8C2B4; --line:#2E5E4A;
+    --pitch:#1D6A44; --pitch-ink:#FFFFFF; --board:#06251B; --board-ink:#F4C53D;
+    --good:#8FE3AE; --bad:#FFA585; --chip:#16523B; --st-deep:#082A1F;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0B3325; --surface:#10412F; --ink:#F0F4EC; --muted:#A8C2B4; --line:#2E5E4A;
+  --pitch:#1D6A44; --pitch-ink:#FFFFFF; --board:#06251B; --board-ink:#F4C53D;
+  --good:#8FE3AE; --bad:#FFA585; --chip:#16523B; --st-deep:#082A1F;
+}
+/* fonturile se folosesc doar dacă sunt instalate local sau adăugate în repository (docs/design.md) */
+@font-face { font-family:"Big Shoulders"; src:local("Big Shoulders"),local("BigShoulders-ExtraBold"),url("../fonts/BigShoulders/BigShoulders.ttf") format("truetype"); font-weight:600 800; font-display:swap; }
+@font-face { font-family:"Barlow"; src:local("Barlow Regular"),local("Barlow-Regular"),url("../fonts/Barlow/Barlow-Regular.ttf") format("truetype"); font-weight:400; font-display:swap; }
+@font-face { font-family:"Barlow"; src:local("Barlow Medium"),local("Barlow-Medium"),url("../fonts/Barlow/Barlow-Medium.ttf") format("truetype"); font-weight:500; font-display:swap; }
+@font-face { font-family:"Barlow"; src:local("Barlow SemiBold"),local("Barlow-SemiBold"),url("../fonts/Barlow/Barlow-SemiBold.ttf") format("truetype"); font-weight:600; font-display:swap; }
+@font-face { font-family:"Barlow"; src:local("Barlow Bold"),local("Barlow-Bold"),url("../fonts/Barlow/Barlow-Bold.ttf") format("truetype"); font-weight:700; font-display:swap; }
+
+body{font-family:var(--st-text);background:var(--bg);color:var(--ink)}
+h1,h2,h3,.num,.money,.board .score,.board .tn,.pbt b,.ovr,.btn.big,.playbar .btn,.club297number,.ux173heading h2{font-family:var(--st-display)!important;letter-spacing:.01em;font-stretch:condensed}
+
+/* antet: fără bara verde plină */
+.top{background:var(--st-deep);color:var(--ink);border-bottom:1px solid var(--line)}
+.top :is(a,button,.money,small){color:var(--ink)}
+.top .save176status{color:var(--muted)}
+
+/* butoane: accentul doar pentru acțiunea principală */
+.btn{background:var(--st-accent);color:var(--st-accent-ink);border-radius:12px;font-weight:700}
+.btn.ghost,.btn.small.ghost,a.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:600}
+.btn:focus-visible,.tabs :is(button,a):focus-visible,.ux173tile:focus-visible{outline:3px solid var(--st-accent);outline-offset:2px}
+.playbar .btn.pb{background:var(--st-accent);color:var(--st-accent-ink);border-radius:14px}
+.playbar .btn.pb small{color:var(--st-accent-ink);opacity:.85}
+
+/* navigarea de jos și bara laterală pe desktop */
+.dock{background:var(--st-deep);border-top-color:var(--line)}
+.dock:not([hidden]){background:var(--st-deep);border-right-color:var(--line)}
+.tabs :is(button,a){color:var(--muted)}
+.tabs :is(button,a)[aria-current="page"],:root[data-theme="dark"] .tabs :is(button,a)[aria-current="page"]{color:var(--ink);box-shadow:inset 0 3px 0 var(--st-accent);font-weight:700}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tabs :is(button,a)[aria-current="page"]{color:var(--st-accent)}}
+:root[data-theme="dark"] .tabs :is(button,a)[aria-current="page"]{color:var(--st-accent)}
+
+/* suprafețe: o singură formă de panou, fără umbre */
+.panel{background:var(--surface);border:1px solid var(--line);box-shadow:none;border-radius:18px}
+.ux173tile{background:transparent;border:1px solid var(--line);border-radius:14px}
+.ux173tile .ux173ico{color:var(--ink)}
+.seg button{background:transparent;border-color:var(--line);color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* clasament: rândul tău în accent */
+tr.me td{background:var(--st-accent);color:var(--st-accent-ink);font-weight:700}
+tr.me td a,tr.me td .linkbtn{color:var(--st-accent-ink)}
+
+/* tabela de marcaj */
+.board{background:var(--board);color:#F0F4EC}
+.board .score{color:var(--st-accent)}
+/* bara laterală pe desktop: elementul activ în cretă */
+.dock .tabs :is(button,a)[aria-current=page],:root[data-theme="dark"] .dock .tabs :is(button,a)[aria-current="page"]{background:var(--ink);color:var(--bg);box-shadow:none}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .dock .tabs :is(button,a)[aria-current="page"]{background:var(--ink);color:var(--bg);box-shadow:none}}
+
+/* Accentul rămâne al acțiunii principale; operațiunile din panouri au contur. */
+.btn:not(.pb):not(.st-primary) {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+.board .btn:not(.pb):not(.st-primary) { color: #f0f4ec; border-color: #567b69; }
+.top .gameMenuTrigger { border-color: var(--line); }
+:root[data-theme="light"] .tabs :is(button,a)[aria-current="page"] { color: var(--ink); }
+a:focus-visible, summary:focus-visible, select:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.st-head-nav { display: none; }
+@media (max-width: 1099px) {
+  .st-head-nav { display: flex; flex: none; gap: .12rem; }
+  .st-head-link {
+    position: relative; display: grid; place-items: center;
+    width: 44px; min-height: 44px; border: 1px solid var(--line); border-radius: 9px;
+    background: transparent; color: var(--ink);
+  }
+  .st-head-link[aria-current="page"] { background: var(--chip); }
+  .st-head-link .dot { position: absolute; top: 0; right: 0; }
+  .st-head-link [hidden] { display: none; }
+  .tabs { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .tabs [data-tab="mesaje"], .tabs [data-tab="ghid"] { display: none; }
+  .tabs [data-tab] { min-height: 44px; }
+  .top { gap: .26rem; }
+  .top .gameMenuTrigger { padding-inline: .4rem; }
+  .top .money { font-size: clamp(.85rem, 3.2vw, 1.12rem); white-space: normal; }
+}
+
+body:has(.st-command [data-action="play"]) #playbar { display: none !important; }
+.st-command-grid { display:grid; gap:1rem; }
+.st-command-grid > * { min-width:0; }
+.st-command-meta,.st-command-plan,.st-command-rank,.st-strength { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.4rem; }
+.st-command-meta,.st-command-plan { color:var(--muted); font-size:.86rem; }
+.st-command-teams { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:.6rem; padding:.75rem 0; text-align:center; }
+.st-command-teams > div { display:grid; justify-items:center; gap:.25rem; overflow-wrap:anywhere; }
+.st-command-teams > strong { font-family:var(--st-display); font-size:1.55rem; }
+.st-form { display:flex; flex-wrap:wrap; justify-content:center; gap:.2rem; }
+.st-form span { display:grid; place-items:center; width:1.2rem; height:1.2rem; border:1px solid var(--line); font-size:.72rem; line-height:1; border-radius:4px; }
+.st-form-w { color:var(--good); }
+.st-form-l { color:var(--bad); }
+.st-strengths { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.65rem; }
+.st-strength meter { width:calc(50% - .25rem); height:.5rem; }
+.st-command-plan { margin:.5rem 0; }
+.st-command-actions { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.55rem; }
+.st-command-actions .btn { min-height:44px; }
+.st-prep ul,.st-command-near { padding:0; list-style:none; }
+.st-prep li+li,.st-command-near li+li { border-top:1px solid var(--line); }
+.st-prep-link { display:flex; align-items:center; justify-content:space-between; width:100%; min-height:44px; padding:.65rem .8rem; color:var(--ink); text-align:left; background:none; text-decoration:none; }
+.st-prep-link small { display:block; color:var(--muted); }
+.st-command-near { display:none; }
+.st-command-menu .ux173tile { min-height:52px; }
+@media (min-width:1100px) {
+  .st-command-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .st-command-near { display:block; width:100%; margin:0; }
+  .st-command-near li { display:grid; grid-template-columns:2rem minmax(0,1fr) auto; padding:.4rem; }
+}
+
+.st-team-layout { display:grid; gap:.75rem; margin:.75rem 0; }
+.st-team-layout > * { min-width:0; }
+.st-team-head { display:flex; justify-content:space-between; align-items:center; }
+.st-pitch {
+  display:flex; flex-direction:column; justify-content:space-between; position:relative;
+  gap:.25rem; min-height:270px; padding:.7rem; border-radius:12px; color:#f0f4ec;
+  background:linear-gradient(transparent 49.75%,#9fb5a4 50%,transparent 50.25%),#1c5a40;
+  border:1px solid #91aa96;
+}
+.st-pitch::before { content:""; position:absolute; inset:.45rem; border:1px solid #91aa96; border-radius:5px; pointer-events:none; }
+.st-pitch-row { display:flex; align-items:center; justify-content:space-evenly; gap:.12rem; }
+.st-pitch-player,.st-pitch-empty {
+  position:relative; z-index:1; display:flex; flex:1 1 0; flex-direction:column;
+  align-items:center; justify-content:center; min-width:44px; min-height:44px;
+  max-width:110px; gap:.1rem; text-decoration:none; text-align:center;
+  color:#f0f4ec; font-size:.72rem; line-height:1.15; overflow-wrap:anywhere;
+}
+.st-pitch-player b { background:#f0f4ec; color:#0b3325; border-radius:50%; padding:.22rem .32rem; font-size:1rem; }
+.st-pitch-adapted b { border:2px dashed #f0f4ec; background:#0b3325; color:#f0f4ec; }
+.st-pitch-player small { display:flex; align-items:center; gap:.1rem; }
+.st-pitch-player svg { width:.85rem; height:.85rem; }
+.st-lineup-lists ul { padding:0; list-style:none; margin:0; }
+.st-lineup-lists li { display:flex; justify-content:space-between; gap:.35rem; align-items:center; border-bottom:1px solid var(--line); }
+.st-lineup-lists .linkbtn { min-height:44px; }
+.st-lineup-lists span { color:var(--muted); font-size:.8rem; }
+.st-starting-list { display:none; }
+@media (min-width:1100px) {
+  .st-team-layout { grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr); }
+  .st-starting-list { display:block; }
+  .st-pitch { min-height:350px; }
+}
+
+@media (max-width:1099px) {
+  #view.polish2910live > .ux173crumb { display:none; }
+  .polish2910live .st-live-board {
+    padding:.45rem .55rem; margin:.1rem 0 .4rem; display:grid;
+    gap:.3rem; text-align:left; background:var(--surface); color:var(--ink);
+  }
+  .st-live-nav,.st-live-time { display:flex; gap:.45rem; align-items:center; justify-content:space-between; }
+  .st-live-nav .linkbtn { min-height:44px; }
+  .st-live-nav span { font-size:.75rem; color:var(--muted); text-align:right; }
+  .st-live-score { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:.35rem; text-align:center; }
+  .st-live-score b { overflow-wrap:anywhere; font-size:.83rem; }
+  .st-live-score strong { font-family:var(--st-display); font-size:2rem; }
+  .st-live-time .live23progress { flex:1; margin:0; }
+  .st-live-board .pitchview { margin:0; padding:0; }
+  .st-live-board .pitchview svg { width:100%; height:130px; }
+  .st-live-board .live23buttons,.st-live-board .live23links { gap:.25rem; margin:0; }
+  .st-live-board :is(.live23buttons,.live23links) .btn,.st-live-board .live23finish { min-height:44px; }
+  .st-live-board .btn:not(.st-primary) { color:var(--ink); border-color:var(--line); }
+  .st-live-board .stats { gap:.25rem; }
+  .st-live-board .stats > div { padding:.28rem .15rem; }
+  .st-live-board .stats .num { font-size:1.04rem; }
+  .st-live-events { padding:0; margin:0; list-style:none; font-size:.74rem; }
+  .st-live-events li { display:block; line-height:1.25; padding:.15rem 0; overflow-wrap:anywhere; }
+  .st-live-events li + li { border-top:1px solid var(--line); }
+  .st-live-board .live23finish { width:100%; margin:0; }
+  .st-live-more { margin:0; }
+  .st-live-more > summary { cursor:pointer; padding:.2rem 0; font-size:.8rem; }
+  .st-live-board:not(:has(.st-live-more[open])) #e17field > :not(svg) { display:none; }
+  .st-live-board .st-live-score strong { line-height:1.04; }
+  @media (max-height:850px) {
+    .st-live-board .pitchview #e17field > svg { height:127px !important; }
+  }
+}
+
+.st-promotion-mark { display:inline-block; width:.48rem; height:.48rem; background:currentColor; margin-right:.25rem; vertical-align:middle; }
+.st-league-legend { color:var(--muted); font-size:.8rem; }
+.st-objective-row td { border-bottom:2px dashed currentColor; }
+.st-objective-label { display:block; font-size:.69rem; font-weight:650; }
+.st-league-table .tc { min-width:0; }
+.st-league-table .tc > span:last-child { min-width:0; overflow-wrap:anywhere; }
+@media (max-width:599px) {
+  .st-league-table :is(th,td):nth-child(n+4):nth-child(-n+8) { display:none; }
+  .st-league-table td:first-child { white-space:nowrap; }
+  .st-league-table .tc .linkbtn { min-height:44px; }
+}
+
+.st-club-grid { display:grid; gap:.7rem; }
+.st-club-grid > * { min-width:0; }
+.st-club-line { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.4rem; }
+.st-club-line h2 { margin:0; }
+.st-board-meter { width:100%; height:.6rem; }
+.st-budget-overview dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.5rem; margin:.6rem 0; }
+.st-budget-overview dt,.st-club-line small { color:var(--muted); font-size:.8rem; }
+.st-budget-overview dd { margin:0; font:700 1.2rem var(--st-display); overflow-wrap:anywhere; }
+.st-budget-meter { position:relative; height:1rem; }
+.st-budget-meter meter { width:100%; height:.85rem; }
+.st-budget-meter span { position:absolute; left:70%; top:0; bottom:0; border-left:2px solid currentColor; }
+.st-club-sections ul { padding:0; margin:0; list-style:none; }
+.st-club-sections li+li { border-top:1px solid var(--line); }
+.st-club-link { display:flex; align-items:center; gap:.4rem; width:100%; min-height:44px; padding:.45rem .15rem; text-align:left; color:var(--ink); text-decoration:none; overflow-wrap:anywhere; }
+.st-club-link > span:last-child { margin-left:auto; }
+.st-club-link small { display:block; font-size:.8rem; color:var(--muted); }
+.st-action-dot { background:var(--st-accent); min-width:.43rem; height:.43rem; border-radius:50%; }
+@media (min-width:1100px) { .st-club-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+
+.st-facility-tools { display:flex; flex-wrap:wrap; align-items:center; gap:.4rem; margin-bottom:.55rem; }
+.st-facility-grid > :only-child { grid-column:1 / -1; }
+.st-facility-grid,.st-facility-cards { display:grid; gap:.65rem; }
+.st-facility-grid > *,.st-facility-cards > * { min-width:0; }
+.st-facility h2 { font-size:1.04rem; margin:0; }
+.st-facility-head,.st-facility-actions { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.45rem; }
+.st-facility-head > span,.st-facility p { font-size:.82rem; color:var(--muted); }
+.st-facility p { margin:.35rem 0; }
+.st-stadium strong { font-family:var(--st-display); font-size:1.55rem; }
+.st-stadium-plan { display:block; width:100%; max-height:230px; margin:.55rem 0; }
+.st-levels { display:flex; gap:.2rem; }
+.st-levels i { width:.7rem; height:.22rem; background:var(--line); }
+.st-levels .filled { background:var(--ink); }
+.st-facility .btn { min-height:44px; }
+.st-stadium .st-primary:disabled,
+body:has(.st-stadium .st-primary:not(:disabled)) #playbar .pb {
+  background:transparent; color:var(--ink); border:1px solid var(--line);
+}
+body:has(.st-stadium .st-primary:not(:disabled)) #playbar .pb small { color:inherit; }
+.st-facility progress { width:100%; height:.55rem; }
+.st-strategic summary { min-height:44px; cursor:pointer; }
+@media (min-width:1100px) {
+  .st-facility-grid { grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); }
+  .st-facility-cards { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}

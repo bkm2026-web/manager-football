@@ -50,3 +50,5 @@ Verificările de migrare generează cariere sintetice din motoarele istorice pă
 Când modifici o resursă a jocului, folosește un identificator nou pentru versiune în ambele pagini HTML și în adresele resurselor din HTML și manifest. Rulează `npm run pwa:generate` pentru a actualiza lista de amprente SHA-256 din `sw.js`, apoi `npm test`. CI verifică aceeași listă și versiunile din legături.
 
 Worker-ul verifică toate resursele înainte să ofere actualizarea. Jocul așteaptă confirmarea salvărilor locale înainte de activarea din interfață și păstrează o copie offline completă a versiunii anterioare. Dacă descărcarea eșuează, folosește **Joc → Salvări și sloturi → Verifică actualizările** după reconectare.
+
+Fonturile Big Shoulders și Barlow sunt resurse offline. La înlocuirea unui fișier din `fonts/`, păstrează licența OFL și regenerează inventarul PWA. Service worker-ul verifică fiecare versiune salvată folosind inventarul ei, inclusiv cache-urile vechi care preced includerea fonturilor. Testele PWA verifică încărcarea ambelor familii offline și revenirea la versiunea precedentă când lipsește un font din cache-ul activ.

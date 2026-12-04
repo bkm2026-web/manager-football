@@ -1,22 +1,27 @@
 /* Manager Fotbal — cache of verified, complete PWA releases. */
 // BEGIN GENERATED PWA RELEASE
-const RELEASE = "2.9.4-beta";
-const SIGNATURE = "3da997c3be6ca6c8eca6f202141fade2420f9f146b1bb68d35c0b54f5166681f";
+const RELEASE = "2.9.5-des08-beta";
+const SIGNATURE = "19695e53402dd9656cc7d6cd00a453d91783db087d97e717f565504536e9b55b";
 const ASSET_HASHES = {
-  "index.html": "82dc2658a07ef82fc1453e5a765006eb1643584a8a0c5768d902072cac0fe272",
-  "start.html": "82dc2658a07ef82fc1453e5a765006eb1643584a8a0c5768d902072cac0fe272",
-  "css/game.css": "d5e479f7a2f63859f1fe8300d28b72d32d5da21c043b7461361cc63319f2fbbb",
-  "js/engine.js": "56952ee505ebe870ee0eb4a113d2a76d2e852d91e8f55cfc944fa9b4592ac2fb",
-  "js/ui.js": "5c9ca657f6452a37b8829d9bc2c4b9b2d7a9e77dd519cfa432fd432b5df28626",
+  "index.html": "41c71fc8535f06402c78703030a9db6642a93550d5460b3638a27f8658806f76",
+  "start.html": "41c71fc8535f06402c78703030a9db6642a93550d5460b3638a27f8658806f76",
+  "css/game.css": "2141ffd5ab3bb458b9ce0edbcc90b858ffb2770bf50c3f809bf7aea3c13945f7",
+  "js/engine.js": "ddddd69f59c5f37fae28fdf49093d922364851f410862c09d9a8b4227e49eb13",
+  "js/ui.js": "77a364b576632a8c2a53d04c833218e6bb12dc29d648c51ca55f313e46706855",
   "js/world-editor.js": "e1eb3fc79459be1281a397fcfe0761207a109dd584aa60fa924bbb87fb231b8a",
   "js/drive-config.js": "70c6c806f00fce626162215e3d5f8ed788aac8de5e4b12225574dacf1bb43684",
   "js/stability.js": "e83f126f6f7ec705e1803987fdf0656d6688e2077a59ed9c7da985a9983e341a",
   "js/cloud-save.js": "1b081a1d0e8ac8d5f189a6dec8a3d83a36137e1d511ad409d2951dbc733b387e",
-  "manifest.webmanifest": "0b7afac0fcd8146efedfecc490475c00fd5ab5b26561a669bd359c292bb2cac9",
+  "manifest.webmanifest": "38d920f2762f061cba1e0d3f52e62a26aca01f2349e543e5089681d13dfe8382",
   "icon-192.png": "6200b2ed28b344ae89cfb5947538f60b14b130236a3055212020e75f07411946",
   "icon-512.png": "08fac2acc4cc0a439bf0c72748dd2b29aa8dc91b77303a22bca71df2d76b0343",
   "icon-maskable-512.png": "42315fc9a1d00a970e68944c3d944a89e4e0755efd22e0654b0d55253383fe2f",
-  "apple-touch-icon.png": "b11c7a91bc3843022da64cfafead771818475cbc9a3e1d8500a323c3dece1b65"
+  "apple-touch-icon.png": "b11c7a91bc3843022da64cfafead771818475cbc9a3e1d8500a323c3dece1b65",
+  "fonts/BigShoulders/BigShoulders.ttf": "4b4b24aa6f799aa73cdcd5b6fa840cbcbbb38b81fa9fa82c25126a4530c1ba44",
+  "fonts/Barlow/Barlow-Regular.ttf": "95aa02c7c43096e0dd44d787ba6216864a67157e402adab59b35572e0c1577ea",
+  "fonts/Barlow/Barlow-Medium.ttf": "f8906f762cb73dca441da034bc363b2d8e2e68bc10d5c05e58717646c20cc4b4",
+  "fonts/Barlow/Barlow-SemiBold.ttf": "86577cb32f8abe3673db53ca0f4221e6856751a4f6730c867e00f720f8bb1fc5",
+  "fonts/Barlow/Barlow-Bold.ttf": "84e6a4d61e7c3e21f3c50ea6a4f7e5303a3467864c038be6ea3759bab8d547f9"
 };
 // END GENERATED PWA RELEASE
 
@@ -25,8 +30,16 @@ const url = path => new URL(path, scope).href;
 const PREFIX = 'mf-cache-' + encodeURIComponent(scope) + '-';
 const CACHE = PREFIX + RELEASE;
 const marker = url('./.mf-release-cache');
+const inventoryMarker = url('./.mf-release-inventory');
 const fallbackMarker = url('./.mf-previous-cache');
 const assets = new Map(Object.entries(ASSET_HASHES).map(([file, hash]) => [url(file), hash]));
+// Workers released before inventory metadata stored these entries.
+const legacyAssets = [
+  'index.html', 'start.html', 'css/game.css', 'js/engine.js', 'js/ui.js',
+  'js/world-editor.js', 'js/drive-config.js', 'js/stability.js', 'js/cloud-save.js',
+  'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png',
+  'apple-touch-icon.png',
+].map(url);
 const entry = url('index.html');
 const fallbackClients = new Set();
 const navigations = new Map([
@@ -56,8 +69,23 @@ async function verifiedFetch(asset) {
 async function complete(name) {
   if (!await caches.has(name)) return false;
   const cache = await caches.open(name);
-  const responses = await Promise.all([...assets.keys()].map(asset => cache.match(asset)));
+  let required = [...assets.keys()];
+  if (name !== CACHE) {
+    const inventory = await cache.match(inventoryMarker);
+    try {
+      required = inventory ? await inventory.json() : legacyAssets;
+    } catch (_) {
+      return false;
+    }
+    if (!Array.isArray(required) || !required.includes(entry)) return false;
+  }
+  const responses = await Promise.all(required.map(asset => cache.match(asset)));
   return responses.every(Boolean);
+}
+
+async function recordRelease(cache) {
+  await cache.put(inventoryMarker, new Response(JSON.stringify([...assets.keys()])));
+  await cache.put(marker, new Response(SIGNATURE));
 }
 
 let repairTask;
@@ -70,7 +98,7 @@ function repairRelease() {
     ));
     const entries = await Promise.all(missing.filter(Boolean).map(async asset => [asset, await verifiedFetch(asset)]));
     await Promise.all(entries.map(([asset, response]) => cache.put(asset, response)));
-    await cache.put(marker, new Response(SIGNATURE));
+    await recordRelease(cache);
     return cache;
   })().finally(() => { repairTask = null; });
   return repairTask;
@@ -80,7 +108,10 @@ async function installRelease() {
   const installed = await caches.match(marker, { cacheName: CACHE });
   if (installed) {
     if (await installed.text() !== SIGNATURE) throw Error('Identificator de versiune reutilizat');
-    if (await complete(CACHE)) return;
+    if (await complete(CACHE)) {
+      await recordRelease(await caches.open(CACHE));
+      return;
+    }
     // A worker using this version may still control tabs. Repair only via verified responses.
     await repairRelease();
     return;
@@ -91,7 +122,7 @@ async function installRelease() {
   const cache = await caches.open(CACHE);
   try {
     await Promise.all(entries.map(([asset, response]) => cache.put(asset, response)));
-    await cache.put(marker, new Response(SIGNATURE));
+    await recordRelease(cache);
   } catch (error) {
     await caches.delete(CACHE);
     throw error;
