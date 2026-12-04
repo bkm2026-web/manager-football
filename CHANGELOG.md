@@ -2,6 +2,12 @@
 
 Istoricul patch-urilor pentru Manager Fotbal, cu modificările, testele executate și linkurile GitHub.
 
+## DES-06 · Club și finanțe · 4 decembrie 2026
+
+Build `2.9.5-des06-beta`.
+
+- Clubul arată conducerea, prognoza pe un an și limita salarială din aceleași calcule ca Finanțe. Toate secțiunile sunt disponibile într-o listă.
+
 ## DES-05 · Clasament · 4 decembrie 2026
 
 Build `2.9.5-des05-beta`.

@@ -5365,7 +5365,31 @@ viewLeague=function(){const v=current173('liga');if(v==='national296')return pag
 function foldH3173(panel,openTitle){if(!panel)return;for(const h of [...panel.querySelectorAll(':scope > h3')]){const nodes=[];for(let e=h.nextElementSibling;e&&e.tagName!=='H3';e=e.nextElementSibling)nodes.push(e);const d=document.createElement('details');d.className='ux173profile';const title=h.textContent;d.innerHTML=`<summary>${esc(title)}</summary>`;h.replaceWith(d);d.append(...nodes);d.open=title===openTitle;}}
 function clubPanels173(){return [...html173(viewClubAll()).children];}
 function clubPanel173(prefix){return clubPanels173().find(x=>x.querySelector('h2')?.textContent.startsWith(prefix));}
-viewClub=function(){const v=current173('club'),c=state.club;if(v===HOME173){const f=projectedFinance();return header173('club')+`<section class="panel"><div class="stats"><div><b class="num">${state.board.conf}%</b><span>încredere</span></div><div><b class="num ${f.cash<0?'neg-v':'pos-v'}">${money(f.cash)}</b><span>sold estimat / an</span></div><div><b class="num">${state.projects.length}</b><span>lucrări</span></div></div><p class="note">Obiectiv: ${esc(state.board.obj.label)}</p></section>`+menu173('club');}
+function clubOverviewSt() {
+ const S=state, c=S.club, f=projectedFinance(), rule=payrollRule176(), account=account176();
+ const ratio=Number.isFinite(rule.ratio) ? Math.round(rule.ratio*100) : null;
+ const ratioText=ratio===null?'Venit eligibil indisponibil':ratio+'% din venitul eligibil';
+ const urgent = key => (key==='sponsor' && !c.sponsor && !S.seasonOver) ||
+   (key==='finante' && rule.blocked) || (key==='responsabilitati' && delegationPending241().length>0);
+ const entries=items173('club').map(([key,title,,detail])=>`<li><button type="button" class="st-club-link" ${menuTarget173('club',key)}>
+  ${urgent(key)?'<span class="st-action-dot" aria-label="Cere atenție"></span>':''}<span><b>${esc(title)}</b><small>${esc(detail)}</small></span><span aria-hidden="true">›</span>
+ </button></li>`).join('');
+ return header173('club')+`<div class="st-club-grid"><div>
+  <section class="panel"><div class="st-club-line"><h2>Conducerea</h2><strong>${Math.round(S.board.conf)}%</strong></div>
+   <progress class="st-board-meter" max="100" value="${clamp(S.board.conf,0,100)}" aria-label="Încrederea conducerii"></progress>
+   <p class="note">${esc(S.board.obj?.label||'Obiectivul sezonului')}</p>${action173('club','conducere','Vezi obiectivul','linkbtn')}
+  </section>
+  <section class="panel st-budget-overview"><h2>Bani pe un an</h2><dl>
+   <div><dt>Venituri recurente</dt><dd>${money(f.rev)}</dd></div><div><dt>Salarii</dt><dd>${money(f.annual)}</dd></div></dl>
+   <div class="st-club-line"><b>Salarii · ${ratioText}</b><small>Limită fair-play 70%</small></div>
+   <div class="st-budget-meter"><meter min="0" max="100" value="${clamp(ratio||0,0,100)}" high="70" optimum="50" aria-label="Salarii raportate la venitul eligibil">${ratioText}</meter><span aria-hidden="true"></span></div>
+   ${rule.blocked?'<p class="note">Plafon depășit. Achizițiile sunt blocate.</p>':''}
+   <dl><div><dt>Rezervă de șase luni</dt><dd>${money(f.reserve)}</dd></div><div><dt>Sold estimat pe an</dt><dd>${money(f.cash)}</dd></div></dl>
+   <p class="note">Venituri înregistrate în sezon: ${money(account.revenue)}.</p>${action173('club','finante','Prognoza pe 12 luni','linkbtn')}
+  </section></div>
+  <nav class="panel st-club-sections" aria-label="Secțiunile clubului"><ul>${entries}</ul></nav></div>`;
+}
+viewClub=function(){const v=current173('club'),c=state.club;if(v===HOME173)return clubOverviewSt();
  if(v==='redresare')return page173('club',v,recoveryHTML27());
  if(v==='patrimoniu')return page173('club',v,legacyHTML27());
  if(v==='responsabilitati')return page173('club',v,delegationHTML241());
