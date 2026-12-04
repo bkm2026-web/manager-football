@@ -2,16 +2,16 @@
 
 Istoricul patch-urilor pentru Manager Fotbal, cu modificările, testele executate și linkurile GitHub.
 
-## 2.9.17 Preview 1 · MF-015 — Rapoarte și recuperare · în testare
+## 2.9.17 Preview 1 · MF-015 — Rapoarte și recuperare · 4 decembrie 2026
 
-Build `2.9.17-preview1-mf015`, bază `8da3e8d`.
+Build `2.9.17-preview1-mf015`, commitul codului de joc `d68669d`.
 
 - **Raportează o problemă** deschide un raport public precompletat pe GitHub cu descrierea, rezultatul așteptat, tipul și versiunea build-ului. Trimiterea se confirmă în GitHub.
 - GitHub Actions etichetează și confirmă primirea. Retrimiterile identice de la același autor pot fi închise automat când raportul inițial este deschis.
 - PR-urile marcate ca gata de aprobare trimit proprietarului o mențiune GitHub, disponibilă și prin e-mail conform preferințelor contului.
 - Dacă scrierea locală a carierei curente a eșuat, formularul oferă reîncercarea și confirmă rezultatul după recitire.
 
-[Detalii și verificări](docs/mf-015.md)
+[Detalii și verificări](docs/mf-015.md) · [Publicare GitHub Pages](https://github.com/bkm2026-web/manager-football/deployments/github-pages)
 
 ## 2.9.17 Preview 1 · MF-012 — Editor PRO · 4 decembrie 2026
 
