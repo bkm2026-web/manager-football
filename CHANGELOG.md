@@ -2,6 +2,16 @@
 
 Istoricul patch-urilor pentru Manager Fotbal, cu modificările, testele executate și linkurile GitHub.
 
+## 2.9.17 Preview 1 · MF-012 — Editor PRO · 4 decembrie 2026
+
+Build `2.9.17-preview1-mf012`, commitul codului de joc `3f39218`.
+
+- **Joc → Editor carieră → PRO demo** arată valorile actuale și propuse înainte să salvezi numele unui club sau al unei competiții, ori datele unui jucător.
+- Poți reveni la denumirea implicită pentru clubul sau competiția selectată. Căutarea combină țara și numele clubului și acceptă termeni fără diacritice.
+- Editorul confirmă salvarea după recitirea copiei locale. Dacă scrierea eșuează, o poți reîncerca în aceeași carieră.
+
+[Teste și limite](docs/mf-012.md) · [PR #12](https://github.com/bkm2026-web/manager-football/pull/12) · [Publicare GitHub Pages](https://github.com/bkm2026-web/manager-football/deployments/github-pages)
+
 ## 2.9.17 Preview 1 · MF-010 și MF-011 · 4 decembrie 2026
 
 Build `2.9.17-preview1-mf010-011`, commitul codului de joc `babfbb8`.

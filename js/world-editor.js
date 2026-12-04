@@ -2410,11 +2410,14 @@ function editorData(s,create=false){if(!s)return null;if(!s[NS]&&create)s[NS]={v
 function validEditor(s){const x=editorData(s);if(!x)return;if(x.v!==VERSION||typeof x.rural!=='boolean'||typeof x.custom!=='boolean'||typeof x.simulation!=='boolean')throw Error('Metadate World Editor invalide');for(const [field,limit] of [['clubs',3400],['competitions',competitions.length]]){const o=x[field];if(!o||typeof o!=='object'||Array.isArray(o)||Object.keys(o).length>limit)throw Error('Editor: listă invalidă');for(const [k,v] of Object.entries(o)){if(!keyValid(k)||!safeName(v)||(field==='competitions'&&!competitions.includes(k)))throw Error('Editor: denumire invalidă');}}}
 const baseValidate=validateSave;validateSave=function(s){baseValidate(s);validEditor(s);};
 function foundedName(s){return s&&!s.takeover?s.teams[0]?.name:null;}
-function displayClub(s,n){
+function defaultClubLabel(s,n){
  const x=editorData(s);
- if(own(x?.clubs,n))return x.clubs[n];
  if(s?.geographyVersion===1&&n!==foundedName(s))return geographic.get(n)||n;
  return (x?.rural?rural.get(n):null)||n;
+}
+function displayClub(s,n){
+ const x=editorData(s);
+ return own(x?.clubs,n)?x.clubs[n]:defaultClubLabel(s,n);
 }
 // Presentation-only abbreviations; don't modify hashes, keys or team records.
 const baseCrest=crest;crest=function(id,size){const name=teamName(id),label=displayClub(state,name),html=baseCrest(id,size);return label===name?html:html.replace('>'+esc(initials(name))+'</text>','>'+esc(initials(label))+'</text>');};
@@ -2452,21 +2455,93 @@ function refreshMapper(){observer.disconnect();mapper=makeMapper(state,!state&&!
 globalThis.mfSlotName2913=(s,n)=>editorData(s)||s.geographyVersion===1?displayClub(s,n):!s.fictional&&s.takeover?(LEGACY_BRANDS[hashHue(n)]||n):n;
 const baseSummary=transferSummary2912;transferSummary2912=function(s){const tpl=document.createElement('template');tpl.innerHTML=baseSummary(s);const m=makeMapper(s);if(m)applyTree(tpl.content,m);return tpl.innerHTML;};
 const baseRender=render;render=function(){observer.disconnect();baseRender();refreshMapper();if(state){const badge=document.getElementById('mfweBadge');if(badge)badge.remove();const x=editorData(state);if(x?.custom){const b=document.createElement('small');b.id='mfweBadge';b.className='mfwe-badge';b.textContent=x.simulation?'CARIERĂ PERSONALIZATĂ · SIMULARE':'CARIERĂ PERSONALIZATĂ · IDENTITATE';document.getElementById('subline')?.after(b);}}};
+const searchName=value=>value.normalize('NFD').replace(/\p{M}/gu,'').toLocaleLowerCase('ro');
 function clubList(){return [...state.teams,...state.foreign].sort((a,b)=>(a.country||state.country).localeCompare(b.country||state.country,'ro')||a.div-b.div||displayClub(state,a.name).localeCompare(displayClub(state,b.name),'ro'));}
 function players(t){return t.id===0?[...state.squad,...(state.youth||[])]:t.sq||[];}
-function findClub(id){return clubList().find(t=>String(t.id)===String(id));}
+function findClub(id){return id===''?null:T(Number(id));}
 function occupied(p){return !!(p.loanIn||(state.loans||[]).some(l=>l.p?.id===p.id)||(state.market||[]).some(q=>q.id===p.id)||(state.offers||[]).some(q=>q.pid===p.id||q.player===p.id||q.playerId===p.id)||(delegation241().pending||[]).some(q=>JSON.stringify(q).includes('"'+p.id+'"')));}
-function renameClub(id,value){allowed();const t=findClub(id);if(!t||!keyValid(t.name))throw Error('Club indisponibil.');const n=cleanName(value);if(clubList().filter(c=>c.name===t.name).length!==1)throw Error('Acest club nu poate fi redenumit în siguranță.');if(clubList().some(c=>c!==t&&displayClub(state,c.name).toLocaleLowerCase()===n.toLocaleLowerCase()))throw Error('Există deja un club cu acest nume.');const x=editorData(state,true);if(n===displayClub(state,t.name))return false;x.clubs[t.name]=n;x.custom=true;return true;}
-function renameCompetition(k,value){allowed();if(!competitions.includes(k))throw Error('Competiție invalidă.');const n=cleanName(value),x=editorData(state,true);if(n===(x.competitions[k]||k))return false;x.competitions[k]=n;x.custom=true;return true;}
-function editPlayer(id,pid,name,ovr,pot){allowed();const t=findClub(id),p=t&&players(t).find(q=>q.id===pid);if(!p)throw Error('Jucător indisponibil.');const n=cleanName(name),rating=Number(ovr),potential=Number(pot),min=t.id===0?20:40,max=t.id===0?99:94;
+
+function aliasEdit(field,key,before,next,value,subject){
+ const current=editorData(state)?.[field];
+ if(value===null?!own(current,key):before===next)return null;
+ return {
+  subject, changes:[['Denumire',before,next]], summary:'Salvat local: '+next+'.',
+  apply(){
+   const data=editorData(state,true);
+   if(value===null)delete data[field][key];
+   else data[field][key]=value;
+   data.custom=true;
+  },
+  verify(saved){
+   const entries=editorData(saved)?.[field];
+   return value===null?!own(entries,key):own(entries,key)&&entries[key]===value;
+  }
+ };
+}
+function planNameEdit(mode,teamId,compKey,value){
+ if(mode==='competition'){
+  if(!competitions.includes(compKey))throw Error('Competiție invalidă.');
+  const before=editorData(state)?.competitions[compKey]||compKey;
+  const next=value===null?compKey:cleanName(value);
+  return aliasEdit('competitions',compKey,before,next,value===null?null:next,compKey);
+ }
+ const t=findClub(teamId);
+ if(!t||!keyValid(t.name))throw Error('Club indisponibil.');
+ const all=[...state.teams,...state.foreign];
+ if(all.filter(c=>c.name===t.name).length!==1)throw Error('Acest club nu poate fi redenumit în siguranță.');
+ const before=displayClub(state,t.name);
+ const next=value===null?defaultClubLabel(state,t.name):cleanName(value);
+ if(all.some(c=>c!==t&&searchName(displayClub(state,c.name))===searchName(next)))throw Error('Există deja un club cu acest nume.');
+ return aliasEdit('clubs',t.name,before,next,value===null?null:next,before);
+}
+function planPlayerEdit(id,pid,name,ovr,pot){
+ const t=findClub(id),p=t&&players(t).find(q=>q.id===pid);
+ if(!p)throw Error('Jucător indisponibil.');
+ const n=cleanName(name),rating=Number(ovr),potential=Number(pot),min=t.id===0?20:40,max=t.id===0?99:94;
  if(String(ovr).trim()===''||String(pot).trim()==='')throw Error('Completează ratingul și potențialul.');
  if(occupied(p))throw Error('Jucător implicat în piață, împrumut sau decizie staff. Încheie operațiunea înainte de editare.');
  if(!Number.isInteger(rating)||rating<min||rating>max||!Number.isInteger(potential)||potential<rating||potential>99)throw Error(`Rating ${min}–${max}; potențial între rating și 99.`);
  if(rural.has(n)||competitions.includes(n))throw Error('Acest nume este rezervat. Alege alt nume.');
- const simulation=p.ovr!==rating||p.pot!==potential;if(!simulation&&p.name===n)return false;
- p.name=n;if(simulation){p.ovr=rating;p.pot=potential;reprice(p);if(t.id!==0){p.rel=rating-t.base;syncAISquad(t);}}
- const x=editorData(state,true);x.custom=true;if(simulation)x.simulation=true;return true;}
-function resetNames(){allowed();const x=editorData(state);if(!x||!Object.keys(x.clubs).length&&!Object.keys(x.competitions).length)return false;x.clubs={};x.competitions={};return true;}
+ const simulation=p.ovr!==rating||p.pot!==potential;
+ const changes=[['Nume',p.name,n],['Rating',p.ovr,rating],['Potențial',p.pot,potential]].filter(([,before,after])=>before!==after);
+ if(!changes.length)return null;
+ let expectedValue;
+ return {
+  subject:p.name, changes, summary:'Salvat local: '+n+'.',
+  apply(){
+   p.name=n;
+   if(simulation){
+    p.ovr=rating;p.pot=potential;reprice(p);
+    if(t.id!==0){p.rel=rating-t.base;syncAISquad(t);}
+   }
+   expectedValue=p.value;
+   const data=editorData(state,true);
+   data.custom=true;
+   if(simulation)data.simulation=true;
+  },
+  verify(saved){
+   const team=[...saved.teams,...saved.foreign].find(x=>x.id===t.id);
+   const roster=t.id===0?[...saved.squad,...(saved.youth||[])]:team?.sq||[];
+   const q=roster.find(x=>x.id===pid);
+   return q?.name===n&&q.ovr===rating&&q.pot===potential&&q.value===expectedValue;
+  }
+ };
+}
+function planResetNames(){
+ const data=editorData(state);
+ if(!data)return null;
+ const counts=[['Cluburi',Object.keys(data.clubs).length],['Competiții',Object.keys(data.competitions).length]];
+ const changes=counts.filter(([,count])=>count).map(([label,count])=>[label,count+' personalizate','Denumiri implicite']);
+ if(!changes.length)return null;
+ return {
+  subject:'Denumirile carierei', changes, summary:'Salvat local. Denumirile au fost resetate.',
+  apply(){data.clubs={};data.competitions={};},
+  verify(saved){
+   const entries=editorData(saved);
+   return !!entries&&!Object.keys(entries.clubs).length&&!Object.keys(entries.competitions).length;
+  }
+ };
+}
 let dialog=null;
 // The editor changes the in-memory career first, then waits for a successful local write.
 // A failed write never gets a success message. Retry uses the same slot and current values.
@@ -2475,13 +2550,13 @@ function open(){
  if(seasonWorker176||diagWorker29){alert('Oprește simularea înainte de a deschide editorul.');return;}
  pauseAuto23();stopReplay();
  const d=document.createElement('dialog');dialog=d;d.className='mfwe-dialog';d.dataset.mfEditor='1';d.setAttribute('aria-labelledby','mfweTitle');document.body.append(d);
- let mode='club',teamId='0',qtext='',playerId='',compKey=competitions[0],busy=false,needsRetry=false,retryVerify=null,retrySummary='';
+ let mode='club',teamId='0',qtext='',playerId='',compKey=competitions[0],busy=false,pendingSave=null,review=null;
  const status=(m,bad=false)=>{const el=d.querySelector('[data-mf-status]');if(el){el.textContent=m;el.classList.toggle('neg-v',bad);el.classList.toggle('mfwe-success',!bad&&m.startsWith('Salvat'));}};
  const option=(value,label)=>`<option value="${esc(value)}">${esc(label)}</option>`;
  function paint(msg=''){
   const enabled=pro&&state,blocked=!!state?.live;
-  d.innerHTML=`<header class="mfwe-head"><h2 id="mfweTitle">Editor PRO</h2><button class="btn ghost small" type="button" data-mf-close aria-label="Închide">✕</button></header><div class="mfwe-content"><div class="mfwe-switch"><button class="btn ${pro?'ghost':''}" type="button" data-mf-mode="free">FREE</button><button class="btn ${pro?'':'ghost'}" type="button" data-mf-mode="pro">${pro?'PRO demo activ':'Activează PRO demo'}</button></div>${!state?'<p class="note">Deschide o carieră pentru a folosi editorul.</p>':!enabled?'<p class="note">Testează gratuit funcțiile PRO.</p>':blocked?'<p class="warn">Încheie meciul înainte de editare.</p>':`<div class="mfwe-switch mfwe-tabs">${[['club','Cluburi'],['competition','Competiții'],['player','Jucători'],['season','Simulare sezon']].map(([k,v])=>`<button class="btn ${mode===k?'':'ghost'}" type="button" data-mf-tab="${k}">${v}</button>`).join('')}</div><div id="mfweFields"></div>${['club','competition'].includes(mode)?'<button class="btn ghost small" type="button" data-mf-reset>Resetează denumirile</button>':''}`}</div><footer class="mfwe-footer"><p data-mf-status role="status" aria-live="polite"></p><button class="btn ghost small" type="button" data-mf-retry hidden>Reîncearcă salvarea</button></footer>`;
-  if(enabled&&!blocked)fields();status(msg||'');if(needsRetry)d.querySelector('[data-mf-retry]').hidden=false;
+  d.innerHTML=`<header class="mfwe-head"><h2 id="mfweTitle">Editor PRO</h2><button class="btn ghost small" type="button" data-mf-close aria-label="Închide">✕</button></header><div class="mfwe-content"><div class="mfwe-switch"><button class="btn ${pro?'ghost':''}" type="button" data-mf-mode="free" aria-pressed="${!pro}">FREE</button><button class="btn ${pro?'':'ghost'}" type="button" data-mf-mode="pro" aria-pressed="${pro}">${pro?'PRO demo activ':'Activează PRO demo'}</button></div>${!state?'<p class="note">Deschide o carieră pentru a folosi editorul.</p>':!enabled?'<p class="note">Testează gratuit funcțiile PRO.</p>':blocked?'<p class="warn">Încheie meciul înainte de editare.</p>':`<div class="mfwe-switch mfwe-tabs">${[['club','Cluburi'],['competition','Competiții'],['player','Jucători'],['season','Simulare sezon']].map(([k,v])=>`<button class="btn ${mode===k?'':'ghost'}" type="button" data-mf-tab="${k}" aria-pressed="${mode===k}">${v}</button>`).join('')}</div><div id="mfweEditing"><div id="mfweFields"></div>${['club','competition'].includes(mode)?'<button class="btn ghost small" type="button" data-mf-reset>Resetează toate denumirile</button>':''}</div>`}</div><footer class="mfwe-footer"><p data-mf-status role="status" aria-live="polite"></p><button class="btn ghost small" type="button" data-mf-retry hidden>Reîncearcă salvarea</button></footer>`;
+  if(enabled&&!blocked)fields();status(msg||'');
  }
  function fields(){
   const host=d.querySelector('#mfweFields');if(!host)return;
@@ -2492,77 +2567,154 @@ function open(){
    return;
   }
   if(mode==='competition'){
-   host.innerHTML=`<label>Competiție<select id="mfweComp">${competitions.map(k=>option(k,k)).join('')}</select></label><p class="note">Denumirea diviziei se aplică în toate țările.</p><label>Denumire nouă<input id="mfweName" maxlength="48"></label><button class="btn big" type="button" data-mf-save>Aplică denumirea</button>`;
-   const c=host.querySelector('#mfweComp');c.value=compKey;const load=()=>{compKey=c.value;host.querySelector('#mfweName').value=editorData(state)?.competitions[c.value]||c.value;};c.onchange=load;load();return;
+   host.innerHTML=`<label>Competiție<select id="mfweComp">${competitions.map(k=>option(k,k)).join('')}</select></label><p class="note">Denumirea diviziei se aplică în toate țările.</p><label>Denumire nouă<input id="mfweName" maxlength="48"></label><button class="btn big" type="button" data-mf-save>Verifică modificările</button><button class="btn ghost small" type="button" data-mf-reset-item hidden>Revino la denumirea implicită</button>`;
+   const select=host.querySelector('#mfweComp');
+   select.value=compKey;
+   const load=()=>{
+    compKey=select.value;
+    const entries=editorData(state)?.competitions;
+    host.querySelector('#mfweName').value=entries?.[compKey]||compKey;
+    host.querySelector('[data-mf-reset-item]').hidden=!own(entries,compKey);
+   };
+   select.onchange=load;load();
+   return;
   }
-  const options=clubList().filter(t=>!qtext||`${displayClub(state,t.name)} ${t.country||state.country} ${t.name}`.toLocaleLowerCase().includes(qtext.toLocaleLowerCase()));
-  if(!options.some(t=>String(t.id)===teamId)){teamId=String(options[0]?.id??'');playerId='';}
-  host.innerHTML=`<label>Caută club sau țară<input id="mfweSearch" value="${esc(qtext)}" placeholder="Ex. România"></label><label>Club<select id="mfweClub">${options.map(t=>option(t.id,`${displayClub(state,t.name)} · ${t.country||state.country} · L${t.div}`)).join('')}</select></label><div id="mfweDetails"></div>`;
-  const search=host.querySelector('#mfweSearch'),sel=host.querySelector('#mfweClub');sel.value=teamId;
-  search.oninput=()=>{qtext=search.value;fields();const inp=d.querySelector('#mfweSearch');inp.focus();inp.setSelectionRange(inp.value.length,inp.value.length);};
-  sel.onchange=()=>{teamId=sel.value;playerId='';details();};details();
+  const clubs=clubList().map(t=>{
+   const name=displayClub(state,t.name),country=t.country||state.country;
+   return {id:String(t.id),label:`${name} · ${country} · L${t.div}`,search:searchName(`${name} ${country} ${t.name}`)};
+  });
+  host.innerHTML=`<label>Caută club sau țară<input id="mfweSearch" type="search" value="${esc(qtext)}" placeholder="Ex. România"></label><label>Club<select id="mfweClub"></select></label><div id="mfweDetails"></div>`;
+  const search=host.querySelector('#mfweSearch'),select=host.querySelector('#mfweClub');
+  const filter=()=>{
+   qtext=search.value;
+   const terms=searchName(qtext).trim().split(/\s+/u);
+   const options=clubs.filter(c=>terms.every(term=>c.search.includes(term)));
+   if(!options.some(t=>t.id===teamId)){teamId=options[0]?.id??'';playerId='';}
+   select.innerHTML=options.map(t=>option(t.id,t.label)).join('');
+   select.disabled=!options.length;
+   select.value=teamId;details();
+  };
+  search.oninput=filter;
+  select.onchange=()=>{teamId=select.value;playerId='';details();};filter();
  }
  function details(){
   const target=d.querySelector('#mfweDetails'),t=findClub(teamId);if(!target)return;
   if(!t){target.textContent='Niciun club găsit.';return;}
-  if(mode==='club'){target.innerHTML=`<label>Denumire nouă<input id="mfweName" maxlength="48" value="${esc(displayClub(state,t.name))}"></label><button class="btn big" type="button" data-mf-save>Aplică denumirea</button>`;return;}
-  const ps=players(t);target.innerHTML=ps.length?`<label>Jucător<select id="mfwePlayer">${ps.map(p=>option(p.id,`${p.name} · ${p.pos} · OVR ${p.ovr}`)).join('')}</select></label><div id="mfweCurrent" class="mfwe-current"></div><label>Nume<input id="mfweName" maxlength="48"></label><div class="mfwe-grid"><label>Rating actual<input id="mfweRating" type="number" inputmode="numeric" step="1" min="${t.id===0?20:40}" max="${t.id===0?99:94}"></label><label>Potențial<input id="mfwePot" type="number" inputmode="numeric" step="1" min="20" max="99"></label></div><p class="note" id="mfwePlayerNote"></p><button class="btn big" type="button" data-mf-save>Aplică modificările</button>`:'<p class="note">Acest club nu are lot disponibil.</p>';
+  if(mode==='club'){target.innerHTML=`<label>Denumire nouă<input id="mfweName" maxlength="48" value="${esc(displayClub(state,t.name))}"></label><button class="btn big" type="button" data-mf-save>Verifică modificările</button>${own(editorData(state)?.clubs,t.name)?'<button class="btn ghost small" type="button" data-mf-reset-item>Revino la denumirea implicită</button>':''}`;return;}
+  const ps=players(t);target.innerHTML=ps.length?`<label>Jucător<select id="mfwePlayer">${ps.map(p=>option(p.id,`${p.name} · ${p.pos} · OVR ${p.ovr}`)).join('')}</select></label><div id="mfweCurrent" class="mfwe-current"></div><label>Nume<input id="mfweName" maxlength="48"></label><div class="mfwe-grid"><label>Rating actual<input id="mfweRating" type="number" inputmode="numeric" step="1" min="${t.id===0?20:40}" max="${t.id===0?99:94}"></label><label>Potențial<input id="mfwePot" type="number" inputmode="numeric" step="1" min="20" max="99"></label></div><p class="note" id="mfwePlayerNote"></p><button class="btn big" type="button" data-mf-save>Verifică modificările</button>`:'<p class="note">Acest club nu are lot disponibil.</p>';
   if(!ps.length)return;
   const select=target.querySelector('#mfwePlayer');if(ps.some(p=>p.id===playerId))select.value=playerId;
   const load=()=>{const p=ps.find(x=>x.id===select.value);if(!p)return;playerId=p.id;target.querySelector('#mfweName').value=p.name;target.querySelector('#mfweRating').value=p.ovr;target.querySelector('#mfwePot').value=p.pot;
    target.querySelector('#mfweCurrent').textContent=`${p.age} ani · OVR ${p.ovr} · POT ${p.pot} · ${money(p.value)}`;
-   const blocked=occupied(p);target.querySelector('#mfwePlayerNote').textContent=blocked?'Jucător implicat într-o tranzacție.':p.age>24?'Ratingul se schimbă imediat. Potențialul nu mărește ratingul; la această vârstă, dezvoltarea este limitată.':'Ratingul se schimbă imediat. Potențialul influențează dezvoltarea în timp.';target.querySelector('[data-mf-save]').disabled=blocked;
+   const blocked=occupied(p);
+   target.querySelector('#mfwePlayerNote').textContent=blocked
+    ? 'Jucător implicat într-o tranzacție sau într-o decizie de staff.'
+    : 'Ratingul se schimbă imediat. Potențialul influențează dezvoltarea în timp.';
+   target.querySelector('[data-mf-save]').disabled=blocked;
   };select.onchange=load;load();
  }
  const controls=()=>[...d.querySelectorAll('button,input,select')];
- async function persist(changed,verify,summary){
-  if(!changed&&!needsRetry&&!saveFailures176.has(slot)){status('Nicio modificare. Valorile sunt deja actuale.');return;}
-  const ref=state,n=slot;busy=true;needsRetry=true;retryVerify=verify;retrySummary=summary;const disabled=controls().map(el=>[el,el.disabled]);for(const [el] of disabled)el.disabled=true;
+ async function persist(){
+  const {career:ref,slot:n,verify,summary}=pendingSave;
+  if(state!==ref||slot!==n)throw Error('Cariera s-a schimbat. Redeschide editorul pentru a continua.');
+  busy=true;
+  const disabled=controls().map(el=>[el,el.disabled]);for(const [el] of disabled)el.disabled=true;
   let message='',bad=false,confirmed=false;
   status('Se salvează modificările…');
   try{
    allowed();save();await window.mfAwaitLocal2915(false);
    if(state!==ref||slot!==n||saveFailures176.has(n)||savePending176.has(n)||saveSnapshots177.has(n)||saveQueues176.has(n))throw Error('Salvarea nu s-a confirmat.');
    const raw=cacheSlots.get(n);if(!raw)throw Error('Copia locală nu este disponibilă.');const saved=parseCareer177(raw);
-   if(verify&&!verify(saved))throw Error('Copia salvată nu conține modificările.');
-   confirmed=true;needsRetry=false;retryVerify=null;retrySummary='';message=summary||'Salvat local.';
+   if(!verify(saved))throw Error('Copia salvată nu conține modificările.');
+   confirmed=true;pendingSave=null;message=summary;
   }catch(err){bad=true;message='Modificarea nu este confirmată în salvarea locală. Reîncearcă salvarea.';}
   finally{busy=false;for(const [el,wasDisabled] of disabled)el.disabled=wasDisabled;}
   if(!d.open)return;
   try{render();if(confirmed)fields();}catch(err){if(confirmed)message+=' Redeschide editorul pentru actualizarea afișării.';}
-  const retry=d.querySelector('[data-mf-retry]');if(retry)retry.hidden=!needsRetry;status(message,bad);
+  const retry=d.querySelector('[data-mf-retry]');
+  retry.hidden=!pendingSave;
+  d.querySelector('.mfwe-content').inert=!!pendingSave;
+  status(message,bad);
+  if(bad)retry?.focus();
+  else d.querySelector('#mfweName')?.focus();
  }
- d.addEventListener('cancel',e=>{if(busy)e.preventDefault();});
+ function finishReview(restoreFocus=true){
+  const button=review?.button;
+  review=null;
+  d.querySelector('#mfweReview')?.remove();
+  d.querySelector('#mfweEditing').hidden=false;
+  for(const section of d.querySelectorAll('.mfwe-switch'))section.inert=false;
+  if(restoreFocus)button?.focus();
+ }
+ function reviewEdit(plan,button){
+  allowed();
+  const edit=plan();
+  if(!edit){status('Nicio modificare. Valorile sunt deja actuale.');return;}
+  review={plan,button,career:state,slot,season:state.season,step:state.stepN,changes:edit.changes};
+  d.querySelector('#mfweEditing').hidden=true;
+  for(const section of d.querySelectorAll('.mfwe-switch'))section.inert=true;
+  d.querySelector('.mfwe-content').insertAdjacentHTML('beforeend',`<section id="mfweReview" aria-labelledby="mfweReviewTitle">
+   <h3 id="mfweReviewTitle" tabindex="-1">Verifică înainte de salvare</h3>
+   <p>${esc(edit.subject)}</p>
+   <dl class="mfwe-reviewChanges">${edit.changes.map(([label,before,after])=>`<div><dt>${esc(label)}</dt><dd><span>Acum · ${esc(before)}</span><strong>Propus · ${esc(after)}</strong></dd></div>`).join('')}</dl>
+   <div class="mfwe-switchReview"><button class="btn big" type="button" data-mf-confirm>Confirmă și salvează</button><button class="btn ghost" type="button" data-mf-cancel-review>Înapoi la editare</button></div>
+  </section>`);
+  status('');
+  d.querySelector('#mfweReviewTitle').focus();
+ }
+ d.addEventListener('cancel',e=>{
+  if(busy){e.preventDefault();return;}
+  if(review){e.preventDefault();finishReview();}
+ });
  d.addEventListener('click',async e=>{
-  const b=e.target.closest('button');if(!b||busy)return;
+  const b=e.target.closest('button');
+  if(!b||busy)return;
   try{
    if(b.hasAttribute('data-mf-close')){d.close();return;}
-   if(needsRetry&&!b.hasAttribute('data-mf-retry')&&!b.hasAttribute('data-mf-save')){status('Reîncearcă salvarea înainte de a schimba secțiunea.',true);return;}
-   if(b.dataset.mfMode){pro=b.dataset.mfMode==='pro';paint(pro?'PRO demo activat.':'Mod FREE activ.');render();return;}
-   if(b.dataset.mfTab){mode=b.dataset.mfTab;qtext='';paint();d.querySelector('.mfwe-content').scrollTop=0;return;}
+   if(pendingSave){
+    if(b.hasAttribute('data-mf-retry'))await persist();
+    return;
+   }
+   if(review){
+    if(b.hasAttribute('data-mf-cancel-review'))finishReview();
+    else if(b.hasAttribute('data-mf-confirm')){
+     allowed();
+     const current=review;
+     finishReview(false);
+     if(state!==current.career||slot!==current.slot||state.season!==current.season||state.stepN!==current.step)
+      throw Error('Cariera s-a schimbat. Verifică din nou modificările.');
+     const edit=current.plan();
+     if(!edit||JSON.stringify(edit.changes)!==JSON.stringify(current.changes))
+      throw Error('Valorile s-au schimbat. Verifică din nou modificările.');
+     edit.apply();
+     pendingSave={career:state,slot,verify:edit.verify,summary:edit.summary};
+     await persist();
+    }
+    return;
+   }
+   if(b.dataset.mfMode){pro=b.dataset.mfMode==='pro';paint(pro?'PRO demo activat.':'Mod FREE activ.');render();d.querySelector(`[data-mf-mode="${b.dataset.mfMode}"]`)?.focus();return;}
+   if(b.dataset.mfTab){mode=b.dataset.mfTab;qtext='';paint();d.querySelector('.mfwe-content').scrollTop=0;d.querySelector(`[data-mf-tab="${mode}"]`)?.focus();return;}
    if(b.hasAttribute('data-mf-sim-season')){
     allowed();
     d.close();
     simulateSeason176();
     return;
    }
-   if(b.hasAttribute('data-mf-retry')){await persist(false,retryVerify,retrySummary||'Salvat local. Modificările sunt păstrate.');return;}
-   if(b.hasAttribute('data-mf-reset')){
-    if(confirm('Resetezi denumirile cluburilor și competițiilor? Jucătorii editați rămân neschimbați.')){const changed=resetNames();await persist(changed,s=>!Object.keys(editorData(s)?.clubs||{}).length&&!Object.keys(editorData(s)?.competitions||{}).length,'Salvat local. Denumirile au fost resetate.');}return;
+   if(b.hasAttribute('data-mf-reset')){reviewEdit(planResetNames,b);return;}
+   if(b.hasAttribute('data-mf-reset-item')){
+    const target=[mode,teamId,compKey];
+    reviewEdit(()=>planNameEdit(...target,null),b);
+    return;
    }
    if(b.hasAttribute('data-mf-save')){
-    const val=id=>d.querySelector('#'+id)?.value;let changed,verify,summary;
-    if(mode==='club'){
-     const t=findClub(teamId);const name=cleanName(val('mfweName'));changed=renameClub(teamId,name);verify=s=>displayClub(s,t.name)===name;summary='Salvat local. Club: '+name+'.';
-    }else if(mode==='competition'){
-     const k=val('mfweComp'),name=cleanName(val('mfweName'));changed=renameCompetition(k,name);verify=s=>(editorData(s)?.competitions[k]||k)===name;summary='Salvat local. Competiție: '+name+'.';
+    const val=id=>d.querySelector('#'+id)?.value;
+    if(mode==='player'){
+     const target=[teamId,playerId,val('mfweName'),val('mfweRating'),val('mfwePot')];
+     reviewEdit(()=>planPlayerEdit(...target),b);
     }else{
-     const pid=val('mfwePlayer'),t=findClub(teamId);if(!t)throw Error('Club indisponibil.');const p=players(t).find(x=>x.id===pid);if(!p)throw Error('Jucător indisponibil.');const before={rating:p.ovr,pot:p.pot};
-     changed=editPlayer(teamId,pid,val('mfweName'),val('mfweRating'),val('mfwePot'));const expected={id:p.id,name:p.name,ovr:p.ovr,pot:p.pot,value:p.value};
-     verify=s=>{const roster=t.id===0?[...s.squad,...(s.youth||[])]:[...s.teams,...s.foreign].find(x=>x.id===t.id)?.sq||[];const q=roster.find(x=>x.id===expected.id);return !!q&&['name','ovr','pot','value'].every(k=>q[k]===expected[k]);};
-     summary=`Salvat local: ${p.name} · OVR ${before.rating===p.ovr?p.ovr:before.rating+' → '+p.ovr} · POT ${before.pot===p.pot?p.pot:before.pot+' → '+p.pot}.`;
+     const target=[mode,teamId,compKey,val('mfweName')];
+     reviewEdit(()=>planNameEdit(...target),b);
     }
-    await persist(changed,verify,summary);return;
    }
   }catch(err){status(err.message,true);}
  });
