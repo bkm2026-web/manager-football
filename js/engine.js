@@ -3281,17 +3281,21 @@ function viewLeague(){
   const proj = {}; if (d === 1&&isEuropean(activeCountry)){ const q = roQualify(tbl.map(t=>t.id), state.cup.winner, coefTiers()[activeCountry]); EU_KEYS.forEach(k => q[k].forEach(id => proj[id] = k)); }
   const counts=domesticDivs().map(tier=>divIds(tier).length);
   const policy=exchangePolicy006(activeCode(),counts.length>1);
+  const target = d === myDiv() ? state.board?.obj?.maxPos : null;
+  const hasTarget = Number.isInteger(target) && target > 0 && target <= tbl.length;
+  const hasPromotion = tbl.some((_,i)=>leagueZone006(d,i,counts,policy)==='pro');
   const rows = tbl.map((t,i) => {
     const zone=leagueZone006(d,i,counts,policy);
     const euTag = d===1 && proj[t.id] ? ` <span class="cc">${EU[proj[t.id]].short}</span>` : '';
-    return `<tr class="${t.id===0?'me ':''}${zone}">
-      <td>${i+1}</td><td><span class="tc">${crest(t.id)}<span>${t.id===0 ? esc(t.name) : `<button class="linkbtn" data-action="analyze" data-id="${esc(t.id)}">${esc(t.name)}</button>`}${euTag}</span></span></td><td>${t.p}</td><td>${t.w}</td><td>${t.d}</td><td>${t.l}</td>
+    return `<tr class="${t.id===0?'me ':''}${zone}${hasTarget && i+1===target?' st-objective-row':''}">
+      <td>${zone==='pro'?'<span class="st-promotion-mark" aria-label="Promovare directă"></span>':''}${i+1}</td><td><span class="tc">${crest(t.id)}<span>${t.id===0 ? esc(t.name) : `<button class="linkbtn" data-action="analyze" data-id="${esc(t.id)}">${esc(t.name)}</button>`}${euTag}${hasTarget && i+1===target?`<small class="st-objective-label">Obiectiv: locul ${target}</small>`:''}</span></span></td><td>${t.p}</td><td>${t.w}</td><td>${t.d}</td><td>${t.l}</td>
       <td>${t.gf-t.ga>0?'+':''}${t.gf-t.ga}</td><td class="pts">${t.pts}</td></tr>`;
   }).join('');
   return `<section class="panel">
     ${seg}${inner(lopt)}
     <h2>Clasament ${D.name}${domesticSplit006(d)?' · Play-off / Play-out':''}${d===myDiv() ? ' <span class="divtag">divizia ta</span>' : ''}</h2>
-    <div class="tbl-wrap"><table class="ltable">
+    ${hasPromotion?'<p class="st-league-legend"><span class="st-promotion-mark" aria-hidden="true"></span> Promovare directă</p>':''}
+    <div class="tbl-wrap"><table class="ltable st-league-table">
       <thead><tr><th>#</th><th>Echipa</th><th>M</th><th>V</th><th>E</th><th>Î</th><th>GD</th><th>P</th></tr></thead>
       <tbody>${rows}</tbody></table></div>
     <p class="note">${leagueRulesText006(activeCode(),d,counts)} ${d===1&&isEuropean(activeCountry)?roSlotsText():''} Premii: de la ${money(D.prizes[0])} la ${money(D.prizes[tbl.length-1])}.</p>

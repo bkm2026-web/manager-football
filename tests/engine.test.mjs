@@ -322,3 +322,14 @@ test('pre-match rows reflect sponsorship, contracts, injuries, suspensions and o
   })())`));
   assert.deepEqual(keys,[['sponsor'],['contracte'],['lot'],['oferte'],[],['sponsor','contracte','lot','oferte']]);
 });
+
+test('standings display direct promotion zones from the league exchange rules', () => {
+  const values = JSON.parse(evaluate(`JSON.stringify((() => {
+    const counts = [16,22,12,12], policy = exchangePolicy006('ROU', true);
+    const first = Array.from({length:counts[0]}, (_,i)=>leagueZone006(1,i,counts,policy));
+    const second = Array.from({length:counts[1]}, (_,i)=>leagueZone006(2,i,counts,policy));
+    return { top:first.filter(zone=>zone==='pro').length, next:second.filter(zone=>zone==='pro').length, direct:policy.direct };
+  })())`));
+  assert.equal(values.top, 0);
+  assert.equal(values.next, values.direct);
+});

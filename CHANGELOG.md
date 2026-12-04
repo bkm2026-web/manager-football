@@ -2,6 +2,12 @@
 
 Istoricul patch-urilor pentru Manager Fotbal, cu modificările, testele executate și linkurile GitHub.
 
+## DES-05 · Clasament · 4 decembrie 2026
+
+Build `2.9.5-des05-beta`.
+
+- Clasamentul evidențiază clubul, locurile de promovare directă și obiectivul conducerii. Pe mobil apar cele patru coloane esențiale.
+
 ## DES-04 · Meci live · 4 decembrie 2026
 
 Build `2.9.5-des04-beta`.

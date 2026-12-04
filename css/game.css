@@ -813,3 +813,15 @@ body:has(.st-command [data-action="play"]) #playbar { display: none !important; 
     .st-live-board .pitchview #e17field > svg { height:127px !important; }
   }
 }
+
+.st-promotion-mark { display:inline-block; width:.48rem; height:.48rem; background:currentColor; margin-right:.25rem; vertical-align:middle; }
+.st-league-legend { color:var(--muted); font-size:.8rem; }
+.st-objective-row td { border-bottom:2px dashed currentColor; }
+.st-objective-label { display:block; font-size:.69rem; font-weight:650; }
+.st-league-table .tc { min-width:0; }
+.st-league-table .tc > span:last-child { min-width:0; overflow-wrap:anywhere; }
+@media (max-width:599px) {
+  .st-league-table :is(th,td):nth-child(n+4):nth-child(-n+8) { display:none; }
+  .st-league-table td:first-child { white-space:nowrap; }
+  .st-league-table .tc .linkbtn { min-height:44px; }
+}
