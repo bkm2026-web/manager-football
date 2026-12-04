@@ -292,9 +292,9 @@ test('opens the game menu and display preferences before selecting a career on d
   assert.equal(await page.locator('#gameMenuTitle:focus').count(), 1);
   await page.getByRole('link', { name: /Despre joc/ }).click();
   const release = await page.locator('meta[name="mf-release"]').getAttribute('content');
-  assert.equal(release, '2.9.3-beta');
-  await page.getByText('2.9.3 beta', { exact: true }).waitFor();
-  await page.getByText('Primul 11 · selecție manuală și posturi stabile.', { exact: true }).waitFor();
+  assert.equal(release, '2.9.4-beta');
+  await page.getByText('2.9.4 beta', { exact: true }).waitFor();
+  await page.getByText('Pornire stabilă fără carieră deschisă.', { exact: true }).waitFor();
   await page.getByRole('button', { name: 'Raportează o problemă' }).click();
   const report = page.getByRole('dialog', { name: 'Raportează o problemă' });
   await report.waitFor();
@@ -842,5 +842,53 @@ test('opens precise navigation links on Android-sized and desktop layouts', { ti
   await page.locator('#top .gameMenuTrigger').click();
   await page.locator('#im28subnav').getByRole('button', { name: 'Contul meu' }).click();
   await page.getByRole('dialog', { name: /Contul meu/ }).waitFor();
+  assert.deepEqual(errors, []);
+});
+
+test('ignores a stale match-start action after returning to the career slots', { timeout: 90_000 }, async t => {
+  const { page, errors } = await isolatedPage(t, { width: 390, height: 844 });
+  await createCanadianCareer(page);
+  await page.locator('#playbar [data-action="play"]').waitFor();
+  await page.locator('#top .gameMenuTrigger').click();
+  await page.getByRole('link', { name: /Salvări și sloturi/ }).click();
+  await page.getByRole('button', { name: /Schimbă cariera/ }).click();
+
+  const audit = await page.evaluate(() => {
+    const play = document.querySelector('#playbar [data-action="play"]');
+    const selectors = [
+      '#gameMenuHome button',
+      '#view [data-action="gameMenuBack"]',
+      '#view [data-action="ux173go"][data-v="afisare"]',
+      '#view [data-action="ux173go"][data-v="home"]',
+      '#view [data-action="w171open"][data-slot="3"]',
+      '#view [data-action="w171back"]',
+    ];
+    let seed = 2917;
+    let stale = 0;
+    for (let attempt = 0; attempt < 900; attempt++) {
+      const visible = selectors.map(selector => document.querySelector(selector))
+        .filter(control => control?.offsetParent && !control.disabled);
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      const selected = seed % (visible.length + 1);
+      if (selected === visible.length) {
+        play.click();
+        stale++;
+      } else {
+        visible[selected].click();
+      }
+    }
+    return { stale, careerClosed: state === null };
+  });
+  assert.equal(audit.careerClosed, true);
+  assert.ok(audit.stale > 100);
+  assert.deepEqual(errors, []);
+
+  await page.goto(origin);
+  const localCareer = page.locator('[data-action="slotplay"][data-slot="2"]');
+  const startMatch = page.locator('#playbar [data-action="play"]');
+  await localCareer.or(startMatch).filter({ visible: true }).waitFor();
+  if (await localCareer.isVisible()) await localCareer.click();
+  await startMatch.click();
+  await page.waitForFunction(() => slot === 2 && state?.live?.mode23 === true);
   assert.deepEqual(errors, []);
 });

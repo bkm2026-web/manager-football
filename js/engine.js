@@ -2100,6 +2100,7 @@ function legacyPlayHalf(m, seg, start){
 }
 function onPlay(){
   const S = state;
+  if (!S) return;
   if (S.live?.mode23){advanceLive23(90,false);return;}
   if (S.seasonOver || S.fired) return;
   const m = nextFixture();
@@ -5299,7 +5300,7 @@ function viewGame173(){
    </div></section>`+perfHTML29();
  }else if(section==='despre'){
   const release=document.querySelector('meta[name="mf-release"]')?.content||GAME_VERSION;
-  content=`<section class="panel"><h2>Manager Fotbal</h2><p>Versiune <strong>${esc(release.replace(/-beta$/, ' beta'))}</strong></p><p>Primul 11 · selecție manuală și posturi stabile.</p>
+  content=`<section class="panel"><h2>Manager Fotbal</h2><p>Versiune <strong>${esc(release.replace(/-beta$/, ' beta'))}</strong></p><p>Pornire stabilă fără carieră deschisă.</p>
   <button class="btn ghost" type="button" data-report-open>Raportează o problemă</button></section>`;
  }else content=menu173('joc');
  return header+content;

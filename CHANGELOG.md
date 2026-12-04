@@ -2,6 +2,13 @@
 
 Istoricul patch-urilor pentru Manager Fotbal, cu modificările, testele executate și linkurile GitHub.
 
+## 2.9.4 beta · Pornirea meciului · 4 decembrie 2026
+
+Build `2.9.4-beta`.
+
+- PLAY-04 ignoră o comandă de pornire a meciului dacă între timp cariera a fost închisă. Ecranul cu sloturi și asistentul de carieră rămân disponibile.
+- PLAY-02 este documentat în [inventarul datelor pentru Google Play](docs/data-safety.md).
+
 ## Planificare Google Play · 4 decembrie 2026
 
 - Roadmap-ul Android include șase etape, sarcinile PLAY-01–PLAY-16 și evaluarea externă a build-ului 2.9.2 beta. [Planul Google Play](docs/play-store.md) · [Evaluarea](docs/evaluare-2.9.2-beta.md)
