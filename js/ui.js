@@ -1,6 +1,11 @@
 
 document.addEventListener('click', e => {
   if(window.mfCanPlay2915&&!window.mfCanPlay2915())return;
+  const link = e.target.closest('a[data-info-route]');
+  if (link) {
+    followInfoLink(e, link);
+    return;
+  }
   const t = e.target.closest('[data-tab],[data-action]');
   if (!t || t.disabled || t.getAttribute('aria-disabled')==='true'||seasonWorker176) return;if(handleRecoveryLegacy27(t.dataset.action,t)||handleCareer26(t.dataset.action,t)||handleStaff241(t.dataset.action,t))return;if(handleLive23(t.dataset.action,t))return;if(liveAuto23)pauseAuto23();if(handle176(t.dataset.action,t))return;
   navAction172=t;try{
@@ -392,7 +397,6 @@ function enhance299(){
   const top=panels[0];if(top){const progress=top.querySelector(':scope > .coach24strip,:scope > .check,:scope > .panel,:scope > .e17details');if(progress&&!progress.matches('details'))fold299([progress],'Progresul staffului');const note=top.querySelector(':scope > p.note:not([role])');if(note)fold299([note],'Cum funcționează delegarea');}
   const list=panels.at(-1);if(list&&list!==top){const rows=[...list.querySelectorAll(':scope > .deleg241row')];if(rows.length&&staffTab241!=='log'){rows.forEach(x=>{const selects=x.querySelector('.deleg241selects'),h=x.querySelector(':scope > b'),sub=x.querySelector(':scope > small'),task=selects?.querySelector('[data-d241task]');if(!selects||!h||!task)return;const d=el299('details','ux299task');const s=el299('summary',''),name=el299('b','',h.textContent),status=el299('span','',MODES241[task.value]||task.value);s.append(name,status);x.prepend(d);d.append(s);if(sub)d.append(sub);d.append(selects);h.remove();});}}
  }
- if(key==='club-sponsor')group299(r,key,[{label:'Sponsor',nodes:panels.slice(0,1)},{label:'Conducere',nodes:panels.slice(1)}]);
  if(key==='club-redresare')group299(r,key,[{label:'Redresare',nodes:panels.slice(0,1)},{label:'Facilități',nodes:panels.slice(1)}]);
  if(key==='lot-vestiar')group299(r,key,[{label:'Rezumat',nodes:panels.slice(0,1)},{label:'Discuții',nodes:panels.slice(1)}]);
  if(key==='meci-adversar')group299(r,key,[{label:'Raport tactic',nodes:panels.slice(0,2)},{label:'Lot și formă',nodes:panels.slice(2)}]);
@@ -496,7 +500,7 @@ function polishMatch2910(r){const stage=r.querySelector('.match294stage'),board=
  const duplicate=control.querySelector(':scope > .row:first-child');if(duplicate)duplicate.classList.add('polish2910duplicate');const info=control.querySelector(':scope > p.note:last-child');if(info)fold299([info],'Reguli ale meciului');
  const progress=control.querySelector('.live23progress');if(progress)progress.classList.add('polish2910duplicate');
 }
-const enhance2910Base=enhance;enhance=function(){enhance2910Base();const r=$('#view');polishMatch2910(r);for(const b of document.querySelectorAll('.tabs button[data-tab]')){const i=b.querySelector('.ic');if(i&&!i.querySelector('svg'))i.innerHTML=icon2910(b.dataset.tab);}for(const i of r.querySelectorAll('.ux173ico')){const v=i.closest('[data-v]')?.dataset.v;i.innerHTML=v&&SUB2911[v]?svg2911(SUB2911[v]):icon2910(i.closest('[data-target]')?.dataset.target||tab);}for(const el of r.querySelectorAll('button:disabled')){if(!el.title){const context=el.closest('.e17card,.ux299rowdetail,.facility297card,.staff297card,details');const reason=context?.querySelector('.check,.note,.pmeta');if(reason&&reason.textContent.trim().length<220)el.title=reason.textContent.trim();}}};
+const enhance2910Base=enhance;enhance=function(){enhance2910Base();const r=$('#view');polishMatch2910(r);for(const b of document.querySelectorAll('.tabs [data-tab]')){const i=b.querySelector('.ic');if(i&&!i.querySelector('svg'))i.innerHTML=icon2910(b.dataset.tab);}for(const i of r.querySelectorAll('.ux173ico')){const v=i.closest('[data-v]')?.dataset.v;i.innerHTML=v&&SUB2911[v]?svg2911(SUB2911[v]):icon2910(i.closest('[data-target]')?.dataset.target||tab);}for(const el of r.querySelectorAll('button:disabled')){if(!el.title){const context=el.closest('.e17card,.ux299rowdetail,.facility297card,.staff297card,details');const reason=context?.querySelector('.check,.note,.pmeta');if(reason&&reason.textContent.trim().length<220)el.title=reason.textContent.trim();}}};
 const render2910Base=render;render=function(){if(!state){document.body.classList.remove('polish2910match');$('#view').classList.remove('polish2910live');}render2910Base();};
 // Refresh responsive composition only when the layout threshold actually changes.
 window.addEventListener('beforeunload',e=>{if(!noSave&&(savePending176.size||saveQueues176.size||saveFailedRefs176.size)){e.preventDefault();e.returnValue='';}});
@@ -563,5 +567,140 @@ function openTransfer2912(mode){
 window.addEventListener('beforeunload',e=>{if(transferDialog2912?.dataset.busy==='1'){e.preventDefault();e.returnValue='';}});
 // Capture the legacy entry points as well, so they cannot bypass the safe preview.
 document.addEventListener('click',e=>{const t=e.target.closest?.('[data-transfer2912],[data-action="export"],[data-action="fileexport"],[data-action="exportcode177"],[data-action="importshow"]');if(!t||t.disabled)return;const mode=t.dataset.transfer2912||(t.dataset.action==='importshow'?'import':'export');e.preventDefault();e.stopImmediatePropagation();openTransfer2912(mode);},true);
+
+// Section and career links reuse the game’s existing screens.
+const infoPrefix = '#mf/';
+let pendingInfoHash = location.hash.startsWith(infoPrefix) ? location.hash : '';
+let openingInfoRoute = false;
+function infoHref(route) {
+ return infoPrefix + route.tab + '/' + encodeURIComponent(route.section);
+}
+function readInfoHash(hash) {
+ const parts = hash.slice(infoPrefix.length).split('/');
+ if (!hash.startsWith(infoPrefix) || parts.length !== 2) return null;
+ const [target, section] = parts;
+ try {
+  const value = decodeURIComponent(section);
+  if (target === 'jucator') return infoEntityRoute('player', value);
+  if (target === 'adv') return infoEntityRoute('club', value);
+  return infoRoute(target, value);
+ } catch {
+  return null;
+ }
+}
+function currentInfoRoute() {
+ if (tab === 'jucator') return infoEntityRoute('player', playerId);
+ if (tab === 'adv') return infoEntityRoute('club', advId);
+ return infoRoute(tab, current173(tab));
+}
+function buttonInfoRoute(button) {
+ const { tab: target, sub, action, id, i, v } = button.dataset;
+ if (action === 'ux173go') return infoRoute(button.dataset.target, v);
+ if (action === 'pcard') return infoEntityRoute('player', id);
+ if (action === 'analyze') return infoEntityRoute('club', id);
+ if (action === 'msgopen') return messageInfoRoute(state?.inbox[i]);
+ if (target && button.closest('.tabs')) return infoRoute(target);
+ if (target === 'club') {
+  if (sub === 'general' && /sponsor/i.test(button.textContent)) return infoRoute('club', 'sponsor');
+  return infoRoute('club', sub || current173('club'));
+ }
+ if (target === 'lot') return infoRoute('lot', 'jucatori');
+ if (target === 'mesaje') return infoRoute('mesaje', 'actiuni');
+ if (target === 'piata') return infoRoute('piata', 'oferte');
+ if (target === 'liga') return infoRoute('liga', String(myDiv()));
+ return target ? infoRoute(target, current173(target)) : null;
+}
+function linkInfoButtons(root) {
+ for (const button of root.querySelectorAll('button[data-tab],button[data-action="ux173go"],button[data-action="pcard"],button[data-action="analyze"],button[data-action="msgopen"]')) {
+  if (button.disabled || button.matches('.gameMenuTrigger,#gameMenuHome button')) continue;
+  const route = buttonInfoRoute(button);
+  if (!route) continue;
+  const link = document.createElement('a');
+  for (const attribute of button.attributes) {
+   if (attribute.name !== 'type') link.setAttribute(attribute.name, attribute.value);
+  }
+  link.setAttribute('href', infoHref(route));
+  link.dataset.infoRoute = '';
+  const focused = document.activeElement === button;
+  link.append(...button.childNodes);
+  button.replaceWith(link);
+  if (focused) link.focus({ preventScroll:true });
+ }
+}
+function selectInfoRoute(route) {
+ if (liveAuto23) pauseAuto23();
+ stopReplay();
+ pending = null;
+ if (route.tab === 'jucator' || route.tab === 'adv') {
+  if (currentInfoRoute()?.section !== route.section || tab !== route.tab) pushNav172();
+  if (tab !== 'jucator' && tab !== 'adv') prevTab = tab;
+  if (route.tab === 'jucator') playerId = route.section;
+  else {
+   advId = +route.section;
+   if (advId >= 100) ensureSq(T(advId));
+   if (state.tut) state.tut.adv = true;
+  }
+  tab = route.tab;
+ } else {
+  navStack172 = [];
+  route173(route.tab, route.section);
+ }
+}
+const renderBeforeInfoLinks = render;
+render = function () {
+ if (pendingInfoHash && !setup171 && !openingInfoRoute) {
+  const route = readInfoHash(pendingInfoHash);
+  if (route || state) {
+   pendingInfoHash = '';
+   if (route) selectInfoRoute(route);
+   else history.replaceState(history.state, '', location.pathname + location.search);
+  }
+ }
+ linkInfoButtons($('#dock').querySelector('.tabs'));
+ renderBeforeInfoLinks();
+ linkInfoButtons($('#view'));
+ const sidebar = $('#im28subnav');
+ if (sidebar) linkInfoButtons(sidebar);
+ if (pendingInfoHash && !state && !setup171) {
+  const message = document.createElement('p');
+  message.className = 'note infoLinkNotice';
+  message.textContent = 'Alege cariera pentru a deschide linkul.';
+  $('#view').prepend(message);
+ } else if (location.hash.startsWith(infoPrefix) && !openingInfoRoute) {
+  const route = currentInfoRoute();
+  if (!route) history.replaceState(history.state, '', location.pathname + location.search);
+  else if (location.hash !== infoHref(route)) history.replaceState(history.state, '', infoHref(route));
+ }
+};
+function followInfoLink(event, link) {
+ if (link.getAttribute('aria-disabled') === 'true') {
+  event.preventDefault();
+  return;
+ }
+ if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+ event.preventDefault();
+ const hash = link.getAttribute('href');
+ const route = readInfoHash(hash);
+ if (!route || seasonWorker176 || (window.mfCanPlay2915 && !window.mfCanPlay2915())) return;
+ const current = currentInfoRoute();
+ const previous = current && infoHref(current);
+ if (previous && previous !== hash && location.hash !== previous) history.replaceState(history.state, '', previous);
+ if (location.hash !== hash) history.pushState(history.state, '', hash);
+ pendingInfoHash = '';
+ openingInfoRoute = true;
+ try {
+  selectInfoRoute(route);
+  render();
+  window.scrollTo(0, 0);
+  (route.tab === 'joc' ? $('#gameMenuTitle') : $('#view'))?.focus({ preventScroll:true });
+ } finally {
+  openingInfoRoute = false;
+ }
+}
+window.addEventListener('hashchange', () => {
+ if (!location.hash.startsWith(infoPrefix)) return;
+ pendingInfoHash = location.hash;
+ render();
+});
 
 // Bootstrap deferred until World Editor is installed.

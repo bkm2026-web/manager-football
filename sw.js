@@ -1,18 +1,18 @@
 /* Manager Fotbal — cache of verified, complete PWA releases. */
 // BEGIN GENERATED PWA RELEASE
-const RELEASE = "2.9.17-preview1-mf015-hotfix1";
-const SIGNATURE = "7fccf6aed44a26062224822ab0e463e25354b47b0212a4a8c2673f3311399a12";
+const RELEASE = "2.9.2-beta";
+const SIGNATURE = "0c63910e41ad4eab6aeaa4135e631a41b29bd6d316f4cf233ebd316d62307c79";
 const ASSET_HASHES = {
-  "index.html": "2fee041df86cefa4bd8e289fe5f5260611ffda82e32068cd85ca13db5b8f78e3",
-  "start.html": "2fee041df86cefa4bd8e289fe5f5260611ffda82e32068cd85ca13db5b8f78e3",
-  "css/game.css": "ee851b78f7d7b38b5a5c95ffc74fb078a5872924cba01369754e7a4130687435",
-  "js/engine.js": "26354d62a053ae586bcdc17af441e51768004c008a243448b3a5abbe876eefab",
-  "js/ui.js": "5fa0e1f6276f5a072f0239a84b624890c9e168d1dca7d02e890aaaa0d06def8d",
+  "index.html": "63f15f178c294baefab0afe0d083c8246472a19b389d1a1261ecf7b15e04b905",
+  "start.html": "63f15f178c294baefab0afe0d083c8246472a19b389d1a1261ecf7b15e04b905",
+  "css/game.css": "d5e479f7a2f63859f1fe8300d28b72d32d5da21c043b7461361cc63319f2fbbb",
+  "js/engine.js": "091dfcbe0c448ce623bd07a51a7a4ef339d27313753817693c8e7bb287068937",
+  "js/ui.js": "7ef08d67cb7879e41c827f172f2efff6dd45122d68f90c6ed82f54f1fc85642e",
   "js/world-editor.js": "e1eb3fc79459be1281a397fcfe0761207a109dd584aa60fa924bbb87fb231b8a",
   "js/drive-config.js": "70c6c806f00fce626162215e3d5f8ed788aac8de5e4b12225574dacf1bb43684",
   "js/stability.js": "e83f126f6f7ec705e1803987fdf0656d6688e2077a59ed9c7da985a9983e341a",
   "js/cloud-save.js": "1b081a1d0e8ac8d5f189a6dec8a3d83a36137e1d511ad409d2951dbc733b387e",
-  "manifest.webmanifest": "036b350d6613201dca71ea7013d457e730ada4ebf9f2c82790c2223c24317a50",
+  "manifest.webmanifest": "4040e7b3aaf6a62f67c3c1c2e543c9e82c2ff5d58c81a7a1b902ceeea68d1f94",
   "icon-192.png": "6200b2ed28b344ae89cfb5947538f60b14b130236a3055212020e75f07411946",
   "icon-512.png": "08fac2acc4cc0a439bf0c72748dd2b29aa8dc91b77303a22bca71df2d76b0343",
   "icon-maskable-512.png": "42315fc9a1d00a970e68944c3d944a89e4e0755efd22e0654b0d55253383fe2f",

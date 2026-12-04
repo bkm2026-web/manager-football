@@ -285,7 +285,7 @@ test('rejects mixed and incomplete updates, retries slowly and preserves three s
   deployment.version = 'successor';
   deployment.override = null;
   await page.locator('#top').getByRole('button', { name: 'Joc', exact: true }).click();
-  await page.getByRole('button', { name: /Salvări și sloturi/ }).click();
+  await page.getByRole('link', { name: /Salvări și sloturi/ }).click();
   await page.getByRole('button', { name: 'Verifică actualizările', exact: true }).click();
   await page.getByRole('button', { name: 'Actualizează', exact: true }).waitFor();
   await page.evaluate(async () => {
