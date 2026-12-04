@@ -361,7 +361,7 @@ test('shares the same Lot and Piață navigation and shows saved development on 
     const p = state.squad.filter(canDevelop010)
       .sort((a, b) => developmentProgress010(b) - developmentProgress010(a))[0];
     await window.mfAwaitLocal2915();
-    return { name: p.name, progress: developmentProgress010(p) };
+    return { id: p.id, progress: developmentProgress010(p) };
   });
   assert.ok(player.progress > 0);
   await page.reload();
@@ -384,10 +384,11 @@ test('shares the same Lot and Piață navigation and shows saved development on 
     await view.getByRole('button', { name: /Antrenament/ }).focus();
     await page.keyboard.press('Enter');
     await page.locator('main:focus').waitFor();
-    const progress = view.locator('.developmentList li').filter({ hasText: player.name });
+    const playerLink = page.locator(`button[data-id=${JSON.stringify(player.id)}]`);
+    const progress = view.locator('.developmentList li').filter({ has: playerLink });
     assert.equal(await progress.getByRole('progressbar').getAttribute('value'), String(player.progress));
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
-    await progress.getByRole('button', { name: player.name, exact: true }).click();
+    await progress.locator(playerLink).click();
     await view.getByRole('heading', { name: 'Dezvoltare', exact: true }).waitFor();
     assert.equal(await view.getByRole('progressbar').getAttribute('value'), String(player.progress));
   }
