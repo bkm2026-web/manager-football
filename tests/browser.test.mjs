@@ -834,10 +834,10 @@ test('opens precise navigation links on Android-sized and desktop layouts', { ti
   await page.goto(origin + '/' + playerHref);
   await view.getByRole('heading', { name: playerName, exact: true }).waitFor();
   await page.locator('.tabs [data-tab="meci"]').click();
-  await view.locator('.im28desktopmetrics').getByRole('link', { name: /Conducere/ }).click();
+  await view.locator('.st-command-side').getByRole('link', { name: 'Vezi obiectivul' }).click();
   await view.getByRole('heading', { name: 'Conducerea', exact: true }).waitFor();
   await page.locator('.tabs [data-tab="meci"]').click();
-  await view.locator('.im28desktopmetrics').getByRole('link', { name: /Buget disponibil/ }).click();
+  await view.locator('.st-command-side').getByRole('link', { name: 'Vezi bugetul disponibil' }).click();
   assert.equal(new URL(page.url()).hash, '#mf/club/finante');
   await page.locator('#top .gameMenuTrigger').click();
   await page.locator('#im28subnav').getByRole('button', { name: 'Contul meu' }).click();
