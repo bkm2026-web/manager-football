@@ -5147,7 +5147,7 @@ function viewGame173(){
    </div></section>`+perfHTML29();
  }else if(section==='despre'){
   const release=document.querySelector('meta[name="mf-release"]')?.content||GAME_VERSION;
-  content=`<section class="panel"><h2>Manager Fotbal</h2><p>Versiune <strong>${esc(release)}</strong></p><p>Progres la antrenament. Navigare unitară pe mobil și desktop.</p>
+  content=`<section class="panel"><h2>Manager Fotbal</h2><p>Versiune <strong>${esc(release)}</strong></p><p>Editor PRO cu previzualizare și resetare individuală.</p>
   <button class="btn ghost" type="button" data-report-open>Raportează o problemă</button></section>`;
  }else content=menu173('joc');
  return header+content;

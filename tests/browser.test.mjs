@@ -290,7 +290,7 @@ test('opens the game menu and display preferences before selecting a career on d
   await page.getByRole('button', { name: /Despre joc/ }).click();
   const release = await page.locator('meta[name="mf-release"]').getAttribute('content');
   await page.getByText(release, { exact: true }).waitFor();
-  await page.getByText('Progres la antrenament. Navigare unitară pe mobil și desktop.', { exact: true }).waitFor();
+  await page.getByText('Editor PRO cu previzualizare și resetare individuală.', { exact: true }).waitFor();
   await page.getByRole('button', { name: 'Raportează o problemă' }).click();
   const report = page.getByRole('dialog', { name: 'Raportează o problemă' });
   await report.waitFor();
@@ -392,6 +392,103 @@ test('shares the same Lot and Piață navigation and shows saved development on 
     await view.getByRole('heading', { name: 'Dezvoltare', exact: true }).waitFor();
     assert.equal(await view.getByRole('progressbar').getAttribute('value'), String(player.progress));
   }
+  assert.deepEqual(errors, []);
+});
+
+test('previews PRO edits, retries a failed write and resets only the selected alias', { timeout: 90_000 }, async t => {
+  const { page, errors } = await isolatedPage(t, { width: 320, height: 720 });
+  await createCanadianCareer(page);
+  const original = await page.evaluate(() => state.teams[0].name);
+  await page.locator('#top').getByRole('button', { name: 'Joc', exact: true }).click();
+  await page.locator('#view').getByRole('button', { name: /Editor carieră/ }).click();
+  const editor = page.getByRole('dialog', { name: 'Editor PRO' });
+  const review = editor.getByRole('button', { name: 'Verifică modificările' });
+  const confirm = editor.getByRole('button', { name: 'Confirmă și salvează' });
+  const reset = editor.getByRole('button', { name: 'Revino la denumirea implicită' });
+  const status = editor.getByRole('status');
+  const rename = editor.getByRole('textbox', { name: 'Denumire nouă' });
+  assert.equal(await review.count(), 0);
+  await editor.getByRole('button', { name: 'Activează PRO demo' }).click();
+  const search = editor.getByRole('searchbox', { name: 'Caută club sau țară' });
+  await search.fill('sirnea romania');
+  assert.deepEqual(await editor.locator('#mfweClub option').allTextContents(), ['FC Șirnea · România · L1']);
+  await search.fill('port hood canada');
+  await editor.locator('#mfweClub').selectOption('0');
+  await rename.fill('FC Port Hood Test');
+  await review.click();
+  await editor.locator('#mfweReviewTitle:focus').waitFor();
+  await editor.getByText('Propus · FC Port Hood Test', { exact: true }).waitFor();
+  assert.equal(await page.evaluate(name => state.worldEditor2913.clubs[name], original), undefined);
+  await page.keyboard.press('Escape');
+  await editor.getByRole('button', { name: 'Verifică modificările' }).waitFor();
+  assert.equal(await rename.inputValue(), 'FC Port Hood Test');
+
+  await review.click();
+  await page.evaluate(() => {
+    const put = IDBObjectStore.prototype.put, setItem = Storage.prototype.setItem;
+    IDBObjectStore.prototype.put = function (value, key) {
+      const request = put.call(this, value, key);
+      if (key === 2) this.transaction.abort();
+      return request;
+    };
+    Storage.prototype.setItem = function (key, value) {
+      if (key === slotKey(2)) throw new DOMException('Test quota', 'QuotaExceededError');
+      return setItem.call(this, key, value);
+    };
+    window.restoreEditorTestStorage = () => {
+      IDBObjectStore.prototype.put = put;
+      Storage.prototype.setItem = setItem;
+    };
+  });
+  await confirm.click();
+  const retry = editor.getByRole('button', { name: 'Reîncearcă salvarea' });
+  await retry.waitFor();
+  assert.match(await status.textContent(), /nu este confirmată/);
+  assert.equal(await page.evaluate(name => parseCareer177(cacheSlots.get(2)).worldEditor2913.clubs[name], original), undefined);
+  await page.evaluate(() => window.restoreEditorTestStorage());
+  await retry.click();
+  await status.getByText('Salvat local: FC Port Hood Test.', { exact: true }).waitFor();
+
+  await editor.getByRole('button', { name: 'Competiții', exact: true }).click();
+  await rename.fill('Liga Test');
+  await review.click();
+  await confirm.click();
+  await status.getByText('Salvat local: Liga Test.', { exact: true }).waitFor();
+  await editor.getByRole('button', { name: 'Cluburi', exact: true }).click();
+  await reset.click();
+  await editor.getByText('Propus · FC Port Hood', { exact: true }).waitFor();
+  await confirm.click();
+  await status.getByText('Salvat local: FC Port Hood.', { exact: true }).waitFor();
+  assert.deepEqual(await page.evaluate(() => state.worldEditor2913.competitions), { 'Liga 1': 'Liga Test' });
+
+  await editor.getByRole('button', { name: 'Jucători', exact: true }).click();
+  const before = await page.evaluate(() => {
+    const p = state.squad.find(p => p.ovr < 90 && !p.loanIn && !state.market.some(q => q.id === p.id));
+    return { id: p.id, ovr: p.ovr, pot: p.pot, wage: p.wage, cy: p.cy };
+  });
+  await editor.locator('#mfwePlayer').selectOption(before.id);
+  await editor.getByRole('textbox', { name: 'Nume', exact: true }).fill('Jucător de test MF012');
+  await editor.getByRole('spinbutton', { name: 'Rating actual' }).fill(String(before.ovr + 1));
+  await editor.getByRole('spinbutton', { name: 'Potențial' }).fill(String(before.ovr - 1));
+  await review.click();
+  assert.match(await status.textContent(), /potențial între rating/);
+  const potential = Math.max(before.pot, before.ovr + 1);
+  await editor.getByRole('spinbutton', { name: 'Potențial' }).fill(String(potential));
+  await review.click();
+  await editor.getByText('Propus · Jucător de test MF012', { exact: true }).waitFor();
+  await confirm.click();
+  await status.getByText('Salvat local: Jucător de test MF012.', { exact: true }).waitFor();
+  await editor.getByRole('button', { name: 'Închide', exact: true }).click();
+  await page.reload();
+  await page.locator('#clubName > span:not([aria-hidden])').waitFor();
+  const saved = await page.evaluate(id => {
+    const { name, ovr, pot, wage, cy } = state.squad.find(p => p.id === id);
+    return { name, ovr, pot, wage, cy, club: state.teams[0].name, editor: state.worldEditor2913 };
+  }, before.id);
+  assert.deepEqual(saved, {
+    name: 'Jucător de test MF012', ovr: before.ovr + 1, pot: potential, wage: before.wage, cy: before.cy, club: original,
+    editor: { v: 1, rural: false, clubs: {}, competitions: { 'Liga 1': 'Liga Test' }, custom: true, simulation: true },
+  });
   assert.deepEqual(errors, []);
 });
 

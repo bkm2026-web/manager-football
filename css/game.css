@@ -513,3 +513,34 @@ body.polish2910match #playbar{display:none!important}body.polish2910match #top{p
   white-space: normal;
   overflow-wrap: anywhere;
 }
+
+.mfwe-reviewChanges {
+  display: grid;
+  gap: .55rem;
+  margin: .75rem 0 1rem;
+}
+.mfwe-reviewChanges > div {
+  padding: .6rem .75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  overflow-wrap: anywhere;
+}
+.mfwe-reviewChanges dt { font-weight: 700; }
+.mfwe-reviewChanges dd {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: .35rem .7rem;
+  margin: .2rem 0 0;
+}
+.mfwe-reviewChanges dd span { color: var(--muted); }
+.mfwe-switchReview { display: flex; flex-wrap: wrap; gap: .5rem; }
+.mfwe-switchReview .btn { flex: 1 1 12rem; min-height: 44px; }
+#mfweEditing > [data-mf-reset],
+#mfweFields [data-mf-reset-item] { margin-block-start: .55rem; }
+.mfwe-dialog [hidden] { display: none !important; }
+@media (max-width: 430px) {
+  .mfwe-content .mfwe-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

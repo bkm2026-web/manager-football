@@ -19,6 +19,8 @@ MF-009 actualizează recrutarea cluburilor AI. Motivele tranzacțiilor sunt vizi
 
 MF-010/011 adaugă progresul jucătorilor la **Lot → Antrenament** și aliniază navigarea pe mobil și desktop. [Detaliile patch-ului](docs/mf-010-011.md)
 
+Build-ul de test MF-012 adaugă previzualizarea modificărilor și revenirea la denumirea implicită pentru elementul selectat în **Joc → Editor carieră → PRO demo**. [Detaliile patch-ului](docs/mf-012.md)
+
 În timpul carierei, butonul **Joc** este în bara de sus. Din ecranul cu sloturi este disponibil **Meniu joc**. În **Club** găsești administrarea echipei, finanțele, facilitățile și identitatea clubului.
 
 ## Patch-uri publicate
