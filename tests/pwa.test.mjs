@@ -25,6 +25,7 @@ const mimeTypes = {
   '.js': 'text/javascript; charset=utf-8',
   '.webmanifest': 'application/manifest+json',
   '.png': 'image/png',
+  '.ttf': 'font/ttf',
 };
 
 let browser;
@@ -33,7 +34,7 @@ let tls;
 
 before(async () => {
   releases = {
-    previous: new Map(files.map(file => [
+    previous: new Map(files.filter(file => !file.startsWith('fonts/')).map(file => [
       file, execFileSync('git', ['show', `${previousCommit}:${file}`], { cwd: root, maxBuffer: 8 * 1024 * 1024 }),
     ])),
     current: new Map(await Promise.all(files.map(async file => [file, await readFile(path.join(root, file))]))),
@@ -184,6 +185,19 @@ test('installs cleanly and opens the legacy entry offline under the Pages scope'
   assert.ok(await page.evaluate(async () =>
     (await fetch('./manifest.webmanifest?v=' + document.querySelector('meta[name="mf-release"]').content)).ok,
   ));
+  const fontStatus = await page.evaluate(async () => {
+    const expected = [
+      ['600 18px "Big Shoulders"', 'Primul 11'],
+      ['400 14px "Barlow"', 'Meci'],
+      ['500 14px "Barlow"', 'Meci'],
+      ['600 14px "Barlow"', 'Meci'],
+      ['700 14px "Barlow"', 'Meci'],
+    ];
+    return Promise.all(expected.map(async ([font, sample]) =>
+      (await document.fonts.load(font, sample)).map(face => face.status),
+    ));
+  });
+  assert.deepEqual(fontStatus, Array.from({ length: 5 }, () => ['loaded']));
   assert.deepEqual(errors, []);
 });
 

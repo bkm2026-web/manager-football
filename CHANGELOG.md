@@ -2,6 +2,12 @@
 
 Istoricul patch-urilor pentru Manager Fotbal, cu modificările, testele executate și linkurile GitHub.
 
+## DES-08 · Fonturi incluse · 4 decembrie 2026
+
+Build `2.9.5-des08-beta`.
+
+- Big Shoulders și Barlow sunt incluse cu licența OFL și se încarcă inclusiv offline.
+
 ## DES-07 · Facilități · 4 decembrie 2026
 
 Build `2.9.5-des07-beta`.

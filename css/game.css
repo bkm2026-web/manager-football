@@ -642,8 +642,11 @@ a.budgetLink {
   --good:#8FE3AE; --bad:#FFA585; --chip:#16523B; --st-deep:#082A1F;
 }
 /* fonturile se folosesc doar dacă sunt instalate local sau adăugate în repository (docs/design.md) */
-@font-face{font-family:"Big Shoulders";src:local("Big Shoulders"),local("BigShoulders-ExtraBold");font-weight:600 800;font-display:swap}
-@font-face{font-family:"Barlow";src:local("Barlow"),local("Barlow-Regular");font-weight:400 700;font-display:swap}
+@font-face { font-family:"Big Shoulders"; src:local("Big Shoulders"),local("BigShoulders-ExtraBold"),url("../fonts/BigShoulders/BigShoulders.ttf") format("truetype"); font-weight:600 800; font-display:swap; }
+@font-face { font-family:"Barlow"; src:local("Barlow Regular"),local("Barlow-Regular"),url("../fonts/Barlow/Barlow-Regular.ttf") format("truetype"); font-weight:400; font-display:swap; }
+@font-face { font-family:"Barlow"; src:local("Barlow Medium"),local("Barlow-Medium"),url("../fonts/Barlow/Barlow-Medium.ttf") format("truetype"); font-weight:500; font-display:swap; }
+@font-face { font-family:"Barlow"; src:local("Barlow SemiBold"),local("Barlow-SemiBold"),url("../fonts/Barlow/Barlow-SemiBold.ttf") format("truetype"); font-weight:600; font-display:swap; }
+@font-face { font-family:"Barlow"; src:local("Barlow Bold"),local("Barlow-Bold"),url("../fonts/Barlow/Barlow-Bold.ttf") format("truetype"); font-weight:700; font-display:swap; }
 
 body{font-family:var(--st-text);background:var(--bg);color:var(--ink)}
 h1,h2,h3,.num,.money,.board .score,.board .tn,.pbt b,.ovr,.btn.big,.playbar .btn,.club297number,.ux173heading h2{font-family:var(--st-display)!important;letter-spacing:.01em;font-stretch:condensed}
