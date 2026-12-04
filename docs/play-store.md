@@ -22,7 +22,7 @@ Deciziile de la care depind etapele Android sunt tipul și data contului Play Co
 | ID | Prioritate | MF | Sarcină și dovada acceptării |
 | --- | --- | --- | --- |
 | PLAY-01 | P0 | MF-050 | Publică politica de confidențialitate în română. Include contactul, data, analiticele Cloudflare, salvările din Drive și stocarea locală, raportarea prin GitHub și mecanismele de ștergere. Verifică linkul din joc și din Play. |
-| PLAY-02 | P0 | MF-051 | Inventariază datele pentru Data safety. Notează câmpurile, destinația, scopul, caracterul opțional și opțiunile de ștergere pentru fiecare flux. Leagă inventarul de commit-ul verificat. |
+| PLAY-02 | P0 | MF-051 | Inventarul fluxurilor web este documentat pe commit-ul verificat. Formularul Play se completează în PLAY-11. [Inventarul datelor](data-safety.md) |
 | PLAY-03 | P0 | MF-050 | Verifică starea consimțământului OAuth și cerințele pentru public pe configurația reală. Confirmă că un cont care lipsește din lista de test se poate conecta, salva și restaura din Drive. |
 | PLAY-04 | P1 | MF-011 | Reproduce pornirea fără carieră deschisă pe build-ul curent. Evaluează protecția la `state` nul propusă în arhivă. Adaugă un test de regresie și repetă auditul de interacțiuni, cu reperul de 900 de clickuri din pachet. |
 | PLAY-05 | P1 | MF-013 | Documentează relația dintre versiunea afișată, build-ul PWA și versiunea motorului. Definește o schemă explicită de numerotare web și verifică regulile de actualizare. Crește `versionCode` la fiecare pachet Android încărcat. |

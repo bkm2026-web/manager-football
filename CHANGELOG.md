@@ -5,6 +5,7 @@ Istoricul patch-urilor pentru Manager Fotbal, cu modificările, testele executat
 ## Planificare Google Play · 4 decembrie 2026
 
 - Roadmap-ul Android include șase etape, sarcinile PLAY-01–PLAY-16 și evaluarea externă a build-ului 2.9.2 beta. [Planul Google Play](docs/play-store.md) · [Evaluarea](docs/evaluare-2.9.2-beta.md)
+- PLAY-02 documentează datele locale și fluxurile către GitHub Pages, Google Drive, Cloudflare și GitHub Issues. [Inventarul datelor](docs/data-safety.md)
 
 ## 2.9.3 beta · Primul 11 · 4 decembrie 2026
 
