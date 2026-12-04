@@ -834,6 +834,8 @@ test('opens precise navigation links on Android-sized and desktop layouts', { ti
   await page.goto(origin + '/' + playerHref);
   await view.getByRole('heading', { name: playerName, exact: true }).waitFor();
   await page.locator('.tabs [data-tab="meci"]').click();
+  assert.equal(await page.locator('#playbar').isVisible(), false);
+  assert.equal(await view.locator('.st-command [data-action="play"]').isVisible(), true);
   await view.locator('.st-command-side').getByRole('link', { name: 'Vezi obiectivul' }).click();
   await view.getByRole('heading', { name: 'Conducerea', exact: true }).waitFor();
   await page.locator('.tabs [data-tab="meci"]').click();

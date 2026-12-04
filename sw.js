@@ -1,11 +1,11 @@
 /* Manager Fotbal — cache of verified, complete PWA releases. */
 // BEGIN GENERATED PWA RELEASE
 const RELEASE = "2.9.5-des02-beta";
-const SIGNATURE = "4841b437b01d820cfb53188e238352c1e4bbfbcbbe4d4c7fb918e668b1fecfb1";
+const SIGNATURE = "c63639b712b742f25108ae1139697c9d98d8b885e30a3021c97eddf918833f67";
 const ASSET_HASHES = {
   "index.html": "ff8a90969fcf2ceae517f83eae7f6ef4c06ffbfcc22a02976a981fb2f0f14605",
   "start.html": "ff8a90969fcf2ceae517f83eae7f6ef4c06ffbfcc22a02976a981fb2f0f14605",
-  "css/game.css": "ab80c9cd3cbbf4b8799723ece22a2af98682b7f2f47c947e1b588e14e361471c",
+  "css/game.css": "276865015442a23cda5b8299800e6c0f6f773281132f2e9647d76b076cd23272",
   "js/engine.js": "ecb3e0e79138771eeac526ac691e8c12d85157f2431efbb1d77f3c55da0fce07",
   "js/ui.js": "66a83f32312743e0de843113c0621a1d42b0e36da81e4fb1980f1473a6b6690b",
   "js/world-editor.js": "e1eb3fc79459be1281a397fcfe0761207a109dd584aa60fa924bbb87fb231b8a",

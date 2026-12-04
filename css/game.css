@@ -714,12 +714,12 @@ a:focus-visible, summary:focus-visible, select:focus-visible {
   .tabs { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .tabs [data-tab="mesaje"], .tabs [data-tab="ghid"] { display: none; }
   .tabs [data-tab] { min-height: 44px; }
-  body:has(.st-command [data-action="play"]) #playbar { display: none !important; }
   .top { gap: .26rem; }
   .top .gameMenuTrigger { padding-inline: .4rem; }
   .top .money { font-size: clamp(.85rem, 3.2vw, 1.12rem); white-space: normal; }
 }
 
+body:has(.st-command [data-action="play"]) #playbar { display: none !important; }
 .st-command-grid { display:grid; gap:1rem; }
 .st-command-grid > * { min-width:0; }
 .st-command-meta,.st-command-plan,.st-command-rank,.st-strength { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.4rem; }
