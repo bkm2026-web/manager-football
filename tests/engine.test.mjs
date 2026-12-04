@@ -181,6 +181,30 @@ test('AI transfer keeps an uncovered starter, then settles one affordable deal w
   assert.ok(!actual.squads[1].includes('starter-sell'));
 });
 
+test('accrues development from minutes, conserves progress and caps it at potential', () => {
+  const result = JSON.parse(evaluate(`JSON.stringify((()=>{
+    const make=extras=>({...state.squad[0],age:19,ovr:60,pot:70,pers:'',inj:0,...extras});
+    const sample=(minutes,extras={},focus)=>{const p=make(extras);grows(p,.035,minutes,focus);return developmentProgress010(p);};
+    const one=make({devProgress010:9950}), capped=make({pot:61,devProgress010:9950});
+    const legacy={...state,squad:[make({devProgress010:402}),...state.squad.slice(1)]};
+    const packed=parseCareer177(JSON.stringify(packState177(legacy,activeCode())));
+    return {
+      rates:[sample(0),sample(15),sample(90),sample(0,{inj:2}),sample(0,{},'tineri'),sample(90,{age:30})],
+      point:grows(one,.035,90),rating:one.ovr,remainder:developmentProgress010(one),
+      reached:grows(capped,.035,90),ceiling:capped.ovr,capped:developmentProgress010(capped),
+      second:grows(capped,.035,90),saved:developmentProgress010(packed.squad[0]),
+      before:developmentProgress010(make({})),
+    };
+  })())`));
+  const [reserve, substitute, fullMatch, injured, focus, older] = result.rates;
+  assert.ok(injured > 0 && injured < reserve && reserve < substitute && substitute < fullMatch);
+  assert.ok(focus > reserve);
+  assert.equal(older, 0);
+  assert.deepEqual([result.point, result.rating, result.remainder], [true, 61, fullMatch - 50]);
+  assert.deepEqual([result.reached, result.ceiling, result.capped, result.second], [true, 61, 0, false]);
+  assert.deepEqual([result.before, result.saved], [0, 402]);
+});
+
 test('old and new confederations are versioned and World Cup places cover all regions', () => {
   const actual = JSON.parse(evaluate(`JSON.stringify((()=>{
     const revised=['Australia','Israel','Kazahstan'].map(c=>[regionOf(c),competitionRegion008(c)]);

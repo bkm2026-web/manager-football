@@ -642,7 +642,7 @@ function updateForm(ids, res){
 function boundTeam(t, lo, hi){ syncAISquad(t); if (t.str > hi){ t.base -= t.str - hi; syncAISquad(t); } if (t.str < lo){ t.base += lo - t.str; syncAISquad(t); } }
 function ageAISquad(t){
   if(!t.sq)return;
-  t.sq.forEach(p=>{p.age++;p.cy=(p.cy||2)-1;reprice(p);if(p.age<=23&&p.ovr<p.pot)p.rel+=ri(0,t.academy>=3?3:2);else if(state?.world2917===1&&p.age<=29&&p.ovr<p.pot&&rng()<(p.age<=26?.45:.20))p.rel++;else if(p.age>=31)p.rel-=ri(0,2);if(p.cy<=0&&rng()<.82&&p.age<=34){p.cy=ri(2,4);p.renew179=true;}});
+  t.sq.forEach(p=>{p.age++;p.cy=(p.cy||2)-1;reprice(p);if(p.age<=23&&p.ovr<p.pot)p.rel+=Math.min(p.pot-p.ovr,ri(0,t.academy>=3?3:2));else if(state?.world2917===1&&p.age<=29&&p.ovr<p.pot&&rng()<(p.age<=26?.45:.20))p.rel++;else if(p.age>=31)p.rel-=ri(0,2);if(p.cy<=0&&rng()<.82&&p.age<=34){p.cy=ri(2,4);p.renew179=true;}});
   t.sq=t.sq.map(p=>{if(p.age<=34&&p.cy>0)return p;if(p.age>=35)retireLegacy27(p,t);const np=aiPlayer(t,p.pos,ri(-9,-2)+Math.floor((t.academy||1)/2),ri(17,21));np.renew179=true;return np;});
   syncAISquad(t);
 }
@@ -1830,9 +1830,12 @@ function playRound(){
 
   // Progresul tinerilor: depinde de vârstă, de cât mai au până la potențial, de facilitate și de minutele jucate.
   const played = new Set(mine.xiIds), grew = [];
-  S.squad.forEach(p => { if (grows(p, 0.016 + 0.012*c.trainingLvl, played.has(p.id), c.focus)) grew.push(p.name); });
-  S.youth.forEach(p => { if (grows(p, 0.023 + 0.015*c.academyLvl, false)) grew.push(p.name + ' (academie)'); });
-  (S.loans || []).forEach(l => { if (grows(l.p, 0.06, true)) grew.push(l.p.name + ' (împrumutat)'); });   // la împrumut joacă titular
+  for (const p of S.squad){
+    const minutes = mine.minutes ? (mine.minutes[p.id] ?? 0) : (played.has(p.id) ? 90 : 0);
+    if (grows(p, 0.016 + 0.012*c.trainingLvl, minutes, c.focus)) grew.push(p.name);
+  }
+  S.youth.forEach(p => { if (grows(p, 0.023 + 0.015*c.academyLvl, 0)) grew.push(p.name + ' (academie)'); });
+  (S.loans || []).forEach(l => { if (grows(l.p, 0.06, 60)) grew.push(l.p.name + ' (împrumutat)'); });
   mine.grew = grew;
   makeOffers();
 
@@ -2201,12 +2204,19 @@ function newSeasonBase177(){
   save();
 }
 // Academia: o dată pe sezon apar juniori de 16–17 ani; nivelul academiei decide câți și cât potențial au.
-// Șansa de creștere pe etapă: facilitate × vârstă × distanța până la potențial × minute jucate.
-function baseGrowChance177(p, fac, played){
-  if (p.age > (state?.world2917===1?29:24) || p.ovr >= p.pot) return 0;
+const DEVELOPMENT_TARGET010 = 10000;
+function canDevelop010(p){
+  return p.age <= (state?.world2917===1 ? 29 : 24) && p.ovr < p.pot;
+}
+function developmentProgress010(p){
+  return Number.isInteger(p.devProgress010) && p.devProgress010 >= 0 && p.devProgress010 < DEVELOPMENT_TARGET010
+    ? p.devProgress010 : 0;
+}
+function baseGrowth010(p, fac, minutes){
   const ageF = p.age <= 18 ? 1.5 : p.age <= 21 ? 1.2 : p.age <= 24 ? 1 : p.age<=26?.48:p.age<=28?.25:.12;
   const gapF = clamp((p.pot - p.ovr)/10, 0.5, 1.5);
-  return Math.min(0.19, fac * ageF * gapF * (played ? 1.6 : 1));
+  const participation = (p.inj > 0 ? .4 : 1) + .6 * clamp(minutes, 0, 90)/90;
+  return Math.min(.19, fac * ageF * gapF * participation);
 }
 // Focusul de antrenament: la fiecare creștere, atributele de pe direcția aleasă cresc mai mult (ratingul rămâne media lor).
 const FOCUS = {
@@ -2223,11 +2233,18 @@ function shiftAttrs(p, keys){
   const m = Object.entries(W).reduce((s,[k,w]) => s + w*(p.at[k]||0), 0);
   for (const k in W) p.at[k] = Math.round((p.at[k]||0) - m);
 }
-function grows(p, fac, played, focus){
+function grows(p, fac, minutes, focus){
+  if (!canDevelop010(p)) return false;
   let f = fac*difficultyRules().growth * (p.pers === 'profesionist' ? 1.2 : p.pers === 'ambitios' ? 1.1 : 1);
   if (focus === 'tineri') f *= p.age <= 21 ? 1.25 : 0.85;
-  if (rng() < growChance(p, f, played)){ p.ovr++; if (focus && FOCUS[focus]) shiftAttrs(p, FOCUS[focus][2]); reprice(p); return true; }
-  return false;
+  const progress = developmentProgress010(p) + Math.round(growthRate010(p, f, minutes) * DEVELOPMENT_TARGET010);
+  p.devProgress010 = progress % DEVELOPMENT_TARGET010;
+  if (progress < DEVELOPMENT_TARGET010) return false;
+  p.ovr = Math.min(p.pot, p.ovr+1);
+  if (p.ovr >= p.pot) delete p.devProgress010;
+  if (focus && FOCUS[focus]) shiftAttrs(p, FOCUS[focus][2]);
+  reprice(p);
+  return true;
 }
 // Ofertele altor cluburi pentru jucătorii mei: mai dese pentru tinerii cu potențial, titularii buni și cei nemulțumiți.
 function makeOffers(){
@@ -3651,6 +3668,7 @@ function viewPlayer(){
       <div><b class="num">${p.fit ?? 100}%</b><span>formă fizică</span></div>
       <div><b class="num">${p.mor ?? 70}</b><span>moral (${moodTxt(p.mor ?? 70)})</span></div>
     </div>
+    ${developmentPanel010(p)}
     <h3>Atribute</h3>${attrs}
     <h3>Contract și valoare</h3>
     <div class="row"><span>Salariu</span><b>${money(p.wage)}/săpt.</b></div>
@@ -4437,7 +4455,32 @@ function financialYearEnd(){const S=state,c=S.club,f=projectedFinance(),a=accoun
  settleRecovery27();
  const sample=[...S.teams.filter(t=>t.id),...S.foreign].filter(t=>t.cc===activeCode()).flatMap(t=>t.sq||[]).concat(S.squad).filter(p=>p.ovr>=78&&p.ovr<=82&&p.age>=25&&p.age<=28),wages=sample.map(p=>p.wage/Math.max(1,marketWage(p))).sort((a,b)=>a-b);const priceIndex=a.tx80Count?a.tx80Ratio/a.tx80Count:null;S.financeYears.push({season:S.season,...a,budget:c.budget,debt27:totalDebt27(c),recovery27:recoveryDebt27(c),cap:domesticCap176(),wageRatio:ratio,capitalAllowance294:support294,complianceRatio294,country:activeCountry,division:myDiv(),reserve178:reserve,ownerType178:c.ownerType178||'business',ownerProfit178:cashProfit,ownerEligible178:ok,ffpLevel178:c.ffpLevel178,priceIndex178:priceIndex,wageIndex178:wages.length?wages[Math.floor(wages.length/2)]:null,wageSample178:wages.length,champ178:L.champ1});S.financeYears=S.financeYears.slice(-100);
 }
-function growChance(p,fac,played){const mentor=state.club.mentors?.[p.id],valid=mentor&&state.squad.some(x=>x.id===mentor&&x.age>=29&&x.pos===p.pos);return Math.min(.25,baseGrowChance177(p,fac,played)*(valid?1.18:1));};
+function growthRate010(p, fac, minutes){
+  const mentor = state.club.mentors?.[p.id];
+  const valid = mentor && state.squad.some(x => x.id === mentor && x.age >= 29 && x.pos === p.pos);
+  return baseGrowth010(p, fac, minutes) * (valid ? 1.18 : 1);
+}
+function developmentMeter010(p){
+  const progress = developmentProgress010(p);
+  const percent = Math.floor(progress / (DEVELOPMENT_TARGET010/100));
+  return `<div class="developmentMeter"><progress value="${progress}" max="${DEVELOPMENT_TARGET010}" aria-label="Progres spre următorul punct de rating"></progress><b>${percent}%</b></div>`;
+}
+function developmentPanel010(p){
+  const message = p.ovr >= p.pot ? 'Ratingul a atins potențialul curent.' :
+    'Jucătorul a trecut de vârsta de dezvoltare.';
+  return `<div class="developmentCard"><h3>Dezvoltare</h3>${
+    canDevelop010(p) ? `<div class="row"><span>Următorul rating</span><strong>${Math.min(p.pot,p.ovr+1)}</strong></div>${developmentMeter010(p)}` :
+      `<p class="note">${message}</p>`
+  }</div>`;
+}
+function trainingProgress010(squad){
+  const closest = squad.filter(canDevelop010)
+    .sort((a,b)=>developmentProgress010(b)-developmentProgress010(a) || a.age-b.age).slice(0,4);
+  if (!closest.length) return '';
+  return `<section class="panel"><h2>Progresul lotului</h2><ul class="developmentList">${closest.map(p=>
+    `<li><button class="linkbtn" type="button" data-action="pcard" data-id="${esc(p.id)}">${esc(p.name)}</button>${developmentMeter010(p)}</li>`
+  ).join('')}</ul></section>`;
+}
 function applyDiscipline(m){applyDisciplineBase177(m);const c=state.club;c.familiarity=clamp((c.familiarity||50)+1,0,100);for(const p of state.squad){if(p.inj>1&&c.medical>0&&hashHue(p.id+state.stepN)%5<c.medical)p.inj--;if(p.age<=21&&p.pot>p.ovr&&p.career?.apps>20&&p.mor>=75&&hashHue(p.id+state.stepN)%121===0)p.pot=Math.min(96,p.pot+1);}};
 const oldRenew17=renew;renew=function(id,counter){const p=state.squad.find(x=>x.id===id);if(!p)return;const old=p.cy,wage=p.wage;oldRenew17(id,counter);if(p.cy>old){noteWages178('Prelungiri',wage,p.wage);p.cy=Math.min(5,p.cy);delete p.terms26;p.contract={signed:state.season,years:p.cy,relegation:.8};}};
 // E16: regional and world championships, national squads, supercup. Results are simulated, and persisted as a separate tournament ledger.
@@ -4941,9 +4984,9 @@ function qualificationHTML27(){const rows=(state.qualAudit27||[]).filter(q=>q.co
 let rendered172=null,navAction172=null,navStack172=[],replayVisible172=null;
 const norm172=s=>String(s||'').replace(/\s+/g,' ').trim();
 function screen172(){
- if(!state)return setup171?`wizard:${setup171.slot}:${setup171.step}`:'home';
+ if(!state)return setup171?`wizard:${setup171.slot}:${setup171.step}`:tab==='joc'?`joc:${current173('joc')}`:'home';
  const suffix=tab==='club'?clubSub:tab==='adv'?advId:tab==='jucator'?playerId:tab==='liga'?`${ligaDiv??myDiv()}:${ligaView}:${ligaDiv==='ext'?`${fCountry}:${fDiv}`:ligaDiv==='eu'?euView:''}`:'';
- return `${slot}:${tab}:${suffix}`;
+ return `${slot}:${tab}:${current173(tab)}:${suffix}`;
 }
 function scope172(el){
  const card=el.closest('.e17card');if(card)return 'card:'+norm172(card.querySelector('.cardhead b')?.textContent);
@@ -5104,7 +5147,7 @@ function viewGame173(){
    </div></section>`+perfHTML29();
  }else if(section==='despre'){
   const release=document.querySelector('meta[name="mf-release"]')?.content||GAME_VERSION;
-  content=`<section class="panel"><h2>Manager Fotbal</h2><p>Versiune <strong>${esc(release)}</strong></p><p>Simulare de sezon în PRO. Nume de club simplificate.</p>
+  content=`<section class="panel"><h2>Manager Fotbal</h2><p>Versiune <strong>${esc(release)}</strong></p><p>Progres la antrenament. Navigare unitară pe mobil și desktop.</p>
   <button class="btn ghost" type="button" data-report-open>Raportează o problemă</button></section>`;
  }else content=menu173('joc');
  return header+content;
@@ -5127,7 +5170,7 @@ viewSquad=function(){const S=state,c=S.club,v=current173('lot'),f=html173(oldSqu
  if(v==='vestiar')return page173('lot',v,dressingHTML26());
  if(v==='academie')return page173('lot',v,youth?out173(youth):empty173('Academie','Construiește academia pentru a primi juniori.',action173('club','facilitati','Vezi facilitățile')));
  if(v==='imprumuturi')return page173('lot',v,loans?out173(loans):empty173('Împrumuturi','Nu ai jucători împrumutați altor cluburi.'));
- if(v==='antrenament'){const h=main.querySelector('h3'),seg=h.nextElementSibling,p=seg.nextElementSibling;return page173('lot',v,`<section class="panel"><h2>Focus de antrenament</h2>${out173(seg)}${out173(p)}<p class="note">Pregătire tactică: ${Math.round(c.familiarity??50)}%</p>${action173('club','facilitati','Baza de antrenament')}</section>`);}
+ if(v==='antrenament'){const h=main.querySelector('h3'),seg=h.nextElementSibling,p=seg.nextElementSibling;return page173('lot',v,`<section class="panel"><h2>Focus de antrenament</h2>${out173(seg)}${out173(p)}<p class="note">Pregătire tactică: ${Math.round(c.familiarity??50)}%</p>${action173('club','facilitati','Baza de antrenament')}</section>${trainingProgress010(S.squad)}`);}
  const ids=new Set(Object.values(bestXI(S.squad)).flat().map(x=>x.p.id)),sel=new Set(c.lineup),filters=[['all','Toate posturile'],['P','Portari'],['F','Fundași'],['M','Mijlocași'],['A','Atacanți']];let arr=S.squad.filter(p=>lotPos173==='all'||p.pos===lotPos173);if(v==='contracte'&&contractUrgent173==='urgent')arr=arr.filter(p=>!p.loanIn&&p.cy<=2);if(v==='contracte')arr=arr.slice().sort((a,b)=>(a.loanIn?99:a.cy)-(b.loanIn?99:b.cy)||b.wage-a.wage);else{const order={P:0,F:1,M:2,A:3},sorts={post:(a,b)=>order[a.pos]-order[b.pos]||b.ovr-a.ovr,rating:(a,b)=>b.ovr-a.ovr,varsta:(a,b)=>a.age-b.age,contract:(a,b)=>a.cy-b.cy,forma:(a,b)=>a.fit-b.fit};arr.sort(sorts[lotSort]||sorts.post);}
  const p=pager173(v==='contracte'?'contracts':'squad',arr.length,v==='contracte'?(compact299()?4:5):7);const modes=v==='jucatori'?`<div class="seg" style="grid-template-columns:1fr 1fr" aria-label="Alegerea titularilor"><button data-action="mode" data-v="auto" aria-pressed="${!c.manual}">Automat</button><button data-action="mode" data-v="manual" aria-pressed="${c.manual}">Manual</button></div><p class="note">${c.manual?`Titulari: ${sel.size}/11. Atinge ratingul pentru a selecta.`:`Titularii sunt selectați automat · ${c.formation}`}</p>`:'';return page173('lot',v,`<section class="panel"><h2>${v==='contracte'?'Contracte și salarii':'Lot principal'} <span class="divtag">${arr.length}</span></h2>${modes}<div class="ux173filters"><label>Post<select id="ux173lotpos">${filters.map(([k,l])=>`<option value="${esc(k)}" ${lotPos173===k?'selected':''}>${l}</option>`).join('')}</select></label>${v==='jucatori'?`<label>Sortare<select id="ux173lotsort">${tables292()&&tableSort176['squad-jucatori']?'<option value="header292" selected disabled>Sortare din antetul tabelului</option>':''}${[['post','Post'],['rating','Rating'],['varsta','Vârstă'],['contract','Contract'],['forma','Formă']].map(([k,l])=>`<option value="${esc(k)}" ${lotSort===k&&!(tables292()&&tableSort176['squad-jucatori'])?'selected':''}>${l}</option>`).join('')}</select></label>`:`<label>Contract<select id="ux173urgent"><option value="all" ${contractUrgent173==='all'?'selected':''}>Toate</option><option value="urgent" ${contractUrgent173==='urgent'?'selected':''}>Expiră în 1–2 ani</option></select></label>`}</div>${tables292()?squadTable176(arr,ids,sel,v):`<ul class="plist ${v==='contracte'?'ux173contractlist':'ux173squadlist'}">${arr.slice(p.from,p.to).map(x=>v==='jucatori'?compactPlayer173(x,c.manual?sel.has(x.id):ids.has(x.id),c.manual):playerRow(x,c.manual?sel.has(x.id):ids.has(x.id),squadActs(x,S.squad.length>13),false)).join('')||'<li class="muted">Niciun jucător.</li>'}</ul>${p.html}`}<details class="ux173explain"><summary>Reguli lot și contracte</summary><p class="note">${esc(main.querySelector('h3:nth-of-type(2)')?.nextElementSibling?.nextElementSibling?.textContent||'Contractele pot fi prelungite în ultimii doi ani. Lotul minim este de 13 jucători.')}</p></details></section>`);
 };
