@@ -604,3 +604,11 @@ a.budgetLink {
     line-height: 1.15;
   }
 }
+@media (max-width: 360px) {
+  .top #subline {
+    display: block;
+    white-space: normal;
+    text-overflow: clip;
+    line-height: 1.15;
+  }
+}

@@ -1,12 +1,12 @@
 /* Manager Fotbal — cache of verified, complete PWA releases. */
 // BEGIN GENERATED PWA RELEASE
 const RELEASE = "2.9.17-preview1-ui1";
-const SIGNATURE = "76b9ede556684922ab7ea00ec691813f9bf397fb06851045e0b5592c4b461a42";
+const SIGNATURE = "c52476d9ce2165d97b53dc79bc17ed86f4155e827297082f60594422637556b9";
 const ASSET_HASHES = {
   "index.html": "99787836dc1e50df793a81d718e03c4bca4d1105754ceacba12d464014ff4ad8",
   "start.html": "99787836dc1e50df793a81d718e03c4bca4d1105754ceacba12d464014ff4ad8",
-  "css/game.css": "54e4260b38926ab704253c421837532fc103785619c1200ea5df461199dda46c",
-  "js/engine.js": "b0972ff34335b602ee74095ca5704806cfaaf650304ad5cea08dfb1cce067121",
+  "css/game.css": "d5e479f7a2f63859f1fe8300d28b72d32d5da21c043b7461361cc63319f2fbbb",
+  "js/engine.js": "69041f7d80c26e101cb09ead8763fb65d3b3986d52bf58f043c679c7623373a5",
   "js/ui.js": "7ef08d67cb7879e41c827f172f2efff6dd45122d68f90c6ed82f54f1fc85642e",
   "js/world-editor.js": "e1eb3fc79459be1281a397fcfe0761207a109dd584aa60fa924bbb87fb231b8a",
   "js/drive-config.js": "70c6c806f00fce626162215e3d5f8ed788aac8de5e4b12225574dacf1bb43684",
