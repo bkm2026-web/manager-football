@@ -2,9 +2,9 @@
 
 Istoricul patch-urilor pentru Manager Fotbal, cu modificările, testele executate și linkurile GitHub.
 
-## 2.9.17 Preview 1 · Interfață și navigare · 4 decembrie 2026
+## 2.9.2 beta · Interfață și navigare · 4 decembrie 2026
 
-Build `2.9.17-preview1-ui1`, bază `c7f0cd3`.
+Build `2.9.2-beta`, bază `c7f0cd3`.
 
 - Opțiunile din Antrenament și Patrimoniu se așază pe mai multe rânduri pe ecrane înguste. Numele lungi ale cluburilor au spațiu pentru două rânduri pe mobil.
 - Meniurile, fișele, ghidul și legăturile din mesaje deschid direct informația indicată. Bugetul duce la Finanțe, iar indicatorii de pe desktop duc la clasament, finanțe, conducere și rezultate. Adresele pot fi copiate. Fișele jucătorilor folosesc datele carierei selectate.
