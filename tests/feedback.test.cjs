@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict');
 const { test } = require('node:test');
-const { readReport, triageFeedback } = require('../scripts/feedback-intake.cjs');
+const { readReport, triageFeedback, notifyApproval } = require('../scripts/feedback-intake.cjs');
 
 const repo = { owner: 'example', repo: 'game' };
 const report = {
@@ -53,4 +53,32 @@ test('closes only exact duplicate resubmissions from the same reporter', async (
   assert.deepEqual(calls[0][1].labels, ['bug', 'duplicate']);
   assert.match(calls[1][1].body, /#25/);
   assert.equal(calls[2][1].issue_number, 30);
+});
+
+test('asks the owner once, only for an open approval PR targeting main', async () => {
+  const { github, calls } = githubFixture();
+  const target = { owner: 'bkm2026-web', repo: 'manager-football' };
+  const pull = { number: 12, state: 'open', draft: false, base: { ref: 'main' } };
+  const event = { action: 'labeled', label: { name: 'aprobare-corectie' }, pull_request: pull };
+  await notifyApproval(github, target, { action: 'opened', issue: report });
+  await notifyApproval(github, target, { ...event, label: { name: 'bug' } });
+  await notifyApproval(github, target, { ...event, pull_request: { ...pull, draft: true } });
+  await notifyApproval(github, target, { ...event, pull_request: { ...pull, base: { ref: 'codex/test-environment' } } });
+  assert.deepEqual(calls, []);
+  await notifyApproval(github, target, event);
+  await notifyApproval(github, target, event);
+  assert.deepEqual(calls.map(([action]) => action), ['comment']);
+  assert.equal(calls[0][1].issue_number, 12);
+  assert.match(calls[0][1].body, /@bkm2026-web.*corecție/);
+});
+
+test('notifies for an implementation labeled before leaving draft', async () => {
+  const { github, calls } = githubFixture();
+  await notifyApproval(github, { owner: 'bkm2026-web', repo: 'manager-football' }, {
+    action: 'ready_for_review',
+    pull_request: { number: 13, state: 'open', draft: false, base: { ref: 'main' },
+      labels: [{ name: 'aprobare-implementare' }] },
+  });
+  assert.equal(calls.length, 1);
+  assert.match(calls[0][1].body, /@bkm2026-web.*implementare/);
 });

@@ -8,6 +8,7 @@ Build `2.9.17-preview1-mf015`, bază `8da3e8d`.
 
 - **Raportează o problemă** deschide un raport public precompletat pe GitHub cu descrierea, rezultatul așteptat, tipul și versiunea build-ului. Trimiterea se confirmă în GitHub.
 - GitHub Actions etichetează și confirmă primirea. Retrimiterile identice de la același autor pot fi închise automat când raportul inițial este deschis.
+- PR-urile marcate ca gata de aprobare trimit proprietarului o mențiune GitHub, disponibilă și prin e-mail conform preferințelor contului.
 - Dacă scrierea locală a carierei curente a eșuat, formularul oferă reîncercarea și confirmă rezultatul după recitire.
 
 [Detalii și verificări](docs/mf-015.md)

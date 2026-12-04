@@ -38,4 +38,30 @@ async function triageFeedback(github, repo, issue) {
   if (original) await github.rest.issues.update({ ...target, state: 'closed', state_reason: 'not_planned' });
 }
 
-module.exports = { readReport, triageFeedback };
+const approvalTypes = {
+  'aprobare-corectie': 'Aprobare cerută pentru o corecție',
+  'aprobare-implementare': 'Aprobare cerută pentru o implementare',
+};
+
+async function notifyApproval(github, repo, payload) {
+  const pull = payload.pull_request;
+  if (repo.owner !== 'bkm2026-web' || repo.repo !== 'manager-football' ||
+      pull?.base?.ref !== 'main' || pull.state !== 'open' || pull.draft ||
+      !Number.isSafeInteger(pull.number)) return;
+  const labels = payload.action === 'labeled' ? [payload.label?.name] :
+    payload.action === 'ready_for_review' ? (pull.labels || []).map(label => label.name) : [];
+  const requested = Object.keys(approvalTypes).filter(label => labels.includes(label));
+  if (!requested.length) return;
+  const target = { ...repo, issue_number: pull.number };
+  const comments = await github.paginate(github.rest.issues.listComments, { ...target, per_page: 100 });
+  const sent = comments.some(comment => comment.user?.login === 'github-actions[bot]' &&
+    comment.body?.startsWith('<!-- mf-approval-request-v1 -->'));
+  if (sent) return;
+  const subject = requested.length === 2 ? 'Aprobare cerută pentru corecție și implementare' : approvalTypes[requested[0]];
+  await github.rest.issues.createComment({
+    ...target,
+    body: `<!-- mf-approval-request-v1 -->\n@bkm2026-web **${subject}.** Verifică diferențele și rezultatele testelor în acest PR înainte să aprobi.`,
+  });
+}
+
+module.exports = { readReport, triageFeedback, notifyApproval };
