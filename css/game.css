@@ -612,3 +612,90 @@ a.budgetLink {
     line-height: 1.15;
   }
 }
+
+/* ==========================================================================
+   2.9.5 · Tema „Nocturnă de stadion”
+   Sursa: canvasul „Manager Fotbal – redesign mobil și desktop”.
+   Gazon închis în loc de negru, cretă pentru text și linii, un singur accent
+   (galbenul reflectoarelor) pentru acțiunea principală și momentele live.
+   Doar stil: nu schimbă structura paginilor, datele sau salvările.
+   ========================================================================== */
+:root{
+  --st-display:"Big Shoulders","Bahnschrift SemiCondensed","Bahnschrift","Avenir Next Condensed","Roboto Condensed","sans-serif-condensed","Arial Narrow",system-ui,sans-serif;
+  --st-text:"Barlow",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --st-accent:#F4C53D; --st-accent-ink:#0B3325;
+  /* zi: cretă pe alb, text de gazon */
+  --bg:#EEF3EC; --surface:#FFFFFF; --ink:#0B3325; --muted:#4A6656; --line:#D2DED5;
+  --pitch:#1D6A44; --pitch-ink:#FFFFFF; --board:#0B3325; --board-ink:#F4C53D;
+  --good:#1C7A44; --bad:#B4492A; --chip:#E3ECE5; --st-deep:#E3ECE5;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0B3325; --surface:#10412F; --ink:#F0F4EC; --muted:#A8C2B4; --line:#2E5E4A;
+    --pitch:#1D6A44; --pitch-ink:#FFFFFF; --board:#06251B; --board-ink:#F4C53D;
+    --good:#8FE3AE; --bad:#FFA585; --chip:#16523B; --st-deep:#082A1F;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0B3325; --surface:#10412F; --ink:#F0F4EC; --muted:#A8C2B4; --line:#2E5E4A;
+  --pitch:#1D6A44; --pitch-ink:#FFFFFF; --board:#06251B; --board-ink:#F4C53D;
+  --good:#8FE3AE; --bad:#FFA585; --chip:#16523B; --st-deep:#082A1F;
+}
+/* fonturile se folosesc doar dacă sunt instalate local sau adăugate în repository (docs/design.md) */
+@font-face{font-family:"Big Shoulders";src:local("Big Shoulders"),local("BigShoulders-ExtraBold");font-weight:600 800;font-display:swap}
+@font-face{font-family:"Barlow";src:local("Barlow"),local("Barlow-Regular");font-weight:400 700;font-display:swap}
+
+body{font-family:var(--st-text);background:var(--bg);color:var(--ink)}
+h1,h2,h3,.num,.money,.board .score,.board .tn,.pbt b,.ovr,.btn.big,.playbar .btn,.club297number,.ux173heading h2{font-family:var(--st-display)!important;letter-spacing:.01em;font-stretch:condensed}
+
+/* antet: fără bara verde plină */
+.top{background:var(--st-deep);color:var(--ink);border-bottom:1px solid var(--line)}
+.top :is(a,button,.money,small){color:var(--ink)}
+.top .save176status{color:var(--muted)}
+
+/* butoane: accentul doar pentru acțiunea principală */
+.btn{background:var(--st-accent);color:var(--st-accent-ink);border-radius:12px;font-weight:700}
+.btn.ghost,.btn.small.ghost,a.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:600}
+.btn:focus-visible,.tabs :is(button,a):focus-visible,.ux173tile:focus-visible{outline:3px solid var(--st-accent);outline-offset:2px}
+.playbar .btn.pb{background:var(--st-accent);color:var(--st-accent-ink);border-radius:14px}
+.playbar .btn.pb small{color:var(--st-accent-ink);opacity:.85}
+
+/* navigarea de jos și bara laterală pe desktop */
+.dock{background:var(--st-deep);border-top-color:var(--line)}
+.dock:not([hidden]){background:var(--st-deep);border-right-color:var(--line)}
+.tabs :is(button,a){color:var(--muted)}
+.tabs :is(button,a)[aria-current="page"],:root[data-theme="dark"] .tabs :is(button,a)[aria-current="page"]{color:var(--ink);box-shadow:inset 0 3px 0 var(--st-accent);font-weight:700}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tabs :is(button,a)[aria-current="page"]{color:var(--st-accent)}}
+:root[data-theme="dark"] .tabs :is(button,a)[aria-current="page"]{color:var(--st-accent)}
+
+/* suprafețe: o singură formă de panou, fără umbre */
+.panel{background:var(--surface);border:1px solid var(--line);box-shadow:none;border-radius:18px}
+.ux173tile{background:transparent;border:1px solid var(--line);border-radius:14px}
+.ux173tile .ux173ico{color:var(--ink)}
+.seg button{background:transparent;border-color:var(--line);color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* clasament: rândul tău în accent */
+tr.me td{background:var(--st-accent);color:var(--st-accent-ink);font-weight:700}
+tr.me td a,tr.me td .linkbtn{color:var(--st-accent-ink)}
+
+/* tabela de marcaj */
+.board{background:var(--board);color:#F0F4EC}
+.board .score{color:var(--st-accent)}
+/* bara laterală pe desktop: elementul activ în cretă */
+.dock .tabs :is(button,a)[aria-current=page],:root[data-theme="dark"] .dock .tabs :is(button,a)[aria-current="page"]{background:var(--ink);color:var(--bg);box-shadow:none}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .dock .tabs :is(button,a)[aria-current="page"]{background:var(--ink);color:var(--bg);box-shadow:none}}
+
+/* Accentul rămâne al acțiunii principale; operațiunile din panouri au contur. */
+.btn:not(.pb):not(.st-primary) {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+.board .btn:not(.pb):not(.st-primary) { color: #f0f4ec; border-color: #567b69; }
+.top .gameMenuTrigger { border-color: var(--line); }
+:root[data-theme="light"] .tabs :is(button,a)[aria-current="page"] { color: var(--ink); }
+a:focus-visible, summary:focus-visible, select:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}

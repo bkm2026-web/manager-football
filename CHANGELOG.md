@@ -2,6 +2,16 @@
 
 Istoricul patch-urilor pentru Manager Fotbal, cu modificările, testele executate și linkurile GitHub.
 
+## 2.9.5 beta · Tema „Nocturnă de stadion” · 4 decembrie 2026
+
+Build `2.9.5-beta`, bază `2.9.4-beta`. Doar stil, în `css/game.css`: structura paginilor, datele și salvările nu se schimbă.
+
+- Culori noi pentru modul întunecat (gazon închis, text „cretă”) și pentru modul luminos.
+- Un singur accent, galbenul reflectoarelor, pentru acțiunea principală: bara „Intră în meci”, butoanele principale și rândul clubului tău în clasament.
+- Antetul nu mai e o bară verde plină; navigarea de jos și bara laterală de pe desktop marchează secțiunea activă.
+- Font condensat pentru cifre și titluri, cu fonturi de sistem ca rezervă; jocul nu încarcă fonturi din rețea.
+- [Tokenii, fonturile și fazele următoare (DES-01–DES-08)](docs/design.md)
+
 ## 2.9.4 beta · Pornirea meciului · 4 decembrie 2026
 
 Build `2.9.4-beta`.
