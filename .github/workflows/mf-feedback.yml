@@ -1,0 +1,28 @@
+name: MF feedback
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: mf-feedback-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  triage:
+    if: startsWith(github.event.issue.title, '[Manager Fotbal] ')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/github-script@v8
+        with:
+          script: |
+            const { triageFeedback } = require('./scripts/feedback-intake.cjs');
+            await triageFeedback(github, context.repo, context.payload.issue);

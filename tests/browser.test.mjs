@@ -174,10 +174,13 @@ test('keeps the previous durable save on interrupted writes and quota errors, th
   assert.equal(observed.after, observed.before);
   assert.match(await page.locator('.save176status').textContent(), /Salvare eșuată/);
 
-  await page.evaluate(async () => {
-    retrySave176(2);
-    await window.mfAwaitLocal2915();
-  });
+  await page.locator('#top').getByRole('button', { name: 'Joc', exact: true }).click();
+  await page.locator('#view').getByRole('button', { name: /Despre joc/ }).click();
+  await page.getByRole('button', { name: 'Raportează o problemă' }).click();
+  const report = page.getByRole('dialog', { name: 'Raportează o problemă' });
+  await report.getByRole('button', { name: 'Reîncearcă salvarea locală' }).click();
+  await report.getByText('Salvarea locală a fost confirmată. Poți continua cariera.', { exact: true }).waitFor();
+  await report.getByRole('button', { name: 'Închide raportul' }).click();
   assert.equal(await page.locator('.save176status').textContent(), 'Salvat');
   const budgets = await page.evaluate(async () => {
     const readBudget = async key => parseCareer177(await rawCareer177(
@@ -290,10 +293,19 @@ test('opens the game menu and display preferences before selecting a career on d
   await page.getByRole('button', { name: /Despre joc/ }).click();
   const release = await page.locator('meta[name="mf-release"]').getAttribute('content');
   await page.getByText(release, { exact: true }).waitFor();
-  await page.getByText('Editor PRO cu previzualizare și resetare individuală.', { exact: true }).waitFor();
+  await page.getByText('Rapoarte pe GitHub și reîncercarea salvării locale.', { exact: true }).waitFor();
   await page.getByRole('button', { name: 'Raportează o problemă' }).click();
   const report = page.getByRole('dialog', { name: 'Raportează o problemă' });
   await report.waitFor();
+  await page.evaluate(() => { window.open = url => { window.feedbackTargetForTest = url; return null; }; });
+  await report.getByLabel('Tipul raportului').selectOption('suggestion');
+  await report.getByLabel('Ce s-a întâmplat? (obligatoriu)').fill('Probă de sugestie\n@exemplu');
+  await report.getByRole('button', { name: 'Deschide raport public pe GitHub' }).click();
+  const target = new URL(await page.evaluate(() => window.feedbackTargetForTest));
+  assert.equal(target.origin + target.pathname, 'https://github.com/bkm2026-web/manager-football/issues/new');
+  assert.match(target.searchParams.get('body'), /:suggestion:2\.9\.17-preview1-mf015 -->/);
+  assert.match(target.searchParams.get('body'), /\n    @exemplu/);
+  assert.doesNotMatch(target.searchParams.get('body'), /recentEvents|previousErrors|userAgent|"context"/);
   await report.getByRole('button', { name: 'Închide raportul' }).click();
   await page.getByRole('button', { name: /Meniu joc/ }).filter({ hasText: '‹' }).click();
   await page.getByRole('button', { name: /Afișare/ }).click();

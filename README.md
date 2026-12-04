@@ -17,6 +17,8 @@ MF-009 actualizează recrutarea cluburilor AI. Motivele tranzacțiilor sunt vizi
 | Verifică versiunea și actualizările | Versiunea apare în **Joc → Despre joc**. Comanda **Verifică actualizările** este în **Joc → Salvări și sloturi**. În aplicația instalată, apasă **Actualizează** când apare notificarea. |
 | Raportează o problemă | **Joc → Despre joc → Raportează o problemă** sau **Ghid → Ajutor și feedback**. Poți partaja, copia sau descărca raportul ca să îl trimiți dezvoltatorului. |
 
+Build-ul de test MF-015 adaugă deschiderea rapoartelor publice pe GitHub și reîncercarea salvării locale direct din formular. [Detaliile patch-ului](docs/mf-015.md)
+
 MF-010/011 adaugă progresul jucătorilor la **Lot → Antrenament** și aliniază navigarea pe mobil și desktop. [Detaliile patch-ului](docs/mf-010-011.md)
 
 MF-012 adaugă previzualizarea modificărilor și revenirea la denumirea implicită pentru elementul selectat în **Joc → Editor carieră → PRO demo**. [Detaliile patch-ului](docs/mf-012.md)

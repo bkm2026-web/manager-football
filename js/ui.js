@@ -193,9 +193,67 @@ function reportBuild221(){const d=document.getElementById('report221dialog'),inc
 function reportPreview221(){const d=document.getElementById('report221dialog');if(!reportOpened221||!d.open)return;d.querySelector('#report221preview').value=JSON.stringify(reportBuild221(),null,2);d.querySelector('#report221count').textContent=reportOpened221.events.length+' evenimente recente · '+reportOpened221.events.filter(x=>x.kind==='error').length+' erori în jurnalul de acțiuni';}
 function openReport221(trigger){if(liveAuto23)pauseAuto23();const d=document.getElementById('report221dialog');if(d.open)return;reportTrigger221=trigger;const time=new Date().toISOString();let random='';try{random=Array.from(crypto.getRandomValues(new Uint8Array(4)),x=>x.toString(16).padStart(2,'0')).join('');}catch(_){random=String(Date.now()%1000000);}
  reportOpened221={id:time.replace(/[^0-9]/g,'')+'-'+random,time,context:reportContext221(),environment:{browser:reportClean221(navigator.userAgent,240),viewport:{width:innerWidth,height:innerHeight},online:navigator.onLine,language:navigator.language,storageSupported:typeof indexedDB!=='undefined',workerSupported:typeof Worker==='function',gzipSupported:typeof CompressionStream==='function',displayMode:window.matchMedia('(display-mode: standalone)').matches?'standalone':'browser'},events:JSON.parse(JSON.stringify(reportEvents221)),errors:getErrors176().slice(0,8).map(x=>({time:reportClean221(x?.time,32),version:reportToken221(x?.version)||reportClean221(x?.version,20),message:reportClean221(x?.text)}))};
- d.querySelector('#report221status').textContent='';d.showModal();reportPreview221();d.querySelector('#report221desc').focus();}
+ d.querySelector('#report221status').textContent='';
+ d.querySelector('[data-report-mode="repair"]').hidden=!canRetryReportSave015();
+ d.showModal();reportPreview221();d.querySelector('#report221desc').focus();}
 function reportStatus221(s){document.getElementById('report221status').textContent=s;}
-async function sendReport221(mode){const d=document.getElementById('report221dialog');if(!d.open||!reportOpened221)return;const r=reportBuild221();if(!r.description){reportStatus221('Descrie ce s-a întâmplat înainte de a exporta.');d.querySelector('#report221desc').focus();return;}const text=JSON.stringify(r,null,2),name='ManagerFotbal_raport_'+r.id+'.json',blob=new Blob([text],{type:'application/json'});reportPreview221();
+const reportCategories015 = {
+  bug:'Eroare', balance:'Echilibru', tactics:'Meci și tactică',
+  save:'Salvare', ui:'Interfață', suggestion:'Sugestie',
+};
+function publicIssue015(report) {
+  const category = Object.hasOwn(reportCategories015, report.category) ? report.category : 'bug';
+  const release = document.querySelector('meta[name="mf-release"]')?.content;
+  const build = /^[a-z0-9][a-z0-9.-]{0,62}$/.test(release || '') ? release : 'necunoscut';
+  // Insert the user's text as indented code so Markdown and mentions stay literal.
+  const literal = value => String(value).replace(/\r\n?/g, '\n').split('\n').map(line => '    ' + line).join('\n');
+  const body = [
+    `<!-- mf-feedback-v1:${report.id}:${category}:${build} -->`,
+    '### Ce s-a întâmplat', literal(report.description),
+    '### Rezultat așteptat', literal(report.expected || 'Nespecificat'),
+    '### Versiune', build,
+  ];
+  const url = new URL('https://github.com/bkm2026-web/manager-football/issues/new');
+  url.searchParams.set('title', `[Manager Fotbal] ${reportCategories015[category]}`);
+  url.searchParams.set('body', body.join('\n\n'));
+  return url;
+}
+function canRetryReportSave015() {
+  return !!state && saveFailedRefs176.get(slot)?.ref === state
+    && !saveDeleting2915.has(slot) && !saveQueues176.has(slot) && !savePending176.has(slot);
+}
+async function retryReportSave015(button) {
+  if (!canRetryReportSave015()) return;
+  const career = state, slotNumber = slot, report = reportOpened221;
+  button.disabled = true;
+  reportStatus221('Se reîncearcă salvarea locală…');
+  try {
+    retrySave176(slotNumber);
+    await window.mfAwaitLocal2915(false);
+    if (state !== career || slot !== slotNumber || saveFailures176.has(slotNumber) || !cacheSlots.has(slotNumber))
+      throw Error('Salvarea nu este confirmată');
+    if (reportOpened221 === report) reportStatus221('Salvarea locală a fost confirmată. Poți continua cariera.');
+  } catch (_) {
+    if (reportOpened221 === report) reportStatus221('Salvarea încă nu s-a confirmat. Poți raporta problema sau exporta raportul.');
+  } finally {
+    button.disabled = false;
+    button.hidden = !canRetryReportSave015();
+  }
+}
+async function sendReport221(mode){const d=document.getElementById('report221dialog');if(!d.open||!reportOpened221)return;if(mode==='repair'){
+  await retryReportSave015(d.querySelector('[data-report-mode="repair"]'));
+  return;
+ }const r=reportBuild221();if(!r.description){reportStatus221('Descrie ce s-a întâmplat înainte de a continua.');d.querySelector('#report221desc').focus();return;}const text=JSON.stringify(r,null,2),name='ManagerFotbal_raport_'+r.id+'.json',blob=new Blob([text],{type:'application/json'});reportPreview221();
+ if(mode==='github'){
+  const url=publicIssue015(r);
+  if(url.href.length>8000){
+   reportStatus221('Textul este prea lung pentru formularul GitHub. Scurtează descrierea sau descarcă raportul.');
+   return;
+  }
+  window.open(url.href,'_blank','noopener,noreferrer');
+  reportStatus221('Confirmă publicarea în pagina GitHub. Jocul păstrează formularul deschis.');
+  return;
+ }
  try{if(mode==='download'){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);reportStatus221('Descărcare inițiată. Atașează fișierul când contactezi dezvoltatorul.');}
  else if(mode==='copy'){let ok=false;try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(text);ok=true;}}catch(_){}if(!ok){const p=d.querySelector('#report221preview');d.querySelector('#report221details').open=true;p.focus();p.select();try{ok=document.execCommand('copy');}catch(_){} }reportStatus221(ok?'Raport copiat. Trimite-l dezvoltatorului.':'Copiere automată indisponibilă. Textul este selectat; copiază-l manual.');}
  else if(mode==='share'){const file=new File([blob],name,{type:'application/json'});if(typeof navigator.share!=='function'){reportStatus221('Partajarea nu este disponibilă aici. Descarcă sau copiază raportul.');return;}const payload={title:'Manager Fotbal – raport',files:[file]};if(!navigator.canShare?.(payload)){reportStatus221('Browserul nu poate partaja acest fișier. Descarcă sau copiază raportul.');return;}await navigator.share(payload);reportStatus221('Raportul a fost predat aplicației de partajare. Jocul nu confirmă primirea.');}
