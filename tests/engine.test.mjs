@@ -272,3 +272,23 @@ test('over-indebted AI clubs restructure once without receiving cash', () => {
   })())`));
   assert.deepEqual(values, { cash: 300, debt: 2000, writedown: 2300, count: 1, penalty: 3 });
 });
+
+test('season summary includes the club’s Supercup from the current season only', () => {
+  const summaries = JSON.parse(evaluate(`JSON.stringify((() => {
+    const { lastSeason, trophies } = state;
+    try {
+      state.lastSeason = { div: 1, pos: 1, euroQual: {}, up: [], down: [], won: ['Cupa Națională'] };
+      state.trophies = [{ season: state.season - 1, title: 'Supercupa' }];
+      const previousSeason = seasonSummary();
+      state.trophies.push({ season: state.season, title: 'Supercupa' });
+      const currentSeason = seasonSummary();
+      state.lastSeason.won.push('Supercupa');
+      return { previousSeason, currentSeason, alreadyIncluded: seasonSummary() };
+    } finally {
+      Object.assign(state, { lastSeason, trophies });
+    }
+  })())`));
+  assert.doesNotMatch(summaries.previousSeason, /Supercupa/);
+  assert.match(summaries.currentSeason, /Trofee: Cupa Națională, Supercupa\./);
+  assert.equal(summaries.alreadyIncluded.match(/Supercupa/g).length, 1);
+});

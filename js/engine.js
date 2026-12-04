@@ -2798,7 +2798,13 @@ function seasonSummary(){
   const q = L.euroQual, qk = EU_KEYS.find(k => [].concat(q[k]).includes(0));
   const euTxt = qk ? `<p><b>Te-ai calificat în ${EU[qk].name}!</b> Primești ${money(EU[qk].part)} prima de participare la începutul sezonului.</p>` : '';
   const euPast = L.euRes ? `<p>În ${EU[L.euRes.comp].name} ai ajuns până la: ${STAGE_NAME[L.euRes.stage]}.</p>` : '';
-  const won = L.won && L.won.length ? `<p><b>Trofee: ${L.won.map(esc).join(', ')}.</b></p>` : '';
+  const seasonTrophies = [...(L.won || [])];
+  // Supercupa se joacă după ce se construiește rezumatul de bază al sezonului.
+  if (!seasonTrophies.includes('Supercupa') &&
+      S.trophies.some(trophy => trophy.season === S.season && trophy.title === 'Supercupa')) {
+    seasonTrophies.push('Supercupa');
+  }
+  const won = seasonTrophies.length ? `<p><b>Trofee: ${seasonTrophies.map(esc).join(', ')}.</b></p>` : '';
   const B = L.board;
   const boardTxt = B ? `<div class="check ${B.ok ? 'ok' : ''}"><b>Conducerea:</b> obiectivul a fost „${esc(B.label)}”. ${B.ok ? `Atins, primești un bonus de ${money(B.reward)}.` : 'Ratat.'} Încrederea conducerii: ${B.conf}% (${B.delta >= 0 ? '+' : ''}${B.delta}).</div>` : '';
   const fired = S.fired ? '<div class="warn">Conducerea te-a demis. Consultă ofertele de la alte cluburi din Cariera managerului sau începe o carieră nouă.</div>' : '';

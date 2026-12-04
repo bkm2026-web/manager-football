@@ -303,7 +303,7 @@ test('opens the game menu and display preferences before selecting a career on d
   await report.getByRole('button', { name: 'Deschide raport public pe GitHub' }).click();
   const target = new URL(await page.evaluate(() => window.feedbackTargetForTest));
   assert.equal(target.origin + target.pathname, 'https://github.com/bkm2026-web/manager-football/issues/new');
-  assert.match(target.searchParams.get('body'), /:suggestion:2\.9\.17-preview1-mf015 -->/);
+  assert.ok(target.searchParams.get('body').includes(':suggestion:' + release + ' -->'));
   assert.match(target.searchParams.get('body'), /\n    @exemplu/);
   assert.doesNotMatch(target.searchParams.get('body'), /recentEvents|previousErrors|userAgent|"context"/);
   await report.getByRole('button', { name: 'Închide raportul' }).click();
