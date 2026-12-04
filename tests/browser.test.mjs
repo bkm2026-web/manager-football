@@ -885,8 +885,10 @@ test('ignores a stale match-start action after returning to the career slots', {
 
   await page.goto(origin);
   const localCareer = page.locator('[data-action="slotplay"][data-slot="2"]');
-  await localCareer.click();
-  await page.locator('#playbar [data-action="play"]').click();
-  await page.waitForFunction(() => state?.live?.mode23 === true);
+  const startMatch = page.locator('#playbar [data-action="play"]');
+  await localCareer.or(startMatch).filter({ visible: true }).waitFor();
+  if (await localCareer.isVisible()) await localCareer.click();
+  await startMatch.click();
+  await page.waitForFunction(() => slot === 2 && state?.live?.mode23 === true);
   assert.deepEqual(errors, []);
 });
