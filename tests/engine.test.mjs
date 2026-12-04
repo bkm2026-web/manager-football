@@ -292,3 +292,17 @@ test('season summary includes the club’s Supercup from the current season only
   assert.match(summaries.currentSeason, /Trofee: Cupa Națională, Supercupa\./);
   assert.equal(summaries.alreadyIncluded.match(/Supercupa/g).length, 1);
 });
+
+test('ignores a match start when no career is open', () => {
+  const remainsClosed = evaluate(`(() => {
+    const career = state;
+    try {
+      state = null;
+      onPlay();
+      return state === null;
+    } finally {
+      state = career;
+    }
+  })()`);
+  assert.equal(remainsClosed, true);
+});

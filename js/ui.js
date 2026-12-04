@@ -7,6 +7,7 @@ document.addEventListener('click', e => {
     return;
   }
   const t = e.target.closest('[data-tab],[data-action]');
+  if (t?.dataset.action === 'play' && !state) return;
   if (!t || t.disabled || t.getAttribute('aria-disabled')==='true'||seasonWorker176) return;if(handleRecoveryLegacy27(t.dataset.action,t)||handleCareer26(t.dataset.action,t)||handleStaff241(t.dataset.action,t))return;if(handleLive23(t.dataset.action,t))return;if(liveAuto23)pauseAuto23();if(handle176(t.dataset.action,t))return;
   navAction172=t;try{
   if(replayControl172(t.dataset.action,t))return;
