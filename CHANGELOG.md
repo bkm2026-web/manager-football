@@ -2,14 +2,14 @@
 
 Istoricul patch-urilor pentru Manager Fotbal, cu modificările, testele executate și linkurile GitHub.
 
-## 2.9.17 Preview 1 · MF-010 și MF-011 · în testare
+## 2.9.17 Preview 1 · MF-010 și MF-011 · 4 decembrie 2026
 
-Build `2.9.17-preview1-mf010-011`, bază `cf0bfc1`.
+Build `2.9.17-preview1-mf010-011`, commitul codului de joc `babfbb8`.
 
 - **MF-010** adaugă progresul către următorul punct de rating în fișa jucătorului și la **Lot → Antrenament**. La meciurile de campionat, minutele jucate influențează progresul. Facilitățile, accentul pe juniori și mentorii contribuie în continuare.
 - **MF-011** deschide același meniu **Lot** și **Piață** pe mobil și desktop. Navigarea cu tastatura mută focalizarea la conținutul destinației. Numele de club lungi și cardurile de progres se adaptează la ecrane înguste.
 
-[Teste și limite](docs/mf-010-011.md)
+[Teste și limite](docs/mf-010-011.md) · [PR #11](https://github.com/bkm2026-web/manager-football/pull/11) · [Publicare GitHub Pages](https://github.com/bkm2026-web/manager-football/deployments/github-pages)
 
 ## 2.9.17 Preview 1 · MF-009 hotfix 1 · 4 decembrie 2026
 
