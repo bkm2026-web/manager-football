@@ -2,6 +2,12 @@
 
 Istoricul patch-urilor pentru Manager Fotbal, cu modificările, testele executate și linkurile GitHub.
 
+## DES-07 · Facilități · 4 decembrie 2026
+
+Build `2.9.5-des07-beta`.
+
+- Stadionul are un plan cu extinderea marcată. Facilitățile sunt grupate, iar lucrările, treptele și motivele blocării sunt afișate lângă acțiuni.
+
 ## DES-06 · Club și finanțe · 4 decembrie 2026
 
 Build `2.9.5-des06-beta`.
