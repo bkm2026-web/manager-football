@@ -1,6 +1,6 @@
-# Manager Fotbal 2.9.2 beta
+# Manager Fotbal 2.9.3 beta
 
-Joc de management fotbalistic cu echipe fictive, cariere solo și acces offline după pregătirea resurselor. Versiunea publică **2.9.2 beta** aduce linkuri directe și îmbunătățiri de afișare pe mobil și desktop.
+Joc de management fotbalistic cu echipe fictive, cariere solo și acces offline după pregătirea resurselor. Versiunea publică **2.9.3 beta** respectă selecția manuală a titularilor și păstrează posturile între meciuri. [Detaliile patch-ului](docs/primul-11.md)
 
 [Joacă pe GitHub Pages](https://bkm2026-web.github.io/manager-football/) · [Changelog](CHANGELOG.md) · [Dezvoltare și lansare](docs/development.md) · [Planul v2.9.17](docs/roadmap.md)
 

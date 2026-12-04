@@ -1235,12 +1235,98 @@ function posFit22(p,s){const same=p.pos===s.group,adjacent=p.pos!=='P'&&s.group!
  const role=ROLE22[SLOTROLES22[s.pos][0]],edge=skill22(p,role[1])-p.ovr;return clamp(v+edge*.35,-4,4);
 }
 function roleOf22(p,s,conf=slotConfig22(s)){const available=SLOTROLES22[s.pos];const role=available.includes(conf.role)?conf.role:available.includes(p?.role)?p.role:available[0],r=ROLE22[role];const duty=r[4].includes(conf.duty||'!')?conf.duty:r[4].includes('S')?'S':r[4][0];return {role,duty};}
-function arrange22(squad,manual=true){const c=state.club,shape=slots22(),pool=squad.filter(p=>!p.inj&&!p.ban),used=new Set(),chosen=new Map(),xi={P:[],F:[],M:[],A:[]};
- // Explicit position assignments take priority. Never duplicate a player.
- for(const s of shape){const id=slotConfig22(s).player,p=pool.find(q=>q.id===id&&!used.has(q.id));if(p){chosen.set(s.id,p);used.add(p.id);}}
- // Fill natural groups first, so emergency cover cannot consume a specialist needed elsewhere.
- for(const natural of [true,false])for(const s of shape){if(chosen.has(s.id))continue;const options=pool.filter(p=>!used.has(p.id)&&(!natural||p.pos===s.group));if(!options.length)continue;const score=p=>{const r=roleOf22(p,s),skill=skill22(p,ROLE22[r.role][1])-p.ovr;return effOvr(p)+posFit22(p,s)+skill*.18+(manual&&c.manual&&c.lineup?.includes(p.id)?100:0);};const p=bestScore29(options,score);chosen.set(s.id,p);used.add(p.id);}
- for(const s of shape){const p=chosen.get(s.id);if(!p)continue;const {role,duty}=roleOf22(p,s),fit=posFit22(p,s);xi[s.group].push({p,eff:effOvr(p)+Math.min(0,fit)*.65,off:p.pos!==s.group,slot:s.id,position:s.pos,role,duty,fit});}return xi;
+function arrange22(squad, manual = true, selection = manual && state.club.manual ? state.club.lineup : []) {
+ const shape = slots22(), pool = squad.filter(p => !p.inj && !p.ban);
+ const pinned = new Map(), used = new Set(), xi = { P:[], F:[], M:[], A:[] };
+ // Pins take precedence over a list of player IDs, including a delegated list.
+ for (const slot of shape) {
+  const id = slotConfig22(slot).player;
+  const player = pool.find(p => p.id === id && !used.has(p.id));
+  if (!player) continue;
+  pinned.set(slot.id, player);
+  used.add(player.id);
+ }
+
+ const availableSlots = shape.filter(slot => !pinned.has(slot.id));
+ const remainingSlots = availableSlots.slice();
+ const selected = (Array.isArray(selection) ? selection : [])
+  .map(id => pool.find(p => p.id === id))
+  .filter(p => p && !used.has(p.id));
+ const starters = [];
+ for (const player of selected) {
+  if (used.has(player.id) || starters.length === availableSlots.length) continue;
+  starters.push(player);
+  used.add(player.id);
+ }
+
+ const memory = state.club.slotMem29?.[state.club.formation] || {};
+ // This provisional placement tells us which remaining places need cover.
+ const manualPlaces = place29(starters, remainingSlots, memory);
+ for (const [index, slot] of remainingSlots.entries()) {
+  if (manualPlaces.has(slot.id)) remainingSlots[index] = null;
+ }
+ for (const natural of [true, false]) {
+  for (const [index, slot] of remainingSlots.entries()) {
+   if (!slot) continue;
+   const options = pool.filter(p => !used.has(p.id) && (!natural || p.pos === slot.group));
+   if (!options.length) continue;
+   const player = bestScore29(options, p => effOvr(p) + positionScore29(p, slot));
+   starters.push(player);
+   used.add(player.id);
+   remainingSlots[index] = null;
+  }
+ }
+
+ const placed = place29(starters, availableSlots, memory);
+ for (const slot of shape) {
+  const player = pinned.get(slot.id) || placed.get(slot.id);
+  if (!player) continue;
+  const { role, duty } = roleOf22(player, slot), fit = posFit22(player, slot);
+  xi[slot.group].push({
+   p:player, eff:effOvr(player) + Math.min(0, fit) * .65, off:player.pos !== slot.group,
+   slot:slot.id, position:slot.pos, role, duty, fit,
+  });
+ }
+ return xi;
+}
+function positionScore29(player, slot) {
+ const { role } = roleOf22(player, slot);
+ return posFit22(player, slot) + (skill22(player, ROLE22[role][1]) - player.ovr) * .18;
+}
+
+function place29(players, slots, memory) {
+ const placed = new Map(), remaining = new Set(players);
+ for (const slot of slots) {
+  const kept = players.find(p => remaining.has(p) && p.pos === slot.group && memory[p.id] === slot.id);
+  if (!kept) continue;
+  placed.set(slot.id, kept);
+  remaining.delete(kept);
+ }
+ // Assign natural positions first. Ties follow formation and roster order.
+ const pairs = slots.filter(slot => !placed.has(slot.id)).flatMap(slot => [...remaining].map(player => ({
+  slot, player, natural: player.pos === slot.group, score:positionScore29(player, slot),
+ })));
+ pairs.sort((a, b) => Number(b.natural) - Number(a.natural) || b.score - a.score);
+ for (const { slot, player } of pairs) {
+  if (placed.has(slot.id) || !remaining.has(player)) continue;
+  placed.set(slot.id, player);
+  remaining.delete(player);
+ }
+ return placed;
+}
+
+function rememberKickoff29(xi) {
+ const club = state.club;
+ if (!club.slotMem29 || typeof club.slotMem29 !== 'object' || Array.isArray(club.slotMem29)) club.slotMem29 = {};
+ club.slotMem29[club.formation] = Object.fromEntries(flatten24(xi).filter(x => !x.off).map(x => [x.p.id, x.slot]));
+}
+
+function lineupNote29(xi) {
+ const mode = delegation241().modes.lineup;
+ const off = xi.filter(x => x.off);
+ const staff = mode === 'manual' ? '' : `<div class="check">Primul 11 este ${mode === 'auto' ? 'ales de staff' : 'propus de staff, cu aprobarea ta'}. Pozițiile fixate în Tactică sunt păstrate. ${action173('club','responsabilitati','Vezi responsabilitățile','linkbtn')}</div>`;
+ const warning = off.length ? `<p class="note">În afara postului: ${off.map(x => `${esc(x.p.name)} pe ${esc(x.position)}`).join(', ')}.</p>` : '';
+ return staff + warning;
 }
 function tacticalControl22(){const c=state.club,raw=c.instructions||{},out={};for(const [k,def] of Object.entries(OPTIONS22))out[k]=def[2].some(x=>x[0]===raw[k])?raw[k]:0;return out;}
 function tacticalEffects22(xi,c=tacticalControl22(),familiarityValue=state.club.familiarity??50){const all=Object.values(xi).flat(),ps=all.map(x=>x.p),edge=(arr,k)=>arr.length?arr.reduce((s,p)=>s+skill22(p,[k])-p.ovr,0)/arr.length:0,m=xi.M.map(x=>x.p),a=xi.A.map(x=>x.p),f=xi.F.map(x=>x.p),wide=all.filter(x=>WIDE22.has(x.position)),left=all.filter(x=>LEFT22.has(x.position)),right=all.filter(x=>RIGHT22.has(x.position));
@@ -3920,6 +4006,7 @@ function openChance29(rate){const quality=clamp(.115+.018*(rate-1.3),.09,.185);r
 // xG generated by actual chances; one simulation loop per minute for the controlled team.
 function playHalf(m,seg,start,range23=null,xi23=null,op23=null){
  const [from,to,frac]=range23||SEGS[seg-1],xi=xi23||e12Lineup(seg),pwr=teamPower(state.squad,state.club.tactic,xi),op=op23||power(m.opp,m.type==='eu'),opTeam=T(m.opp),home=m.h===0,control=pwr.tactical.control,scale=m.type==='eu'?EU_GOAL_SCALE:GOAL_SCALE,load22=pwr.tactical.load;
+ if(from===1)rememberKickoff29(xi);
  const starters=Object.values(xi).flat().map(x=>x.p),active=starters.slice(),previous=priorCards(),cards=[],goals=[],lines=[],minutes={},score=start.slice(),trace=[],shotMap=[],stats={poss:[0,0],xg:[0,0],shots:[0,0],on:[0,0],corners:[0,0]};let opReds=previous.filter(c=>!c.us&&c.type==='red').length,opHurt=previous.filter(c=>!c.us&&c.type==='injury').length,myReds=previous.filter(c=>c.us&&c.type==='red').length;
  const yellow=new Map();for(const c of previous)if(c.type==='yellow')yellow.set(c.pid,(yellow.get(c.pid)||0)+1);const opUnavailable=new Set(previous.filter(c=>!c.us&&c.type!=='yellow').map(c=>c.pid));const expected=(a,d,h)=>clamp(1.3*Math.exp((a-d)/scale)*(h===null?1:h?1.12:.9),.15,4.7);
  const nominal24=aiStartingXI(opTeam),nominalLevel24=nominal24.length?nominal24.reduce((n,p)=>n+p.ovr,0)/nominal24.length:opTeam.str,ownStrength24=starters.length?starters.reduce((n,p)=>n+p.ovr,0)/starters.length:50,ai=aiStart24(opTeam,control,ownStrength24,from,previous),reds24=new Set(previous.filter(c=>!c.us&&c.type==='red').map(c=>c.pid)),injured24=new Set(previous.filter(c=>!c.us&&c.type==='injury').map(c=>c.pid));let oppXI=aiActive24(opTeam,ai,opUnavailable),matchup=matchup22(xi,opTeam,control,PRESETS22[ai.profile][1],oppXI);let seenActions=0;
@@ -3971,7 +4058,12 @@ function startLive23(){
 }
 function liveActive23(){const l=state.live;if(!l?.mode23)return [];if(l.minute23===0)return Object.values(bestXI(state.squad)).flat().map(x=>x.p.id);const bad=new Set(priorCards().filter(c=>c.us&&c.type!=='yellow').map(c=>c.pid));return l.roster23.filter(id=>!bad.has(id)&&state.squad.some(p=>p.id===id&&!p.inj&&!p.ban));}
 function energy23(id){const p=state.squad.find(x=>x.id===id);if(!p)return 0;const spent=partSummary29(state?.live?.parts).spent[id]||0;return clamp(Math.round((p.fit??100)-spent*clamp(1+(75-skill22(p,['REZ']))*.007+(p.age>=31?.1:0),.7,1.35)),15,100);}
-function liveXI23(){const allowed=new Set(liveActive23());const xi=arrange22(state.squad.filter(p=>allowed.has(p.id)),false);for(const x of Object.values(xi).flat())x.eff+=fatigueMod({fit:energy23(x.p.id)})-fatigueMod(x.p);return xi;}
+function liveXI23(){
+ const allowed=state.live?.minute23===0 ? null : new Set(liveActive23());
+ const xi=allowed ? arrange22(state.squad.filter(p=>allowed.has(p.id)),false) : bestXI(state.squad);
+ for(const x of flatten24(xi))x.eff+=fatigueMod({fit:energy23(x.p.id)})-fatigueMod(x.p);
+ return xi;
+}
 function liveBench23(){const l=state.live;if(!l?.mode23)return [];const bad=new Set([...l.roster23,...l.out23,...priorCards().filter(c=>c.us&&c.type!=='yellow').map(c=>c.pid)]);return state.squad.filter(p=>!p.inj&&!p.ban&&!bad.has(p.id));}
 function liveReplaceable23(){const l=state.live;if(!l?.mode23)return [];const red=new Set(priorCards().filter(c=>c.us&&c.type==='red').map(c=>c.pid));return l.roster23.filter(id=>!red.has(id)&&state.squad.some(p=>p.id===id));}
 function substitute23(out,incoming){const l=state.live;if(!l?.mode23||l.minute23<=0||l.minute23>=90||l.used23>=5||!liveReplaceable23().includes(out)||!liveBench23().some(p=>p.id===incoming))return false;
@@ -4757,7 +4849,15 @@ function staffSpend241(cost,wage=0,task=''){const d=delegation241(),l=effectiveM
  return cost<=l.fee&&Math.max(0,spent-(l.capital?capex:0))+cost<=l.season&&wage<=l.wage&&(canCommit(cost,wage)||(cost===0&&wage>0&&canEmergencySign27(cost,wage)));}
 function staffSafeSale241(p){const d=delegation241(),S=state;return !!p&&sellable(p)&&!S.live&&S.squad.length>18&&S.squad.filter(x=>x.pos===p.pos).length>FORMATIONS[S.club.formation].need[p.pos]+1&&(!d.limits.protect||!flatten24(bestXI(S.squad)).some(x=>x.p.id===p.id));}
 function staffCandidate241(k){const S=state,c=S.club,d=delegation241(),l=effectiveMandate26(d),staff=staffFor241(k),skill=staff.skill,live=S.live?.mode23?S.live:null,minute=live?.minute23||0;const p=(args,text,cost=0,wage=0)=>({task:k,args,text,cost,wage,role:staff.role,skill,internal:staff.internal,step:S.stepN,minute:live?minute:null});if(S.fired)return null;if(S.live&&!live)return null;
- if(k==='lineup'&&!minute&&!S.seasonOver){const xi=coachXI24(eligible22(),c.formation),rows=flatten24(xi);if(rows.length!==11)return null;const current=flatten24(bestXI(S.squad));if(current.map(x=>x.p.id).join()===rows.map(x=>x.p.id).join()&&!Object.values(tc22().lines?.[c.formation]||{}).some(x=>x.player))return null;return p({ids:rows.map(x=>x.p.id),formation:c.formation},'Selectează titularii după poziție și disponibilitate');}
+ if(k==='lineup'&&!minute&&!S.seasonOver){
+  const pool=eligible22();
+  const proposed=flatten24(coachXI24(pool,c.formation)).map(x=>x.p.id);
+  if(proposed.length!==11)return null;
+  const ids=flatten24(arrange22(pool,true,proposed)).map(x=>x.p.id);
+  const current=new Set(flatten24(bestXI(S.squad)).map(x=>x.p.id));
+  if(ids.length===current.size&&ids.every(id=>current.has(id)))return null;
+  return p({ids,formation:c.formation},'Selectează titularii după poziție și disponibilitate');
+ }
  if(k==='tactic'&&!S.seasonOver){const m=nextFixture();if(!m)return null;const advice=coachAdvice24(m,live?.parts||[],skill),a=advice.decision;if(a.formation===c.formation&&a.profile===(tc22().profile||STYLE24[c.tactic])&&JSON.stringify(a.control)===JSON.stringify(tacticalControl22()))return null;return p({formation:a.formation,profile:a.profile},`${a.formation} · ${PRESETS22[a.profile][0]}: ${a.reason}`);}
  if(k==='subs'&&live&&minute>0&&minute<90){const cards=priorCards().filter(x=>x.us),reds=new Set(cards.filter(x=>x.type==='red').map(x=>x.pid)),injured=new Set(cards.filter(x=>x.type==='injury').map(x=>x.pid)),yellow=new Set(cards.filter(x=>x.type==='yellow').map(x=>x.pid)),unavailable=new Set([...reds,...injured]),energy=Object.fromEntries(S.squad.map(x=>[x.id,energy23(x.id)])),r=coachReplacement24({players:S.squad,roster:live.roster23,out:live.out23,unavailable,reds,injured,yellow,energy,minute,used:live.used23,skill});if(r)return p({out:r.out,in:r.in},`${S.squad.find(x=>x.id===r.out).name} → ${S.squad.find(x=>x.id===r.in).name}: ${r.reason}`);}
  if(k==='mark'&&live&&minute>=15&&minute<90){const shots=framesOf(live.parts).slice(-15).flatMap(f=>f.shots||[]).filter(s=>s.side===1),pool=opponents24(T(nextFixture().opp)).filter(x=>x.pos!=='P'&&!priorCards().some(y=>!y.us&&y.pid===x.id&&y.type!=='yellow')),sorted=pool.map(x=>[x,shots.filter(s=>s.pid===x.id).reduce((a,s)=>a+s.xg,0)]).sort((a,b)=>b[1]-a[1]);const best=sorted[0];if(best&&best[1]>=Math.max(.18,.48-skill*.055)&&live.mark23!==best[0].id)return p({id:best[0].id},'Marcaj pentru '+best[0].name+' — ocazii recente');if(live.mark23&&!pool.some(x=>x.id===live.mark23))return p({id:''},'Anulează marcajul adversarului ieșit');}
@@ -4793,7 +4893,7 @@ function staffCandidate241(k){const S=state,c=S.club,d=delegation241(),l=effecti
 }
 function sameProposal241(a,b){return !!b&&a.task===b.task&&a.step===b.step&&a.minute===b.minute&&JSON.stringify(a.args)===JSON.stringify(b.args)&&a.cost===b.cost&&a.wage===b.wage;}
 function executeStaff241(proposal){const S=state,c=S.club,d=delegation241(),q=staffCandidate241(proposal.task);if(!sameProposal241(proposal,q)||d.modes[q.task]==='manual'||d.paused===S.stepN)return false;if(q.cost>0&&!staffSpend241(q.cost,q.wage,q.task))return false;const a=q.args;let ok=false;switch(q.task){
- case 'lineup':{const t=ensureTactics22(),lines=t.lines[c.formation]||{};for(const x of Object.values(lines))delete x.player;c.manual=true;c.lineup=a.ids.slice();ok=true;break;}
+ case 'lineup':{c.manual=true;c.lineup=a.ids.slice();ok=true;break;}
  case 'tactic':{const changed=setFormation22(a.formation);ok=setTacticPreset22(a.profile)||changed;if(ok&&S.live?.mode23)S.live.interventions23.push({min:S.live.minute23,type:'tactic',text:'Staff: '+q.text});break;}
  case 'subs':ok=substitute23(a.out,a.in);break;
  case 'mark':ok=markOpponent23(a.id);break;
@@ -5199,7 +5299,7 @@ function viewGame173(){
    </div></section>`+perfHTML29();
  }else if(section==='despre'){
   const release=document.querySelector('meta[name="mf-release"]')?.content||GAME_VERSION;
-  content=`<section class="panel"><h2>Manager Fotbal</h2><p>Versiune <strong>${esc(release.replace(/-beta$/, ' beta'))}</strong></p><p>Navigare directă și interfață adaptată pentru mobil și desktop.</p>
+  content=`<section class="panel"><h2>Manager Fotbal</h2><p>Versiune <strong>${esc(release.replace(/-beta$/, ' beta'))}</strong></p><p>Primul 11 · selecție manuală și posturi stabile.</p>
   <button class="btn ghost" type="button" data-report-open>Raportează o problemă</button></section>`;
  }else content=menu173('joc');
  return header+content;
@@ -5223,8 +5323,8 @@ viewSquad=function(){const S=state,c=S.club,v=current173('lot'),f=html173(oldSqu
  if(v==='academie')return page173('lot',v,youth?out173(youth):empty173('Academie','Construiește academia pentru a primi juniori.',action173('club','facilitati','Vezi facilitățile')));
  if(v==='imprumuturi')return page173('lot',v,loans?out173(loans):empty173('Împrumuturi','Nu ai jucători împrumutați altor cluburi.'));
  if(v==='antrenament'){const h=main.querySelector('h3'),seg=h.nextElementSibling,p=seg.nextElementSibling;seg.classList.add('wrappedOptions');return page173('lot',v,`<section class="panel"><h2>Prioritate la antrenament</h2>${out173(seg)}${out173(p)}<p class="note">Pregătire tactică: ${Math.round(c.familiarity??50)}%</p>${action173('club','facilitati','Baza de antrenament')}</section>${trainingProgress010(S.squad)}`);}
- const ids=new Set(Object.values(bestXI(S.squad)).flat().map(x=>x.p.id)),sel=new Set(c.lineup),filters=[['all','Toate posturile'],['P','Portari'],['F','Fundași'],['M','Mijlocași'],['A','Atacanți']];let arr=S.squad.filter(p=>lotPos173==='all'||p.pos===lotPos173);if(v==='contracte'&&contractUrgent173==='urgent')arr=arr.filter(p=>!p.loanIn&&p.cy<=2);if(v==='contracte')arr=arr.slice().sort((a,b)=>(a.loanIn?99:a.cy)-(b.loanIn?99:b.cy)||b.wage-a.wage);else{const order={P:0,F:1,M:2,A:3},sorts={post:(a,b)=>order[a.pos]-order[b.pos]||b.ovr-a.ovr,rating:(a,b)=>b.ovr-a.ovr,varsta:(a,b)=>a.age-b.age,contract:(a,b)=>a.cy-b.cy,forma:(a,b)=>a.fit-b.fit};arr.sort(sorts[lotSort]||sorts.post);}
- const p=pager173(v==='contracte'?'contracts':'squad',arr.length,v==='contracte'?(compact299()?4:5):7);const modes=v==='jucatori'?`<div class="seg" style="grid-template-columns:1fr 1fr" aria-label="Alegerea titularilor"><button data-action="mode" data-v="auto" aria-pressed="${!c.manual}">Automat</button><button data-action="mode" data-v="manual" aria-pressed="${c.manual}">Manual</button></div><p class="note">${c.manual?`Titulari: ${sel.size}/11. Atinge ratingul pentru a selecta.`:`Titularii sunt selectați automat · ${c.formation}`}</p>`:'';return page173('lot',v,`<section class="panel"><h2>${v==='contracte'?'Contracte și salarii':'Lot principal'} <span class="divtag">${arr.length}</span></h2>${modes}<div class="ux173filters"><label>Post<select id="ux173lotpos">${filters.map(([k,l])=>`<option value="${esc(k)}" ${lotPos173===k?'selected':''}>${l}</option>`).join('')}</select></label>${v==='jucatori'?`<label>Sortare<select id="ux173lotsort">${tables292()&&tableSort176['squad-jucatori']?'<option value="header292" selected disabled>Sortare din antetul tabelului</option>':''}${[['post','Post'],['rating','Rating'],['varsta','Vârstă'],['contract','Contract'],['forma','Formă']].map(([k,l])=>`<option value="${esc(k)}" ${lotSort===k&&!(tables292()&&tableSort176['squad-jucatori'])?'selected':''}>${l}</option>`).join('')}</select></label>`:`<label>Contract<select id="ux173urgent"><option value="all" ${contractUrgent173==='all'?'selected':''}>Toate</option><option value="urgent" ${contractUrgent173==='urgent'?'selected':''}>Expiră în 1–2 ani</option></select></label>`}</div>${tables292()?squadTable176(arr,ids,sel,v):`<ul class="plist ${v==='contracte'?'ux173contractlist':'ux173squadlist'}">${arr.slice(p.from,p.to).map(x=>v==='jucatori'?compactPlayer173(x,c.manual?sel.has(x.id):ids.has(x.id),c.manual):playerRow(x,c.manual?sel.has(x.id):ids.has(x.id),squadActs(x,S.squad.length>13),false)).join('')||'<li class="muted">Niciun jucător.</li>'}</ul>${p.html}`}<details class="ux173explain"><summary>Reguli lot și contracte</summary><p class="note">${esc(main.querySelector('h3:nth-of-type(2)')?.nextElementSibling?.nextElementSibling?.textContent||'Contractele pot fi prelungite în ultimii doi ani. Lotul minim este de 13 jucători.')}</p></details></section>`);
+ const starters=flatten24(bestXI(S.squad)),ids=new Set(starters.map(x=>x.p.id)),sel=new Set(c.lineup),filters=[['all','Toate posturile'],['P','Portari'],['F','Fundași'],['M','Mijlocași'],['A','Atacanți']];let arr=S.squad.filter(p=>lotPos173==='all'||p.pos===lotPos173);if(v==='contracte'&&contractUrgent173==='urgent')arr=arr.filter(p=>!p.loanIn&&p.cy<=2);if(v==='contracte')arr=arr.slice().sort((a,b)=>(a.loanIn?99:a.cy)-(b.loanIn?99:b.cy)||b.wage-a.wage);else{const order={P:0,F:1,M:2,A:3},sorts={post:(a,b)=>order[a.pos]-order[b.pos]||b.ovr-a.ovr,rating:(a,b)=>b.ovr-a.ovr,varsta:(a,b)=>a.age-b.age,contract:(a,b)=>a.cy-b.cy,forma:(a,b)=>a.fit-b.fit};arr.sort(sorts[lotSort]||sorts.post);}
+ const p=pager173(v==='contracte'?'contracts':'squad',arr.length,v==='contracte'?(compact299()?4:5):7);const modes=v==='jucatori'?`<div class="seg" style="grid-template-columns:1fr 1fr" aria-label="Alegerea titularilor"><button data-action="mode" data-v="auto" aria-pressed="${!c.manual}">Automat</button><button data-action="mode" data-v="manual" aria-pressed="${c.manual}">Manual</button></div><p class="note">${c.manual?`Jucători aleși: ${sel.size}/11. Apasă pe rating pentru a selecta. Fixările din Tactică au prioritate, iar locurile libere se completează automat.`:`Titularii sunt selectați automat · ${c.formation}`}</p>${lineupNote29(starters)}`:'';return page173('lot',v,`<section class="panel"><h2>${v==='contracte'?'Contracte și salarii':'Lot principal'} <span class="divtag">${arr.length}</span></h2>${modes}<div class="ux173filters"><label>Post<select id="ux173lotpos">${filters.map(([k,l])=>`<option value="${esc(k)}" ${lotPos173===k?'selected':''}>${l}</option>`).join('')}</select></label>${v==='jucatori'?`<label>Sortare<select id="ux173lotsort">${tables292()&&tableSort176['squad-jucatori']?'<option value="header292" selected disabled>Sortare din antetul tabelului</option>':''}${[['post','Post'],['rating','Rating'],['varsta','Vârstă'],['contract','Contract'],['forma','Formă']].map(([k,l])=>`<option value="${esc(k)}" ${lotSort===k&&!(tables292()&&tableSort176['squad-jucatori'])?'selected':''}>${l}</option>`).join('')}</select></label>`:`<label>Contract<select id="ux173urgent"><option value="all" ${contractUrgent173==='all'?'selected':''}>Toate</option><option value="urgent" ${contractUrgent173==='urgent'?'selected':''}>Expiră în 1–2 ani</option></select></label>`}</div>${tables292()?squadTable176(arr,ids,sel,v):`<ul class="plist ${v==='contracte'?'ux173contractlist':'ux173squadlist'}">${arr.slice(p.from,p.to).map(x=>v==='jucatori'?compactPlayer173(x,c.manual?sel.has(x.id):ids.has(x.id),c.manual):playerRow(x,c.manual?sel.has(x.id):ids.has(x.id),squadActs(x,S.squad.length>13),false)).join('')||'<li class="muted">Niciun jucător.</li>'}</ul>${p.html}`}<details class="ux173explain"><summary>Reguli lot și contracte</summary><p class="note">${esc(main.querySelector('h3:nth-of-type(2)')?.nextElementSibling?.nextElementSibling?.textContent||'Contractele pot fi prelungite în ultimii doi ani. Lotul minim este de 13 jucători.')}</p></details></section>`);
 };
 function compactPlayer173(p,inXi,toggle){const status=p.inj?`Accidentat · ${p.inj} meciuri`:p.loanIn?'Împrumutat':`Formă ${p.fit}% · moral ${moodTxt(p.mor)}`;return `<li>${toggle?`<button class="ovr${inXi?' xi':''}" data-action="pick" data-id="${esc(p.id)}" aria-pressed="${inXi}" aria-label="${inXi?'Titular':'Rezervă'}: ${esc(p.name)}">${p.ovr}</button>`:`<div class="ovr${inXi?' xi':''}" title="${esc(inXi?'Titular':'Rezervă')}">${p.ovr}</div>`}<div><div class="pname"><span class="pos">${p.pos}</span><button class="linkbtn" data-action="pcard" data-id="${esc(p.id)}">${esc(p.name)}</button></div><div class="pmeta">${p.age} ani${p.pot>p.ovr?' · pot. '+Math.round(p.pot):''} · <span class="${p.inj?'neg-v':''}">${status}</span></div></div><button class="btn ghost small ux173profilebtn" data-action="pcard" data-id="${esc(p.id)}" aria-label="Fișa ${esc(p.name)}">›</button></li>`;}
 function inboxPanel173(type){const f=html173(oldInbox173());return [...f.children].filter(x=>x.querySelector('h2')?.textContent.startsWith(type));}
