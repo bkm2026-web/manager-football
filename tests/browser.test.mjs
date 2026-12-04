@@ -847,6 +847,32 @@ test('opens precise navigation links on Android-sized and desktop layouts', { ti
   assert.deepEqual(errors, []);
 });
 
+test('keeps facility filters and project rules on the redesigned facilities route', { timeout: 90_000 }, async t => {
+  const { page, errors } = await isolatedPage(t, { width: 390, height: 844 });
+  await createCanadianCareer(page);
+  await page.locator('.tabs [data-tab="club"]').click();
+  await page.locator('.st-club-sections').getByRole('link', { name: /Facilități/ }).click();
+  assert.equal(new URL(page.url()).hash, '#mf/club/facilitati');
+  const stadium = page.locator('.st-stadium');
+  await stadium.getByRole('img', { name: /Plan stadion/ }).waitFor();
+  const actual = await stadium.locator('button[data-action="project"]').evaluate(button => {
+    const spec = facilitySpecs(state.club).find(candidate => candidate.key === button.dataset.v);
+    return {
+      matchesCost: button.previousElementSibling.textContent === money(spec.cost),
+      matchesAvailability: button.disabled === !canProject178(spec),
+      explainsUnavailable: !button.disabled || Boolean(button.closest('article').querySelector('.note')?.textContent),
+    };
+  });
+  assert.deepEqual(actual, { matchesCost: true, matchesAvailability: true, explainsUnavailable: true });
+  await page.locator('#dept297facility').selectOption('sport');
+  assert.equal(await stadium.count(), 0);
+  await page.getByRole('heading', { name: 'Pregătire și dezvoltare' }).waitFor();
+  await page.locator('#dept297facility').selectOption('stadium');
+  await stadium.getByRole('img', { name: /Plan stadion/ }).waitFor();
+  await page.getByRole('button', { name: /Activează|Oprește/ }).waitFor();
+  assert.deepEqual(errors, []);
+});
+
 test('ignores a stale match-start action after returning to the career slots', { timeout: 90_000 }, async t => {
   const { page, errors } = await isolatedPage(t, { width: 390, height: 844 });
   await createCanadianCareer(page);

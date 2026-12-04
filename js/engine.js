@@ -5365,51 +5365,6 @@ viewLeague=function(){const v=current173('liga');if(v==='national296')return pag
 function foldH3173(panel,openTitle){if(!panel)return;for(const h of [...panel.querySelectorAll(':scope > h3')]){const nodes=[];for(let e=h.nextElementSibling;e&&e.tagName!=='H3';e=e.nextElementSibling)nodes.push(e);const d=document.createElement('details');d.className='ux173profile';const title=h.textContent;d.innerHTML=`<summary>${esc(title)}</summary>`;h.replaceWith(d);d.append(...nodes);d.open=title===openTitle;}}
 function clubPanels173(){return [...html173(viewClubAll()).children];}
 function clubPanel173(prefix){return clubPanels173().find(x=>x.querySelector('h2')?.textContent.startsWith(prefix));}
-function facilityBlockSt(spec) {
- if (state.live) return 'Încheie meciul pentru a începe o lucrare.';
- if (state.seasonOver) return 'Începe sezonul următor.';
- if (spec.limit || spec.level >= spec.max) return 'Nivel maxim atins.';
- if (recovery27()?.facilities?.[spec.key === 'stadium' ? 'capacity' : spec.field] || recoveryActive27()) return 'Planul de redresare blochează investiția.';
- if (spec.strategic298 && !strategicClub294()) return 'Clubul trebuie să îndeplinească pragul strategic.';
- return canProject178(spec) ? '' : 'Bugetul sau rezerva disponibilă nu acoperă investiția.';
-}
-function stadiumPlanSt(capacity, expansion) {
- return `<svg class="st-stadium-plan" viewBox="0 0 360 180" role="img" aria-label="Plan stadion, ${capacity} de locuri${expansion?' și zona extinderii':''}">
-  <rect x="10" y="12" width="340" height="156" rx="33" fill="#082a1f" stroke="#698a7a"/>
-  <rect x="24" y="23" width="312" height="134" rx="25" fill="#16523b" stroke="#698a7a"/>
-  <rect x="56" y="36" width="248" height="108" rx="5" fill="#26664b" stroke="#a8c2b4"/>
-  <path d="M180 36v108M56 62h35v56H56m248-56h-35v56h35M56 75h14v30H56m248-30h-14v30h14" fill="none" stroke="#c1d5ca"/>
-  <circle cx="180" cy="90" r="22" fill="none" stroke="#c1d5ca"/>
-  ${expansion?'<path d="M42 25h276" stroke="#f4c53d" stroke-width="4" stroke-dasharray="6 5"/>':''}
- </svg>`;
-}
-function facilitiesSt() {
- const S=state, c=S.club, specs=facilitySpecs(c);
- const active=spec=>S.projects.find(project=>project.key===spec.key);
- const card=(spec, stadium=false)=>{
-  const job=active(spec), blocked=facilityBlockSt(spec), hasNext=!(spec.limit || spec.level>=spec.max);
-  const title=stadium ? 'Extinde stadionul' : 'Modernizează';
-  const credit=!canCommit(spec.cost,spec.delta)&&stadiumCredit178(spec)>0;
-  const levels=stadium?'':`<div class="st-levels" aria-label="Nivel ${spec.level} din ${spec.max}">${Array.from({length:5},(_,i)=>`<i class="${i<spec.level?'filled':''}"></i>`).join('')}</div>`;
-  return `<article class="panel st-facility${stadium?' st-stadium':''}"><div class="st-facility-head"><div><h2>${esc(spec.name)}</h2><strong>${stadium?esc(spec.value):'Nivel '+spec.level+' / '+spec.max}</strong></div>
-  ${stadium?`<span>${Math.round(100*expectedAttendance(c)/Math.max(1,c.capacity))}% ocupare estimată</span>`:levels}</div>
-  ${stadium?stadiumPlanSt(c.capacity,hasNext):''}
-  ${job?`<p>În lucru · ${job.remaining} etape rămase</p><progress max="${job.duration}" value="${job.duration-job.remaining}" aria-label="Progresul lucrării"></progress>`:hasNext?`<p>${esc(spec.benefit)} · ${spec.duration} etape · +${money(spec.delta)} / etapă</p>
-  <div class="st-facility-actions"><strong>${money(spec.cost)}</strong><button type="button" class="btn ${stadium?'st-primary':'ghost'}" data-action="project" data-v="${esc(spec.key)}" ${blocked?'disabled':''}>${credit?title+' cu credit':title}</button></div>${blocked?`<small class="note">${esc(blocked)}</small>`:''}`:`<p class="note">${esc(blocked)}</p>`}
-  </article>`;
- };
- const sports=['training','academy','scoutnet','medical'];
- const stadium=specs.find(spec=>spec.key==='stadium');
- const ordinary=specs.filter(spec=>!spec.strategic298 && spec.key!=='stadium');
- const strategic=specs.filter(spec=>spec.strategic298);
- const ticket=`<article class="panel st-facility"><h2>Abonamente</h2><p>${c.stN||0} abonamente · ${c.seasonTix?'Active':'Oprite'}</p><button type="button" class="btn ghost" data-action="tix">${c.seasonTix?'Oprește':'Activează'}</button></article>`;
- return page173('club','facilitati',`<div class="st-facility-grid"><div>${card(stadium,true)}</div><div>
-  <h2>Pregătire și dezvoltare</h2><div class="st-facility-cards">${ordinary.filter(spec=>sports.includes(spec.key)).map(spec=>card(spec)).join('')}</div>
-  <h2>Stadion și comerț</h2><div class="st-facility-cards">${ordinary.filter(spec=>!sports.includes(spec.key)).map(spec=>card(spec)).join('')}${ticket}</div>
-  <section class="st-strategic"><h2>Proiecte strategice</h2>${strategic.length?`<div class="st-facility-cards">${strategic.map(spec=>card(spec)).join('')}</div>`:'<p class="note">Disponibile de la 20.000 de locuri și nivelul 4 la antrenament și academie.</p>'}
-  <details class="panel"><summary>Planul de investiții și condițiile strategice</summary>${strategicPlan294()}</details></section>
- </div></div>`);
-}
 function clubOverviewSt() {
  const S=state, c=S.club, f=projectedFinance(), rule=payrollRule176(), account=account176();
  const ratio=Number.isFinite(rule.ratio) ? Math.round(rule.ratio*100) : null;
@@ -5435,7 +5390,6 @@ function clubOverviewSt() {
   <nav class="panel st-club-sections" aria-label="Secțiunile clubului"><ul>${entries}</ul></nav></div>`;
 }
 viewClub=function(){const v=current173('club'),c=state.club;if(v===HOME173)return clubOverviewSt();
- if(v==='facilitati')return facilitiesSt();
  if(v==='redresare')return page173('club',v,recoveryHTML27());
  if(v==='patrimoniu')return page173('club',v,legacyHTML27());
  if(v==='responsabilitati')return page173('club',v,delegationHTML241());
