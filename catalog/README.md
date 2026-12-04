@@ -7,9 +7,11 @@ Fiecare dintre cele 2.362 de poziții din cele 79 de asociații are un nume fict
 - **31** folosesc excepția pentru microstate din Gibraltar, Malta și San Marino. GeoNames documentează localitățile și cartierele atribuite.
 - **152** au localitatea identificată și statutul rural rămas de confirmat în Algeria, Egipt, Fiji, Coreea de Sud, Arabia Saudită, Nigeria și Insulele Solomon. Rândurile respective au marcajul `rural_status_pending`.
 
-Numele afișate sunt verificate pentru dubluri după normalizarea diacriticelor, spațiilor și punctuației și sunt comparate cu inventarul intern anterior. Verificarea de coincidențe cu registrele tuturor cluburilor reale rămâne deschisă.
+Numele afișate folosesc forma **FC Localitate**. Generatorul încearcă **AFC** și apoi **SC** când eticheta ar coincide cu o altă etichetă sau cu o cheie internă. Compararea normalizează diacriticele, spațiile și punctuația. Verificarea de coincidențe cu registrele tuturor cluburilor reale rămâne deschisă.
 
 Numele noi sunt afișate în selecția de club și în joc pentru carierele create cu versiunea acestui catalog. Motorul folosește aceleași chei, poziții și ID-uri. Salvările anterioare păstrează regulile de afișare în vigoare la crearea lor. Numele de club fondat și modificările din editor au prioritate.
+
+Pentru a reface doar etichetele, cu aceleași localități și aceeași proveniență, rulează `python3 scripts/catalog-localities.py --relabel` și apoi `npm run pwa:generate`.
 
 ## Sursă și licență
 

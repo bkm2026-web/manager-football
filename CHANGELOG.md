@@ -2,6 +2,16 @@
 
 Istoricul patch-urilor pentru Manager Fotbal, cu modificările, testele executate și linkurile GitHub.
 
+## 2.9.17 Preview 1 · MF-009 hotfix 1 · 4 decembrie 2026
+
+Build `2.9.17-preview1-mf009-hotfix1`, bază `a90dae1`.
+
+- Simularea până la finalul sezonului este în **Joc → Editor carieră → PRO demo → Simulare sezon**. Simularea unui singur meci rămâne disponibilă în **Meci**.
+- Cele 2.362 de cluburi din catalogul GeoNames folosesc denumiri scurte, precum **FC Șirnea** și **FC Port Hood**. **AFC** diferențiază etichetele care altfel s-ar repeta. Localitățile, cheile interne și denumirile personalizate din cariere sunt păstrate.
+- În Chromium au fost verificate numele în carieră, accesul FREE și PRO și anularea simulării fără avansarea carierei. Verificarea motorului a încheiat câte un sezon în România, Anglia și Canada cu seed 2917. Accesul PRO folosește modul demo existent.
+
+[PR #10](https://github.com/bkm2026-web/manager-football/pull/10) · [Catalog și surse](catalog/README.md) · [Publicare GitHub Pages](https://github.com/bkm2026-web/manager-football/deployments/github-pages)
+
 ## 2.9.17 Preview 1 · MF-009 — Transferurile AI · 3 decembrie 2026
 
 Build `2.9.17-preview1-mf009`, commitul codului de joc `764e6fa`.
