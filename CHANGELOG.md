@@ -2,6 +2,14 @@
 
 Istoricul patch-urilor pentru Manager Fotbal, cu modificările, testele executate și linkurile GitHub.
 
+## MON-02 · Produse premium funcționale · 5 decembrie 2026
+
+Build `2.9.5-mon02-products-rc1`, candidat TEST pe baza MON-01 (`4fd3a53`).
+
+- Toate cele 12 pachete individuale din catalog pot fi activate și folosite: 4 provocări, 4 colecții vizuale și 4 pachete de capital Sandbox. Fără plăți reale.
+- PRO: editare în masă, analiză istorică/CSV, simulare avansată; ULTIMATE: PRO plus provocările și colecțiile. Motorul și funcțiile normale rămân gratuite.
+- Metadate validate în salvare, confirmare și registru financiar. Motor identic. Detalii și verificări: [MON-02](docs/mon02-products.md).
+
 ## MON-01 · World Studio PRO și MF Store · 5 decembrie 2026
 
 Build `2.9.5-mon01-studio-rc1`, candidat pentru testare, bazat pe `d4146a0`.

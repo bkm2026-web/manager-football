@@ -293,7 +293,7 @@ test('opens the game menu and display preferences before selecting a career on d
   assert.equal(await page.locator('#gameMenuTitle:focus').count(), 1);
   await page.getByRole('link', { name: /Despre joc/ }).click();
   const release = await page.locator('meta[name="mf-release"]').getAttribute('content');
-  assert.equal(release, '2.9.5-mon01-studio-rc1');
+  assert.equal(release, '2.9.5-mon02-products-rc1');
   await page.getByText(release.replace(/-beta$/, ' beta'), { exact: true }).waitFor();
   await page.getByText('Pornire stabilă fără carieră deschisă.', { exact: true }).waitFor();
   await page.getByRole('button', { name: 'Raportează o problemă' }).click();
@@ -780,7 +780,7 @@ test('gates season simulation to PRO and cancels without advancing the career', 
   await page.locator('#top').getByRole('button', { name: 'Joc', exact: true }).click();
   await page.locator('#view').getByRole('button', { name: /Editor carieră/ }).click();
   const editor = page.getByRole('dialog', { name: 'Editor PRO' });
-  const season = editor.getByRole('button', { name: 'Simulare sezon', exact: true });
+  const season = editor.getByRole('button', { name: 'Simulare', exact: true });
   assert.equal(await season.count(), 0);
   await editor.getByRole('button', { name: 'Activează PRO demo', exact: true }).click();
   await season.click();
@@ -788,7 +788,7 @@ test('gates season simulation to PRO and cancels without advancing the career', 
   assert.equal(await season.count(), 0);
   await editor.getByRole('button', { name: 'Activează PRO demo', exact: true }).click();
   await season.click();
-  await editor.getByRole('button', { name: 'Simulează până la finalul sezonului', exact: true }).click();
+  await editor.getByRole('button', { name: 'Simulare standard până la finalul sezonului', exact: true }).click();
   const progress = page.locator('#sim176overlay');
   await progress.getByRole('button', { name: 'Anulează', exact: true }).click();
   await progress.waitFor({ state: 'detached' });
@@ -1152,4 +1152,75 @@ test('MF Store demo and Studio preserve the free career, preview and save Sandbo
   await page.locator('#clubName > span:not([aria-hidden])').waitFor();
   assert.deepEqual(await page.evaluate(() => [MFStudio.edition(), MFStudio.careerType(state), state.board.conf, state.managerCareer.rep, state.mfStudioHistory.length]), ['free','sandbox',37,22,1]);
   assert.deepEqual(errors, []);
+});
+
+
+test('MON-02 individual products preview, save and survive reload; Ultimate differs from Pro', { timeout: 180_000 }, async t => {
+  const { page, errors } = await isolatedPage(t, { width: 390, height: 844 });
+  await createCanadianCareer(page);
+  const open = async (category,id) => {
+    await page.evaluate(c=>mfOpenStore(c),category);
+    await page.locator(`[data-mf-product="${id}"]`).click();
+    const studio=page.locator('.mfwe-dialog[open]');await studio.waitFor();
+    assert.equal(await studio.locator('[data-mf-tab]').count(),0);
+    return studio;
+  };
+  const apply = async studio=>{
+    const before=await page.evaluate(()=>JSON.stringify(state));
+    await studio.locator('[data-mf-save]').click();await studio.locator('#mfweReview').waitFor();
+    assert.equal(await page.evaluate(()=>JSON.stringify(state)),before);
+    await studio.locator('[data-mf-confirm]').click();
+    await page.waitForFunction(()=>document.querySelector('[data-mf-status]')?.textContent.startsWith('Salvat local:'));
+    await studio.locator('[data-mf-close]').click();await studio.waitFor({state:'detached'});
+  };
+  for(const [id,value] of [['kits','stripes'],['badges','round'],['themes','ocean'],['stadiums','modern']]){
+    const studio=await open('club',id);await studio.locator('#mfstudio-choice').selectOption(value);await apply(studio);
+    assert.equal(await page.evaluate(([k,v])=>MFStudio.appearance(state)[k]===v,[id,value]),true);
+    assert.equal(await page.evaluate(()=>MFStudio.hasPro()),false);
+  }
+  assert.notEqual(await page.evaluate(()=>MFStudio.careerType(state)),'sandbox');
+  for (const [id, amount] of [['capital0', 500000], ['capital1', 2000000], ['capital2', 10000000], ['capital3', 50000000]]) {
+    const budget = await page.evaluate(() => state.club.budget);
+    await apply(await open('sandbox', id));
+    assert.equal(await page.evaluate(() => state.club.budget), budget + amount);
+    assert.equal(await page.evaluate(() => state.finLog[0].equity), amount);
+  }
+  for (const id of ['road', 'giants', 'academy', 'world']) {
+    await apply(await open('packs', id));
+    assert.equal(await page.evaluate(() => state.mfStudioProducts.challenge.id), id);
+  }
+  assert.equal(await page.evaluate(()=>MFStudio.careerType(state)),'sandbox');
+  await page.evaluate(()=>window.mfAwaitLocal2915());await page.reload();
+  await page.locator('#clubName > span:not([aria-hidden])').waitFor();
+  assert.deepEqual(await page.evaluate(()=>[MFStudio.edition(),MFStudio.appearance(state).kits,state.mfStudioProducts.challenge.id]),['free','stripes','world']);
+  await page.evaluate(()=>MFStudio.setDemo('pro'));
+  assert.equal(await page.evaluate(()=>MFStudio.hasProduct('kits')),false);
+  const player = await page.evaluate(() => {
+    const eligible = state.squad.find(p => p.ovr < 99 && !p.loanIn && !state.market.some(entry => entry.id === p.id));
+    return { id: eligible.id, ovr: eligible.ovr };
+  });
+  await page.evaluate(() => mfOpenWorldStudio('bulk'));
+  const bulk = page.getByRole('dialog', { name: 'Editor PRO' });
+  await bulk.locator('#mfstudio-delta').fill('1');
+  await apply(bulk);
+  assert.equal(await page.evaluate(id => state.squad.find(p => p.id === id).ovr, player.id), player.ovr + 1);
+  await page.evaluate(()=>MFStudio.setDemo('ultimate'));
+  assert.equal(await page.evaluate(()=>MFStudio.hasProduct('kits')&&MFStudio.hasProduct('world')),true);
+  await page.evaluate(()=>mfOpenWorldStudio('reports'));
+  const csvDownload = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Exportă CSV' }).click();
+  const csv = await csvDownload;
+  assert.equal(csv.suggestedFilename(), 'MF-istoric-cariera.csv');
+  assert.match(await readFile(await csv.path(), 'utf8'), /^season,division,position,points,wage_ratio,investment/);
+
+  const step = await page.evaluate(() => state.stepN);
+  await page.locator('[data-mf-tab="season"]').click();
+  await page.locator('#mfstudio-simcount').fill('1');
+  const worker = page.waitForEvent('worker');
+  await page.getByRole('button', { name: 'Pornește simularea' }).click();
+  await worker;
+  await page.waitForFunction(before => state.stepN === before + 1 && !seasonWorker176, step);
+  await page.evaluate(() => window.mfAwaitLocal2915());
+  assert.equal(await page.evaluate(() => parseCareer177(cacheSlots.get(slot)).stepN), step + 1);
+  assert.deepEqual(errors,[]);
 });
