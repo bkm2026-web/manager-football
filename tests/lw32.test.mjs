@@ -11,10 +11,12 @@ assert.ok(start>=0&&end>start);
 run(ui.slice(start,end));
 run(`render=()=>{};noSave=true;selectedChallenge='zero';chosenOwner178='business';uidCounter=1700000000000;let lw32seed=2917;Math.random=()=>{lw32seed=(Math.imul(lw32seed,1664525)+1013904223)>>>0;return lw32seed/4294967296};newGame('FC Orizont',false,'România','expert',4);`);
 const snapshot=()=>run(`JSON.stringify({budget:state.club.budget,players:state.squad,staff:state.club.staff,board:state.board,tactic:state.club.tactic,formation:state.club.formation,mandate:state.club.deleg241,season:state.season,week:state.week,market:state.market,youth:state.youth,projects:state.projects})`);
-test('all contextual screens show advice without changing club or market',()=>{
+test('contextual advice keeps club and market state intact',()=>{
  const before=snapshot();
- for(const [t,r] of [['meci','home'],['meci','tactica'],['club','finante'],['club','staff'],['club','responsabilitati'],['club','conducere'],['club','facilitati'],['piata','home'],['piata','oferte'],['lot','academie'],['lot','antrenament']]){
-  const html=run(`lw32Panel(${JSON.stringify(t)},${JSON.stringify(r)})`);assert.match(html,/lw32decision/,`${t}/${r}`);assert.doesNotMatch(html,/NaN|undefined|Infinity/,`${t}/${r}`);
+ for(const [kind,id] of [['match'],['tactic'],['finance'],['staff','secund'],['mandate'],['board'],['project','stadium'],['academy',''],['training']]){
+  const rows=JSON.parse(run(`JSON.stringify(lw32Advice(${JSON.stringify(kind)},${JSON.stringify(id)}))`));
+  assert.ok(rows.length,kind);
+  assert.doesNotMatch(JSON.stringify(rows),/NaN|undefined|Infinity/,kind);
  }
  assert.equal(snapshot(),before);
 });
@@ -23,15 +25,23 @@ test('transfer estimate includes transfer fee, rounded commission and 52 weekly 
  assert.equal(run('lw32TransferEstimate({price:0,wage:100,est:{lo:1}}).year'),5200);
  assert.equal(run('lw32TransferEstimate({price:1000,wage:100,est:{lo:1}}).known'),false);
 });
-test('actual market row shows cost, and unscouted players stay estimated',()=>{
- const before=snapshot();const html=run(`(()=>{const p=state.market.find(p=>p.est&&!p.scouted)||state.market[0];return marketRow(p,weakestStarters())})()`);assert.match(html,/lw32offer/);assert.match(html,/52 săpt\./);assert.match(html,/Rating estimat|Rating cunoscut/);assert.equal(snapshot(),before);
+test('market prices are shown in advice for the specific offer',()=>{
+ const before=snapshot();
+ const advice=run(`(()=>{const p=state.market.find(p=>p.est&&!p.scouted)||state.market[0];return JSON.stringify(lw32Advice('offer',String(p.id)))})()`);
+ assert.match(advice,/52 săpt\./);
+ assert.match(advice,/Rating estimat|Rating cunoscut/);
+ assert.equal(snapshot(),before);
 });
 test('owner protection and scenario reputation appear in user advice',()=>{
- assert.match(run("lw32Panel('club','conducere')"),/Nu poți fi demis/);assert.match(run("lw32Panel('club','conducere')"),/reputație 0\/100/);
+ const advice=run("JSON.stringify(lw32Advice('board'))");
+ assert.match(advice,/Nu poți fi demis/);
+ assert.match(advice,/reputație 0\/100/);
 });
 test('manual mandate and effective strength explained, no new action is executed',()=>{
- const before=snapshot();const h=run("lw32Panel('meci','tactica')");assert.match(h,/Manual/);assert.match(h,/Puterea estimată/);assert.match(h,/nu execută tactica/);assert.equal(snapshot(),before);
-});
-test('inserts a visible panel after existing navigation and preserves original controls',()=>{
- assert.equal(run(`lw32Insert('<header>H</header><button>OK</button>','<section>A</section>')`),'<header>H</header><section>A</section><button>OK</button>');
+ const before=snapshot();
+ const tacticalAdvice=run("JSON.stringify(lw32Advice('tactic'))");
+ const delegationAdvice=run("JSON.stringify(lw32Advice('mandate'))");
+ assert.match(tacticalAdvice,/Puterea estimată/);
+ assert.match(delegationAdvice,/nu execută tactica/);
+ assert.equal(snapshot(),before);
 });

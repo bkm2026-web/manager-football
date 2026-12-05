@@ -2,6 +2,13 @@
 
 Istoricul patch-urilor pentru Manager Fotbal, cu modificările, testele executate și linkurile GitHub.
 
+## LW32 RC3 · Ajutor lângă acțiuni · 5 decembrie 2026
+
+Build `2.9.5-lw32-rc3`, pe baza `2.9.5-lw32-rc2`.
+
+- Recomandările de tactică, finanțare, transferuri și investiții se deschid din butonul „?” de lângă decizie.
+- La o ofertă sau o lucrare, dialogul arată costul și datele pentru opțiunea selectată.
+
 ## LW32 RC2 · Motor și sprijin pentru decizie · 5 decembrie 2026
 
 Build `2.9.5-lw32-rc2`. Bază GitHub `dd8c055e0fe99881a9eab50aa6e5c961b5e6085d` (DES-08).

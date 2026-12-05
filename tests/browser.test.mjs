@@ -293,7 +293,7 @@ test('opens the game menu and display preferences before selecting a career on d
   assert.equal(await page.locator('#gameMenuTitle:focus').count(), 1);
   await page.getByRole('link', { name: /Despre joc/ }).click();
   const release = await page.locator('meta[name="mf-release"]').getAttribute('content');
-  assert.equal(release, '2.9.5-lw32-rc2');
+  assert.equal(release, '2.9.5-lw32-rc3');
   await page.getByText(release.replace(/-beta$/, ' beta'), { exact: true }).waitFor();
   await page.getByText('Pornire stabilă fără carieră deschisă.', { exact: true }).waitFor();
   await page.getByRole('button', { name: 'Raportează o problemă' }).click();
@@ -922,37 +922,48 @@ test('ignores a stale match-start action after returning to the career slots', {
   assert.deepEqual(errors, []);
 });
 
-// LW32: actual rendered decision panels, both layouts, and existing navigation.
-test('LW32 decision support is visible and navigable on phone and desktop', { timeout: 120_000 }, async t => {
+test('LW32 advice opens beside the relevant action on mobile and desktop', { timeout: 120_000 }, async t => {
   const { page, errors } = await isolatedPage(t, { width: 390, height: 844 });
   await createCanadianCareer(page);
-  for (const viewport of [{width:390,height:844},{width:1366,height:900}]) {
+  await page.evaluate(()=>{
+    state.club.academyLvl=1;
+    state.youth.push({...state.squad[0],id:'lw32-test-junior',name:'Junior de test',age:17,wage:500});
+  });
+  for (const viewport of [{ width: 390, height: 844 }, { width: 1366, height: 900 }]) {
     await page.setViewportSize(viewport);
-    for (const [tabName,section,title] of [
-      ['meci','tactica','Recomandarea tactică a staffului'],
-      ['club','finante','Decizii financiare'],
-      ['club','staff','Competență și cost'],
-      ['club','responsabilitati','Competență și cost'],
-      ['club','conducere','Siguranța carierei și obiective'],
-      ['club','facilitati','Prioritatea investițiilor'],
-      ['piata','oferte','Plan de recrutare'],
-      ['lot','academie','Plan de dezvoltare'],
-      ['lot','antrenament','Plan de dezvoltare'],
+    for (const [tabName, section, action, title] of [
+      ['meci', 'home', '[data-action="simone"]', 'Înainte să joci'],
+      ['meci', 'tactica', 'label[for="t22formation"]', 'Alegerea tacticii'],
+      ['club', 'finante', '[data-action="ux173go"][data-v="redresare"]', 'Decizia de finanțare'],
+      ['club', 'staff', '[data-action="staff"]', 'Angajare sau promovare'],
+      ['club', 'responsabilitati', 'label:has(select[data-d241task="tactic"])', 'Controlul tacticii'],
+      ['club', 'facilitati', '.st-facility-actions [data-action="project"]', 'Costul și beneficiul lucrării'],
+      ['piata', 'oferte', '[data-action="buy"]', 'Evaluarea ofertei'],
+      ['lot', 'academie', '[data-action="promote"]', 'Promovarea juniorului'],
+      ['lot', 'antrenament', '[data-action="focus"]', 'Prioritatea la antrenament'],
     ]) {
       await page.evaluate(([t,v])=>{route173(t,v);render();},[tabName,section]);
-      const panel=page.getByRole('region',{name:title,exact:true});
-      await panel.waitFor({state:'visible'});
-      assert.doesNotMatch(await panel.innerText(),/NaN|undefined|Infinity/);
+      assert.equal(await page.locator('.lw32decision,.lw32offer,.lw32dialog').count(),0);
+      const help=page.locator(`#view ${action} + .lw32help`).first();
+      await help.waitFor({state:'attached'});
+      if(!await help.isVisible())await help.locator('xpath=ancestor::details[1]/summary').click();
+      const before=await page.evaluate(()=>[state.stepN,state.club.budget,state.club.formation]);
+      await help.click();
+      const dialog=page.getByRole('dialog',{name:title,exact:true});
+      await dialog.waitFor();
+      assert.doesNotMatch(await dialog.innerText(),/NaN|undefined|Infinity/);
+      if(section==='oferte')assert.match(await dialog.innerText(),/52 săpt\./);
+      if(viewport.width===390)await dialog.getByRole('button',{name:'Închide'}).click();
+      else await page.keyboard.press('Escape');
+      await dialog.waitFor({state:'detached'});
+      assert.equal(await help.evaluate(button=>document.activeElement===button),true);
+      assert.deepEqual(await page.evaluate(()=>[state.stepN,state.club.budget,state.club.formation]),before);
     }
     await page.evaluate(()=>{route173('club','finante');render();});
-    await page.getByRole('region',{name:'Decizii financiare'}).locator('[data-action="ux173go"][data-target="lot"][data-v="contracte"]').click();
+    await page.getByRole('button',{name:'Ajutor · Decizia de finanțare'}).click();
+    await page.getByRole('dialog',{name:'Decizia de finanțare'}).getByRole('button',{name:'Contracte',exact:true}).click();
     assert.equal(await page.evaluate(()=>tab),'lot');
     assert.equal(await page.evaluate(()=>current173('lot')),'contracte');
-    await page.evaluate(()=>{route173('piata','oferte');render();});
-    if(await page.evaluate(()=>state.market.length)>0) {
-      // Market filters default to all; the cost must be shown in list/table parity.
-      assert.ok(await page.locator('.lw32offer').count()>0);
-    }
   }
   assert.deepEqual(errors,[]);
 });

@@ -808,9 +808,6 @@ function lw32TransferEstimate(p){
  const upfront=fee+Math.round(fee*.04);
  return {fee,weekly,upfront,year:upfront+52*weekly,known:!!p.scouted||!p.est};
 }
-function lw32Rows(title,rows,foot=''){
- return `<section class="panel lw32decision" aria-label="${esc(title)}"><div class="eyebrow">Sprijin pentru decizie</div><h2>${esc(title)}</h2>${rows.map(r=>`<div class="lw32row"><div><b>${esc(r.title)}</b><p>${esc(r.detail)}</p></div>${r.link?action173(r.link[0],r.link[1],r.link[2]):''}</div>`).join('')}${foot?`<p class="lw32foot">${esc(foot)}</p>`:''}</section>`;
-}
 function lw32FinanceRows(){
  const f=projectedFinance(),r=payrollRule176(),risk=c1UserRisk(f),pct=x=>Number.isFinite(x)?Math.round(x*100)+'%':'indisponibil';
  const headroom=Math.max(0,Math.floor((mf015UserCapacity()-r.annual)/52));
@@ -831,11 +828,12 @@ function lw32CoachRows(){
  {title:'Puterea estimată pentru acest meci',detail:`Atac: ${own.att.toFixed(1)} vs. ${op.att.toFixed(1)} · apărare: ${own.def.toFixed(1)} vs. ${op.def.toFixed(1)}. Ratingul nominal nu este suficient: contează titularii, posturile, atributele, energia și stafful.`,link:['meci','adversar','Adversar']},
  {title:'Tu stabilești autoritatea staffului',detail:mode==='manual'?'Recomandare informativă: stafful nu execută tactica în locul tău.':mode==='approval'?'Propunerile se execută numai după aprobare, dacă rămân eligibile.':'Stafful poate executa decizii în limitele mandatului și disponibilității lotului.',link:['club','responsabilitati','Mandat']}];
 }
-function lw32StaffRows(){
- const role=staffFor241('tactic'),current=state.club.staff?.secund||0,next=current+1,rows=[{title:`Responsabil tactică: ${role.label}, nivel ${role.skill}`,detail:'Nivelul 3 aplică reguli de adaptare; nivelul 5 poate compara mai multe planuri fezabile, ocaziile estimate, energia și riscul schimbării. Avantajul nu garantează victoria.',link:['club','responsabilitati','Responsabilități']}];
- const w3=staffWage(3,'secund'),w5=staffWage(5,'secund');
- rows.push({title:'Compară costul nivelurilor 3 și 5',detail:`Secund: ${money(w3)}/săpt. la nivel 3, ${money(w5)}/săpt. la nivel 5; diferență ${money((w5-w3)*52)}/an. ${STAFF_MAX()<5?'Nivelul 5 nu este disponibil în divizia curentă.':'Verifică următorul upgrade și rezerva înainte de angajare.'}`});
- if(!state.live&&!state.seasonOver&&!state.fired&&next<=STAFF_MAX()){const q=staffHireCheck26('secund',next);rows.push({title:`Următorul pas pentru secund: nivel ${next}`,detail:`${q.ok?'Eligibil conform verificării curente':q.reason||'Indisponibil'}. Cost unic ${money(staffWage(next,'secund')*10)}; salariu suplimentar ${money(staffWage(next,'secund')-staffWage(current,'secund'))}/săpt.`});}
+function lw32StaffRows(key='secund'){
+ const role=STAFF[key],current=state.club.staff?.[key]||0,next=current+1;
+ const wage=staffWage(next,key),extra=wage-staffWage(current,key);
+ const check=staffHireCheck26(key,next);
+ const rows=[{title:role.name,detail:`${check.ok?'Disponibil acum':check.reason||'Indisponibil'} · cost unic ${money(wage*10)} · salariu suplimentar ${money(extra)}/săpt.`}];
+ if(key==='secund')rows.push({title:'Ce primești la nivelul următor',detail:'Nivelul 3 adaptează planul după reguli. Nivelul 5 poate compara mai multe planuri, în funcție de energie și adversar.'});
  return rows;
 }
 function lw32BoardRows(){
@@ -846,28 +844,81 @@ function lw32AcademyRows(){
  const y=state.youth||[],ready=y.filter(p=>p.age>=17),rare=y.filter(p=>p.pot>=95);
  return [{title:'Dezvoltă prin pregătire și participare',detail:`Academie nivel ${state.club.academyLvl}/5 · antrenamente ${state.club.trainingLvl}/5 · ${ready.length} juniori de cel puțin 17 ani. Potențialul este plafon posibil, nu rating garantat. Planifică minute, rotație și împrumuturi potrivite.`,link:['lot','antrenament','Antrenamente']},{title:rare.length?'Talente rare în academie':'Urmărește generațiile viitoare',detail:rare.length?`${rare.length} juniori cu potențial de cel puțin 95. Compară nevoia pe post și șansele reale de joc înainte de promovare.`:'Talentele 95–99 sunt rare; nu apar garantat în fiecare generație.',link:['lot','academie','Academie']}];
 }
-function lw32ProjectRows(){
- const c=state.club,fs=facilitySpecs(c),available=fs.filter(f=>!f.limit&&f.level<f.max&&!state.projects.some(p=>p.key===f.key)),order=['training','academy','scoutnet','medical'],f=order.map(k=>available.find(x=>x.key===k)).find(Boolean);
- const rows=[{title:'Investește după asigurarea rezervei',detail:`Numerar ${money(c.budget)}; buget orientativ după rezervă ${money(projectedFinance().transferBudget)}. Verifică și costurile recurente, nu doar prețul lucrării.`,link:['club','finante','Finanțe']}];
- if(f)rows.push({title:`Opțiune sportivă de analizat: ${f.name} ${f.level} → ${f.level+1}`,detail:`Cost ${money(f.cost)} · ${f.benefit}. ${f.desc} Nu reprezintă o aprobare de investiție; eligibilitatea se verifică în cardul facilității.`});
- return rows;
+function lw32ProjectRows(key){
+ const spec=facilitySpecs(state.club).find(candidate=>candidate.key===key);
+ return [
+  {title:spec.name,detail:`${spec.benefit} · ${money(spec.cost)} · ${spec.duration} etape · +${money(spec.delta)} pe etapă.`},
+  {title:'Verifică rezerva înainte de investiție',detail:`Buget orientativ după rezervă ${money(projectedFinance().transferBudget)}.`,link:['club','finante','Vezi finanțele']},
+ ];
 }
-function lw32Panel(tabName,route){
- if(!state)return '';
- if(tabName==='meci'&&route==='home'&&!state.live)return lw32Rows('Prioritățile managerului',[...lw32FinanceRows().slice(0,1),...lw32DepthRows().slice(0,1),...lw32BoardRows().slice(0,1)],'Recomandările folosesc situația carierei curente. Nu execută acțiuni.');
- if(tabName==='meci'&&route==='tactica'&&!state.seasonOver)return lw32Rows('Recomandarea tactică a staffului',lw32CoachRows(),'Estimare, nu predicție garantată. Tactica rămâne sub mandatul ales.');
- if(tabName==='club'&&route==='finante')return lw32Rows('Decizii financiare',lw32FinanceRows(),'Prognozele nu includ toate evenimentele viitoare; butoanele de achiziție verifică eligibilitatea reală.');
- if(tabName==='club'&&['staff','responsabilitati'].includes(route))return lw32Rows('Competență și cost',lw32StaffRows());
- if(tabName==='club'&&route==='conducere')return lw32Rows('Siguranța carierei și obiective',lw32BoardRows());
- if(tabName==='club'&&route==='facilitati')return lw32Rows('Prioritatea investițiilor',lw32ProjectRows());
- if(tabName==='piata'&&['home','oferte'].includes(route))return lw32Rows('Plan de recrutare',lw32DepthRows(),'Compară ratingul verificat sau intervalul estimat, costul și necesarul pe post.');
- if(tabName==='lot'&&['academie','antrenament'].includes(route))return lw32Rows('Plan de dezvoltare',lw32AcademyRows());
- return '';
+function lw32OfferRows(p){
+ const estimate=lw32TransferEstimate(p);
+ const source=p.kind==='liber'&&p.m6Free?'Agent liber':p.sourceId!==undefined&&T(p.sourceId)?.sq?.some(x=>x.id===p.id)?'Jucător identificat în lotul clubului':'Ofertă de piață';
+ return [
+  {title:estimate.known?'Rating cunoscut':'Rating estimat',detail:`${source}.${estimate.known?'':' Trimite un scout înainte să decizi.'}`},
+  {title:'Cost estimat',detail:`${money(estimate.upfront)} la semnare. ${money(estimate.year)} pe 52 săpt., cu salariu și comision, fără bonusuri.`},
+ ];
 }
-function lw32Insert(base,panel){if(!panel)return base;const end=base.match(/<\/(?:header|nav)>/);return end?base.slice(0,end.index+end[0].length)+panel+base.slice(end.index+end[0].length):panel+base;}
-const lw32OldMarketRow=marketRow;
-marketRow=function(p,weak){const html=lw32OldMarketRow(p,weak),e=lw32TransferEstimate(p);const source=p.kind==='liber'&&p.m6Free?'Agent liber din piața persistentă':p.sourceId!==undefined&&T(p.sourceId)?.sq?.some(x=>x.id===p.id)?'Jucător identificat în lotul clubului':'Ofertă de piață';const text=`${source} · ${e.known?'Rating cunoscut':'Rating estimat; scouting recomandat'} · cost imediat estimat ${money(e.upfront)} · cost pe 52 săpt. ${money(e.year)} (preț + comision + salariu, fără bonusuri)`;return html.replace(/<\/div>\s*<div class="acts">/,`<div class="pmeta lw32offer">${esc(text)}</div></div><div class="acts">`);};
-function lw32WrapView(base,name){return function(...args){const result=base.apply(this,args);try{return lw32Insert(result,lw32Panel(name,current173(name)));}catch(e){reportError176(e);return result;}};}
-viewMatch=lw32WrapView(viewMatch,'meci');viewClub=lw32WrapView(viewClub,'club');viewMarket=lw32WrapView(viewMarket,'piata');viewSquad=lw32WrapView(viewSquad,'lot');
-if(typeof manual175!=='undefined')manual175.push(['Meci și tactică','Sprijin pentru decizie LW32','meci','tactica','Compară planul sugerat, puterea efectivă și energia titularilor.','Stafful 5 poate evalua mai multe planuri decât nivelul 3. Recomandarea nu garantează victoria și nu modifică mandatul. În club, verifică spațiul salarial, rezerva și costul complet al transferurilor. Clubul fondat rămâne al tău chiar la încredere zero.','Folosește legăturile către ecranele de decizie; verifică eligibilitatea înainte de a confirma.']);
+function lw32Advice(kind,id){
+ switch(kind){
+  case 'match': return [...lw32CoachRows().slice(0,1),...lw32DepthRows().slice(0,1)];
+  case 'tactic': return lw32CoachRows().slice(0,2);
+  case 'finance': return lw32FinanceRows();
+  case 'board': return lw32BoardRows();
+  case 'staff': return lw32StaffRows(id);
+  case 'mandate': return lw32CoachRows().slice(-1);
+  case 'project': return lw32ProjectRows(id);
+  case 'offer': return lw32OfferRows(state.market.find(player=>String(player.id)===id));
+  case 'academy': {
+   const junior=state.youth.find(player=>String(player.id)===id);
+   if(!junior)return lw32AcademyRows();
+   return [{title:junior.name,detail:`${junior.age} ani · ${POS_PL[junior.pos]} · rating ${junior.ovr} · potențial ${junior.pot}. Promovează-l dacă îi poți oferi minute la seniori și clubul poate acoperi salariul de ${money(junior.wage)}/săpt.`}];
+  }
+  case 'training': return lw32AcademyRows();
+ }
+}
+function openDecisionHelpLW32(title,rows,trigger){
+ const dialog=document.createElement('dialog');
+ dialog.className='help177dialog lw32dialog';
+ dialog.setAttribute('aria-labelledby','lw32title');
+ dialog.innerHTML=`<div class="help177head"><h2 id="lw32title">${esc(title)}</h2><form method="dialog"><button class="btn ghost small" autofocus>Închide</button></form></div>
+  <div class="lw32advice">${rows.map(row=>`<section><h3>${esc(row.title)}</h3><p>${esc(row.detail)}</p>${row.link?action173(...row.link):''}</section>`).join('')}</div>`;
+ dialog.addEventListener('click',event=>{if(event.target.closest('[data-action="ux173go"]'))dialog.close();});
+ dialog.addEventListener('close',()=>{dialog.remove();if(trigger.isConnected)trigger.focus();},{once:true});
+ document.body.append(dialog);
+ dialog.showModal();
+}
+const lw32Anchors=[
+ ['match','Înainte să joci','.st-command-actions [data-action="simone"]'],
+ ['tactic','Alegerea tacticii','label[for="t22formation"]'],
+ ['finance','Decizia de finanțare','[data-action="credit"],[data-action="ux173go"][data-target="club"][data-v="redresare"]'],
+ ['board','Obiectivele clubului','.st-club-grid [data-v="conducere"]'],
+ ['staff','Angajare sau promovare','[data-action="staff"]', 'v'],
+ ['mandate','Controlul tacticii','label:has(select[data-d241task="tactic"])'],
+ ['project','Costul și beneficiul lucrării','.st-facility-actions [data-action="project"]','v'],
+ ['offer','Evaluarea ofertei','[data-action="buy"]','id'],
+ ['academy','Promovarea juniorului','[data-action="promote"]','id'],
+ ['training','Prioritatea la antrenament','[data-action="focus"]:first-child'],
+];
+const enhanceBeforeLW32=enhance;
+enhance=function(){
+ enhanceBeforeLW32();
+ if(!state)return;
+ const view=document.getElementById('view');
+ for(const [kind,title,selector,field] of lw32Anchors){
+  const anchors=field?view.querySelectorAll(selector):[view.querySelector(selector)];
+  for(const anchor of anchors){
+   if(!anchor||anchor.nextElementSibling?.classList.contains('lw32help'))continue;
+   const control=document.createElement('button');
+   control.type='button';
+   control.className='lw32help';
+   control.setAttribute('aria-label','Ajutor · '+title);
+   control.setAttribute('aria-haspopup','dialog');
+   control.innerHTML='<span aria-hidden="true">?</span>';
+   control.addEventListener('click',()=>openDecisionHelpLW32(title,lw32Advice(kind,anchor.dataset[field]),control));
+   anchor.after(control);
+  }
+ }
+};
+if(typeof manual175!=='undefined')manual175.push(['Meci și tactică','Sprijin pentru decizie LW32','meci','tactica','Apasă „?” lângă acțiune pentru o recomandare bazată pe cariera ta.','Poți verifica energia titularilor, costul ofertei sau rezerva pentru investiție înainte să decizi.','Închide explicația ca să revii la acțiune.']);
 // END LW32 DECISION SUPPORT
