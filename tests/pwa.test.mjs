@@ -33,8 +33,11 @@ let releases;
 let tls;
 
 before(async () => {
+  const legacyFiles = new Set(execFileSync('git', ['ls-tree', '-r', '--name-only', previousCommit], {
+    cwd: root, encoding: 'utf8',
+  }).trim().split('\n'));
   releases = {
-    previous: new Map(files.filter(file => !file.startsWith('fonts/')).map(file => [
+    previous: new Map(files.filter(file => legacyFiles.has(file)).map(file => [
       file, execFileSync('git', ['show', `${previousCommit}:${file}`], { cwd: root, maxBuffer: 8 * 1024 * 1024 }),
     ])),
     current: new Map(await Promise.all(files.map(async file => [file, await readFile(path.join(root, file))]))),
@@ -182,6 +185,7 @@ test('installs cleanly and opens the legacy entry offline under the Pages scope'
   await page.goto(base + 'start2917p1.html?error=isolated-test');
   await page.getByRole('button', { name: 'Carieră nouă' }).first().waitFor();
   await currentRelease(page, release);
+  await page.locator('html.hq-theme').waitFor({ state: 'attached' });
   assert.ok(await page.evaluate(async () =>
     (await fetch('./manifest.webmanifest?v=' + document.querySelector('meta[name="mf-release"]').content)).ok,
   ));

@@ -2,6 +2,15 @@
 
 Istoricul patch-urilor pentru Manager Fotbal, cu modificările, testele executate și linkurile GitHub.
 
+## LW33 HQ RC1 · Club HQ · 5 decembrie 2026
+
+Build `2.9.5-lw33-hq-rc1`, pe baza `09b9c25` (LW32 RC5). [Jocul pe GitHub Pages](https://bkm2026-web.github.io/manager-football/).
+
+- Temă Club HQ pentru desktop și mobil; centru de comandă cu datele carierei, priorități, clasament, calendar, presă și mesaje.
+- Meniu complet și 1–5 scurtături ordonabile, stocate separat de carieră. Ajutorul contextual RC5 și acțiunile existente rămân disponibile.
+- Cardul „Clubul tău” din Centrul de comandă oferă acces la bugetul echipei și Finanțe detaliate.
+- Verificări statice 137/137, opt teste unitare Club HQ, simulări în România, Anglia și Canada și verificări Chromium pe mobil și desktop. Vezi [validarea LW33](docs/lw33-club-hq.md).
+
 ## LW32 RC5 · Buget pe înțelesul jucătorului · 5 decembrie 2026
 
 Build `2.9.5-lw32-rc5`, pe baza `2.9.5-lw32-rc4`.

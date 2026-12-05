@@ -12,6 +12,7 @@ export const pwaAssets = [
   'fonts/Barlow/Barlow-Medium.ttf',
   'fonts/Barlow/Barlow-SemiBold.ttf',
   'fonts/Barlow/Barlow-Bold.ttf',
+  'css/club-hq.css', 'js/club-hq.js',
 ];
 const blockPattern = /\/\/ BEGIN GENERATED PWA RELEASE\n[\s\S]*?\/\/ END GENERATED PWA RELEASE/;
 

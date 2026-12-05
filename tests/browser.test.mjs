@@ -293,7 +293,7 @@ test('opens the game menu and display preferences before selecting a career on d
   assert.equal(await page.locator('#gameMenuTitle:focus').count(), 1);
   await page.getByRole('link', { name: /Despre joc/ }).click();
   const release = await page.locator('meta[name="mf-release"]').getAttribute('content');
-  assert.equal(release, '2.9.5-lw32-rc5');
+  assert.equal(release, '2.9.5-lw33-hq-rc1');
   await page.getByText(release.replace(/-beta$/, ' beta'), { exact: true }).waitFor();
   await page.getByText('Pornire stabilă fără carieră deschisă.', { exact: true }).waitFor();
   await page.getByRole('button', { name: 'Raportează o problemă' }).click();
@@ -837,7 +837,7 @@ test('opens precise navigation links on Android-sized and desktop layouts', { ti
   await page.locator('.tabs [data-tab="meci"]').click();
   assert.equal(await page.locator('#playbar').isVisible(), false);
   assert.equal(await view.locator('.st-command [data-action="play"]').isVisible(), true);
-  await view.locator('.st-command-side').getByRole('link', { name: 'Vezi obiectivul' }).click();
+  await view.locator('.hq-board').getByRole('link', { name: 'Vezi obiectivul' }).click();
   await view.getByRole('heading', { name: 'Conducerea', exact: true }).waitFor();
   await page.locator('.tabs [data-tab="meci"]').click();
   assert.equal(await view.getByRole('heading', { name: 'Buget disponibil', exact: true }).count(),0);
@@ -1048,6 +1048,47 @@ test('uses one current budget and keeps its breakdown and forecast in detailed f
     await view.getByRole('button',{name:'Împrumut bancar',exact:true}).waitFor();
     await view.getByRole('button',{name:'Registru',exact:true}).click();
     await view.getByText(/Încasare de test/).waitFor();
+  }
+  assert.deepEqual(errors,[]);
+});
+
+test('Club HQ applies and restores mobile shortcuts while keeping the full menu and budget routes', { timeout: 90_000 }, async t => {
+  const { page, errors } = await isolatedPage(t, { width: 390, height: 844 });
+  await createCanadianCareer(page);
+  await page.locator('.hq-grid .hq-match').waitFor();
+  assert.doesNotMatch(await page.locator('.hq-finance').innerText(), /[€%]/);
+  assert.equal(await page.locator('.hq-finance a[href="#mf/club/finante-detaliate"]').count(),1);
+  const dock=page.locator('#dock .tabs');
+  const menu=page.getByRole('button',{name:'Meniu complet Club HQ'});
+  const dialog=page.getByRole('dialog',{name:'Scurtăturile mele'});
+  const edit=async()=>{
+    await menu.click();
+    await page.getByRole('button',{name:'Personalizează navigarea'}).click();
+    await dialog.waitFor();
+  };
+  await edit();
+  await dialog.getByRole('checkbox',{name:'Competiții',exact:true}).uncheck();
+  await dialog.getByRole('checkbox',{name:'Tactică',exact:true}).check();
+  await dialog.getByRole('button',{name:'Mută Tactică mai sus'}).click();
+  await dialog.getByRole('button',{name:'Salvează',exact:true}).click();
+  await dialog.waitFor({state:'detached'});
+  const tactica=dock.locator('[data-hq-key="meci/tactica"]');
+  await tactica.waitFor();
+  assert.equal(await dock.locator('[data-hq-key="liga/home"]').isVisible(),false);
+  await tactica.click();
+  assert.equal(new URL(page.url()).hash,'#mf/meci/tactica');
+  await page.evaluate(()=>window.mfAwaitLocal2915());
+  await page.reload();
+  await tactica.waitFor();
+  const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('mf-hq-navigation-v1')));
+  assert.equal(saved[3],'meci/tactica');
+  await edit();
+  await dialog.getByRole('button',{name:'Standard',exact:true}).click();
+  await dialog.getByRole('button',{name:'Salvează',exact:true}).click();
+  await dock.locator('[data-hq-key="liga/home"]').waitFor();
+  for(const width of [320,390,1440]){
+    await page.setViewportSize({width,height:844});
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
   }
   assert.deepEqual(errors,[]);
 });
