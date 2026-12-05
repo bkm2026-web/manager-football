@@ -1,18 +1,18 @@
 /* Manager Fotbal — cache of verified, complete PWA releases. */
 // BEGIN GENERATED PWA RELEASE
-const RELEASE = "2.9.5-lw33-hq-rc1";
-const SIGNATURE = "2c014bb25027a596cb505e7cf701fe97948a58237728a74a8897b0e3d410dccd";
+const RELEASE = "2.9.5-mon01-studio-rc1";
+const SIGNATURE = "2df78a9ad6a3285501a54d4e4b553acec455a2ed64630d1ad9414d58904d201f";
 const ASSET_HASHES = {
-  "index.html": "d87044485c3a29f12f683f978cb0fab06bc071cdf143a82fe4165b6196c39eee",
-  "start.html": "d87044485c3a29f12f683f978cb0fab06bc071cdf143a82fe4165b6196c39eee",
+  "index.html": "b58f3111da217bd7f5abb4081f1f9c80ffbf4e5b6d92ff840f2f4e9fe0fcdf6f",
+  "start.html": "b58f3111da217bd7f5abb4081f1f9c80ffbf4e5b6d92ff840f2f4e9fe0fcdf6f",
   "css/game.css": "984c884b5fca24cca01eb5b6d5851cbce62e30bd5fb06a0d4c595048ad2d5f38",
   "js/engine.js": "bf9cd391ebcfd43196d3ca709a854ec29e112c9c3057b64760e0cd8750aba010",
   "js/ui.js": "95e3bcfcb6c405ababbb500cce2edcd77d4ce0832ecc487b418f79b0e339b8ed",
-  "js/world-editor.js": "e1eb3fc79459be1281a397fcfe0761207a109dd584aa60fa924bbb87fb231b8a",
+  "js/world-editor.js": "650b7b2cab88208262abd924798c546bd426924b372b24b52a9553d209140683",
   "js/drive-config.js": "70c6c806f00fce626162215e3d5f8ed788aac8de5e4b12225574dacf1bb43684",
   "js/stability.js": "e83f126f6f7ec705e1803987fdf0656d6688e2077a59ed9c7da985a9983e341a",
   "js/cloud-save.js": "1b081a1d0e8ac8d5f189a6dec8a3d83a36137e1d511ad409d2951dbc733b387e",
-  "manifest.webmanifest": "463296a15afe10bbadf49e2bf8d6295fb45a6be005882016cf10a25ee3c61f2f",
+  "manifest.webmanifest": "c64a9e5b88b94e7d2659b1a59b40c72aefa49ab2251573f135ac4bf1cfeba6e3",
   "icon-192.png": "6200b2ed28b344ae89cfb5947538f60b14b130236a3055212020e75f07411946",
   "icon-512.png": "08fac2acc4cc0a439bf0c72748dd2b29aa8dc91b77303a22bca71df2d76b0343",
   "icon-maskable-512.png": "42315fc9a1d00a970e68944c3d944a89e4e0755efd22e0654b0d55253383fe2f",
@@ -23,7 +23,9 @@ const ASSET_HASHES = {
   "fonts/Barlow/Barlow-SemiBold.ttf": "86577cb32f8abe3673db53ca0f4221e6856751a4f6730c867e00f720f8bb1fc5",
   "fonts/Barlow/Barlow-Bold.ttf": "84e6a4d61e7c3e21f3c50ea6a4f7e5303a3467864c038be6ea3759bab8d547f9",
   "css/club-hq.css": "8aae131c33e77a45aa2d9791f6a9f4107e027cad4218659950a3a3facfa1c8dd",
-  "js/club-hq.js": "0368e022ddf75303a4d764df66f4f4e7a815d518a3a0b2c0354273e6cba8ca35"
+  "js/club-hq.js": "0368e022ddf75303a4d764df66f4f4e7a815d518a3a0b2c0354273e6cba8ca35",
+  "css/mf-store.css": "600bb64ba05314d69e052bb706299187c8b335816a2e9b28c88643dd11eaacba",
+  "js/mf-store.js": "30e9d033f879df6f9793c0b909f2cf8da5bbc75724a207e927839278203d2dd8"
 };
 // END GENERATED PWA RELEASE
 

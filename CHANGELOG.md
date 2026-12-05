@@ -2,6 +2,15 @@
 
 Istoricul patch-urilor pentru Manager Fotbal, cu modificările, testele executate și linkurile GitHub.
 
+## MON-01 · World Studio PRO și MF Store · 5 decembrie 2026
+
+Build `2.9.5-mon01-studio-rc1`, candidat pentru testare, bazat pe `d4146a0`.
+
+- Magazin Club HQ cu ediții demonstrative și catalog de extensii; fără plăți reale.
+- Editor extins, șabloane Sandbox, analiză, jurnal și anularea ultimei editări în condiții sigure.
+- Motor identic cu baza; inventar PWA cu 23 de resurse.
+- Detalii, validări și limitări: [MON-01 Studio](docs/mon01-studio.md).
+
 ## Curățenie în repository · 5 decembrie 2026
 
 - Eliminate 27 de capturi de validare DES-00–DES-08 din copia curentă. Capturile rămân accesibile în [istoricul Git](https://github.com/bkm2026-web/manager-football/tree/eaa7ed1851eaf6468b05a4978191093005098ca8/docs/codex/evidence).
