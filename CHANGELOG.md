@@ -2,6 +2,11 @@
 
 Istoricul patch-urilor pentru Manager Fotbal, cu modificările, testele executate și linkurile GitHub.
 
+## Curățenie în repository · 5 decembrie 2026
+
+- Eliminate 27 de capturi de validare DES-00–DES-08 din copia curentă. Capturile rămân accesibile în [istoricul Git](https://github.com/bkm2026-web/manager-football/tree/eaa7ed1851eaf6468b05a4978191093005098ca8/docs/codex/evidence).
+- Verificările statice confirmă integritatea fișierelor jocului și a inventarului PWA pentru `2.9.5-lw33-hq-rc1`.
+
 ## LW33 HQ RC1 · Club HQ · 5 decembrie 2026
 
 Build `2.9.5-lw33-hq-rc1`, pe baza `09b9c25` (LW32 RC5). [Jocul pe GitHub Pages](https://bkm2026-web.github.io/manager-football/).
