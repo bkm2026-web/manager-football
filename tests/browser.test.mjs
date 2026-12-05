@@ -293,7 +293,7 @@ test('opens the game menu and display preferences before selecting a career on d
   assert.equal(await page.locator('#gameMenuTitle:focus').count(), 1);
   await page.getByRole('link', { name: /Despre joc/ }).click();
   const release = await page.locator('meta[name="mf-release"]').getAttribute('content');
-  assert.equal(release, '2.9.5-lw32-rc4');
+  assert.equal(release, '2.9.5-lw32-rc5');
   await page.getByText(release.replace(/-beta$/, ' beta'), { exact: true }).waitFor();
   await page.getByText('Pornire stabilă fără carieră deschisă.', { exact: true }).waitFor();
   await page.getByRole('button', { name: 'Raportează o problemă' }).click();
@@ -817,7 +817,7 @@ test('opens precise navigation links on Android-sized and desktop layouts', { ti
   const view = page.locator('#view');
   await page.locator('#budget').click();
   assert.equal(new URL(page.url()).hash, '#mf/club/finante');
-  await view.getByRole('heading', { name: 'Prognoză pe 12 luni' }).waitFor();
+  await view.getByRole('heading', { name: 'Bugetul echipei' }).waitFor();
   await page.locator('.st-head-link[data-target="mesaje"]').click();
   await view.getByRole('link', { name: /Corespondență/ }).click();
   const academy = view.getByRole('link', { name: 'Academie', exact: true });
@@ -936,7 +936,7 @@ test('LW32 advice opens beside the relevant action on mobile and desktop', { tim
     for (const [tabName, section, action, title] of [
       ['meci', 'home', '[data-action="simone"]', 'Înainte să joci'],
       ['meci', 'tactica', 'label[for="t22formation"]', 'Alegerea tacticii'],
-      ['club', 'finante', '[data-action="ux173go"][data-v="redresare"]', 'Decizia de finanțare'],
+      ['club', 'finante-detaliate', '[data-action="ux173go"][data-v="redresare"]', 'Decizia de finanțare'],
       ['club', 'staff', '[data-action="staff"]', 'Angajare sau promovare'],
       ['club', 'responsabilitati', 'label:has(select[data-d241task="tactic"])', 'Controlul tacticii'],
       ['club', 'facilitati', '.st-facility-actions [data-action="project"]', 'Costul și beneficiul lucrării'],
@@ -945,6 +945,8 @@ test('LW32 advice opens beside the relevant action on mobile and desktop', { tim
       ['lot', 'antrenament', '[data-action="focus"]', 'Prioritatea la antrenament'],
     ]) {
       await page.evaluate(([t,v])=>{route173(t,v);render();},[tabName,section]);
+      if(section==='finante-detaliate')await page.getByRole('button',{name:'Prognoză',exact:true}).click();
+
       assert.equal(await page.locator('.lw32decision,.lw32offer,.lw32dialog').count(),0);
       const help=page.locator(`#view ${action} + .lw32help`).first();
       await help.waitFor({state:'attached'});
@@ -961,7 +963,8 @@ test('LW32 advice opens beside the relevant action on mobile and desktop', { tim
       assert.equal(await help.evaluate(button=>document.activeElement===button),true);
       assert.deepEqual(await page.evaluate(()=>[state.stepN,state.club.budget,state.club.formation]),before);
     }
-    await page.evaluate(()=>{route173('club','finante');render();});
+    await page.evaluate(()=>{route173('club','finante-detaliate');render();});
+    await page.getByRole('button',{name:'Prognoză',exact:true}).click();
     await page.getByRole('button',{name:'Ajutor · Decizia de finanțare'}).click();
     await page.getByRole('dialog',{name:'Decizia de finanțare'}).getByRole('button',{name:'Contracte',exact:true}).click();
     assert.equal(await page.evaluate(()=>tab),'lot');
@@ -1007,5 +1010,44 @@ test('shows mobile points, the whole squad and the real European coefficient bre
   await breakdown.getByText('7,5 puncte europene ÷ 3 cluburi = 2,5.',{exact:false}).waitFor();
   await breakdown.getByText('2,0 + 3,0 + 4,5 = 9,5',{exact:false}).waitFor();
   await breakdown.getByText('Sezonul în curs intră în total când se termină.',{exact:false}).waitFor();
+  assert.deepEqual(errors,[]);
+});
+
+test('uses one current budget and keeps its breakdown and forecast in detailed finances', { timeout: 90_000 }, async t => {
+  const { page, errors } = await isolatedPage(t, { width: 390, height: 844 });
+  await createCanadianCareer(page);
+  await page.evaluate(()=>{
+    state.club.budget=189000;
+    state.finLog=[{season:state.season,label:'Încasare de test',net:20000},{season:state.season,label:'Cheltuială de test',net:-5000}];
+    render();
+  });
+  const view=page.locator('#view');
+  const budget=view.locator('.club-budget-amount173');
+  for(const width of [390,1440]){
+    await page.setViewportSize({width,height:844});
+    await page.locator('.tabs [data-tab="club"]').click();
+    assert.equal(await budget.textContent(),await page.locator('#budget').textContent());
+    assert.match(await budget.textContent(),/189 mii €/);
+    assert.equal(await view.getByText('Rămas după rezervă',{exact:true}).count(),0);
+    assert.equal(await view.getByRole('heading',{name:'Prognoză pe 12 luni'}).count(),0);
+    await page.locator('#budget').click();
+    assert.equal(new URL(page.url()).hash,'#mf/club/finante');
+    await view.getByRole('heading',{name:'Bugetul echipei'}).waitFor();
+    assert.equal(await view.getByRole('button',{name:'Prognoză',exact:true}).count(),0);
+    await view.getByRole('link',{name:'Finanțe detaliate',exact:true}).click();
+    assert.equal(new URL(page.url()).hash,'#mf/club/finante-detaliate');
+    await view.getByRole('button',{name:'Sold',exact:true}).click();
+    const breakdown=view.locator('.cash-breakdown173');
+    const parts=await breakdown.locator('dd').evaluateAll(nodes=>nodes.map(node=>Number(node.textContent.replace('−','-').replace(/[^0-9+-]/g,''))));
+    assert.deepEqual(parts,[174000,20000,-5000,189000]);
+    await view.getByRole('button',{name:'Prognoză',exact:true}).click();
+    await view.getByRole('heading',{name:'Prognoză pe 12 luni'}).waitFor();
+    await view.getByText('Rămas după rezervă',{exact:true}).waitFor();
+    await view.getByText('Sold estimat peste 12 luni',{exact:true}).waitFor();
+    await view.getByRole('button',{name:'Credite',exact:true}).click();
+    await view.getByRole('button',{name:'Împrumut bancar',exact:true}).waitFor();
+    await view.getByRole('button',{name:'Registru',exact:true}).click();
+    await view.getByText(/Încasare de test/).waitFor();
+  }
   assert.deepEqual(errors,[]);
 });

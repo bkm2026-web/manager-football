@@ -2,6 +2,13 @@
 
 Istoricul patch-urilor pentru Manager Fotbal, cu modificările, testele executate și linkurile GitHub.
 
+## LW32 RC5 · Buget pe înțelesul jucătorului · 5 decembrie 2026
+
+Build `2.9.5-lw32-rc5`, pe baza `2.9.5-lw32-rc4`.
+
+- Club și Finanțe arată soldul de azi al echipei, identic cu suma din antet.
+- În Finanțe detaliate, fila Sold explică variațiile din registru. Prognoza, rezerva, creditele și registrul extins se deschid separat.
+
 ## LW32 RC4 · Clasament, lot și coeficienți · 5 decembrie 2026
 
 Build `2.9.5-lw32-rc4`, pe baza `2.9.5-lw32-rc3`.

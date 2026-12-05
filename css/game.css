@@ -842,12 +842,13 @@ body:has(.st-command [data-action="play"]) #playbar { display: none !important; 
 .st-club-line { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.4rem; }
 .st-club-line h2 { margin:0; }
 .st-board-meter { width:100%; height:.6rem; }
-.st-budget-overview dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.5rem; margin:.6rem 0; }
-.st-budget-overview dt,.st-club-line small { color:var(--muted); font-size:.8rem; }
-.st-budget-overview dd { margin:0; font:700 1.2rem var(--st-display); overflow-wrap:anywhere; }
-.st-budget-meter { position:relative; height:1rem; }
-.st-budget-meter meter { width:100%; height:.85rem; }
-.st-budget-meter span { position:absolute; left:70%; top:0; bottom:0; border-left:2px solid currentColor; }
+.club-budget173 h2 { margin:0 0 .4rem; }
+.club-budget-amount173 { display:block; font-size:clamp(2rem,7vw,3rem); }
+.club-budget173 .note { margin:.25rem 0 .65rem; }
+.cash-breakdown173 { margin:.4rem 0; }
+.cash-breakdown173 > div { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.3rem; padding:.45rem 0; }
+.cash-breakdown173 dd { margin:0; font-weight:700; font-variant-numeric:tabular-nums; }
+.cash-breakdown173 > div:last-child { border-top:1px solid var(--line); font-weight:750; }
 .st-club-sections ul { padding:0; margin:0; list-style:none; }
 .st-club-sections li+li { border-top:1px solid var(--line); }
 .st-club-link { display:flex; align-items:center; gap:.4rem; width:100%; min-height:44px; padding:.45rem .15rem; text-align:left; color:var(--ink); text-decoration:none; overflow-wrap:anywhere; }
