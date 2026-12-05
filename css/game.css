@@ -874,14 +874,36 @@ body:has(.st-stadium .st-primary:not(:disabled)) #playbar .pb small { color:inhe
   .st-facility-cards { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
 
-/* LW32: contextual advice, readable without opening a separate manual. */
-.lw32decision{border-inline-start:3px solid var(--pitch,#1d6a3a);margin-block:.65rem;}
-.lw32decision .eyebrow{letter-spacing:.08em;font-size:.7rem;}
-.lw32decision h2{margin-block:.2rem .55rem;}
-.lw32row{display:flex;align-items:flex-start;justify-content:space-between;gap:.65rem;padding:.65rem 0;border-top:1px solid var(--line,#8884);}
-.lw32row>div{flex:1;min-width:0;}
-.lw32row p,.lw32foot{margin:.25rem 0 0;font-size:.86rem;line-height:1.45;overflow-wrap:anywhere;}
-.lw32foot{opacity:.85;}
-.lw32row :is(button,a.btn){flex:none;white-space:normal;max-width:40%;}
-.lw32offer{margin-top:.25rem;line-height:1.35;overflow-wrap:anywhere;}
-@media(max-width:480px){.lw32row{flex-wrap:wrap;}.lw32row>div{flex-basis:100%;}.lw32row :is(button,a.btn){max-width:100%;}}
+/* LW32 decision help stays beside the control it describes. */
+.lw32help {
+  display:inline-grid;
+  place-items:center;
+  inline-size:36px;
+  min-block-size:44px;
+  flex:0 0 36px;
+  vertical-align:middle;
+  padding:0;
+  background:transparent;
+  border:0;
+  color:var(--ink);
+  cursor:pointer;
+}
+.lw32help > span {
+  display:grid;
+  place-items:center;
+  inline-size:22px;
+  block-size:22px;
+  border:1px solid var(--line);
+  border-radius:50%;
+  font-size:.8rem;
+  font-weight:700;
+}
+.lw32help:hover > span { background:var(--chip); }
+.seg.five .lw32help { padding:0; min-block-size:44px; flex-basis:36px; }
+.st-command-actions:has(> .lw32help) { grid-template-columns:minmax(0,1fr) auto 36px; }
+.seg:has(> [data-action="credit"] + .lw32help) { grid-template-columns:minmax(0,1fr) 36px minmax(0,1fr); }
+.t22label[for="t22formation"]:has(+ .lw32help) { display:inline; }
+.lw32dialog .help177head h2 { margin:0; }
+.lw32advice { padding:0 1rem 1rem; }
+.lw32advice section + section { margin-top:.75rem; border-top:1px solid var(--line); padding-top:.75rem; }
+.lw32advice h3,.lw32advice p { margin:0 0 .4rem; overflow-wrap:anywhere; }
