@@ -293,7 +293,7 @@ test('opens the game menu and display preferences before selecting a career on d
   assert.equal(await page.locator('#gameMenuTitle:focus').count(), 1);
   await page.getByRole('link', { name: /Despre joc/ }).click();
   const release = await page.locator('meta[name="mf-release"]').getAttribute('content');
-  assert.equal(release, '2.9.5-lw32-rc3');
+  assert.equal(release, '2.9.5-lw32-rc4');
   await page.getByText(release.replace(/-beta$/, ' beta'), { exact: true }).waitFor();
   await page.getByText('Pornire stabilă fără carieră deschisă.', { exact: true }).waitFor();
   await page.getByRole('button', { name: 'Raportează o problemă' }).click();
@@ -840,7 +840,9 @@ test('opens precise navigation links on Android-sized and desktop layouts', { ti
   await view.locator('.st-command-side').getByRole('link', { name: 'Vezi obiectivul' }).click();
   await view.getByRole('heading', { name: 'Conducerea', exact: true }).waitFor();
   await page.locator('.tabs [data-tab="meci"]').click();
-  await view.locator('.st-command-side').getByRole('link', { name: 'Vezi bugetul disponibil' }).click();
+  assert.equal(await view.getByRole('heading', { name: 'Buget disponibil', exact: true }).count(),0);
+  assert.equal(await view.locator('[data-target="club"][data-v="finante"]').count(),0);
+  await page.locator('#budget').click();
   assert.equal(new URL(page.url()).hash, '#mf/club/finante');
   await page.locator('#top .gameMenuTrigger').click();
   await page.locator('#im28subnav').getByRole('button', { name: 'Contul meu' }).click();
@@ -965,5 +967,45 @@ test('LW32 advice opens beside the relevant action on mobile and desktop', { tim
     assert.equal(await page.evaluate(()=>tab),'lot');
     assert.equal(await page.evaluate(()=>current173('lot')),'contracte');
   }
+  assert.deepEqual(errors,[]);
+});
+
+test('shows mobile points, the whole squad and the real European coefficient breakdown', { timeout: 90_000 }, async t => {
+  const { page, errors } = await isolatedPage(t, { width: 390, height: 844 });
+  await page.goto(origin);
+  await page.getByRole('button', { name: 'Carieră nouă' }).first().waitFor();
+  const fixture = await page.evaluate(()=>{
+    slot=2;
+    newGame('FC Coeficient Test',false,'România','accesibil',4);
+    state.table[0].p=10;
+    state.table[0].pts=16;
+    state.coef.hist['România']=[2,3,4.5];
+    state.coef.cur['România']={pts:7.5,n:3};
+    route173('liga','4');
+    render();
+    return {squad:state.squad.length,division:myDiv()};
+  });
+  assert.equal(fixture.division,4);
+  const standings=page.locator('.st-league-table');
+  for(const width of [320,390,1440]){
+    await page.setViewportSize({width,height:844});
+    await standings.locator('tr.me .pts').waitFor();
+    const headers=await standings.locator('th:visible').allTextContents();
+    assert.deepEqual(headers,width<600?['#','Echipa','M','P']:['#','Echipa','M','V','E','Î','GD','P']);
+    assert.equal(await standings.locator('tr.me .pts:visible').textContent(),'16');
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+  }
+  await page.setViewportSize({width:390,height:844});
+  await page.evaluate(()=>{route173('lot','antrenament');render();});
+  const squad=page.locator('.developmentList li');
+  assert.equal(await squad.count(),fixture.squad);
+  await squad.last().getByRole('link').click();
+  await page.getByRole('heading',{name:'Dezvoltare',exact:true}).waitFor();
+  await page.evaluate(()=>{route173('liga','eu');render();});
+  await page.getByRole('button',{name:'Coef.',exact:true}).click();
+  const breakdown=page.locator('.coef-breakdown');
+  await breakdown.getByText('7,5 puncte europene ÷ 3 cluburi = 2,5.',{exact:false}).waitFor();
+  await breakdown.getByText('2,0 + 3,0 + 4,5 = 9,5',{exact:false}).waitFor();
+  await breakdown.getByText('Sezonul în curs intră în total când se termină.',{exact:false}).waitFor();
   assert.deepEqual(errors,[]);
 });

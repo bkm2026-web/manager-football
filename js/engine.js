@@ -3487,15 +3487,15 @@ function viewLeague(){
     const zone=leagueZone006(d,i,counts,policy);
     const euTag = d===1 && proj[t.id] ? ` <span class="cc">${EU[proj[t.id]].short}</span>` : '';
     return `<tr class="${t.id===0?'me ':''}${zone}${hasTarget && i+1===target?' st-objective-row':''}">
-      <td>${zone==='pro'?'<span class="st-promotion-mark" aria-label="Promovare directă"></span>':''}${i+1}</td><td><span class="tc">${crest(t.id)}<span>${t.id===0 ? esc(t.name) : `<button class="linkbtn" data-action="analyze" data-id="${esc(t.id)}">${esc(t.name)}</button>`}${euTag}${hasTarget && i+1===target?`<small class="st-objective-label">Obiectiv: locul ${target}</small>`:''}</span></span></td><td>${t.p}</td><td>${t.w}</td><td>${t.d}</td><td>${t.l}</td>
-      <td>${t.gf-t.ga>0?'+':''}${t.gf-t.ga}</td><td class="pts">${t.pts}</td></tr>`;
+      <td>${zone==='pro'?'<span class="st-promotion-mark" aria-label="Promovare directă"></span>':''}${i+1}</td><td><span class="tc">${crest(t.id)}<span>${t.id===0 ? esc(t.name) : `<button class="linkbtn" data-action="analyze" data-id="${esc(t.id)}">${esc(t.name)}</button>`}${euTag}${hasTarget && i+1===target?`<small class="st-objective-label">Obiectiv: locul ${target}</small>`:''}</span></span></td><td>${t.p}</td><td class="st-league-extra">${t.w}</td><td class="st-league-extra">${t.d}</td><td class="st-league-extra">${t.l}</td>
+      <td class="st-league-extra">${t.gf-t.ga>0?'+':''}${t.gf-t.ga}</td><td class="pts">${t.pts}</td></tr>`;
   }).join('');
   return `<section class="panel">
     ${seg}${inner(lopt)}
     <h2>Clasament ${D.name}${domesticSplit006(d)?' · Play-off / Play-out':''}${d===myDiv() ? ' <span class="divtag">divizia ta</span>' : ''}</h2>
     ${hasPromotion?'<p class="st-league-legend"><span class="st-promotion-mark" aria-hidden="true"></span> Promovare directă</p>':''}
     <div class="tbl-wrap"><table class="ltable st-league-table">
-      <thead><tr><th>#</th><th>Echipa</th><th>M</th><th>V</th><th>E</th><th>Î</th><th>GD</th><th>P</th></tr></thead>
+      <thead><tr><th>#</th><th>Echipa</th><th>M</th><th class="st-league-extra">V</th><th class="st-league-extra">E</th><th class="st-league-extra">Î</th><th class="st-league-extra">GD</th><th>P</th></tr></thead>
       <tbody>${rows}</tbody></table></div>
     <p class="note">${leagueRulesText006(activeCode(),d,counts)} ${d===1&&isEuropean(activeCountry)?roSlotsText():''} Premii: de la ${money(D.prizes[0])} la ${money(D.prizes[tbl.length-1])}.</p>
   </section>${d === myDiv() ? statsPanel() : ''}`;
@@ -3623,9 +3623,26 @@ function cupHistory(){
 }
 function coefTable(){
  const rk=coefRanking(),q=state.coef,ro=q.cur[activeCountry]||{pts:0,n:0},idx=rk.indexOf(activeCountry),len=q.hist[activeCountry]?.length||0,updated=q.ruleSeason296===state.season;
+ const history=q.hist[activeCountry]||[],total=D1(coefTotal(activeCountry));
  const lbl=sl=>EU_KEYS.filter(k=>sl.includes(k)).map(k=>`${EU[k].short} ${sl.filter(x=>x===k).length}`).join(' · ')||'—';
  const avg=v=>v?.n?D1(v.pts/v.n):'0,0';
- return `<section class="panel coef296"><div class="eyebrow">Coeficienți · Europa</div><h2>Clasamentul țărilor</h2><div class="cardmetrics"><div><small>${esc(activeCountry)} · loc</small><b>${idx>=0?idx+1:'—'}</b></div><div><small>Total ${len} sezoane</small><b>${D1(coefTotal(activeCountry))}</b></div><div><small>${state.seasonOver?'Ultimul sezon / club':'Sezon curent / club'}</small><b>${avg(ro)}</b></div><div><small>Cluburi contabilizate</small><b>${ro.n}</b></div></div><p class="note">Istoric disponibil: ${len}/5 sezoane. ${state.seasonOver?'Sezonul încheiat este inclus în total.':'Sezonul în curs nu este încă inclus în total.'}</p><details class="e17details"><summary>Cum se calculează?</summary><p>Coeficient anual = suma punctelor tuturor cluburilor / numărul cluburilor distincte înscrise. În faza ligă și eliminatorie: victorie 2, egal 1; calificare în fazele premiate +1; trofeu +2. În preliminarii: victorie 1, egal 0,5; departajarea la penalty-uri nu transformă egalul în victorie. Cluburile eliminate sunt incluse în numitor, o singură dată. Clasamentul folosește până la 5 sezoane încheiate; anul curent este afișat separat.</p><p>Regulament fictiv MF: locurile 1–4 au 7 locuri directe, 5–6 au 6, 7–10 au 4, 11–15 au 2. Campioanele fără loc direct în Liga de Elită merg în preliminarii; câștigătoarea cupei naționale are prioritate pentru locul direct în Cupa Federațiilor dacă nu este deja calificată sau campioană. Rezultatele preliminariilor pot schimba numărul final de cluburi.</p></details><div class="tbl-wrap"><table class="gtable coef296table"><thead><tr><th>#</th><th>Țara</th><th>Coef.</th><th>Curent</th><th>Cluburi</th><th>Directe</th></tr></thead><tbody>${rk.map((cn,i)=>`<tr class="${cn===activeCountry?'me':''}"><td>${i+1}</td><td><details><summary>${esc(cn)}</summary><small>${(q.hist[cn]||[]).map(D1).join(' + ')}${updated?' · prelim. '+D1(q.cur[cn]?.qualPts||0):''}</small></details></td><td><b>${D1(coefTotal(cn))}</b></td><td>${avg(q.cur[cn])}</td><td>${q.cur[cn]?.n||0}</td><td>${lbl(directSlots(i))}${i>=10?' + prel.':''}</td></tr>`).join('')}</tbody></table></div></section>`;
+ return `<section class="panel coef296"><div class="eyebrow">Coeficienți · Europa</div><h2>Clasamentul țărilor</h2>
+  <div class="cardmetrics">
+   <div><small>${esc(activeCountry)} · loc</small><b>${idx>=0?idx+1:'—'}</b></div>
+   <div><small>Coeficient pentru clasament</small><b>${total}</b></div>
+   <div><small>${state.seasonOver?'Coeficientul sezonului încheiat':'Coeficientul sezonului în curs'}</small><b>${avg(ro)}</b></div>
+   <div><small>Cluburi participante</small><b>${ro.n}</b></div>
+  </div>
+  <div class="coef-breakdown">
+   <p><b>${state.seasonOver?'Sezonul încheiat':'Sezonul în curs'}</b> · ${ro.n?`${D1(ro.pts)} puncte europene ÷ ${ro.n} ${ro.n===1?'club':'cluburi'} = ${avg(ro)}.`:'Niciun club înscris. Coeficient 0,0.'}</p>
+   <p><b>Total în clasament</b> · ${len?`${history.map(D1).join(' + ')} = ${total} (${len} din 5 sezoane).`:'Istoricul este gol.'} ${state.seasonOver?'Include sezonul încheiat.':'Sezonul în curs intră în total când se termină.'}</p>
+  </div>
+  <details class="e17details"><summary>De unde vin punctele?</summary>
+   <p>În preliminarii, o victorie aduce 1 punct și un egal 0,5. Din faza ligii, o victorie aduce 2 puncte și un egal 1. O înfrângere aduce 0. Un egal decis la penalty-uri rămâne egal la calculul coeficientului.</p>
+   <p>Cluburile primesc 1 punct la calificarea în optimi, sferturi, semifinale și finală, plus 2 puncte pentru trofeu. Fiecare club înscris intră o singură dată în calcul, inclusiv după eliminare.</p>
+   <p>Jocul pornește cu trei sezoane de referință. La finalul fiecărui sezon, adaugă media sezonului, rotunjită la o zecimală, și păstrează ultimele cinci valori.</p>
+   <p>În regulamentul jocului, țările de pe locurile 1–4 au câte 7 locuri directe, cele de pe 5–6 au câte 6, cele de pe 7–10 au câte 4, iar cele de pe 11–15 au câte 2. Preliminariile pot schimba numărul final de cluburi participante.</p>
+  </details><div class="tbl-wrap"><table class="gtable coef296table"><thead><tr><th>#</th><th>Țara</th><th>Coef.</th><th>Curent</th><th>Cluburi</th><th>Directe</th></tr></thead><tbody>${rk.map((cn,i)=>`<tr class="${cn===activeCountry?'me':''}"><td>${i+1}</td><td><details><summary>${esc(cn)}</summary><small>${(q.hist[cn]||[]).map(D1).join(' + ')}${updated?' · prelim. '+D1(q.cur[cn]?.qualPts||0):''}</small></details></td><td><b>${D1(coefTotal(cn))}</b></td><td>${avg(q.cur[cn])}</td><td>${q.cur[cn]?.n||0}</td><td>${lbl(directSlots(i))}${i>=10?' + prel.':''}</td></tr>`).join('')}</tbody></table></div></section>`;
 }
 // Statistici pentru o cupă europeană: bani câștigați, forță, goluri, țări, jucători.
 function euroStats(){
@@ -4867,12 +4884,15 @@ function developmentPanel010(p){
   }</div>`;
 }
 function trainingProgress010(squad){
-  const closest = squad.filter(canDevelop010)
-    .sort((a,b)=>developmentProgress010(b)-developmentProgress010(a) || a.age-b.age).slice(0,4);
-  if (!closest.length) return '';
-  return `<section class="panel"><h2>Progresul lotului</h2><ul class="developmentList">${closest.map(p=>
-    `<li><button class="linkbtn" type="button" data-action="pcard" data-id="${esc(p.id)}">${esc(p.name)}</button>${developmentMeter010(p)}</li>`
-  ).join('')}</ul></section>`;
+  const players=squad.slice().sort((a,b)=>Number(canDevelop010(b))-Number(canDevelop010(a)) ||
+    developmentProgress010(b)-developmentProgress010(a) || a.age-b.age);
+  if (!players.length) return '';
+  return `<section class="panel"><h2>Progresul lotului <span class="divtag">${players.length} jucători</span></h2>
+    <ul class="developmentList">${players.map(p=>
+      `<li><button class="linkbtn" type="button" data-action="pcard" data-id="${esc(p.id)}">${esc(p.name)}</button>${
+        canDevelop010(p)?developmentMeter010(p):`<small class="note">${p.ovr>=p.pot?'La potențial':'Dezvoltare încheiată'}</small>`
+      }</li>`
+    ).join('')}</ul></section>`;
 }
 function applyDiscipline(m){applyDisciplineBase177(m);const c=state.club;c.familiarity=clamp((c.familiarity||50)+1,0,100);for(const p of state.squad){if(p.inj>1&&c.medical>0&&hashHue(p.id+state.stepN)%5<c.medical)p.inj--;if(p.age<=21&&p.pot>p.ovr&&p.career?.apps>20&&p.mor>=75&&hashHue(p.id+state.stepN)%121===0)p.pot=Math.min(Math.max(96,p.pot),p.pot+1);}};
 const oldRenew17=renew;renew=function(id,counter){const p=state.squad.find(x=>x.id===id);if(!p)return;const old=p.cy,wage=p.wage;oldRenew17(id,counter);if(p.cy>old){noteWages178('Prelungiri',wage,p.wage);p.cy=Math.min(5,p.cy);delete p.terms26;p.contract={signed:state.season,years:p.cy,relegation:.8};}};
@@ -5855,7 +5875,7 @@ function handle176(a,t){if(a==='retrySave176'){retrySave176(slot);return true;}i
 // Contextual help: a native dialog keeps the view, scroll, and replay intact.
 function helpLessons177(t,v){const exact=manual175.filter(a=>a[2]===t&&a[3]===v);if(exact.length)return exact;const related=manual175.filter(a=>a[2]===t);return related.length?related:manual175.slice(0,2);}
 function openHelp177(t,v){const existing=document.getElementById('help177dialog');if(existing)existing.remove();const lessons=helpLessons177(t,v),d=document.createElement('dialog');d.id='help177dialog';d.className='help177dialog';d.setAttribute('aria-labelledby','help177title');d.innerHTML=`<div class="help177head"><div><div class="eyebrow">GHID RAPID</div><h2 id="help177title">${esc(title173(t,v)||'Ajutor')}</h2></div><button class="btn ghost help177" data-action="helpclose177" aria-label="Închide ghidul">×</button></div><div class="help177body">${lessons.map((a,i)=>`<details class="manual175lesson" ${i===0?'open':''}><summary>${esc(a[1])}</summary><p>${esc(a[4])}</p><h4>Cum funcționează</h4><p>${esc(a[5])}</p><h4>Decizie practică</h4><p>${esc(a[6])}</p></details>`).join('')}</div><div class="help177foot"><button class="btn ghost big" data-action="helpmanual177">Manual complet</button></div>`;document.body.append(d);d.addEventListener('close',()=>d.remove(),{once:true});d.showModal();}
-function advice177(){const S=state,c=S.club,arr=[];const add=(level,title,reason,t,v)=>arr.push({level,title,reason,t,v});if(S.fired)add(0,'Caută un nou club','Conducerea te-a demis. Cariera managerului poate continua.','club','cariera');const r=payrollRule176(),f=projectedFinance();if(c.budget<0)add(0,'Redu deficitul',`Sold ${money(c.budget)}; verifică salariile și finanțarea.`, 'club','finante');else if(r.blocked)add(0,'Limita salarială',`${Math.round(r.ratio*100)}% din venit eligibil; intrările sunt blocate peste 70%.`,'lot','contracte');else if(c.budget<f.reserve*.5||f.cash<0)add(1,'Protejează rezerva',`Rezervă recomandată ${money(f.reserve)}; sold ${money(c.budget)}.`, 'club','finante');if(!S.seasonOver&&!c.sponsor)add(0,'Semnează sponsorul','Fără sponsor pierzi venit la fiecare etapă.','club','sponsor');if(!S.seasonOver){const xi=Object.values(bestXI(S.squad)).flat(),out=xi.filter(x=>x.off||x.p.inj||x.p.ban).length,low=xi.filter(x=>x.p.fit<70).length;if(xi.length<11||out)add(0,'Verifică primul 11',`${xi.length}/11 titulari, ${out} în afara postului sau indisponibili.`, 'lot','jucatori');else if(low>=2)add(1,'Rotește echipa',`${low} titulari au condiția fizică sub 70%.`, 'lot','jucatori');}const due=S.squad.filter(p=>!p.loanIn&&p.cy<=1).length;if(due)add(1,'Contracte care expiră',`${due} jucători pot pleca liberi la finalul sezonului.`, 'lot','contracte');if(S.offers.length||S.press)add(1,'Decizii în așteptare',`${S.offers.length} oferte${S.press?' și o întrebare a presei':''}.`, 'mesaje','actiuni');if(!S.seasonOver&&S.youth.some(p=>p.age>=17) )add(2,'Verifică academia','Ai juniori eligibili pentru promovare; compară potențialul și nevoile lotului.','lot','academie');if(!arr.length)add(2,'Ești la zi','Urmărește forma adversarului și adaptează tacticile dacă este necesar.','meci',S.seasonOver?'rezultate':'adversar');return arr.sort((a,b)=>a.level-b.level).slice(0,3);}
+function advice177(){const S=state,c=S.club,arr=[];const add=(level,title,reason,t,v)=>arr.push({level,title,reason,t,v});if(S.fired)add(0,'Caută un nou club','Conducerea te-a demis. Cariera managerului poate continua.','club','cariera');if(!S.seasonOver&&!c.sponsor)add(0,'Semnează sponsorul','Alege partenerul clubului pentru acest sezon.','club','sponsor');if(!S.seasonOver){const xi=Object.values(bestXI(S.squad)).flat(),out=xi.filter(x=>x.off||x.p.inj||x.p.ban).length,low=xi.filter(x=>x.p.fit<70).length;if(xi.length<11||out)add(0,'Verifică primul 11',`${xi.length}/11 titulari, ${out} în afara postului sau indisponibili.`, 'lot','jucatori');else if(low>=2)add(1,'Rotește echipa',`${low} titulari au condiția fizică sub 70%.`, 'lot','jucatori');}const due=S.squad.filter(p=>!p.loanIn&&p.cy<=1).length;if(due)add(1,'Contracte care expiră',`${due} jucători pot pleca liberi la finalul sezonului.`, 'lot','contracte');if(S.offers.length||S.press)add(1,'Decizii în așteptare',`${S.offers.length} oferte${S.press?' și o întrebare a presei':''}.`, 'mesaje','actiuni');if(!S.seasonOver&&S.youth.some(p=>p.age>=17) )add(2,'Verifică academia','Ai juniori eligibili pentru promovare; compară potențialul și nevoile lotului.','lot','academie');if(!arr.length)add(2,'Ești la zi','Urmărește forma adversarului și adaptează tacticile dacă este necesar.','meci',S.seasonOver?'rezultate':'adversar');return arr.sort((a,b)=>a.level-b.level).slice(0,3);}
 function assistantHTML177(){const a=advice177();return `<details class="panel advice177"><summary><span><b>Asistentul managerului</b><small>${esc(a[0].title)} · ${a.length} ${a.length===1?'sugestie':'sugestii'}</small></span><span class="advice177dot ${a[0].level===0?'urgent':''}"></span></summary>${a.map(x=>`<div class="advice177row"><b>${esc(x.title)}</b><p>${esc(x.reason)}</p>${action173(x.t,x.v,'Deschide')}</div>`).join('')}</details>`;}
 
 // 2.3 live match presentation and controls. UI timers are deliberately not persisted.
@@ -5941,7 +5961,6 @@ function metrics28(){
  const recent=form.length?form.map(x=>`<span class="v-${x}" title="${x==='w'?'Victorie':x==='d'?'Egal':'Înfrângere'}">${x==='w'?'V':x==='d'?'E':'Î'}</span>`).join(''):'<span class="v-d">–</span>';
  return `<div class="im28desktopmetrics">
   ${metric('liga',String(myDiv()),'Clasament',`<b>${i>=0?i+1:'–'} / ${rank.length}</b>`,`${r?.pts||0} puncte · ${esc(DIVS[myDiv()].name)}`)}
-  ${metric('club','finante','Buget disponibil',`<b class="${c.budget<0?'neg-v':'pos-v'}">${esc(money(c.budget))}</b>`,'Sold curent')}
   ${metric('club','conducere','Conducere',`<b>${Math.round(S.board.conf)}%</b>`,esc(S.board.obj?.label||'Obiectivul sezonului'))}
   ${metric('meci','rezultate','Forma recentă',`<div class="form">${recent}</div>`,form.length?'Ultimele rezultate de campionat':'Încă nu ai jucat în campionat')}
  </div>`;
@@ -5953,7 +5972,7 @@ function matchPrepRowsSt(S = state) {
  const bans = S.squad.filter(player => player.ban).length;
  const offers = S.offers.length;
  return [
-  !S.club.sponsor && ['sponsor','Alege sponsorul sezonului','Primești venit la fiecare etapă','club','sponsor'],
+  !S.club.sponsor && ['sponsor','Alege sponsorul sezonului','Verifică oferta sezonului','club','sponsor'],
   due && ['contracte',due === 1 ? 'Un contract expiră în vară' : due + ' contracte expiră în vară','Verifică jucătorii înainte să plece liberi','lot','contracte'],
   (injuries || bans) && ['lot','Verifică jucătorii indisponibili',injuries + ' accidentați · ' + bans + ' suspendați','lot','jucatori'],
   offers && ['oferte',offers === 1 ? 'Ai o ofertă de transfer' : 'Ai ' + offers + ' oferte de transfer','Verifică termenul și suma','piata','primite'],
@@ -5992,7 +6011,6 @@ function commandCentreSt() {
   <ol class="st-command-near">${nearby.map(team=>`<li><span>${rank.indexOf(team)+1}</span><b>${esc(team.name)}</b><strong>${team.pts}</strong></li>`).join('')}</ol></section>
   ${lastResult?`<section class="panel"><h2>Ultimul meci</h2>${lastResult}</section>`:''}
   <section class="panel"><h2>Conducerea · ${Math.round(S.board.conf)}%</h2><p class="note">${esc(S.board.obj?.label||'Obiectivul sezonului')}</p><button type="button" class="btn ghost small" ${menuTarget173('club','conducere')}>Vezi obiectivul</button></section>
-  <section class="panel"><h2>Buget disponibil</h2><p class="num">${esc(money(c.budget))}</p><button type="button" class="btn ghost small" ${menuTarget173('club','finante')}>Vezi bugetul disponibil</button></section>
   </aside></div><section class="st-command-menu"><h2>Secțiunile meciului</h2>${menu173('meci')}</section>${assistantHTML177()}`;
 }
 const viewMatch28=viewMatch;viewMatch=function(){const v=current173('meci');if(v===HOME173&&!state.live&&!state.seasonOver&&!state.fired)return commandCentreSt();let html=viewMatch28();if(v===HOME173){const marker=html.indexOf('</header>');if(marker>=0)html=html.slice(0,marker+9)+metrics28()+html.slice(marker+9);const f=html173(html),left=f.querySelector('.matchgrid176>div:first-child');if(left){left.append(html173(brief28()));return out173(f);}return html+brief28();}if(v==='raport'){const f=html173(html),board=f.querySelector('.board');if(board){const flag=document.createElement('div');flag.className='im28scoretag';flag.innerHTML=`<i class="im28dot ${state.live?'live':''}"></i>${state.live?'MECI LIVE':'REZUMAT · FINAL'} · MF SPORT`;board.prepend(flag);const key=board.querySelector('#keyLive');if(key){key.insertAdjacentHTML('afterend',matchExtras28(state.live?nextFixture():state?.last?.mine,state.live));const pitch=board.querySelector('.e17match,.pitchview');if(state.live&&pitch)pitch.before(key);}return out173(f);}}return html;};

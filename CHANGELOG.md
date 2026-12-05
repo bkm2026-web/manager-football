@@ -2,6 +2,14 @@
 
 Istoricul patch-urilor pentru Manager Fotbal, cu modificările, testele executate și linkurile GitHub.
 
+## LW32 RC4 · Clasament, lot și coeficienți · 5 decembrie 2026
+
+Build `2.9.5-lw32-rc4`, pe baza `2.9.5-lw32-rc3`.
+
+- Clasamentul mobil afișează meciurile și punctele. Finanțele clubului sunt accesibile din Club.
+- Antrenamentul afișează fiecare jucător din lot și situația dezvoltării lui.
+- Coeficienții europeni afișează calculele sezonului și ale clasamentului cu valorile din carieră.
+
 ## LW32 RC3 · Ajutor lângă acțiuni · 5 decembrie 2026
 
 Build `2.9.5-lw32-rc3`, pe baza `2.9.5-lw32-rc2`.
