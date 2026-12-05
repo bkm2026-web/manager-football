@@ -2,6 +2,17 @@
 
 Istoricul patch-urilor pentru Manager Fotbal, cu modificările, testele executate și linkurile GitHub.
 
+## LW32 RC2 · Motor și sprijin pentru decizie · 5 decembrie 2026
+
+Build `2.9.5-lw32-rc2`. Bază GitHub `dd8c055e0fe99881a9eab50aa6e5c961b5e6085d` (DES-08).
+
+- Integrează motorul LW31-D3 și păstrează designul din main, fonturile și inventarul PWA actual. Fără resetarea reputației, încrederii sau carierei existente; clubul fondat nu mai poate demite utilizatorul. Obiectivele, retrogradarea și FFP rămân active.
+- Reputație și încredere de început după scenariu/dificultate; De la zero are reputație 0. Stafful superior poate compara planuri tactice fezabile, fără bonusuri noi de putere.
+- Priorități vizibile la meci; comparație atac/apărare, energie, plan și mandat; necesarul lotului și expirări; costul estimat al transferului pe 52 săptămâni; spațiu salarial și rezervă; costul staffului; priorități de investiții și academie. Nicio decizie nu este executată automat de panourile de informare.
+- Simularea sezonului în PRO folosește noul motor în fundal. Anularea păstrează cariera la etapa curentă.
+- Importul pe baza GitHub a verificat hashurile pachetului și a regenerat inventarul PWA. Au trecut 122 de verificări statice, 22 de probe LW31, 6 probe LW32 și câte un sezon simulat în România, Anglia și Canada cu seed 2917.
+- Actualizarea PWA din DES-08 a păstrat trei cariere sintetice. Testul Chromium a verificat panourile și navigarea la dimensiuni de mobil și desktop. Verificarea pe un telefon fizic și Google Drive real rămâne separată. Validarea LW30 de 100 de sezoane precedă D3. Vezi `docs/lw32-release.md` și `docs/lw32-checklist.md`.
+
 ## DES-08 · Fonturi incluse · 4 decembrie 2026
 
 Build `2.9.5-des08-beta`.

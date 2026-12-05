@@ -873,3 +873,15 @@ body:has(.st-stadium .st-primary:not(:disabled)) #playbar .pb small { color:inhe
   .st-facility-grid { grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); }
   .st-facility-cards { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
+
+/* LW32: contextual advice, readable without opening a separate manual. */
+.lw32decision{border-inline-start:3px solid var(--pitch,#1d6a3a);margin-block:.65rem;}
+.lw32decision .eyebrow{letter-spacing:.08em;font-size:.7rem;}
+.lw32decision h2{margin-block:.2rem .55rem;}
+.lw32row{display:flex;align-items:flex-start;justify-content:space-between;gap:.65rem;padding:.65rem 0;border-top:1px solid var(--line,#8884);}
+.lw32row>div{flex:1;min-width:0;}
+.lw32row p,.lw32foot{margin:.25rem 0 0;font-size:.86rem;line-height:1.45;overflow-wrap:anywhere;}
+.lw32foot{opacity:.85;}
+.lw32row :is(button,a.btn){flex:none;white-space:normal;max-width:40%;}
+.lw32offer{margin-top:.25rem;line-height:1.35;overflow-wrap:anywhere;}
+@media(max-width:480px){.lw32row{flex-wrap:wrap;}.lw32row>div{flex-basis:100%;}.lw32row :is(button,a.btn){max-width:100%;}}

@@ -141,7 +141,7 @@ test('AI recruitment distinguishes starters, depth and prospects without releasi
   assert.deepEqual(actual.reasons, ['starter', 'depth', 'prospect', null]);
 });
 
-test('AI transfer keeps an uncovered starter, then settles one affordable deal when cover exists', () => {
+test('AI transfer keeps an uncovered starter and preserves binding contracts on an affordable deal', () => {
   const actual = JSON.parse(evaluate(`JSON.stringify((()=>{
     const original=state,originalRng=rng;
     try {
@@ -175,10 +175,8 @@ test('AI transfer keeps an uncovered starter, then settles one affordable deal w
   assert.equal(actual.record.reason, 'starter');
   assert.equal(actual.record.fee, 112_000);
   assert.deepEqual(actual.money, [4_883_520, 5_112_000]);
-  assert.deepEqual(actual.squads[0], ['starter-buy', 'reserve-buy', 'starter-sell']);
-  assert.equal(actual.squads[1].length, 3);
-  assert.ok(actual.squads[1].includes('reserve-sell'));
-  assert.ok(!actual.squads[1].includes('starter-sell'));
+  assert.deepEqual(actual.squads[0], ['starter-buy', 'reserve-buy', 'fringe-buy', 'starter-sell']);
+  assert.deepEqual(actual.squads[1], ['reserve-sell', 'fringe-sell']);
 });
 
 test('accrues development from minutes, conserves progress and caps it at potential', () => {
