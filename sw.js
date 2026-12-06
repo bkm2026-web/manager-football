@@ -1,20 +1,20 @@
 /* Manager Fotbal — cache of verified, complete PWA releases. */
 // BEGIN GENERATED PWA RELEASE
-const RELEASE = "2.9.5-mon07-complete-rc1";
-const SIGNATURE = "c8474b2106835e76e45c7456180937eb7be487a59df6d9a2b61e4c967cf49175";
+const RELEASE = "2.9.5-mon07-complete-rc2";
+const SIGNATURE = "1e701d950777188ec19517792c43d2f1a451486290ad3c5fa3e88961099241b7";
 const ASSET_HASHES = {
-  "index.html": "82d6530e84c5bf52fd3965215b34a8663125ec6c7e220d102d3a70c5155526e6",
-  "start.html": "82d6530e84c5bf52fd3965215b34a8663125ec6c7e220d102d3a70c5155526e6",
+  "index.html": "b78c002d78d17122f6058650624103db52166fe237d742667151b1eab51c7fc6",
+  "start.html": "b78c002d78d17122f6058650624103db52166fe237d742667151b1eab51c7fc6",
   "privacy.html": "450a289968f8ee6c81580342cfa23ebbecbebfb3d29d634f69b3cf7a89d1885d",
   "css/game.css": "984c884b5fca24cca01eb5b6d5851cbce62e30bd5fb06a0d4c595048ad2d5f38",
   "js/mf-challenges.js": "d8a9db5e1ab30da0c34ed6b4f7966db6bcf2649bc367489a9e91e16568b2d49c",
   "js/engine.js": "3347ddc730fcf6f264fee94656337757fe779461f6b132a0a3ae03aa1e3b2c28",
   "js/ui.js": "3c5969ad6a3d01cd0078d22f5a18b62056ebe6ec1de97d33f809e6fcd83f1d0a",
-  "js/world-editor.js": "b0bbd44d2159958d5446e3f916a383116f17040a809591c364a49e08481eb070",
+  "js/world-editor.js": "604a9de8a4d531185e77f03ace43b1309f55f85d22feac6f9ab016e7b04a8ed2",
   "js/drive-config.js": "70c6c806f00fce626162215e3d5f8ed788aac8de5e4b12225574dacf1bb43684",
   "js/stability.js": "e83f126f6f7ec705e1803987fdf0656d6688e2077a59ed9c7da985a9983e341a",
   "js/cloud-save.js": "20f7b695605c787bb03ff0889709179a4612b2f2c3533d9524a77d2f61e0ad66",
-  "manifest.webmanifest": "cfd5884412c22de6bb145cd23a6889b73832326883516e27c382094942b8e515",
+  "manifest.webmanifest": "4306049839429cc9542096c9ec3a7b4920d5d74a0b01c31227c4c8f17ab02889",
   "icon-192.png": "c0bda29287eb6557cdb1263edae92837f0f6944dc1ba7027b04e7b15cb603706",
   "icon-512.png": "1d26ce93e994da8a0fc277ea7e3efa0432ac97117c92002d27994d590e7967ac",
   "icon-maskable-512.png": "87b358d8ccc076bab9ae3aa34d5f4e7806c8d291effcd2170fc7b60e40954bb3",
@@ -26,8 +26,8 @@ const ASSET_HASHES = {
   "fonts/Barlow/Barlow-Bold.ttf": "84e6a4d61e7c3e21f3c50ea6a4f7e5303a3467864c038be6ea3759bab8d547f9",
   "css/club-hq.css": "9458e9ef4b8557b00f6bf6aa2cd357b0f1948f7d834e45894bdcb4096ab14de2",
   "js/club-hq.js": "090cf898e1d58ab73ba1f784f69ee12e2e631b906f7cede388048b8c225a355a",
-  "css/mf-store.css": "d257731094d1d30e04faded7e2b778c44c7e154093254d4f87749d7e81290719",
-  "js/mf-store.js": "3ace0de9353c6c894a5a5f7219e3ee9c2723c99d2b6501f13f540b7f025716e1",
+  "css/mf-store.css": "5afb5516cbe475be64bd8594e2ed26414603e4bcc23bfeec951c487c77caa005",
+  "js/mf-store.js": "a2bf7852c310b043ec08941c8bdf54546d4b341fb541751958289567ab599a03",
   "css/launch-hq.css": "44af6ffd1492651fcf11f19ef4ff474e398feacdbd6d2d233433e0a79b950149",
   "js/launch-hq.js": "370ac1a37f7ba3b144084f771477d9afb19a434f04aa66af08dd8af60fe7495f",
   "js/mf-profile.js": "0a58214de7ee6a5089193c041e66023c67748e3739625cbb8e99c41ebd5ec8fe"

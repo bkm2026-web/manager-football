@@ -2,6 +2,13 @@
 
 Istoricul patch-urilor pentru Manager Fotbal, cu modificările, testele executate și linkurile GitHub.
 
+## MON-07 RC2 · Magazin fără prețuri afișate · 6 decembrie 2026
+
+Build `2.9.5-mon07-complete-rc2`, patch TEST peste MON-07 RC1 (`5071e644`).
+
+- Elimină afișarea prețurilor comerciale din cardurile tuturor categoriilor MF Store, pachetele tematice, centrul provocărilor și antetul World Studio. Catalogul, valorile interne și drepturile demo rămân neschimbate; plățile sunt dezactivate. Nu este o ascundere a valorilor din codul-sursă sau istoricul Git.
+- Au trecut 186/186 verificări statice, 10/10 teste Studio, două verificări de catalog și drepturi și patru teste Chromium. Actualizarea PWA din RC1 a păstrat cele trei sloturi de test. Motorul este identic cu RC1.
+
 ## MON-05–07 · Complete Edition · 6 decembrie 2026
 
 Build `2.9.5-mon07-complete-rc1`, candidat cumulativ TEST pe baza PRIV-01 (`64c34ce28`), cu MON-04 inclus.

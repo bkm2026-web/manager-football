@@ -303,7 +303,7 @@ test('opens the game menu and display preferences before selecting a career on d
   assert.equal(await page.locator('#gameMenuTitle:focus').count(), 1);
   await page.getByRole('link', { name: /Despre joc/ }).click();
   const release = await page.locator('meta[name="mf-release"]').getAttribute('content');
-  assert.equal(release, '2.9.5-mon07-complete-rc1');
+  assert.equal(release, '2.9.5-mon07-complete-rc2');
   await page.getByText(release.replace(/-beta$/, ' beta'), { exact: true }).waitFor();
   await page.getByRole('heading', { name: 'Ajutor și diagnostic', exact: true }).waitFor();
   await page.getByRole('button', { name: 'Raportează o problemă' }).click();
@@ -1460,5 +1460,45 @@ test('MON-07 Complete saves a Canada expansion and exports one Sandbox profile o
   assert.equal(profile.format, 'MF-PROFILE-06');
   assert.equal(profile.careers.length, 1);
   assert.equal(profile.careers[0].sandbox, true);
+  assert.deepEqual(errors, []);
+});
+
+test('MON-07 RC2 keeps all demo products usable without displaying commercial prices', { timeout: 90_000 }, async t => {
+  const { page, errors } = await isolatedPage(t, { width: 390, height: 844 });
+  await createCanadianCareer(page);
+  const noPrices = async scope => {
+    assert.doesNotMatch(await scope.innerText(), /\b\d[\d.,\s]*\s*(?:lei|ron)\b/i);
+    assert.equal(await scope.locator('.mfstore-price').count(), 0);
+  };
+  await page.evaluate(() => mfOpenStore('editions'));
+  const store = page.getByRole('dialog', { name: 'MF STORE' });
+  assert.equal(await store.locator('.mfstore-editions .mfstore-card').count(), 4);
+  await noPrices(store);
+  for (const section of ['editor','packs','club','sandbox','editions']) {
+    await store.locator(`[data-mf-store-tab="${section}"]`).click();
+    if (section === 'packs') {
+      await store.locator('.mfstore-theme-bundles summary').click();
+      assert.equal(await store.locator('[data-mf-card^="challenge-"]').count(), 5);
+    }
+    await noPrices(store);
+  }
+  await store.locator('[data-mf-edition="pro"]').click();
+  assert.equal(await page.evaluate(() => MFStudio.hasAdvanced() && !MFStudio.hasEditor()), true);
+  await store.locator('[data-mf-edition="complete"]').click();
+  assert.equal(await page.evaluate(() => MFStudio.hasAdvanced() && MFStudio.hasEditor()), true);
+  await store.locator('[data-mf-store-tab="editor"]').click();
+  await store.locator('[data-mf-product="editor"]').click();
+  const editor = page.getByRole('dialog', { name: 'World Studio Full Control' });
+  await noPrices(editor);
+  await editor.locator('[data-mf-tab="finance"]').click();
+  await editor.locator('#mfstudio-budget').waitFor();
+  await noPrices(editor);
+  await editor.locator('[data-mf-close]').click();
+  await page.evaluate(() => MFStudio.setDemo('free'));
+  await page.goto(`${origin}/#mf/club/provocari`);
+  const center = page.locator('#view');
+  await center.getByRole('heading', { name: 'Provocări MF' }).waitFor();
+  await noPrices(center);
+  assert.equal(await center.getByRole('button', { name: 'Vezi în magazin', exact: true }).count(), 20);
   assert.deepEqual(errors, []);
 });
