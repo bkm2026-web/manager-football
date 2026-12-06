@@ -1,22 +1,22 @@
 /* Manager Fotbal — cache of verified, complete PWA releases. */
 // BEGIN GENERATED PWA RELEASE
-const RELEASE = "3.0-global-final-build";
-const SIGNATURE = "ad4bf22e47aac5385042a0b6dd2cca3540e0a0f3df2f21327dfa1561d9524b5a";
+const RELEASE = "3.0-global-final-build-test1";
+const SIGNATURE = "228205c323fe24afcbdf0c87c24f8033e66094fdeed1e8f903752a81d9877c92";
 const ASSET_HASHES = {
-  "index.html": "a9b44d0c653c0bf6bdb8325c3f4a43fd3a66855f8d64fe0de9e836db68755137",
-  "start.html": "a9b44d0c653c0bf6bdb8325c3f4a43fd3a66855f8d64fe0de9e836db68755137",
+  "index.html": "29036dd320fd40d79d478d31d84b090067d844909cbe578c9d61f9fa4ad8139a",
+  "start.html": "29036dd320fd40d79d478d31d84b090067d844909cbe578c9d61f9fa4ad8139a",
   "privacy.html": "450a289968f8ee6c81580342cfa23ebbecbebfb3d29d634f69b3cf7a89d1885d",
   "css/game.css": "48b7077a6cdf721ca1dc81823a19750d4ca07e4cd57d116784c8f028151a7253",
   "js/mf-i18n.js": "2786f5412ac1ef3af02d802e68c0e7b667fd75039eb1d96ca584d8887c819876",
   "js/mf-money.js": "90f38c1a09a4047ac9ab74911fe533c7d23ec991c41df192b36e887fe35122d5",
   "js/mf-challenges.js": "d8a9db5e1ab30da0c34ed6b4f7966db6bcf2649bc367489a9e91e16568b2d49c",
-  "js/engine.js": "104ffb150c3818decf912a9a94260be046f4d00f8f928d5908bdc4e5e12e1fd2",
+  "js/engine.js": "c78d9179038038bb0ea5e8a157df72926bc5edc7957431ff112b5835ce01d31f",
   "js/ui.js": "71fc6740f5d83b68f7aa431a72aba4e511a8016ef6770d814cb63a8a82a2d298",
   "js/world-editor.js": "8f207c0326f465034bb181945530935dc08f231d218bd118b4bdeb84d1773789",
   "js/drive-config.js": "70c6c806f00fce626162215e3d5f8ed788aac8de5e4b12225574dacf1bb43684",
   "js/stability.js": "e83f126f6f7ec705e1803987fdf0656d6688e2077a59ed9c7da985a9983e341a",
   "js/cloud-save.js": "20f7b695605c787bb03ff0889709179a4612b2f2c3533d9524a77d2f61e0ad66",
-  "manifest.webmanifest": "3b6e2d0e1870fee29d332da2f290df21bbaeb31ad66cb28955962aa130b29a77",
+  "manifest.webmanifest": "0a3596150ed6f2409bf3a398cf0ff72a026517ab917a898f5463488e3e11b1cd",
   "icon-192.png": "c0bda29287eb6557cdb1263edae92837f0f6944dc1ba7027b04e7b15cb603706",
   "icon-512.png": "1d26ce93e994da8a0fc277ea7e3efa0432ac97117c92002d27994d590e7967ac",
   "icon-maskable-512.png": "87b358d8ccc076bab9ae3aa34d5f4e7806c8d291effcd2170fc7b60e40954bb3",

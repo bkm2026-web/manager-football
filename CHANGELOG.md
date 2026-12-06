@@ -1,3 +1,8 @@
+## 3.0-global-final-build-test1 · Salvări în ligile extinse · 6 decembrie 2026
+
+- Corectează redeschiderea carierelor din piramidele cu peste 90 de cluburi interne, inclusiv carierele fondate în divizia 6 din Anglia. Limita la citire este acum de 120, iar fișierele păstrează formatul existent.
+- Chromium a verificat crearea, salvarea și redeschiderea carierei din Anglia D6, cu păstrarea limbii engleze, a afișării GBP și a bugetului în EUR. Verificarea statică a trecut 210/210.
+
 # 3.0-global-final-build — 2026-12-06
 
 - Base: RC8 archive; no Git history. Public-beta test candidate, not stable production.
