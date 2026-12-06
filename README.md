@@ -1,6 +1,6 @@
-# Manager Fotbal 2.9.5 LW32 RC2
+# Manager Fotbal 2.9.5 Complete
 
-Joc de management fotbalistic cu echipe fictive, cariere solo și acces offline după pregătirea resurselor. Buildul **2.9.5 LW32 RC2** adaugă recomandări pentru tactică, finanțe, lot și investiții. [Jurnalul de modificări](CHANGELOG.md)
+Joc de management fotbalistic cu echipe fictive, cariere solo și acces offline după pregătirea resurselor. Buildul **`2.9.5-complete`** aduce 20 de provocări, World Studio Full Control cu World Builder, profilul global local și până la șase sloturi locale și Drive în edițiile demo eligibile. [Jurnalul de modificări](CHANGELOG.md)
 
 [Joacă pe GitHub Pages](https://bkm2026-web.github.io/manager-football/) · [Changelog](CHANGELOG.md) · [Dezvoltare și lansare](docs/development.md) · [Roadmap](docs/roadmap.md) · [Planul Google Play](docs/play-store.md)
 
@@ -12,8 +12,9 @@ MF-009 actualizează recrutarea cluburilor AI. Motivele tranzacțiilor sunt vizi
 | --- | --- |
 | Fondează un club | Într-un slot liber, alege **Carieră nouă → Carieră liberă**. După dificultate și țară, apasă **Fondează** la pasul **Alege clubul**. |
 | Schimbă cariera sau mută salvarea | **Joc → Salvări și sloturi**. Aici găsești schimbarea slotului, importul și exportul. |
-| Deschide contul sau editorul | **Joc → Contul meu** pentru sincronizarea Google Drive și **Joc → Editor carieră** pentru personalizare în PRO demo. |
-| Simulează un meci sau restul sezonului | **Meci → Simulare rapidă** pentru un meci. **Joc → Editor carieră → PRO demo → Simulare sezon** pentru restul sezonului. |
+| Deschide contul sau editorul | **Joc → Contul meu** pentru Google Drive. Pentru editor, activează **Full Control** ori **COMPLETE demo** din Magazinul MF, apoi deschide **Joc → World Studio Full Control**. |
+| Simulează un meci sau restul sezonului | **Simulează** pe cardul meciului pentru o etapă. Deschide **Joc → Instrumente PRO → Simulare** după activarea unei ediții demo eligibile pentru simularea avansată. |
+| Consultă profilul global | **Club → Profil global**. Exportul JSON al profilului este separat de backupurile carierelor. |
 | Verifică versiunea și actualizările | Versiunea apare în **Joc → Despre joc**. Comanda **Verifică actualizările** este în **Joc → Salvări și sloturi**. În aplicația instalată, apasă **Actualizează** când apare notificarea. |
 | Raportează o problemă | **Joc → Despre joc → Raportează o problemă** sau **Ghid → Ajutor și feedback**. Poți partaja, copia sau descărca raportul ca să îl trimiți dezvoltatorului. |
 
@@ -23,7 +24,7 @@ MF-010/011 adaugă progresul jucătorilor la **Lot → Antrenament** și aliniaz
 
 MF-012 adaugă previzualizarea modificărilor și revenirea la denumirea implicită pentru elementul selectat în **Joc → Editor carieră → PRO demo**. [Detaliile patch-ului](docs/mf-012.md)
 
-În timpul carierei, butonul **Joc** este în bara de sus. Din ecranul cu sloturi este disponibil **Meniu joc**. În **Club** găsești administrarea echipei, finanțele, facilitățile și identitatea clubului.
+În timpul carierei, deschide **Joc** din bara de sus sau din meniul complet Club HQ pe mobil. Din ecranul cu sloturi este disponibil **Meniu joc**. În **Club** găsești administrarea echipei, finanțele, facilitățile și identitatea clubului.
 
 ## Patch-uri publicate
 

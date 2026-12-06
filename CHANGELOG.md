@@ -2,6 +2,16 @@
 
 Istoricul patch-urilor pentru Manager Fotbal, cu modificările, testele executate și linkurile GitHub.
 
+## 2.9.5 Complete · 6 decembrie 2026
+
+Build `2.9.5-complete`, cu MON-04–MON-07 portate din `5071e64` peste `58d3b25`. [Jocul pe GitHub Pages](https://bkm2026-web.github.io/manager-football/).
+
+- Magazin demo cu 20 de provocări, World Studio Full Control separat și COMPLETE cu acces la World Builder.
+- World Builder extinde ligile regulate eligibile, regenerează calendarul și aplică fondul de premiere într-o carieră Sandbox. Profilul global local se poate exporta și importa separat de cariere.
+- PRO, ULTIMATE și COMPLETE oferă până la șase sloturi locale și Drive. Legăturile existente se păstrează și după revenirea la FREE.
+- Au trecut 183 de verificări statice și simulări în România, Anglia și Canada. Actualizarea PWA din Early Access a păstrat toate cele șase sloturi locale populate cu cariere sintetice.
+- PRIV-01 rămâne în TEST. Pentru verificările reale și dependențele de lansare, vezi [roadmapul actual](docs/roadmap.md).
+
 ## 2.9.5 Early Access · 6 decembrie 2026
 
 Build `2.9.5-early-access`, pe baza UX-01 (`97d42be`). [Jocul pe GitHub Pages](https://bkm2026-web.github.io/manager-football/).
