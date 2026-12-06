@@ -23,6 +23,7 @@ const mimeTypes = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
+  '.json': 'application/json',
   '.webmanifest': 'application/manifest+json',
   '.png': 'image/png',
   '.ttf': 'font/ttf',
@@ -112,7 +113,7 @@ async function fixture(t, startingVersion) {
   const origin = `https://127.0.0.1:${server.address().port}`;
   const base = origin + prefix;
 
-  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'allow' });
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'allow', locale: 'ro-RO' });
   t.after(async () => {
     await context.close();
     await new Promise(resolve => server.close(resolve));

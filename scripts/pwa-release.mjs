@@ -4,7 +4,7 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 export const pwaAssets = [
-  'index.html', 'start.html', 'css/game.css', 'js/mf-challenges.js', 'js/engine.js', 'js/ui.js',
+  'index.html', 'start.html', 'css/game.css', 'js/mf-i18n.js', 'js/mf-money.js', 'js/mf-challenges.js', 'js/engine.js', 'js/ui.js',
   'js/world-editor.js', 'js/drive-config.js', 'js/stability.js', 'js/cloud-save.js',
   'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png',
   'apple-touch-icon.png', 'fonts/BigShoulders/BigShoulders.ttf',
@@ -12,7 +12,7 @@ export const pwaAssets = [
   'fonts/Barlow/Barlow-Medium.ttf',
   'fonts/Barlow/Barlow-SemiBold.ttf',
   'fonts/Barlow/Barlow-Bold.ttf',
-  'css/club-hq.css', 'js/club-hq.js', 'css/mf-store.css', 'js/mf-store.js', 'css/launch-hq.css', 'js/launch-hq.js', 'js/mf-profile.js',
+  'css/club-hq.css', 'js/club-hq.js', 'css/mf-store.css', 'js/mf-store.js', 'css/launch-hq.css', 'js/launch-hq.js', 'js/mf-profile.js', 'js/mf-community.js',
 ];
 const blockPattern = /\/\/ BEGIN GENERATED PWA RELEASE\n[\s\S]*?\/\/ END GENERATED PWA RELEASE/;
 

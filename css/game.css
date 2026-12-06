@@ -916,3 +916,9 @@ body:has(.st-stadium .st-primary:not(:disabled)) #playbar .pb small { color:inhe
 .lw32advice { padding:0 1rem 1rem; }
 .lw32advice section + section { margin-top:.75rem; border-top:1px solid var(--line); padding-top:.75rem; }
 .lw32advice h3,.lw32advice p { margin:0 0 .4rem; overflow-wrap:anywhere; }
+
+/* Global language preference, independent of career storage. */
+.mf-language-bar{display:flex;align-items:center;justify-content:flex-end;gap:.5rem;padding:.4rem max(.75rem,env(safe-area-inset-right));font-size:.8rem;color:inherit;}
+.mf-language-bar select{width:auto;min-width:7rem;max-width:45vw;padding:.3rem .5rem;font:inherit;}
+
+.mf-language-bar{flex-wrap:wrap;}

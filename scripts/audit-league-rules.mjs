@@ -16,7 +16,7 @@ if (!Number.isInteger(seed) || seed < 0 || seed > 0xffffffff ||
 }
 const source = readFileSync(new URL('../js/engine.js', import.meta.url), 'utf8');
 const inventory = JSON.parse(vm.runInContext(
-  `JSON.stringify(WORLD_DRAFT_2917.map(l=>({country:l[0],code:l[1],divisions:l[1]==='ROU'?RO_DRAFT_2917.map(d=>d.map(t=>t[0])):[l[4],...(l[5]?[l[5][2]]:[])]})))`,
+  `JSON.stringify(WORLD_DRAFT_2917.map(l=>({country:l[0],code:l[1],divisions:countryDivisions(l,true).map(d=>l[1]==='ROU'?RO_DRAFT_2917[d-1].map(t=>t[0]):leagueRatings(l,d).map(t=>t[0]))})))`,
   createEngineContext(source),
 ));
 if (selected.some(code => !inventory.some(row => row.code === code))) throw Error('Unknown association');
@@ -33,7 +33,7 @@ const audit = `(() => {
       const key=club.cc+'|'+club.div;
       out[key]=(out[key]||0)+1;
     }
-    check(clubs.length===2362&&Object.keys(out).length===155,'Unexpected club or league count');
+    check(clubs.length===2590&&Object.keys(out).length===174,'Unexpected club or league count');
     return [out,[...ids].sort((a,b)=>a-b).join(','),[...names].sort().join('|')];
   }
   function verifySchedule(ids,rounds,name){
@@ -82,6 +82,7 @@ const audit = `(() => {
     if(WORLD_CLOSED_2917.has(code))check(up.length===0,code+': forbidden exchange');
   }
   startSyntheticCareer({...config});
+  check(myDiv()===config.division,'Incorrect starting division');
   const [before,idsBefore,namesBefore]=counts();
   verifyCalendars(false);
   const outcome=runAudit29(1),completed=outcome.rows[0]?.completed;
@@ -108,7 +109,7 @@ for (const [position, { country, code, divisions }] of batch.entries()) {
   const name = divisions[division - 1]?.[index - 1];
   if (!name) throw Error(`Invalid starting club in ${code}`);
   const env = createEngineContext(source);
-  env.config = { name, country, seed, difficulty: 'accesibil' };
+  env.config = { name, country, division, seed, difficulty: 'accesibil' };
   try {
     results.push({ code, ...JSON.parse(vm.runInContext(audit, env, { timeout: 180_000 })) });
     console.log(`PASS ${code} · S${results.at(-1).season} · ${results.at(-1).matches} meciuri`);

@@ -17,11 +17,11 @@ if (!Number.isInteger(seed) || seed < 0 || seed > 0xffffffff ||
     !Number.isInteger(seasons) || seasons < 1 || seasons > 500 ||
     !Number.isInteger(shard) || !Number.isInteger(count) || shard < 1 || shard > count ||
     !['accesibil', 'realist', 'expert'].includes(difficulty) || !['first', 'last'].includes(club) ||
-    !Number.isInteger(division) || division < 1 || division > 4) throw Error('Invalid audit options');
+    !Number.isInteger(division) || division < 1 || division > 6) throw Error('Invalid audit options');
 
 const inventory = JSON.parse(vm.runInContext(
   `JSON.stringify(WORLD_DRAFT_2917.map(l=>({country:l[0],code:l[1],
-      clubs:l[1]==='ROU'?RO_DRAFT_2917[${division}-1]?.map(t=>t[0]):${division}===1?l[4]:${division}===2?l[5]?.[2]:null})))`,
+      clubs:countryDivisions(l,true).includes(${division})?(l[1]==='ROU'?RO_DRAFT_2917[${division}-1].map(t=>t[0]):leagueRatings(l,${division}).map(t=>t[0])):null})))`,
   createEngineContext(source),
 ));
 if (selected.some(code => !inventory.some(row => row.code === code))) throw Error('Unknown association');
@@ -30,6 +30,7 @@ const audit = `(() => {
   function check(condition, message){if(!condition)throw Error(message);}
   function cashRatio(ratios,p){return ratios.length?ratios[Math.ceil(ratios.length*p)-1]:0;}
   startSyntheticCareer(config);
+  check(myDiv()===config.division,'Incorrect starting division');
   if(config.coach){
     state.managerCareer.rep=60;
     state.nationalCoach=state.country;
@@ -86,7 +87,7 @@ for (const [i, association] of batch.entries()) {
   const env = createEngineContext(source);
   const name = club === 'last' ? association.clubs?.at(-1) : association.clubs?.[0];
   if (!name) throw Error(`Division ${division} is unavailable for ${association.code}`);
-  env.config = { name, country: association.country, difficulty, seed, seasons,
+  env.config = { name, division, country: association.country, difficulty, seed, seasons,
     change: args.includes('--change-club'), changeTo: option('--change-to', ''), coach: args.includes('--coach') };
   try {
     const result = JSON.parse(vm.runInContext(audit, env, { timeout: Math.max(180_000, seasons * 30_000) }));
@@ -99,4 +100,4 @@ for (const [i, association] of batch.entries()) {
   global.gc?.();
 }
 if (report) writeFileSync(report, JSON.stringify({ seed, seasons, difficulty, club, division, results }, null, 2) + '\n');
-if (results.some(result => result.error)) process.exitCode = 1;
+if (results.some(result => result.error || result.years.length!==seasons)) process.exitCode = 1;

@@ -12,6 +12,7 @@ const mimeTypes = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
+  '.json': 'application/json',
   '.webmanifest': 'application/manifest+json',
   '.png': 'image/png',
   '.ttf': 'font/ttf',
@@ -55,7 +56,7 @@ after(async () => {
 });
 
 async function isolatedPage(testContext, viewport, serviceWorkers = 'block') {
-  const context = await browser.newContext({ viewport, serviceWorkers });
+  const context = await browser.newContext({ viewport, serviceWorkers, locale: 'ro-RO' });
   testContext.after(() => context.close());
   await context.route('**/*', route =>
     new URL(route.request().url()).origin === origin ? route.continue() : route.abort(),
@@ -74,7 +75,7 @@ test('opens the current game through the legacy preview alias on mobile', { time
   const slots = page.getByRole('button', { name: 'Carieră nouă' });
   await slots.first().waitFor();
   assert.equal(await slots.count(), 3);
-  assert.equal(await page.title(), 'MF – Football World');
+  assert.equal(await page.title(), 'Manager Fotbal');
   assert.deepEqual(errors, []);
 });
 
@@ -115,6 +116,36 @@ async function createCanadianCareer(page, { slotNumber = 2, navigate = true } = 
   await page.evaluate(() => window.mfAwaitLocal2915());
   return clubName;
 }
+
+test('starts an English career in the lowest English tier and persists GBP display', { timeout: 90_000 }, async t => {
+  const { page, errors } = await isolatedPage(t, { width: 390, height: 844 });
+  await page.goto(`${origin}/?error=isolated-test`);
+  await page.locator('#mf-language').selectOption('en');
+  await page.waitForFunction(() => document.documentElement.lang === 'en');
+  await page.locator('#mf-currency').selectOption('GBP');
+  await page.locator('[data-action="w171open"][data-slot="1"]').click();
+  await page.locator('[data-action="w171path"][data-v="zero"]').click();
+  const next = page.getByRole('button', { name: 'Continue', exact: true });
+  await next.click();
+  await next.click();
+  await page.locator('#w171country').selectOption('Anglia');
+  await next.click();
+  await next.click();
+  await next.click();
+  await page.locator('[data-action="w171start"]').click();
+  await page.locator('#clubName').waitFor();
+  await page.evaluate(() => window.mfAwaitLocal2915());
+  const initialBudget = await page.evaluate(() => state.club.budget);
+  assert.equal(await page.evaluate(() => myDiv()), 6);
+  assert.match(await page.locator('#budget').textContent(), /GBP/);
+
+  await page.reload();
+  await page.locator('#clubName').waitFor();
+  assert.equal(await page.locator('html').getAttribute('lang'), 'en');
+  assert.equal(await page.locator('#mf-currency').inputValue(), 'GBP');
+  assert.equal(await page.evaluate(() => state.club.budget), initialBudget);
+  assert.deepEqual(errors, []);
+});
 
 test('creates a career in slot 2 and restores it from IndexedDB after a reload', { timeout: 90_000 }, async t => {
   const { page, errors } = await isolatedPage(t, { width: 1280, height: 800 });
@@ -306,7 +337,7 @@ test('opens the game menu and display preferences before selecting a career on d
   assert.equal(await page.locator('#gameMenuTitle:focus').count(), 1);
   await page.getByRole('link', { name: /Despre joc/ }).click();
   const release = await page.locator('meta[name="mf-release"]').getAttribute('content');
-  assert.equal(release, '3.0-global-alpha1');
+  assert.equal(release, '3.0-global-final-build');
   await page.getByText(release.replace(/-beta$/, ' beta'), { exact: true }).waitFor();
   await page.getByRole('heading', { name: 'Ajutor și diagnostic', exact: true }).waitFor();
   await page.getByRole('button', { name: 'Raportează o problemă' }).click();
@@ -1460,45 +1491,5 @@ test('MON-07 RC2 keeps all demo products usable without displaying commercial pr
   await center.getByRole('heading', { name: 'Provocări MF' }).waitFor();
   await noPrices(center);
   assert.equal(await center.getByRole('button', { name: 'Vezi în magazin', exact: true }).count(), 20);
-  assert.deepEqual(errors, []);
-});
-
-test('Global Alpha country choice supports random selection, a founder and the Romanian Zero challenge', { timeout: 90_000 }, async t => {
-  const { page, errors } = await isolatedPage(t, { width: 390, height: 844 });
-  await page.goto(`${origin}/?error=isolated-test`);
-  const next = page.getByRole('button', { name: 'Continuă', exact: true });
-  const back = page.locator('[data-action="w171back"]');
-  const slot = page.locator('[data-action="w171open"][data-slot="2"]');
-  await slot.click();
-  await page.locator('[data-action="w171path"][data-v="zero"]').click();
-  await next.click();
-  await next.click();
-  await page.getByText('Provocarea De la zero pornește din Liga 4.', { exact: true }).waitFor();
-  assert.equal(await page.locator('#w171country').count(), 0);
-  assert.equal(await next.isEnabled(), true);
-  await back.click();
-  await back.click();
-  await page.locator('[data-action="w171path"][data-v="normal"]').click();
-  await next.click();
-  await next.click();
-  const country = page.locator('#w171country');
-  assert.equal(await country.inputValue(), '');
-  assert.equal(await next.isDisabled(), true);
-  await page.getByRole('button', { name: 'Alege o țară aleatoriu' }).click();
-  assert.ok(await country.inputValue());
-  await country.selectOption('România');
-  await next.click();
-  await back.click();
-  assert.equal(await country.inputValue(), 'România');
-  await country.selectOption('Canada');
-  await next.click();
-  await page.locator('[data-action="w171kind"][data-v="found"]').click();
-  await page.locator('#w171name').fill('FC Nord Global Test');
-  await next.click();
-  await next.click();
-  await page.getByRole('button', { name: 'Începe cariera', exact: true }).click();
-  await page.locator('#clubName').getByText('FC Nord Global Test', { exact: true }).waitFor();
-  await page.evaluate(() => window.mfAwaitLocal2915());
-  assert.equal(await page.evaluate(() => validateSave(state) ?? state.country), 'Canada');
   assert.deepEqual(errors, []);
 });

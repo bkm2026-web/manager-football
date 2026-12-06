@@ -1,9 +1,5 @@
 # Roadmap Manager Fotbal
 
-## Global Edition
-
-Versiunea `3.0-global-alpha1` introduce selecția țării pentru carierele noi. Planul Global-02–Global-07 acoperă traducerile, separarea regulilor pe țări, catalogul, economia și provocările globale. [Roadmap Global Edition](global-roadmap.md)
-
 ## După Complete Edition
 
 Referință web `2.9.5-complete`. MON-04–MON-07 livrează cele 20 de provocări, World Builder pentru ligi regulate eligibile, profilul global local și șase sloturi Drive pentru edițiile demo eligibile. Activările sunt demonstrative. [Funcții și limite MON-04–MON-07](mon05-07-complete.md)

@@ -1,6 +1,6 @@
 # MF 3.0 — Global Edition
 
-Base: `01affac186121a0795b3e7996ac035e4cb8b9e4e`. Release: `3.0-global-alpha1` (web alpha). Commercial name is provisional pending trademark checks.
+Base: `01affac186121a0795b3e7996ac035e4cb8b9e4e`. Candidate: `3.0-global-alpha1` (local, not deployed). Commercial name is provisional pending trademark checks.
 
 ## Global-01 — Alpha 1 (implemented)
 - Rebrand the active entry pages, PWA manifest and home hero, retaining the MF icon and permanent paths.
@@ -21,11 +21,5 @@ Base: `01affac186121a0795b3e7996ac035e4cb8b9e4e`. Release: `3.0-global-alpha1` (
 - Save/export/import, existing slot IDs, offline upgrade, all entitlements and real Drive checks. No production merge/deployment without owner approval.
 - Validate actual app installation on mobile and test with international players before release.
 
-## Original package validation
-Static: 183/183 PASS. Targeted Node tests: 3/3 PASS (catalog and two onboarding tests). Engine: Romania 1/1 seasons, 53 matches, seed 2917, no errors/warnings; remaining country runs interrupted. Full suite, browser and mobile tests not completed. Source archive does not include Git history; historical save checks require the original checkout. The source package was prepared before deployment.
-
-## Production release verification
-
-- Static and unit checks passed on the full checkout. Engine checks completed one season each in Romania, England and Canada with seed 2917.
-- Chromium verified all 79 associations and six groups in the wizard, random selection, a new Canadian founder career, and the Romania-only Zero path. The legacy entry alias passed after removing the previous title override.
-- PWA verification from 2.9.5 Complete RC2 preserved all six synthetic local careers. Physical-device testing and real Google Drive authentication remain open.
+## Alpha 1 validation
+Static: 183/183 PASS. Targeted Node tests: 3/3 PASS (catalog and two onboarding tests). Engine: Romania 1/1 seasons, 53 matches, seed 2917, no errors/warnings; remaining country runs interrupted. Full suite, browser and mobile tests not completed. Source archive does not include Git history; historical save checks require the original checkout. No deployment performed.

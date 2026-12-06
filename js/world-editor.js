@@ -2370,6 +2370,2547 @@ const geographic = new Map([
   ["FC Dalencrest PNG", "FC Londolovit"],
 ]);
 // END GENERATED GEONAMES ALIASES
+// Alpha 4 presentation aliases; locality provenance remains in catalog/geonames-v1.tsv.
+const nationalIdentity = new Map([
+  [
+    "Bibury FC",
+    "Cowfold United"
+  ],
+  [
+    "Castle Combe FC",
+    "Sampford Peverell Town"
+  ],
+  [
+    "Adlestrop FC",
+    "Butterwick Athletic"
+  ],
+  [
+    "Aldsworth FC",
+    "Wingham Rovers"
+  ],
+  [
+    "Amberley FC",
+    "Lavendon United"
+  ],
+  [
+    "Ampney Crucis FC",
+    "Biddenden Town"
+  ],
+  [
+    "Ascott-under-Wychwood FC",
+    "Arne Athletic"
+  ],
+  [
+    "Asthall FC",
+    "Wymeswold Rovers"
+  ],
+  [
+    "Bledington FC",
+    "Trimdon Grange United"
+  ],
+  [
+    "Blockley FC",
+    "Bere Regis Town"
+  ],
+  [
+    "Bourton-on-the-Hill FC",
+    "Winkleigh Athletic"
+  ],
+  [
+    "Broad Campden FC",
+    "Flookburgh Rovers"
+  ],
+  [
+    "Chadlington FC",
+    "Ancaster United"
+  ],
+  [
+    "Chalford FC",
+    "Ninfield Town"
+  ],
+  [
+    "Chedworth FC",
+    "Brandesburton Athletic"
+  ],
+  [
+    "Churchill FC",
+    "Shadoxhurst Rovers"
+  ],
+  [
+    "Clanfield FC",
+    "Cameley United"
+  ],
+  [
+    "Colesbourne FC",
+    "Haughley Town"
+  ],
+  [
+    "Coln St Aldwyns FC",
+    "Dalston Athletic"
+  ],
+  [
+    "Combe FC",
+    "Buxton Rovers"
+  ],
+  [
+    "Compton Abdale FC",
+    "Burwash United"
+  ],
+  [
+    "Daglingworth FC",
+    "Beer Town"
+  ],
+  [
+    "Donnington FC",
+    "North Duffield Athletic"
+  ],
+  [
+    "Dumbleton FC",
+    "Heddon on the Wall Rovers"
+  ],
+  [
+    "Duntisbourne Abbots FC",
+    "Great Gransden United"
+  ],
+  [
+    "Duntisbourne Leer FC",
+    "Clarborough Town"
+  ],
+  [
+    "Duntisbourne Rouse FC",
+    "Cottingham Athletic"
+  ],
+  [
+    "Eastleach FC",
+    "Netheravon Rovers"
+  ],
+  [
+    "Ebrington FC",
+    "Byfield United"
+  ],
+  [
+    "Filkins FC",
+    "West Horsley Town"
+  ],
+  [
+    "Frampton on Severn FC",
+    "Bacton Athletic"
+  ],
+  [
+    "Great Rissington FC",
+    "Scissett Rovers"
+  ],
+  [
+    "Great Tew FC",
+    "Appleton Thorn United"
+  ],
+  [
+    "Guiting Power FC",
+    "Silverdale Town"
+  ],
+  [
+    "Ilmington FC",
+    "Pirton Athletic"
+  ],
+  [
+    "Kelmscott FC",
+    "Marazion Rovers"
+  ],
+  [
+    "Kemble FC",
+    "Belbroughton United"
+  ],
+  [
+    "Little Rissington FC",
+    "Brent Knoll Town"
+  ],
+  [
+    "Longborough FC",
+    "Babworth Athletic"
+  ],
+  [
+    "Lower Slaughter FC",
+    "Newton Ferrers Rovers"
+  ],
+  [
+    "Bourton-on-the-Water FC",
+    "Maiden Newton United"
+  ],
+  [
+    "Stow-on-the-Wold FC",
+    "Orsett Town"
+  ],
+  [
+    "Upper Slaughter FC",
+    "Garsington Athletic"
+  ],
+  [
+    "Chipping Campden FC",
+    "Abbotskerswell Rovers"
+  ],
+  [
+    "Patones CF",
+    "CD Orcheta"
+  ],
+  [
+    "Abejar CF",
+    "UD Los Arcos"
+  ],
+  [
+    "Adradas CF",
+    "Deportivo Llano del Beal"
+  ],
+  [
+    "Alconaba CF",
+    "CD El Pedernoso"
+  ],
+  [
+    "Alcubilla de Avellaneda CF",
+    "UD Luintra"
+  ],
+  [
+    "Alcubilla de las Peñas CF",
+    "Deportivo San Pedro"
+  ],
+  [
+    "Aldealafuente CF",
+    "CD Mataporquera"
+  ],
+  [
+    "Aldealices CF",
+    "UD Oltza"
+  ],
+  [
+    "Aldealpozo CF",
+    "Deportivo Ourol"
+  ],
+  [
+    "Aldealseñor CF",
+    "CD Islantilla"
+  ],
+  [
+    "Aldehuela de Periáñez CF",
+    "UD Urbanización Todosol"
+  ],
+  [
+    "Las Aldehuelas CF",
+    "Deportivo San Martín de Elines"
+  ],
+  [
+    "Alentisque CF",
+    "CD Bolbaite"
+  ],
+  [
+    "Aliud CF",
+    "UD Ríolobos"
+  ],
+  [
+    "Almajano CF",
+    "Deportivo La Haba"
+  ],
+  [
+    "Almaluez CF",
+    "CD Vilaxoán"
+  ],
+  [
+    "Almarza CF",
+    "UD Torà de Riubregós"
+  ],
+  [
+    "Almazul CF",
+    "Deportivo Fonollosa"
+  ],
+  [
+    "Almenar de Soria CF",
+    "CD La Fuliola"
+  ],
+  [
+    "Alpanseque CF",
+    "UD S'Agaró"
+  ],
+  [
+    "Arancón CF",
+    "Deportivo Fuencaliente"
+  ],
+  [
+    "Arenillas CF",
+    "CD Cruïlles"
+  ],
+  [
+    "Arévalo de la Sierra CF",
+    "UD Albocàsser"
+  ],
+  [
+    "Ausejo de la Sierra CF",
+    "Deportivo Montemolín"
+  ],
+  [
+    "Baraona CF",
+    "CD Sariego"
+  ],
+  [
+    "Barca CF",
+    "UD El Casar de Escalona"
+  ],
+  [
+    "Barcones CF",
+    "Deportivo Las Palas"
+  ],
+  [
+    "Bayubas de Abajo CF",
+    "CD Rosalejo"
+  ],
+  [
+    "Bayubas de Arriba CF",
+    "UD Establiments"
+  ],
+  [
+    "Beratón CF",
+    "Deportivo El Ronquillo"
+  ],
+  [
+    "Blacos CF",
+    "CD Huerta del Rey"
+  ],
+  [
+    "Bliecos CF",
+    "UD Casatejada"
+  ],
+  [
+    "Borjabad CF",
+    "Deportivo Somozas"
+  ],
+  [
+    "Borobia CF",
+    "CD Gelsa"
+  ],
+  [
+    "Buberos CF",
+    "UD Bellcaire d'Urgell"
+  ],
+  [
+    "Buitrago CF",
+    "Deportivo Ventas con Peña Aguilera"
+  ],
+  [
+    "Cabrejas del Campo CF",
+    "CD Sant Julià de Cerdanyola"
+  ],
+  [
+    "Cabrejas del Pinar CF",
+    "UD Villoría"
+  ],
+  [
+    "Calatañazor CF",
+    "Deportivo Costacabana"
+  ],
+  [
+    "Caltojar CF",
+    "CD Los Martínez"
+  ],
+  [
+    "Albarracín CF",
+    "UD Pulgar"
+  ],
+  [
+    "Aínsa CF",
+    "Deportivo Quartell"
+  ],
+  [
+    "AC Castelmezzano",
+    "ASD Selvatelle"
+  ],
+  [
+    "AC Calascio",
+    "AC Dese"
+  ],
+  [
+    "AC Canistro",
+    "US Vallonga"
+  ],
+  [
+    "AC Accettura",
+    "ASD Borgo Massano"
+  ],
+  [
+    "AC Ginestra",
+    "AC Loreto Stazione"
+  ],
+  [
+    "AC Pietrapertosa",
+    "US Cerratina"
+  ],
+  [
+    "AC Rapone",
+    "ASD Montelarco"
+  ],
+  [
+    "AC Caccuri",
+    "AC Casine"
+  ],
+  [
+    "AC Castelsilano",
+    "US Capodarco"
+  ],
+  [
+    "AC Cerisano",
+    "ASD Loreggiola"
+  ],
+  [
+    "AC Crucoli",
+    "AC Glorie"
+  ],
+  [
+    "AC Ferruzzano",
+    "US Campofiorenzo-California"
+  ],
+  [
+    "AC Fiumefreddo Bruzio",
+    "ASD Sfaranda"
+  ],
+  [
+    "AC Gerace",
+    "AC Progetto Case Coppito 3"
+  ],
+  [
+    "AC Monasterace",
+    "US Porcellengo"
+  ],
+  [
+    "AC Morano Calabro",
+    "ASD Oscano"
+  ],
+  [
+    "AC Pazzano",
+    "AC Fornole"
+  ],
+  [
+    "AC Riace",
+    "US Montesardo"
+  ],
+  [
+    "AC Roghudi",
+    "ASD Cerasolo"
+  ],
+  [
+    "AC Roseto Capo Spulico",
+    "AC Guinzano"
+  ],
+  [
+    "AC San Demetrio Corone",
+    "US Villa Caldari"
+  ],
+  [
+    "AC Santa Severina",
+    "ASD Scaltenigo"
+  ],
+  [
+    "AC Scilla",
+    "AC Saletto-San Bartolomeo"
+  ],
+  [
+    "AC Sellia",
+    "US Borzano"
+  ],
+  [
+    "AC Stilo",
+    "ASD Salionze"
+  ],
+  [
+    "AC Atena Lucana",
+    "AC Valle San Bartolomeo"
+  ],
+  [
+    "AC Caselle in Pittari",
+    "US Vigatto"
+  ],
+  [
+    "AC Castello del Matese",
+    "ASD Ronta"
+  ],
+  [
+    "AC Castelpoto",
+    "AC La Rosa"
+  ],
+  [
+    "AC Chiusano di San Domenico",
+    "US Fanano"
+  ],
+  [
+    "AC Circello",
+    "ASD Sparta'"
+  ],
+  [
+    "AC Conca della Campania",
+    "AC Mezzano Inferiore"
+  ],
+  [
+    "AC Letino",
+    "US Corgeno"
+  ],
+  [
+    "AC Montefusco",
+    "ASD Berzantina"
+  ],
+  [
+    "AC Pietraroja",
+    "AC Sacca"
+  ],
+  [
+    "AC Pisciotta",
+    "US Franche"
+  ],
+  [
+    "AC Pollica",
+    "ASD Cannizzaro-Favara"
+  ],
+  [
+    "AC Ruviano",
+    "AC Quarata"
+  ],
+  [
+    "AC San Mauro Cilento",
+    "US Pessione"
+  ],
+  [
+    "AC Sant'Arcangelo Trimonte",
+    "ASD Marsure"
+  ],
+  [
+    "FC Ramsau bei Berchtesgaden",
+    "SV Bütthard"
+  ],
+  [
+    "FC Ainring",
+    "TSV Bühren"
+  ],
+  [
+    "FC Anger",
+    "VfB Tutow"
+  ],
+  [
+    "FC Bayerisch Gmain",
+    "SV Leuchtenberg"
+  ],
+  [
+    "FC Schneizlreuth",
+    "TSV Demen"
+  ],
+  [
+    "FC Thundorf",
+    "VfB Altefähr"
+  ],
+  [
+    "FC Feldkirchen",
+    "SV Reichardtswerben"
+  ],
+  [
+    "FC Perach",
+    "TSV Ottenstein"
+  ],
+  [
+    "FC Straß",
+    "VfB Schochwitz"
+  ],
+  [
+    "FC Ulrichshögl",
+    "SV Görzig"
+  ],
+  [
+    "FC Adelstetten",
+    "TSV Unseburg"
+  ],
+  [
+    "FC Bicheln",
+    "VfB Klein Gusborn"
+  ],
+  [
+    "FC Bruch",
+    "SV Heinrichs"
+  ],
+  [
+    "FC Gessenhart",
+    "TSV Volkstedt"
+  ],
+  [
+    "FC Hammerau",
+    "VfB Sulzfeld am Main"
+  ],
+  [
+    "FC Hausmoning",
+    "SV Gersdorf"
+  ],
+  [
+    "FC Heidenpoint",
+    "TSV Templiner Vorstadt"
+  ],
+  [
+    "FC Thundorfer Mühle",
+    "VfB Wolferode"
+  ],
+  [
+    "FC Wenig",
+    "SV Radegast"
+  ],
+  [
+    "FC Wiesbach",
+    "TSV Pretzier"
+  ],
+  [
+    "FC Winkeln",
+    "VfB Steinheid"
+  ],
+  [
+    "FC Aufham",
+    "SV Hörselgau"
+  ],
+  [
+    "FC Höglwörth",
+    "TSV Frickenhausen"
+  ],
+  [
+    "FC Steinhögl",
+    "VfB Cochstedt"
+  ],
+  [
+    "FC Vachenlueg",
+    "SV Brunn"
+  ],
+  [
+    "FC Hadermarkt",
+    "TSV Wustrow"
+  ],
+  [
+    "FC Hainham",
+    "VfB Sulzdorf"
+  ],
+  [
+    "FC Högl",
+    "SV Frankenheim"
+  ],
+  [
+    "FC Holzhausen",
+    "TSV Beesenstedt"
+  ],
+  [
+    "FC Irlberg",
+    "VfB Lichtenhain"
+  ],
+  [
+    "FC Jechling",
+    "SV Untergriesheim"
+  ],
+  [
+    "FC Moosbacherau",
+    "TSV Oberscheinfeld"
+  ],
+  [
+    "FC Prasting",
+    "VfB Groß Miltzow"
+  ],
+  [
+    "FC Reitberg",
+    "SV Hüpede"
+  ],
+  [
+    "FC Stockham",
+    "TSV Brandshagen"
+  ],
+  [
+    "FC Stoißberg",
+    "VfB Tarnow"
+  ],
+  [
+    "FC Gordes",
+    "AS Sarreinsming"
+  ],
+  [
+    "FC Aiguèze",
+    "US Portieux"
+  ],
+  [
+    "FC Ainhoa",
+    "SC Montfaucon"
+  ],
+  [
+    "FC Angles-sur-l'Anglin",
+    "AS Jussy"
+  ],
+  [
+    "FC Ansouis",
+    "US Boué"
+  ],
+  [
+    "FC Apremont-sur-Allier",
+    "SC Villedômer"
+  ],
+  [
+    "FC Arlempdes",
+    "AS Saint-Arnoult"
+  ],
+  [
+    "FC Ars-en-Ré",
+    "US Pontrieux"
+  ],
+  [
+    "FC Aubeterre-sur-Dronne",
+    "SC Marcilly-sur-Eure"
+  ],
+  [
+    "FC Autoire",
+    "AS Lamothe-Montravel"
+  ],
+  [
+    "FC Auvillar",
+    "US La Bohalle"
+  ],
+  [
+    "FC Balazuc",
+    "SC Gumbrechtshoffen"
+  ],
+  [
+    "FC Barfleur",
+    "AS Guarbecque"
+  ],
+  [
+    "FC Bargème",
+    "US Chacé"
+  ],
+  [
+    "FC Baume-les-Messieurs",
+    "SC Cars"
+  ],
+  [
+    "FC Belcastel",
+    "AS Tessé-la-Madeleine"
+  ],
+  [
+    "FC Bergheim",
+    "US Saint-Rémy-en-Mauges"
+  ],
+  [
+    "FC Beuvron-en-Auge",
+    "SC Saint-Paul-de-Jarrat"
+  ],
+  [
+    "FC Beynac-et-Cazenac",
+    "AS Saint-Jean-de-Losne"
+  ],
+  [
+    "FC Blangy-le-Château",
+    "US Saint-Amand-sur-Sèvre"
+  ],
+  [
+    "FC Blesle",
+    "SC Pérignat-sur-Allier"
+  ],
+  [
+    "FC Bonneval-sur-Arc",
+    "AS Montréal"
+  ],
+  [
+    "FC Brousse-le-Château",
+    "US Messigny-et-Vantoux"
+  ],
+  [
+    "FC Bruniquel",
+    "SC Luitré"
+  ],
+  [
+    "FC Camon",
+    "AS Les Peintures"
+  ],
+  [
+    "FC Candes-Saint-Martin",
+    "US Gilette"
+  ],
+  [
+    "FC Capdenac-le-Haut",
+    "SC Clères"
+  ],
+  [
+    "FC Cardaillac",
+    "AS Burnhaupt-le-Bas"
+  ],
+  [
+    "FC Carennac",
+    "US Blausasc"
+  ],
+  [
+    "FC Castelnau-de-Montmiral",
+    "SC Wihr-au-Val"
+  ],
+  [
+    "FC Castelnaud-la-Chapelle",
+    "AS Vignot"
+  ],
+  [
+    "FC Castelnou",
+    "US Saint-Paul-de-Varax"
+  ],
+  [
+    "FC Charroux",
+    "SC Saint-Jean-de-Gonville"
+  ],
+  [
+    "FC Château-Chalon",
+    "AS Le Minihic-sur-Rance"
+  ],
+  [
+    "FC Châteauneuf",
+    "US Lassy"
+  ],
+  [
+    "FC Coaraze",
+    "SC Fleurey-sur-Ouche"
+  ],
+  [
+    "FC Monsanto",
+    "GD Beringel"
+  ],
+  [
+    "FC Piódão",
+    "SC Ervedosa do Douro"
+  ],
+  [
+    "FC Sortelha",
+    "AD Espargo"
+  ],
+  [
+    "FC Marialva",
+    "GD Castelo Branco"
+  ],
+  [
+    "FC Castelo Novo",
+    "SC Ota"
+  ],
+  [
+    "FC Belmonte",
+    "AD Fonte Bastardo"
+  ],
+  [
+    "FC Linhares da Beira",
+    "GD Gandra"
+  ],
+  [
+    "FC Almeida",
+    "SC Montalvo"
+  ],
+  [
+    "FC Castelo Rodrigo",
+    "AD Montalvinho"
+  ],
+  [
+    "FC Idanha-a-Velha",
+    "GD Santa Bárbara"
+  ],
+  [
+    "FC Trancoso",
+    "SC Comporta"
+  ],
+  [
+    "FC Talasnal",
+    "AD Tadim"
+  ],
+  [
+    "FC Alderridge POR",
+    "GD Sobreposta"
+  ],
+  [
+    "FC Brinridge POR",
+    "SC Aldeia de Joanes"
+  ],
+  [
+    "FC Cavorridge POR",
+    "AD Foz do Arelho"
+  ],
+  [
+    "FC Dalenridge POR",
+    "GD Vestiaria"
+  ],
+  [
+    "FC Eldridge POR",
+    "SC Cobre"
+  ],
+  [
+    "FC Faronridge POR",
+    "AD São Marcos da Serra"
+  ],
+  [
+    "FC Galenridge POR",
+    "GD Salvada"
+  ],
+  [
+    "FC Havenridge POR",
+    "SC Samil"
+  ],
+  [
+    "FC Iverridge POR",
+    "AD Almograve"
+  ],
+  [
+    "FC Jorinridge POR",
+    "GD Sermonde"
+  ],
+  [
+    "FC Kalenridge POR",
+    "SC Feteira"
+  ],
+  [
+    "FC Liorridge POR",
+    "AD Boaventura"
+  ],
+  [
+    "FC Marinridge POR",
+    "GD Cabeça Gorda"
+  ],
+  [
+    "FC Navorridge POR",
+    "SC Alqueidão da Serra"
+  ],
+  [
+    "FC Orvenridge POR",
+    "AD Mariz"
+  ],
+  [
+    "FC Pelorridge POR",
+    "GD Porto Covo"
+  ],
+  [
+    "FC Quarinridge POR",
+    "SC Manta Rota"
+  ],
+  [
+    "FC Rivenridge POR",
+    "AD Campinas"
+  ],
+  [
+    "FC Solenridge POR",
+    "GD Serra de El-Rei"
+  ],
+  [
+    "FC Tavorridge POR",
+    "SC Ulgueira"
+  ],
+  [
+    "FC Uldenridge POR",
+    "AD Vila Seca"
+  ],
+  [
+    "FC Varenridge POR",
+    "GD Rio Mau"
+  ],
+  [
+    "FC Wexridge POR",
+    "SC Nariz"
+  ],
+  [
+    "FC Yarenridge POR",
+    "AD Cabanas de Tavira"
+  ],
+  [
+    "SV Alderhaven NED",
+    "VV Nieuw-Wehl"
+  ],
+  [
+    "SV Brinhaven NED",
+    "SV Nieuw-Roden"
+  ],
+  [
+    "SV Cavorhaven NED",
+    "RKSV Heusden"
+  ],
+  [
+    "SV Dalenhaven NED",
+    "VV De Kieviet"
+  ],
+  [
+    "SV Eldhaven NED",
+    "SV Westerlee"
+  ],
+  [
+    "SV Faronhaven NED",
+    "RKSV Loosbroek"
+  ],
+  [
+    "SV Galenhaven NED",
+    "VV Hollum"
+  ],
+  [
+    "SV Havenhaven NED",
+    "SV Vijlen"
+  ],
+  [
+    "SV Iverhaven NED",
+    "RKSV Ulrum"
+  ],
+  [
+    "SV Jorinhaven NED",
+    "VV Sint Joost"
+  ],
+  [
+    "SV Kalenhaven NED",
+    "SV Hooge Mierde"
+  ],
+  [
+    "SV Liorhaven NED",
+    "RKSV Handel"
+  ],
+  [
+    "SV Marinhaven NED",
+    "VV Emst"
+  ],
+  [
+    "SV Navorhaven NED",
+    "SV Zoutelande"
+  ],
+  [
+    "SV Orvenhaven NED",
+    "RKSV Huis ter Heide"
+  ],
+  [
+    "SV Pelorhaven NED",
+    "VV Beltrum"
+  ],
+  [
+    "SV Quarinhaven NED",
+    "SV Beek gem Montferland"
+  ],
+  [
+    "SV Rivenhaven NED",
+    "RKSV Westeneng"
+  ],
+  [
+    "SV Solenhaven NED",
+    "VV Steensel"
+  ],
+  [
+    "SV Tavorhaven NED",
+    "SV Schoondijke"
+  ],
+  [
+    "SV Uldenhaven NED",
+    "RKSV Klein-Zundert"
+  ],
+  [
+    "SV Varenhaven NED",
+    "VV Heerle"
+  ],
+  [
+    "SV Wexhaven NED",
+    "SV Garderen"
+  ],
+  [
+    "SV Yarenhaven NED",
+    "RKSV Usquert"
+  ],
+  [
+    "SV Zorinhaven NED",
+    "VV Schermerhorn"
+  ],
+  [
+    "SV Alderholm NED",
+    "SV Rockanje"
+  ],
+  [
+    "SV Brinholm NED",
+    "RKSV Nieuwveen"
+  ],
+  [
+    "SV Cavorholm NED",
+    "VV Neerkant"
+  ],
+  [
+    "SV Dalenholm NED",
+    "SV Hollandsche Rading"
+  ],
+  [
+    "SV Eldholm NED",
+    "RKSV Brouwershaven"
+  ],
+  [
+    "SV Faronholm NED",
+    "VV Beers"
+  ],
+  [
+    "SV Galenholm NED",
+    "SV Abcoven"
+  ],
+  [
+    "SV Havenholm NED",
+    "RKSV Westwoud"
+  ],
+  [
+    "SV Iverholm NED",
+    "VV Waarder"
+  ],
+  [
+    "SV Jorinholm NED",
+    "SV t Loo"
+  ],
+  [
+    "SV Kalenholm NED",
+    "RKSV Oldehove"
+  ],
+  [
+    "SV Liorholm NED",
+    "VV Nes"
+  ],
+  [
+    "SV Marinholm NED",
+    "SV Lippenhuizen"
+  ],
+  [
+    "Amarantina FC",
+    "Engenho Velho EC"
+  ],
+  [
+    "Antônio Pereira FC",
+    "Miguel Leão AC"
+  ],
+  [
+    "Cachoeira do Campo FC",
+    "Nova Aliança do Ivaí FC"
+  ],
+  [
+    "Engenheiro Correia FC",
+    "São Sebastião do Rio Preto EC"
+  ],
+  [
+    "Glaura FC",
+    "Jardim Olinda AC"
+  ],
+  [
+    "Lavras Novas FC",
+    "Carlos Gomes FC"
+  ],
+  [
+    "Miguel Burnier FC",
+    "Tupanci do Sul EC"
+  ],
+  [
+    "Rodrigo Silva FC",
+    "Uru AC"
+  ],
+  [
+    "Santa Rita de Ouro Preto FC",
+    "Oliveira de Fátima FC"
+  ],
+  [
+    "Santo Antônio do Leite FC",
+    "Lagoa Santa EC"
+  ],
+  [
+    "São Bartolomeu FC",
+    "Grupiara AC"
+  ],
+  [
+    "Santo Antônio do Salto FC",
+    "Baixa do QuinQuim FC"
+  ],
+  [
+    "Três Barras da Estrada Real FC",
+    "Lagoa do Sal EC"
+  ],
+  [
+    "Milho Verde FC",
+    "Cachoeira de Goiás AC"
+  ],
+  [
+    "São Gonçalo do Rio das Pedras FC",
+    "Guabiju FC"
+  ],
+  [
+    "Vila Deputado Augusto Clementino FC",
+    "União da Serra EC"
+  ],
+  [
+    "Pedro Lessa FC",
+    "André da Rocha AC"
+  ],
+  [
+    "Capivari FC",
+    "Paiva FC"
+  ],
+  [
+    "Bandeirantes FC",
+    "Flora Rica EC"
+  ],
+  [
+    "Cachoeira do Brumado FC",
+    "Montauri AC"
+  ],
+  [
+    "Camargos FC",
+    "Vila Punaú FC"
+  ],
+  [
+    "Cláudio Manoel FC",
+    "Zabelê EC"
+  ],
+  [
+    "Furquim FC",
+    "Santa Tereza AC"
+  ],
+  [
+    "Monsenhor Horta FC",
+    "Pinheiro FC"
+  ],
+  [
+    "Trancoso FC",
+    "Cedro do Abaeté EC"
+  ],
+  [
+    "Caraíva FC",
+    "Porto Vera Cruz AC"
+  ],
+  [
+    "Penedo FC",
+    "Consolação FC"
+  ],
+  [
+    "Visconde de Mauá FC",
+    "Chapada de Areia EC"
+  ],
+  [
+    "São Jorge FC",
+    "Ponte Preta AC"
+  ],
+  [
+    "Capão FC",
+    "Araguainha FC"
+  ],
+  [
+    "Lençóis FC",
+    "Sucupira EC"
+  ],
+  [
+    "Itaúnas FC",
+    "Passabém AC"
+  ],
+  [
+    "Alderfield BRA FC",
+    "Dirce Reis FC"
+  ],
+  [
+    "Brinfield BRA FC",
+    "Ipueiras EC"
+  ],
+  [
+    "Cavorfield BRA FC",
+    "Santa Salete AC"
+  ],
+  [
+    "Dalenfield BRA FC",
+    "Santiago do Sul FC"
+  ],
+  [
+    "Eldfield BRA FC",
+    "Fernão EC"
+  ],
+  [
+    "Faronfield BRA FC",
+    "Canudos do Vale AC"
+  ],
+  [
+    "Galenfield BRA FC",
+    "Floriano Peixoto FC"
+  ],
+  [
+    "Havenfield BRA FC",
+    "Barra Bonita EC"
+  ],
+  [
+    "CA Villa Traful",
+    "CA Pronunciamiento"
+  ],
+  [
+    "CA Altamira",
+    "CS Embajador Martini"
+  ],
+  [
+    "CA Bahía San Blas",
+    "Deportivo Puerto Leoni"
+  ],
+  [
+    "CA Los Pocitos",
+    "CA San Gustavo"
+  ],
+  [
+    "CA Beruti",
+    "CS Carmensa"
+  ],
+  [
+    "CA Copetonas",
+    "Deportivo Las Ovejas"
+  ],
+  [
+    "CA Barker",
+    "CA Costasacate"
+  ],
+  [
+    "CA Carlos Keen",
+    "CS Ingeniero Giagnoni"
+  ],
+  [
+    "CA Crotto",
+    "Deportivo Quirós"
+  ],
+  [
+    "CA Azcuénaga",
+    "CA El Nihuil"
+  ],
+  [
+    "CA Dufaur",
+    "CS Tabossi"
+  ],
+  [
+    "CA Gouin",
+    "Deportivo Coronel Baigorria"
+  ],
+  [
+    "CA Purmamarca",
+    "CA Villa Escolar"
+  ],
+  [
+    "CA San Francisco de Alfarcito",
+    "CS Las Mojarras"
+  ],
+  [
+    "CA Camarones",
+    "Deportivo Dalmacio Vélez"
+  ],
+  [
+    "CA Moisés Ville",
+    "CA Santa Anita"
+  ],
+  [
+    "CA La Carolina",
+    "CS Las Flores"
+  ],
+  [
+    "CA Isla Martín García",
+    "Deportivo Siján"
+  ],
+  [
+    "CA La Angelita",
+    "CA San Antonio de Litín"
+  ],
+  [
+    "CA Concepción del Yaguareté Corá",
+    "CS Barrio Sadop"
+  ],
+  [
+    "CA Villa Tulumba",
+    "Deportivo Tres Capones"
+  ],
+  [
+    "CA Mar de las Pampas",
+    "CA Coronel Mollinedo"
+  ],
+  [
+    "CA Puerto Pirámides",
+    "CS Puerto Delicia"
+  ],
+  [
+    "CA Zenón Pereyra",
+    "Deportivo Tres de Mayo"
+  ],
+  [
+    "CA Villa General Belgrano",
+    "CA Los Blancos"
+  ],
+  [
+    "CA La Cumbrecita",
+    "CS Los Conquistadores"
+  ],
+  [
+    "CA Cachi",
+    "Deportivo Río Pico"
+  ],
+  [
+    "CA Iruya",
+    "CA Fortín Olavarría"
+  ],
+  [
+    "CA Tilcara",
+    "CS La Maruja"
+  ],
+  [
+    "CA Humahuaca",
+    "Deportivo El Arañado"
+  ],
+  [
+    "CA Tafí del Valle",
+    "CA Arata"
+  ],
+  [
+    "CA San Javier",
+    "CS Loreto"
+  ],
+  [
+    "CA Alderbridge ARG",
+    "Deportivo Uriburu"
+  ],
+  [
+    "CA Brinbridge ARG",
+    "CA Ceibas"
+  ],
+  [
+    "CA Cavorbridge ARG",
+    "CS Nuestra Señora de Talavera"
+  ],
+  [
+    "CA Dalenbridge ARG",
+    "Deportivo Misión Chaqueña"
+  ],
+  [
+    "CA Eldbridge ARG",
+    "CA Gato Colorado"
+  ],
+  [
+    "CA Faronbridge ARG",
+    "CS Lomas de Vallejos"
+  ],
+  [
+    "CA Galenbridge ARG",
+    "Deportivo Villa Las Pirquitas"
+  ],
+  [
+    "CA Havenbridge ARG",
+    "CA Banderaló"
+  ],
+  [
+    "CA Iverbridge ARG",
+    "CS Piquillín"
+  ],
+  [
+    "CA Jorinbridge ARG",
+    "Deportivo General Alvear"
+  ],
+  [
+    "CA Kalenbridge ARG",
+    "CA Herlitzka"
+  ],
+  [
+    "CA Liorbridge ARG",
+    "CS Alijilán"
+  ],
+  [
+    "CA Marinbridge ARG",
+    "Deportivo Colonia Libertad"
+  ],
+  [
+    "CA Navorbridge ARG",
+    "CA Puerta de Corral Quemado"
+  ],
+  [
+    "CA Orvenbridge ARG",
+    "CS Chorotis"
+  ],
+  [
+    "CA Pelorbridge ARG",
+    "Deportivo Cerro Corá"
+  ],
+  [
+    "CA Quarinbridge ARG",
+    "CA Lapachito"
+  ],
+  [
+    "CA Rivenbridge ARG",
+    "CS Garruchos"
+  ],
+  [
+    "CA Solenbridge ARG",
+    "Deportivo Cavanagh"
+  ],
+  [
+    "CA Tavorbridge ARG",
+    "CA Nazareno"
+  ],
+  [
+    "CA Uldenbridge ARG",
+    "CS Barrio Costa Oeste"
+  ],
+  [
+    "CA Varenbridge ARG",
+    "Deportivo La Cesira"
+  ],
+  [
+    "CA Wexbridge ARG",
+    "CA Mechita"
+  ],
+  [
+    "CA Yarenbridge ARG",
+    "CS Italó"
+  ],
+  [
+    "CA Zorinbridge ARG",
+    "Deportivo La Tordilla"
+  ],
+  [
+    "CA Aldermarch ARG",
+    "CA Conscripto Bernardi"
+  ],
+  [
+    "CA Brinmarch ARG",
+    "CS Mártires"
+  ],
+  [
+    "CA Cavormarch ARG",
+    "Deportivo Villa Reducción"
+  ],
+  [
+    "CA Dalenmarch ARG",
+    "CA Villa San Justo"
+  ],
+  [
+    "CA Eldmarch ARG",
+    "CS Aldea San Antonio"
+  ],
+  [
+    "CA Faronmarch ARG",
+    "Deportivo Santa María"
+  ],
+  [
+    "CA Galenmarch ARG",
+    "CA Alta Italia"
+  ],
+  [
+    "CA Havenmarch ARG",
+    "CS Mutquin"
+  ],
+  [
+    "CA Ivermarch ARG",
+    "Deportivo Iglesia"
+  ],
+  [
+    "FC Shirakawa",
+    "Nihonbashi-Kayabachō FC"
+  ],
+  [
+    "FC Shinshinotsu",
+    "Imai SC"
+  ],
+  [
+    "FC Makkari",
+    "Zaisho FC"
+  ],
+  [
+    "FC Rusutsu",
+    "Kasagi SC"
+  ],
+  [
+    "FC Akaigawa",
+    "Kusano FC"
+  ],
+  [
+    "FC Shimukappu",
+    "Ajiharacho SC"
+  ],
+  [
+    "FC Shosanbetsu",
+    "Seki FC"
+  ],
+  [
+    "FC Sarufutsu",
+    "Shosanbetsu SC"
+  ],
+  [
+    "FC Nakasatsunai",
+    "Koshima FC"
+  ],
+  [
+    "FC Sarabetsu",
+    "Nagatoyomachi SC"
+  ],
+  [
+    "FC Yomogita",
+    "Yamatohama FC"
+  ],
+  [
+    "FC Biei",
+    "Horokanai SC"
+  ],
+  [
+    "FC Niseko",
+    "Ubuyama FC"
+  ],
+  [
+    "FC Takayama",
+    "Iheya SC"
+  ],
+  [
+    "FC Magome",
+    "Nagata FC"
+  ],
+  [
+    "FC Ogimachi",
+    "Mitsushima SC"
+  ],
+  [
+    "FC Aldershore JPN",
+    "Kawai FC"
+  ],
+  [
+    "FC Brinshore JPN",
+    "Akaigawa SC"
+  ],
+  [
+    "FC Dalenshore JPN",
+    "Nishiawakura FC"
+  ],
+  [
+    "FC Eldshore JPN",
+    "Takahara SC"
+  ],
+  [
+    "FC Galenshore JPN",
+    "Kitagawa FC"
+  ],
+  [
+    "FC Havenshore JPN",
+    "Otomo SC"
+  ],
+  [
+    "FC Jorinshore JPN",
+    "Nishiokoppe FC"
+  ],
+  [
+    "FC Kalenshore JPN",
+    "Tsukabaru SC"
+  ],
+  [
+    "FC Marinshore JPN",
+    "Ogawa FC"
+  ],
+  [
+    "FC Navorshore JPN",
+    "Izena SC"
+  ],
+  [
+    "FC Pelorshore JPN",
+    "Toyone FC"
+  ]
+]);
+for(const [key,label] of nationalIdentity) geographic.set(key,label);
+// BEGIN EXPANSION IDENTITY
+const expansionIdentity = [
+  [
+    "ENG Regional 3-01",
+    "Cowfold Wanderers"
+  ],
+  [
+    "ENG Regional 3-02",
+    "Sampford Peverell Wanderers"
+  ],
+  [
+    "ENG Regional 3-03",
+    "Butterwick Wanderers"
+  ],
+  [
+    "ENG Regional 3-04",
+    "Wingham Wanderers"
+  ],
+  [
+    "ENG Regional 3-05",
+    "Lavendon Wanderers"
+  ],
+  [
+    "ENG Regional 3-06",
+    "Biddenden Wanderers"
+  ],
+  [
+    "ENG Regional 3-07",
+    "Arne Wanderers"
+  ],
+  [
+    "ENG Regional 3-08",
+    "Wymeswold Wanderers"
+  ],
+  [
+    "ENG Regional 3-09",
+    "Trimdon Grange Wanderers"
+  ],
+  [
+    "ENG Regional 3-10",
+    "Bere Regis Wanderers"
+  ],
+  [
+    "ENG Regional 3-11",
+    "Winkleigh Wanderers"
+  ],
+  [
+    "ENG Regional 3-12",
+    "Flookburgh Wanderers"
+  ],
+  [
+    "ENG Regional 4-01",
+    "Ancaster Wanderers"
+  ],
+  [
+    "ENG Regional 4-02",
+    "Ninfield Wanderers"
+  ],
+  [
+    "ENG Regional 4-03",
+    "Brandesburton Wanderers"
+  ],
+  [
+    "ENG Regional 4-04",
+    "Shadoxhurst Wanderers"
+  ],
+  [
+    "ENG Regional 4-05",
+    "Cameley Wanderers"
+  ],
+  [
+    "ENG Regional 4-06",
+    "Haughley Wanderers"
+  ],
+  [
+    "ENG Regional 4-07",
+    "Dalston Wanderers"
+  ],
+  [
+    "ENG Regional 4-08",
+    "Buxton Wanderers"
+  ],
+  [
+    "ENG Regional 4-09",
+    "Burwash Wanderers"
+  ],
+  [
+    "ENG Regional 4-10",
+    "Beer Wanderers"
+  ],
+  [
+    "ENG Regional 4-11",
+    "North Duffield Wanderers"
+  ],
+  [
+    "ENG Regional 4-12",
+    "Heddon on the Wall Wanderers"
+  ],
+  [
+    "ENG Regional 5-01",
+    "Great Gransden Wanderers"
+  ],
+  [
+    "ENG Regional 5-02",
+    "Clarborough Wanderers"
+  ],
+  [
+    "ENG Regional 5-03",
+    "Cottingham Wanderers"
+  ],
+  [
+    "ENG Regional 5-04",
+    "Netheravon Wanderers"
+  ],
+  [
+    "ENG Regional 5-05",
+    "Byfield Wanderers"
+  ],
+  [
+    "ENG Regional 5-06",
+    "West Horsley Wanderers"
+  ],
+  [
+    "ENG Regional 5-07",
+    "Bacton Wanderers"
+  ],
+  [
+    "ENG Regional 5-08",
+    "Scissett Wanderers"
+  ],
+  [
+    "ENG Regional 5-09",
+    "Appleton Thorn Wanderers"
+  ],
+  [
+    "ENG Regional 5-10",
+    "Silverdale Wanderers"
+  ],
+  [
+    "ENG Regional 5-11",
+    "Pirton Wanderers"
+  ],
+  [
+    "ENG Regional 5-12",
+    "Marazion Wanderers"
+  ],
+  [
+    "ENG Regional 6-01",
+    "Belbroughton Wanderers"
+  ],
+  [
+    "ENG Regional 6-02",
+    "Brent Knoll Wanderers"
+  ],
+  [
+    "ENG Regional 6-03",
+    "Babworth Wanderers"
+  ],
+  [
+    "ENG Regional 6-04",
+    "Newton Ferrers Wanderers"
+  ],
+  [
+    "ENG Regional 6-05",
+    "Maiden Newton Wanderers"
+  ],
+  [
+    "ENG Regional 6-06",
+    "Orsett Wanderers"
+  ],
+  [
+    "ENG Regional 6-07",
+    "Garsington Wanderers"
+  ],
+  [
+    "ENG Regional 6-08",
+    "Abbotskerswell Wanderers"
+  ],
+  [
+    "ENG Regional 6-09",
+    "Cowfold County"
+  ],
+  [
+    "ENG Regional 6-10",
+    "Sampford Peverell County"
+  ],
+  [
+    "ENG Regional 6-11",
+    "Butterwick County"
+  ],
+  [
+    "ENG Regional 6-12",
+    "Wingham County"
+  ],
+  [
+    "GER Regional 3-01",
+    "SG Bütthard"
+  ],
+  [
+    "GER Regional 3-02",
+    "SG Bühren"
+  ],
+  [
+    "GER Regional 3-03",
+    "SG Tutow"
+  ],
+  [
+    "GER Regional 3-04",
+    "SG Leuchtenberg"
+  ],
+  [
+    "GER Regional 3-05",
+    "SG Demen"
+  ],
+  [
+    "GER Regional 3-06",
+    "SG Altefähr"
+  ],
+  [
+    "GER Regional 3-07",
+    "SG Reichardtswerben"
+  ],
+  [
+    "GER Regional 3-08",
+    "SG Ottenstein"
+  ],
+  [
+    "GER Regional 3-09",
+    "SG Schochwitz"
+  ],
+  [
+    "GER Regional 3-10",
+    "SG Görzig"
+  ],
+  [
+    "GER Regional 3-11",
+    "SG Unseburg"
+  ],
+  [
+    "GER Regional 3-12",
+    "SG Klein Gusborn"
+  ],
+  [
+    "GER Regional 4-01",
+    "SG Heinrichs"
+  ],
+  [
+    "GER Regional 4-02",
+    "SG Volkstedt"
+  ],
+  [
+    "GER Regional 4-03",
+    "SG Sulzfeld am Main"
+  ],
+  [
+    "GER Regional 4-04",
+    "SG Gersdorf"
+  ],
+  [
+    "GER Regional 4-05",
+    "SG Templiner Vorstadt"
+  ],
+  [
+    "GER Regional 4-06",
+    "SG Wolferode"
+  ],
+  [
+    "GER Regional 4-07",
+    "SG Radegast"
+  ],
+  [
+    "GER Regional 4-08",
+    "SG Pretzier"
+  ],
+  [
+    "GER Regional 4-09",
+    "SG Steinheid"
+  ],
+  [
+    "GER Regional 4-10",
+    "SG Hörselgau"
+  ],
+  [
+    "GER Regional 4-11",
+    "SG Frickenhausen"
+  ],
+  [
+    "GER Regional 4-12",
+    "SG Cochstedt"
+  ],
+  [
+    "ESP Regional 3-01",
+    "CF Orcheta"
+  ],
+  [
+    "ESP Regional 3-02",
+    "CF Los Arcos"
+  ],
+  [
+    "ESP Regional 3-03",
+    "CF Llano del Beal"
+  ],
+  [
+    "ESP Regional 3-04",
+    "CF El Pedernoso"
+  ],
+  [
+    "ESP Regional 3-05",
+    "CF Luintra"
+  ],
+  [
+    "ESP Regional 3-06",
+    "CF San Pedro"
+  ],
+  [
+    "ESP Regional 3-07",
+    "CF Mataporquera"
+  ],
+  [
+    "ESP Regional 3-08",
+    "CF Oltza"
+  ],
+  [
+    "ESP Regional 3-09",
+    "CF Ourol"
+  ],
+  [
+    "ESP Regional 3-10",
+    "CF Islantilla"
+  ],
+  [
+    "ESP Regional 3-11",
+    "CF Urbanización Todosol"
+  ],
+  [
+    "ESP Regional 3-12",
+    "CF San Martín de Elines"
+  ],
+  [
+    "ESP Regional 4-01",
+    "CF Bolbaite"
+  ],
+  [
+    "ESP Regional 4-02",
+    "CF Ríolobos"
+  ],
+  [
+    "ESP Regional 4-03",
+    "CF La Haba"
+  ],
+  [
+    "ESP Regional 4-04",
+    "CF Vilaxoán"
+  ],
+  [
+    "ESP Regional 4-05",
+    "CF Torà de Riubregós"
+  ],
+  [
+    "ESP Regional 4-06",
+    "CF Fonollosa"
+  ],
+  [
+    "ESP Regional 4-07",
+    "CF La Fuliola"
+  ],
+  [
+    "ESP Regional 4-08",
+    "CF S'Agaró"
+  ],
+  [
+    "ESP Regional 4-09",
+    "CF Fuencaliente"
+  ],
+  [
+    "ESP Regional 4-10",
+    "CF Cruïlles"
+  ],
+  [
+    "ESP Regional 4-11",
+    "CF Albocàsser"
+  ],
+  [
+    "ESP Regional 4-12",
+    "CF Montemolín"
+  ],
+  [
+    "ITA Regional 3-01",
+    "US Selvatelle"
+  ],
+  [
+    "ITA Regional 3-02",
+    "US Dese"
+  ],
+  [
+    "ITA Regional 3-03",
+    "AS Vallonga"
+  ],
+  [
+    "ITA Regional 3-04",
+    "US Borgo Massano"
+  ],
+  [
+    "ITA Regional 3-05",
+    "US Loreto Stazione"
+  ],
+  [
+    "ITA Regional 3-06",
+    "AS Cerratina"
+  ],
+  [
+    "ITA Regional 3-07",
+    "US Montelarco"
+  ],
+  [
+    "ITA Regional 3-08",
+    "US Casine"
+  ],
+  [
+    "ITA Regional 3-09",
+    "AS Capodarco"
+  ],
+  [
+    "ITA Regional 3-10",
+    "US Loreggiola"
+  ],
+  [
+    "ITA Regional 3-11",
+    "US Glorie"
+  ],
+  [
+    "ITA Regional 3-12",
+    "AS Campofiorenzo-California"
+  ],
+  [
+    "ITA Regional 4-01",
+    "US Sfaranda"
+  ],
+  [
+    "ITA Regional 4-02",
+    "US Progetto Case Coppito 3"
+  ],
+  [
+    "ITA Regional 4-03",
+    "AS Porcellengo"
+  ],
+  [
+    "ITA Regional 4-04",
+    "US Oscano"
+  ],
+  [
+    "ITA Regional 4-05",
+    "US Fornole"
+  ],
+  [
+    "ITA Regional 4-06",
+    "AS Montesardo"
+  ],
+  [
+    "ITA Regional 4-07",
+    "US Cerasolo"
+  ],
+  [
+    "ITA Regional 4-08",
+    "US Guinzano"
+  ],
+  [
+    "ITA Regional 4-09",
+    "AS Villa Caldari"
+  ],
+  [
+    "ITA Regional 4-10",
+    "US Scaltenigo"
+  ],
+  [
+    "ITA Regional 4-11",
+    "US Saletto-San Bartolomeo"
+  ],
+  [
+    "ITA Regional 4-12",
+    "AS Borzano"
+  ],
+  [
+    "FRA Regional 3-01",
+    "ES Sarreinsming"
+  ],
+  [
+    "FRA Regional 3-02",
+    "ES Portieux"
+  ],
+  [
+    "FRA Regional 3-03",
+    "ES Montfaucon"
+  ],
+  [
+    "FRA Regional 3-04",
+    "ES Jussy"
+  ],
+  [
+    "FRA Regional 3-05",
+    "ES Boué"
+  ],
+  [
+    "FRA Regional 3-06",
+    "ES Villedômer"
+  ],
+  [
+    "FRA Regional 3-07",
+    "ES Saint-Arnoult"
+  ],
+  [
+    "FRA Regional 3-08",
+    "ES Pontrieux"
+  ],
+  [
+    "FRA Regional 3-09",
+    "ES Marcilly-sur-Eure"
+  ],
+  [
+    "FRA Regional 3-10",
+    "ES Lamothe-Montravel"
+  ],
+  [
+    "FRA Regional 3-11",
+    "ES La Bohalle"
+  ],
+  [
+    "FRA Regional 3-12",
+    "ES Gumbrechtshoffen"
+  ],
+  [
+    "FRA Regional 4-01",
+    "ES Guarbecque"
+  ],
+  [
+    "FRA Regional 4-02",
+    "ES Chacé"
+  ],
+  [
+    "FRA Regional 4-03",
+    "ES Cars"
+  ],
+  [
+    "FRA Regional 4-04",
+    "ES Tessé-la-Madeleine"
+  ],
+  [
+    "FRA Regional 4-05",
+    "ES Saint-Rémy-en-Mauges"
+  ],
+  [
+    "FRA Regional 4-06",
+    "ES Saint-Paul-de-Jarrat"
+  ],
+  [
+    "FRA Regional 4-07",
+    "ES Saint-Jean-de-Losne"
+  ],
+  [
+    "FRA Regional 4-08",
+    "ES Saint-Amand-sur-Sèvre"
+  ],
+  [
+    "FRA Regional 4-09",
+    "ES Pérignat-sur-Allier"
+  ],
+  [
+    "FRA Regional 4-10",
+    "ES Montréal"
+  ],
+  [
+    "FRA Regional 4-11",
+    "ES Messigny-et-Vantoux"
+  ],
+  [
+    "FRA Regional 4-12",
+    "ES Luitré"
+  ],
+  [
+    "BRA Regional 3-01",
+    "Engenho Velho AC"
+  ],
+  [
+    "BRA Regional 3-02",
+    "Miguel Leão EC"
+  ],
+  [
+    "BRA Regional 3-03",
+    "Nova Aliança do Ivaí EC"
+  ],
+  [
+    "BRA Regional 3-04",
+    "São Sebastião do Rio Preto AC"
+  ],
+  [
+    "BRA Regional 3-05",
+    "Jardim Olinda EC"
+  ],
+  [
+    "BRA Regional 3-06",
+    "Carlos Gomes EC"
+  ],
+  [
+    "BRA Regional 3-07",
+    "Tupanci do Sul AC"
+  ],
+  [
+    "BRA Regional 3-08",
+    "Uru EC"
+  ],
+  [
+    "BRA Regional 3-09",
+    "Oliveira de Fátima EC"
+  ],
+  [
+    "BRA Regional 3-10",
+    "Lagoa Santa AC"
+  ],
+  [
+    "BRA Regional 3-11",
+    "Grupiara EC"
+  ],
+  [
+    "BRA Regional 3-12",
+    "Baixa do QuinQuim EC"
+  ],
+  [
+    "BRA Regional 4-01",
+    "Lagoa do Sal AC"
+  ],
+  [
+    "BRA Regional 4-02",
+    "Cachoeira de Goiás EC"
+  ],
+  [
+    "BRA Regional 4-03",
+    "Guabiju EC"
+  ],
+  [
+    "BRA Regional 4-04",
+    "União da Serra AC"
+  ],
+  [
+    "BRA Regional 4-05",
+    "André da Rocha EC"
+  ],
+  [
+    "BRA Regional 4-06",
+    "Paiva EC"
+  ],
+  [
+    "BRA Regional 4-07",
+    "Flora Rica AC"
+  ],
+  [
+    "BRA Regional 4-08",
+    "Montauri EC"
+  ],
+  [
+    "BRA Regional 4-09",
+    "Vila Punaú EC"
+  ],
+  [
+    "BRA Regional 4-10",
+    "Zabelê AC"
+  ],
+  [
+    "BRA Regional 4-11",
+    "Santa Tereza EC"
+  ],
+  [
+    "BRA Regional 4-12",
+    "Pinheiro EC"
+  ],
+  [
+    "ARG Regional 3-01",
+    "CS Pronunciamiento"
+  ],
+  [
+    "ARG Regional 3-02",
+    "CA Embajador Martini"
+  ],
+  [
+    "ARG Regional 3-03",
+    "CA Puerto Leoni"
+  ],
+  [
+    "ARG Regional 3-04",
+    "CS San Gustavo"
+  ],
+  [
+    "ARG Regional 3-05",
+    "CA Carmensa"
+  ],
+  [
+    "ARG Regional 3-06",
+    "CA Las Ovejas"
+  ],
+  [
+    "ARG Regional 3-07",
+    "CS Costasacate"
+  ],
+  [
+    "ARG Regional 3-08",
+    "CA Ingeniero Giagnoni"
+  ],
+  [
+    "ARG Regional 3-09",
+    "CA Quirós"
+  ],
+  [
+    "ARG Regional 3-10",
+    "CS El Nihuil"
+  ],
+  [
+    "ARG Regional 3-11",
+    "CA Tabossi"
+  ],
+  [
+    "ARG Regional 3-12",
+    "CA Coronel Baigorria"
+  ],
+  [
+    "ARG Regional 4-01",
+    "CS Villa Escolar"
+  ],
+  [
+    "ARG Regional 4-02",
+    "CA Las Mojarras"
+  ],
+  [
+    "ARG Regional 4-03",
+    "CA Dalmacio Vélez"
+  ],
+  [
+    "ARG Regional 4-04",
+    "CS Santa Anita"
+  ],
+  [
+    "ARG Regional 4-05",
+    "CA Las Flores"
+  ],
+  [
+    "ARG Regional 4-06",
+    "CA Siján"
+  ],
+  [
+    "ARG Regional 4-07",
+    "CS San Antonio de Litín"
+  ],
+  [
+    "ARG Regional 4-08",
+    "CA Barrio Sadop"
+  ],
+  [
+    "ARG Regional 4-09",
+    "CA Tres Capones"
+  ],
+  [
+    "ARG Regional 4-10",
+    "CS Coronel Mollinedo"
+  ],
+  [
+    "ARG Regional 4-11",
+    "CA Puerto Delicia"
+  ],
+  [
+    "ARG Regional 4-12",
+    "CA Tres de Mayo"
+  ],
+  [
+    "POR Regional 3-01",
+    "AD Beringel"
+  ],
+  [
+    "POR Regional 3-02",
+    "AD Ervedosa do Douro"
+  ],
+  [
+    "POR Regional 3-03",
+    "GD Espargo"
+  ],
+  [
+    "POR Regional 3-04",
+    "AD Castelo Branco"
+  ],
+  [
+    "POR Regional 3-05",
+    "AD Ota"
+  ],
+  [
+    "POR Regional 3-06",
+    "GD Fonte Bastardo"
+  ],
+  [
+    "POR Regional 3-07",
+    "AD Gandra"
+  ],
+  [
+    "POR Regional 3-08",
+    "AD Montalvo"
+  ],
+  [
+    "POR Regional 3-09",
+    "GD Montalvinho"
+  ],
+  [
+    "POR Regional 3-10",
+    "AD Santa Bárbara"
+  ],
+  [
+    "POR Regional 3-11",
+    "AD Comporta"
+  ],
+  [
+    "POR Regional 3-12",
+    "GD Tadim"
+  ],
+  [
+    "NED Regional 3-01",
+    "SV Nieuw-Wehl"
+  ],
+  [
+    "NED Regional 3-02",
+    "VV Nieuw-Roden"
+  ],
+  [
+    "NED Regional 3-03",
+    "SV Heusden"
+  ],
+  [
+    "NED Regional 3-04",
+    "SV De Kieviet"
+  ],
+  [
+    "NED Regional 3-05",
+    "VV Westerlee"
+  ],
+  [
+    "NED Regional 3-06",
+    "SV Loosbroek"
+  ],
+  [
+    "NED Regional 3-07",
+    "SV Hollum"
+  ],
+  [
+    "NED Regional 3-08",
+    "VV Vijlen"
+  ],
+  [
+    "NED Regional 3-09",
+    "SV Ulrum"
+  ],
+  [
+    "NED Regional 3-10",
+    "SV Sint Joost"
+  ],
+  [
+    "NED Regional 3-11",
+    "VV Hooge Mierde"
+  ],
+  [
+    "NED Regional 3-12",
+    "SV Handel"
+  ],
+  [
+    "JPN Regional 3-01",
+    "Nihonbashi-Kayabachō SC"
+  ],
+  [
+    "JPN Regional 3-02",
+    "Imai United"
+  ],
+  [
+    "JPN Regional 3-03",
+    "Shimukappu SC"
+  ],
+  [
+    "JPN Regional 3-04",
+    "Zaisho SC"
+  ],
+  [
+    "JPN Regional 3-05",
+    "Kasagi United"
+  ],
+  [
+    "JPN Regional 3-06",
+    "Umeda SC"
+  ],
+  [
+    "JPN Regional 3-07",
+    "Kusano SC"
+  ],
+  [
+    "JPN Regional 3-08",
+    "Ajiharacho United"
+  ],
+  [
+    "JPN Regional 3-09",
+    "Shirasawa SC"
+  ],
+  [
+    "JPN Regional 3-10",
+    "Seki SC"
+  ],
+  [
+    "JPN Regional 3-11",
+    "Shosanbetsu United"
+  ],
+  [
+    "JPN Regional 3-12",
+    "Shimonakatsukawa SC"
+  ]
+];
+for(const [key,label] of expansionIdentity) geographic.set(key,label);
+// END EXPANSION IDENTITY
 // Real rural place names; club identities and simulation remain fictional.
 // This catalog is presentation-only; the array order is tied to the existing WORLD/RO_LISTS keys.
 const catalog={
@@ -2712,7 +5253,7 @@ function launchStudioPlan(spec){
  if(!MFStudio.hasAdvanced()||!state||state.fired||state.live||seasonWorker176||diagWorker29||noSave)throw Error('Simulare indisponibilă.');assertWriter2915();if(window.mfCanPlay2915&&!window.mfCanPlay2915())throw Error('Cariera este blocată.');
  const plan=MFStudio.simulationSpec(spec);if(state.seasonOver)throw Error('Începe manual sezonul următor înainte de simulare.');if(state.offers?.length||delegation241().pending.length)throw Error('Rezolvă ofertele și propunerile înainte de simulare.');if(typeof Worker!=='function'||!workerSource176)throw Error('Browserul nu suportă simularea în fundal.');
  const ref=state,n=slot,initial=JSON.stringify(ref);stopReplay();const url=URL.createObjectURL(new Blob([workerSource176,MFStudio.workerSource()],{type:'text/javascript'}));let w;try{w=new Worker(url);}finally{URL.revokeObjectURL(url);}seasonWorker176=w;
- document.body.insertAdjacentHTML('beforeend',`<div id="sim176overlay" role="dialog" aria-modal="true"><section class="panel"><h2>Simulare PRO</h2><p id="sim176progress">Pornire motor…</p><progress id="sim176bar" max="100" value="0"></progress><p class="note">Oprirea manuală anulează întreaga simulare neconfirmată. Ofertele și aprobările opresc automat simularea; rezultatul valid se salvează.</p><button id="sim176cancel" class="btn ghost big">Anulează</button></section></div>`);document.getElementById('sim176cancel').onclick=stopSeasonWorker176;
+ document.body.insertAdjacentHTML('beforeend',`<div id="sim176overlay" role="dialog" aria-modal="true"><section class="panel"><h2 data-mf-static>Simulare PRO</h2><p id="sim176progress">Pornire motor…</p><progress id="sim176bar" max="100" value="0"></progress><p class="note" data-mf-static>Oprirea manuală anulează întreaga simulare neconfirmată. Ofertele și aprobările opresc automat simularea; rezultatul valid se salvează.</p><button id="sim176cancel" class="btn ghost big" data-mf-static>Anulează</button></section></div>`);document.getElementById('sim176cancel').onclick=stopSeasonWorker176;
  const fail=err=>{stopSeasonWorker176();reportError176(err);alert('Simularea PRO nu a fost aplicată.');};w.onerror=e=>{if(seasonWorker176===w)fail(e.message);};w.onmessage=e=>{if(seasonWorker176!==w)return;const d=e.data;if(d.progress!==undefined){document.getElementById('sim176progress').textContent=`S${d.season} · etapa ${d.week} · ${d.steps} meciuri`;document.getElementById('sim176bar').value=d.progress;return;}if(d.error){fail(d.error);return;}try{if(state!==ref||slot!==n||JSON.stringify(state)!==initial)throw Error('Cariera s-a schimbat.');const result=JSON.parse(d.raw);validateSave(result);if(d.steps||result.season!==ref.season){state=result;uidCounter=Math.max(uidCounter,d.uid);configureCountry(state.country);stopSeasonWorker176();save();}else stopSeasonWorker176();simNote29={ref:state,text:`Simulare PRO: ${d.steps} meciuri · ${d.completed} sezoane · ${d.reason}`};tab='meci';routes173.meci=HOME173;render();window.scrollTo(0,0);}catch(err){state=ref;configureCountry(ref.country);fail(err);}};w.postMessage({raw:initial,uid:uidCounter,plan});
 }
 function currentStudioScenario(){const c=state.club;return MFStudio.scenario({format:'MF-STUDIO-SCENARIO-1',name:'Șablon '+teamName(0).slice(0,65),budget:Math.round(Math.max(0,c.budget)),owner:c.ownerType178||'business',training:c.trainingLvl,academy:c.academyLvl,scouting:c.scoutLvl,reputation:Math.min(30,state.managerCareer.rep),confidence:state.board.conf});}
@@ -2744,74 +5285,74 @@ function open(first='club',productId=null){
  const availableTabs=()=>toolEntry?(MFStudio.hasAdvanced()||hasPro()?toolTabs:[]):hasPro()?[...editorTabs,...toolTabs]:[];
  function paint(msg=''){
   const pro=hasPro(),advanced=MFStudio.hasAdvanced(),tabs=availableTabs(),enabled=!!state&&tabs.length>0,blocked=!!state?.live;
-  if(studioProduct){const item=MFStudio.product(studioProduct);d.innerHTML=`<header class="mfwe-head"><div><span class="mfstudio-flag">MF STORE · DEMO</span><h2 id="mfweTitle">${esc(item.name)}</h2></div><button class="btn ghost small" type="button" data-mf-close aria-label="Închide">✕</button></header><div class="mfwe-content">${!state?'<p class="note">Deschide o carieră înainte de utilizare.</p>':blocked?'<p class="warn">Încheie meciul înainte de aplicare.</p>':`<div class="mfstudio-intro"><b>${MFStudio.careerType(state)==='sandbox'?'Carieră Sandbox':'Carieră autentică'}</b> · Activare demonstrativă individuală</div><div class="mfwe-switch mfstudio-toolbar"><button class="btn ghost small" type="button" data-mf-backup>Exportă backup</button><button class="btn ghost small" type="button" data-mf-shop>Magazin</button></div><div id="mfweEditing"><div id="mfweFields"></div></div>`}</div><footer class="mfwe-footer"><p data-mf-status role="status" aria-live="polite"></p><button class="btn ghost small" type="button" data-mf-retry hidden>Reîncearcă salvarea</button></footer>`;if(state&&!blocked)fields();status(msg||'');return;}
+  if(studioProduct){const item=MFStudio.product(studioProduct);d.innerHTML=`<header class="mfwe-head"><div><span class="mfstudio-flag">MF STORE · DEMO</span><h2 id="mfweTitle">${esc(item.name)}</h2></div><button class="btn ghost small" type="button" data-mf-close aria-label="Închide">✕</button></header><div class="mfwe-content">${!state?'<p class="note" data-mf-static>Deschide o carieră înainte de utilizare.</p>':blocked?'<p class="warn" data-mf-static>Încheie meciul înainte de aplicare.</p>':`<div class="mfstudio-intro"><b>${MFStudio.careerType(state)==='sandbox'?'Carieră Sandbox':'Carieră autentică'}</b> · Activare demonstrativă individuală</div><div class="mfwe-switch mfstudio-toolbar"><button class="btn ghost small" type="button" data-mf-backup data-mf-static>Exportă backup</button><button class="btn ghost small" type="button" data-mf-shop data-mf-static>Magazin</button></div><div id="mfweEditing"><div id="mfweFields"></div></div>`}</div><footer class="mfwe-footer"><p data-mf-status role="status" aria-live="polite"></p><button class="btn ghost small" type="button" data-mf-retry hidden data-mf-static>Reîncearcă salvarea</button></footer>`;if(state&&!blocked)fields();status(msg||'');return;}
   if(enabled&&!tabs.some(([k])=>k===mode))mode=tabs[0][0];
   const title=toolEntry?'Instrumente PRO':'World Studio Full Control';
-  d.innerHTML=`<header class="mfwe-head"><div><span class="mfstudio-flag">${toolEntry?'ANALIZĂ ȘI SIMULARE':'WORLD STUDIO · DEMO'}</span><h2 id="mfweTitle">${title}</h2></div><button class="btn ghost small" type="button" data-mf-close aria-label="Închide">✕</button></header><div class="mfwe-content">${!state?'<p class="note">Deschide o carieră pentru a folosi instrumentele.</p>':!enabled?`<p class="note">${toolEntry?'Instrumentele avansate necesită PRO, ULTIMATE sau Complete Edition.':'Full Control este o licență separată de PRO și ULTIMATE. Activează demo exclusiv din MF Store.'}</p><button class="btn hq-primary" type="button" data-mf-shop>Vezi MF Store</button>`:blocked?'<p class="warn">Încheie meciul înainte de editare sau simulare.</p>':`<div class="mfstudio-intro"><b>${MFStudio.careerType(state)==='sandbox'?'Carieră Sandbox':'Carieră autentică'}</b> · ${pro?'Full Control demo activ':esc(MFStudio.edition().toUpperCase())+' demo'}. ${toolEntry?'Simularea folosește regulile normale.':'Editările sportive și economice marchează salvarea Sandbox și invalidează certificarea provocării.'}</div><div class="mfwe-switch mfstudio-toolbar"><button class="btn ghost small" type="button" data-mf-backup>Exportă backup</button>${!toolEntry&&pro?`<button class="btn ghost small" type="button" data-mf-undo ${canStudioUndo()?'':'disabled'}>Anulează ultima editare</button>`:''}<button class="btn ghost small" type="button" data-mf-shop>Magazin</button></div><div class="mfwe-switch mfwe-tabs">${tabs.map(([k,v])=>`<button class="btn ${mode===k?'':'ghost'}" type="button" data-mf-tab="${k}" aria-pressed="${mode===k}">${v}</button>`).join('')}</div><div id="mfweEditing"><div id="mfweFields"></div>${['club','competition'].includes(mode)?'<button class="btn ghost small" type="button" data-mf-reset>Resetează toate denumirile</button>':''}</div>`}</div><footer class="mfwe-footer"><p data-mf-status role="status" aria-live="polite"></p><button class="btn ghost small" type="button" data-mf-retry hidden>Reîncearcă salvarea</button></footer>`;
+  d.innerHTML=`<header class="mfwe-head"><div><span class="mfstudio-flag">${toolEntry?'ANALIZĂ ȘI SIMULARE':'WORLD STUDIO · DEMO'}</span><h2 id="mfweTitle">${title}</h2></div><button class="btn ghost small" type="button" data-mf-close aria-label="Închide">✕</button></header><div class="mfwe-content">${!state?'<p class="note" data-mf-static>Deschide o carieră pentru a folosi instrumentele.</p>':!enabled?`<p class="note">${toolEntry?'Instrumentele avansate necesită PRO, ULTIMATE sau Complete Edition.':'Full Control este o licență separată de PRO și ULTIMATE. Activează demo exclusiv din MF Store.'}</p><button class="btn hq-primary" type="button" data-mf-shop data-mf-static>Vezi MF Store</button>`:blocked?'<p class="warn" data-mf-static>Încheie meciul înainte de editare sau simulare.</p>':`<div class="mfstudio-intro"><b>${MFStudio.careerType(state)==='sandbox'?'Carieră Sandbox':'Carieră autentică'}</b> · ${pro?'Full Control demo activ':esc(MFStudio.edition().toUpperCase())+' demo'}. ${toolEntry?'Simularea folosește regulile normale.':'Editările sportive și economice marchează salvarea Sandbox și invalidează certificarea provocării.'}</div><div class="mfwe-switch mfstudio-toolbar"><button class="btn ghost small" type="button" data-mf-backup data-mf-static>Exportă backup</button>${!toolEntry&&pro?`<button class="btn ghost small" type="button" data-mf-undo ${canStudioUndo()?'':'disabled'} data-mf-static>Anulează ultima editare</button>`:''}<button class="btn ghost small" type="button" data-mf-shop data-mf-static>Magazin</button></div><div class="mfwe-switch mfwe-tabs">${tabs.map(([k,v])=>`<button class="btn ${mode===k?'':'ghost'}" type="button" data-mf-tab="${k}" aria-pressed="${mode===k}">${v}</button>`).join('')}</div><div id="mfweEditing"><div id="mfweFields"></div>${['club','competition'].includes(mode)?'<button class="btn ghost small" type="button" data-mf-reset data-mf-static>Resetează toate denumirile</button>':''}</div>`}</div><footer class="mfwe-footer"><p data-mf-status role="status" aria-live="polite"></p><button class="btn ghost small" type="button" data-mf-retry hidden data-mf-static>Reîncearcă salvarea</button></footer>`;
   if(enabled&&!blocked)fields();status(msg||'');
  }
  function fields(){
   const host=d.querySelector('#mfweFields');if(!host)return;
   const input=(key,label,value,min,max)=>`<label>${esc(label)}<input type="number" id="mfstudio-${key}" inputmode="numeric" step="1" min="${min}" max="${max}" value="${esc(Math.round(value??0))}"></label>`;
-  const confirm='<button class="btn big" type="button" data-mf-save>Verifică modificările</button>';
+  const confirm='<button class="btn big" type="button" data-mf-save data-mf-static>Verifică modificările</button>';
   const grid=content=>`<div class="mfstudio-fields">${content}</div>`;
   if(mode==='competitionrules'){
-   if(!worldStartMON03()){host.innerHTML='<p class="note">Disponibil înainte de primul meci într-o carieră nouă.</p>';return;}
-   const rule=worldCup05(),code=activeCode(),canExchange=code!=='ROU'&&!WORLD_CLOSED_2917.has(code)&&[1,2].every(x=>divIds(x).length>=8);host.innerHTML=`<section class="mfstudio-section"><h3>Reguli competiții Sandbox</h3><p class="note">Cupa eliminatorie poate include toate ligile sau primele două. Ajustează premiile și, în sistemele deschise eligibile, promovările directe. Locurile continentale nu se modifică.</p><label>Participanți<select id="mfstudio-entrants">${option('all','Toate cluburile')}${option('top2','Primele două ligi')}</select></label>${input('percent','Premii cupă (% din standard)',rule?.percent??100,0,500)}<label>Promovări / retrogradări directe<select id="mfstudio-exchange">${option(0,'Regulament standard')}${canExchange?[1,2,3].map(x=>option(x,x)).join(''):''}</select></label>${canExchange?'':'<p class="note">Promovările sunt protejate pentru țara curentă.</p>'}${confirm}</section>`;host.querySelector('#mfstudio-entrants').value=rule?.entrants||'all';host.querySelector('#mfstudio-exchange').value=String(state.mfWorld05?.exchange?.[code]||0);return;
+   if(!worldStartMON03()){host.innerHTML='<p class="note" data-mf-static>Disponibil înainte de primul meci într-o carieră nouă.</p>';return;}
+   const rule=worldCup05(),code=activeCode(),canExchange=code!=='ROU'&&!WORLD_CLOSED_2917.has(code)&&[1,2].every(x=>divIds(x).length>=8);host.innerHTML=`<section class="mfstudio-section"><h3 data-mf-static>Reguli competiții Sandbox</h3><p class="note" data-mf-static>Cupa eliminatorie poate include toate ligile sau primele două. Ajustează premiile și, în sistemele deschise eligibile, promovările directe. Locurile continentale nu se modifică.</p><label>Participanți<select id="mfstudio-entrants">${option('all','Toate cluburile')}${option('top2','Primele două ligi')}</select></label>${input('percent','Premii cupă (% din standard)',rule?.percent??100,0,500)}<label>Promovări / retrogradări directe<select id="mfstudio-exchange">${option(0,'Regulament standard')}${canExchange?[1,2,3].map(x=>option(x,x)).join(''):''}</select></label>${canExchange?'':'<p class="note" data-mf-static>Promovările sunt protejate pentru țara curentă.</p>'}${confirm}</section>`;host.querySelector('#mfstudio-entrants').value=rule?.entrants||'all';host.querySelector('#mfstudio-exchange').value=String(state.mfWorld05?.exchange?.[code]||0);return;
   }
   if(mode==='worldbuilder'){
-   if(!worldStartMON03()){host.innerHTML='<p class="note">Disponibil înainte de primul meci într-o carieră nouă.</p>';return;}
-   const divs=domesticDivs().filter(x=>!splitTier006(activeCode(),x));if(!divs.length){host.innerHTML='<p>Nu există ligi regulate eligibile.</p>';return;}
-   host.innerHTML=`<section class="mfstudio-section"><h3>World Builder · extindere reală</h3><p class="note">Adaugă 2 sau 4 cluburi, fără a înlocui cluburi existente. Format tur-retur sau patru manșe; fond total de premiere. Regulile de promovare existente și grupele fixe rămân protejate.</p><label>Liga<select id="mfstudio-div">${divs.map(x=>option(x,'Liga '+x+' · '+divIds(x).length+' cluburi')).join('')}</select></label><label>Cluburi suplimentare<select id="mfstudio-add">${[0,2,4].map(x=>option(x,x)).join('')}</select></label><label>Prefix cluburi<input id="mfstudio-prefix" maxlength="42" value="FC Nou"></label><label>Manșe<select id="mfstudio-legs">${[2,4].map(x=>option(x,x)).join('')}</select></label>${grid(input('prize','Fond premii (€)',0,0,1000000000)+input('rating','Rating inițial',40,40,94)+input('cash','Capital per club',126000,0,10000000))}${confirm}</section>`;
+   if(!worldStartMON03()){host.innerHTML='<p class="note" data-mf-static>Disponibil înainte de primul meci într-o carieră nouă.</p>';return;}
+   const divs=domesticDivs().filter(x=>!splitTier006(activeCode(),x));if(!divs.length){host.innerHTML='<p data-mf-static>Nu există ligi regulate eligibile.</p>';return;}
+   host.innerHTML=`<section class="mfstudio-section"><h3 data-mf-static>World Builder · extindere reală</h3><p class="note" data-mf-static>Adaugă 2 sau 4 cluburi, fără a înlocui cluburi existente. Format tur-retur sau patru manșe; fond total de premiere. Regulile de promovare existente și grupele fixe rămân protejate.</p><label>Liga<select id="mfstudio-div">${divs.map(x=>option(x,'Liga '+x+' · '+divIds(x).length+' cluburi')).join('')}</select></label><label>Cluburi suplimentare<select id="mfstudio-add">${[0,2,4].map(x=>option(x,x)).join('')}</select></label><label>Prefix cluburi<input id="mfstudio-prefix" maxlength="42" value="FC Nou"></label><label>Manșe<select id="mfstudio-legs">${[2,4].map(x=>option(x,x)).join('')}</select></label>${grid(input('prize','Fond premii (€)',0,0,1000000000)+input('rating','Rating inițial',40,40,94)+input('cash','Capital per club',126000,0,10000000))}${confirm}</section>`;
    const el=host.querySelector('#mfstudio-div'),sync=()=>{const d=+el.value,r=worldRule05(activeCode(),d);host.querySelector('#mfstudio-legs').value=String(r?.legs||2);host.querySelector('#mfstudio-prize').value=r?.prize??DIVS[d].prizes.reduce((a,b)=>a+b,0);host.querySelector('#mfstudio-rating').value=Math.max(40,DIVS[d].avg-3);host.querySelector('#mfstudio-rating').max=Math.min(94,DIVS[d].avg+8);};el.onchange=sync;sync();return;
   }
   if(mode==='clubnew'||mode==='leagueedit'){
-   if(!worldStartMON03()){host.innerHTML='<section class="mfstudio-section"><h3>Configurare univers Sandbox</h3><p class="note">Deschide o carieră nouă, înainte de primul meci, fără oferte sau propuneri restante.</p></section>';return;}
+   if(!worldStartMON03()){host.innerHTML='<section class="mfstudio-section"><h3 data-mf-static>Configurare univers Sandbox</h3><p class="note" data-mf-static>Deschide o carieră nouă, înainte de primul meci, fără oferte sau propuneri restante.</p></section>';return;}
    const eligible=state.teams.filter(mode==='clubnew'?newClubEligibleMON03:editableClubMON03);
    const opts=eligible.map(t=>option(t.id,displayClub(state,t.name)+' · Liga '+t.div)).join('');
-   if(!eligible.length||mode==='leagueedit'&&new Set(eligible.map(t=>t.div)).size<2){host.innerHTML='<p class="note">Nu există locuri eligibile pentru această configurare în țara curentă.</p>';return;}
+   if(!eligible.length||mode==='leagueedit'&&new Set(eligible.map(t=>t.div)).size<2){host.innerHTML='<p class="note" data-mf-static>Nu există locuri eligibile pentru această configurare în țara curentă.</p>';return;}
    if(mode==='clubnew'){
-    host.innerHTML=`<section class="mfstudio-section"><h3>Înființează un club AI</h3><p class="note">Înlocuiește un club inferior existent cu o identitate, capital și lot nou. Numărul echipelor și locul din calendar rămân identice. Cariera devine Sandbox.</p><label>Loc disponibil<select id="mfstudio-replace">${opts}</select></label><label>Nume club<input id="mfstudio-name" maxlength="48" placeholder="FC ..."></label>${grid(input('rating','Nivel orientativ',Math.max(40,DIVS[eligible[0].div].avg-3),40,DIVS[eligible[0].div].avg+8)+input('cash','Capital inițial',126000,0,10000000))}${confirm}</section>`;
+    host.innerHTML=`<section class="mfstudio-section"><h3 data-mf-static>Înființează un club AI</h3><p class="note" data-mf-static>Înlocuiește un club inferior existent cu o identitate, capital și lot nou. Numărul echipelor și locul din calendar rămân identice. Cariera devine Sandbox.</p><label>Loc disponibil<select id="mfstudio-replace">${opts}</select></label><label>Nume club<input id="mfstudio-name" maxlength="48" placeholder="FC ..."></label>${grid(input('rating','Nivel orientativ',Math.max(40,DIVS[eligible[0].div].avg-3),40,DIVS[eligible[0].div].avg+8)+input('cash','Capital inițial',126000,0,10000000))}${confirm}</section>`;
     host.querySelector('#mfstudio-replace').onchange=e=>{const t=T(+e.target.value),el=host.querySelector('#mfstudio-rating');el.max=Math.min(94,DIVS[t.div].avg+8);el.value=Math.max(40,DIVS[t.div].avg-3);};
    }else{
-    host.innerHTML=`<section class="mfstudio-section"><h3>Configurează componența ligilor</h3><p class="note">Schimbă locurile a două cluburi AI din ligi inferioare. Calendarul și cupa sunt regenerate înainte de debut; numărul echipelor, regulile și locurile europene rămân neschimbate.</p><label>Primul club<select id="mfstudio-from">${opts}</select></label><label>Al doilea club<select id="mfstudio-to"></select></label>${confirm}</section>`;
+    host.innerHTML=`<section class="mfstudio-section"><h3 data-mf-static>Configurează componența ligilor</h3><p class="note" data-mf-static>Schimbă locurile a două cluburi AI din ligi inferioare. Calendarul și cupa sunt regenerate înainte de debut; numărul echipelor, regulile și locurile europene rămân neschimbate.</p><label>Primul club<select id="mfstudio-from">${opts}</select></label><label>Al doilea club<select id="mfstudio-to"></select></label>${confirm}</section>`;
     const from=host.querySelector('#mfstudio-from'),to=host.querySelector('#mfstudio-to'),sync=()=>{to.innerHTML=eligible.filter(x=>x.div!==T(+from.value).div).map(t=>option(t.id,displayClub(state,t.name)+' · Liga '+t.div)).join('');};from.onchange=sync;sync();
    }return;
   }
   if(mode==='transfer'){
    const teams=[state.teams[0],...state.teams.filter(t=>t.id!==0),...state.foreign];
    const teamOpts=teams.map(t=>option(t.id,displayClub(state,t.name)+' · '+t.country+' · L'+t.div)).join('');
-   host.innerHTML=`<section class="mfstudio-section"><h3>Mutare directă de jucător</h3><p class="note">Mutare gratuită de tip commissioner, exclusiv Sandbox. Păstrează identitatea și salariul; nu generează o tranzacție comercială. Lotul sursă trebuie să rămână acoperit.</p><label>Club sursă<select id="mfstudio-from">${teamOpts}</select></label><label>Club destinație<select id="mfstudio-to">${teamOpts}</select></label><label>Jucător eligibil<select id="mfstudio-pid"></select></label>${confirm}</section>`;
+   host.innerHTML=`<section class="mfstudio-section"><h3 data-mf-static>Mutare directă de jucător</h3><p class="note" data-mf-static>Mutare gratuită de tip commissioner, exclusiv Sandbox. Păstrează identitatea și salariul; nu generează o tranzacție comercială. Lotul sursă trebuie să rămână acoperit.</p><label>Club sursă<select id="mfstudio-from">${teamOpts}</select></label><label>Club destinație<select id="mfstudio-to">${teamOpts}</select></label><label>Jucător eligibil<select id="mfstudio-pid"></select></label>${confirm}</section>`;
    const from=host.querySelector('#mfstudio-from'),to=host.querySelector('#mfstudio-to'),pid=host.querySelector('#mfstudio-pid');to.value=String(teams[1].id);
    const sync=()=>{const a=T(+from.value),b=T(+to.value);pid.innerHTML=transferRosterMON03(a).filter(p=>transferableMON03(a,p,b)).map(p=>option(p.id,p.name+' · '+POS_PL[p.pos]+' · '+p.ovr)).join('');host.querySelector('[data-mf-save]').disabled=!pid.options.length;};from.onchange=to.onchange=sync;sync();return;
   }
   if(mode==='product'){
-   const id=studioProduct,x=MFStudio.product(id),opts=MFStudio.choices(id);if(opts.length){host.innerHTML=`<section class="mfstudio-section"><h3>${esc(x.name)}</h3><p class="note">Aspect vizual, fără schimbări de rating, venituri sau capacitate. Alege și previzualizează.</p><label>Model<select id="mfstudio-choice">${opts.map(([k,label])=>option(k,label)).join('')}</select></label><div class="mfproduct-preview"></div>${confirm}</section>`;const select=host.querySelector('#mfstudio-choice');select.value=MFStudio.appearance(state)[id];const show=()=>host.querySelector('.mfproduct-preview').innerHTML=MFStudio.graphic(id,select.value,initials(displayClub(state,teamName(0))));select.onchange=show;show();return;}
-   if(x.amount){host.innerHTML=`<section class="mfstudio-section"><h3>Capital Sandbox</h3><p class="note">Activare demo reutilizabilă. Confirmarea adaugă suma la soldul actual și marchează cariera Sandbox. Nu este venit recurent.</p><dl class="mfwe-reviewChanges"><div><dt>Sold actual</dt><dd>${money(state.club.budget)}</dd></div><div><dt>Capital adăugat</dt><dd>+ ${money(x.amount)}</dd></div><div><dt>Sold propus</dt><dd>${money(state.club.budget+x.amount)}</dd></div></dl>${confirm}</section>`;return;}
-   const preset=MFStudio.productScenario(id),goal=MFStudio.challengeProgress(state,id),active=state.mfStudioProducts?.challenge?.id===id,reason=challengeEligibility04(id);host.innerHTML=`<section class="mfstudio-section"><span class="mfstore-tag">${esc(x.difficulty)}</span><h3>${esc(x.name)}</h3><p>${esc(x.desc)}</p>${active?globalThis.mfChallengeProgressHTML(goal):`<p><b>Obiectiv:</b> ${esc(goal.goal)}</p>`}<p class="note">Condiții de start: ${money(preset.budget)} · Academie ${preset.academy}/5 · Scouting ${preset.scouting}/5 · Reputație ${preset.reputation}/100 · Încredere ${preset.confidence}/100${id==='rescue'?' · Credit 300.000 €':''}.</p><p class="note">Parcurs Sandbox cu reguli fixe. Editările ulterioare și capitalul artificial anulează certificarea. Trofeul nu oferă bani sau bonusuri.</p>${active?'<p>Provocare aleasă în această carieră. Pentru reluare, începe o carieră nouă.</p>':reason?`<p class="warn">${esc(reason)}</p>`:confirm}</section>`;return;
+   const id=studioProduct,x=MFStudio.product(id),opts=MFStudio.choices(id);if(opts.length){host.innerHTML=`<section class="mfstudio-section"><h3>${esc(x.name)}</h3><p class="note" data-mf-static>Aspect vizual, fără schimbări de rating, venituri sau capacitate. Alege și previzualizează.</p><label>Model<select id="mfstudio-choice">${opts.map(([k,label])=>option(k,label)).join('')}</select></label><div class="mfproduct-preview"></div>${confirm}</section>`;const select=host.querySelector('#mfstudio-choice');select.value=MFStudio.appearance(state)[id];const show=()=>host.querySelector('.mfproduct-preview').innerHTML=MFStudio.graphic(id,select.value,initials(displayClub(state,teamName(0))));select.onchange=show;show();return;}
+   if(x.amount){host.innerHTML=`<section class="mfstudio-section"><h3>Capital Sandbox</h3><p class="note" data-mf-static>Activare demo reutilizabilă. Confirmarea adaugă suma la soldul actual și marchează cariera Sandbox. Nu este venit recurent.</p><dl class="mfwe-reviewChanges"><div><dt data-mf-static>Sold actual</dt><dd>${money(state.club.budget)}</dd></div><div><dt data-mf-static>Capital adăugat</dt><dd>+ ${money(x.amount)}</dd></div><div><dt data-mf-static>Sold propus</dt><dd>${money(state.club.budget+x.amount)}</dd></div></dl>${confirm}</section>`;return;}
+   const preset=MFStudio.productScenario(id),goal=MFStudio.challengeProgress(state,id),active=state.mfStudioProducts?.challenge?.id===id,reason=challengeEligibility04(id);host.innerHTML=`<section class="mfstudio-section"><span class="mfstore-tag" data-mf-challenge-text>${esc(x.difficulty)}</span><h3>${esc(x.name)}</h3><p data-mf-challenge-text>${esc(x.desc)}</p>${active?globalThis.mfChallengeProgressHTML(goal):`<p data-mf-challenge-text><b data-mf-static>Obiectiv:</b> ${esc(goal.goal)}</p>`}<p class="note">Condiții de start: ${money(preset.budget)} · Academie ${preset.academy}/5 · Scouting ${preset.scouting}/5 · Reputație ${preset.reputation}/100 · Încredere ${preset.confidence}/100${id==='rescue'?' · Credit 300.000 €':''}.</p><p class="note" data-mf-static>Parcurs Sandbox cu reguli fixe. Editările ulterioare și capitalul artificial anulează certificarea. Trofeul nu oferă bani sau bonusuri.</p>${active?'<p data-mf-static>Provocare aleasă în această carieră. Pentru reluare, începe o carieră nouă.</p>':reason?`<p class="warn" data-mf-challenge-text>${esc(reason)}</p>`:confirm}</section>`;return;
   }
-  if(mode==='bulk'){if(!hasPro())return;host.innerHTML=`<section class="mfstudio-section"><h3>Editare în masă</h3><p class="note">Ajustează OVR și recalculează valorile jucătorilor eligibili. Jucătorii implicați în tranzacții sau împrumuturi sunt excluși. Potențialul nu scade sub OVR.</p><label>Lot<select id="mfstudio-group">${option('senior','Seniori')}${option('youth','Academie')}</select></label>${input('delta','Modificare OVR',1,-10,10)}${confirm}</section>`;return;}
+  if(mode==='bulk'){if(!hasPro())return;host.innerHTML=`<section class="mfstudio-section"><h3 data-mf-static>Editare în masă</h3><p class="note" data-mf-static>Ajustează OVR și recalculează valorile jucătorilor eligibili. Jucătorii implicați în tranzacții sau împrumuturi sunt excluși. Potențialul nu scade sub OVR.</p><label>Lot<select id="mfstudio-group">${option('senior','Seniori')}${option('youth','Academie')}</select></label>${input('delta','Modificare OVR',1,-10,10)}${confirm}</section>`;return;}
 
-  if(mode==='sponsor'){const c=state.club,o=c.sponsor||sponsorOffers(c.fans)[0];host.innerHTML=`<section class="mfstudio-section"><h3>Contract sponsor Sandbox</h3><p class="note">Editează contractul pe sezon, fără încasări retroactive. Plafoanele financiare rămân valabile.</p><label>Nume sponsor<input id="mfstudio-name" maxlength="48" value="${esc(o.name)}"></label>${grid(input('weekly','Sumă / etapă',o.weekly,0,100000000)+input('win','Bonus victorie',o.win||0,0,100000000)+input('top3','Bonus top 3',o.top3||0,0,1000000000)+input('top5','Bonus top 5',o.top5||0,0,1000000000))}${confirm}</section>`;return;}
-  if(mode==='aiclub'){const clubs=[...state.teams,...state.foreign].filter(t=>t.id!==0);host.innerHTML=`<section class="mfstudio-section"><h3>Economia și facilitățile cluburilor AI</h3><p class="note">Modificări Sandbox, fără schimbarea regulilor sau a veniturilor calculate de motor.</p><label>Club<select id="mfstudio-club">${clubs.map(t=>option(t.id,displayClub(state,t.name)+' · '+t.country+' · L'+t.div)).join('')}</select></label><div id="mfstudio-ai-fields"></div>${confirm}</section>`;const select=host.querySelector('#mfstudio-club'),show=()=>{const t=T(+select.value);host.querySelector('#mfstudio-ai-fields').innerHTML=grid(input('money','Numerar',Math.round(t.money||0),0,1e10)+input('debt','Datorie',Math.round(t.debt||0),0,1e10)+input('rep','Reputație',Math.round(t.rep||0),0,100)+input('capacity','Capacitate stadion',t.capacity||100,100,100000)+input('training','Antrenamente',t.training||1,1,5)+input('academy','Academie',t.academy||1,1,5))+`<label>Proprietar<select id="mfstudio-owner">${Object.entries(OWNER178).map(([k,v])=>option(k,v.label)).join('')}</select></label>`;host.querySelector('#mfstudio-owner').value=t.ownerType178||'business';};select.onchange=show;show();return;}
-  if(mode==='finance'){const c=state.club;host.innerHTML=`<section class="mfstudio-section"><h3>Economia clubului propriu</h3><p class="note">Ajustarea capitalului și creditelor intră în registru. Nu modificăm FFP sau regulile economice.</p>${grid(input('budget','Sold (€)',c.budget,-1000000000,10000000000)+input('debt','Credit bancar (€)',c.debt,0,10000000000))}<label>Proprietar<select id="mfstudio-owner">${Object.entries(OWNER178).map(([k,v])=>option(k,v.label)).join('')}</select></label>${confirm}</section>`;host.querySelector('#mfstudio-owner').value=c.ownerType178||'business';return;}
-  if(mode==='manager'){host.innerHTML=`<section class="mfstudio-section"><h3>Manager și conducere</h3><label>Nume manager<input id="mfstudio-name" maxlength="48" value="${esc(state.managerCareer.name)}"></label>${grid(input('rep','Reputație',state.managerCareer.rep,0,100)+input('conf','Încredere',state.board.conf,0,100))}${confirm}</section>`;return;}
-  if(mode==='facility'){host.innerHTML=`<section class="mfstudio-section"><h3>Infrastructura clubului propriu</h3><p class="note">Nivelurile sunt aplicate direct numai în Sandbox. Lucrările în curs și redresarea nu pot fi ocolite.</p>${grid(studioFacilities.map(([k,label,min,max])=>input(k,label,state.club[k],min,Math.max(max,state.club[k]||0))).join(''))}${confirm}</section>`;return;}
-  if(mode==='staff'){host.innerHTML=`<section class="mfstudio-section"><h3>Specialiștii clubului propriu</h3><label>Post<select id="mfstudio-key">${Object.entries(STAFF).map(([k,v])=>option(k,v.name)).join('')}</select></label><div id="mfstudio-staff-fields"></div>${confirm}</section>`;const select=host.querySelector('#mfstudio-key');select.value=staffKey;const show=()=>{staffKey=select.value;const rec=state.club.staffPeople?.[staffKey],level=state.club.staff[staffKey]||0;host.querySelector('#mfstudio-staff-fields').innerHTML=`<label>Nume specialist (opțional)<input id="mfstudio-name" maxlength="48" value="${esc(rec?.name||'')}"></label>${grid(input('level','Nivel (0 = post liber)',level,0,5)+input('years','Ani contract',Math.max(1,(rec?.until26??state.season)-state.season+1),1,5))}<p class="note">Salariu actual ${money(staffWage(level,staffKey))}/săpt. Salariul nou se calculează cu regulile existente.</p>`;};select.onchange=show;show();return;}
-  if(mode==='create'){host.innerHTML=`<section class="mfstudio-section"><h3>Creează un fotbalist</h3><p class="note">Lot propriu: ${state.squad.length}/24 · academie: ${state.youth.length}/8. Identitatea este generată de motor.</p><label>Destinație<select id="mfstudio-target">${option('senior','Lot principal')}${option('youth','Academie')}</select></label><label>Nume<input id="mfstudio-name" maxlength="48"></label><label>Post<select id="mfstudio-pos">${Object.entries(POS_PL).filter(([k])=>Object.hasOwn(ATTRS,k)).map(([k,v])=>option(k,v)).join('')}</select></label>${grid(input('age','Vârstă',17,14,39)+input('rating','Rating',45,20,99)+input('pot','Potențial',65,20,99)+input('wage','Salariu / săpt.',200,0,10000000))}${confirm}</section>`;return;}
-  if(mode==='scenario'){const presets=MFStudio.presets(),eligible=studioScenarioEligible();host.innerHTML=`<section class="mfstudio-section"><h3>Creator de șabloane Sandbox</h3><p class="note">Alege un șablon, modifică JSON-ul sau importă un fișier. Setările sunt aplicate numai înainte de prima etapă. Țara, dificultatea, calendarul și regulile ligii nu se modifică. Exportul reține doar condițiile de start: reputația este plafonată la 30, soldul negativ devine 0, creditele și salvarea completă nu sunt incluse.</p><label>Șablon<select id="mfstudio-preset">${option('current','Condițiile clubului actual')}${presets.map((x,i)=>option(String(i),x.name)).join('')}</select></label><label>Fișier șablon (.json)<input type="file" id="mfstudio-file" accept=".json,application/json"></label><label>Șablon editabil (JSON)<textarea id="mfstudio-scenario" rows="10" spellcheck="false" maxlength="8192"></textarea></label><div class="mfstudio-toolbar"><button type="button" class="btn ghost small" data-mf-template-download>Exportă șablonul</button>${eligible?confirm:'<p class="note">Aplicarea este indisponibilă în această carieră; poți exporta șablonul.</p>'}</div></section>`;const select=host.querySelector('#mfstudio-preset'),area=host.querySelector('#mfstudio-scenario');const show=()=>{try{area.value=JSON.stringify(select.value==='current'?currentStudioScenario():presets[+select.value],null,2);}catch(err){status(err.message,true);}};select.onchange=show;host.querySelector('#mfstudio-file').onchange=async e=>{try{const file=e.target.files?.[0];if(!file)return;if(file.size>8192)throw Error('Fișierul scenariu este prea mare.');area.value=JSON.stringify(MFStudio.parseScenario(await file.text()),null,2);status('Șablon încărcat. Verifică înainte de aplicare.');}catch(err){status(err.message,true);}};show();return;}
-  if(mode==='history'){const rows=state.mfStudioHistory||[];host.innerHTML=`<section class="mfstudio-section"><h3>Jurnalul editorului</h3><p class="note">Ultimele 50 de editări confirmate. Istoricul este salvat în carieră.</p><ol class="mfstudio-log">${rows.map(e=>`<li><b>${esc(e.subject)}</b><small>S${e.season} · etapa ${e.step}</small><details><summary>${e.changes.length} modificări</summary>${e.changes.map(([k,a,b])=>`<p>${esc(k)}: ${esc(a)} → ${esc(b)}</p>`).join('')}</details></li>`).join('')||'<li>Nu există editări.</li>'}</ol></section>`;return;}
-  if(mode==='reports'){const fin=new Map((state.financeYears||[]).map(x=>[x.season,x])),rows=MFStudio.hasAdvanced()?(state.history||[]):(state.history||[]).slice(0,30);host.innerHTML=`<section class="mfstudio-section"><h3>Raport istoric · ${MFStudio.hasAdvanced()?'toate sezoanele păstrate':'ultimele 30 de sezoane'}</h3>${MFStudio.hasAdvanced()?'<button type="button" class="btn ghost small" data-mf-report-download>Exportă CSV</button>':''}<p class="note">Date reale din salvare; nu completăm sezoanele care nu mai există în arhivă.</p>${MFStudio.hasAdvanced()?`<div class="cardmetrics"><div><small>Sezoane arhivate</small><b>${rows.length}</b></div><div><small>Titluri prima ligă</small><b>${rows.filter(x=>x.div===1&&x.pos===1).length}</b></div><div><small>Cupe</small><b>${rows.filter(x=>x.cupW).length}</b></div><div><small>Promovări</small><b>${rows.filter(x=>x.move==='up').length}</b></div><div><small>Investiții arhivate</small><b>${money((state.financeYears||[]).reduce((a,x)=>a+(Number(x.capex)||0),0))}</b></div></div>`:''}<div class="mfstudio-scroll"><table class="mfstudio-table"><thead><tr><th>S</th><th>Liga</th><th>Loc</th><th>Pct.</th><th>Sal./ven.</th><th>Investiții</th></tr></thead><tbody>${rows.map(x=>{const f=fin.get(x.season);return `<tr><td>${x.season}</td><td>${esc(x.div)}</td><td>${esc(x.pos)}</td><td>${esc(x.pts)}</td><td>${Number.isFinite(f?.wageRatio)?Math.round(f.wageRatio*100)+'%':'—'}</td><td>${Number.isFinite(f?.capex)?money(f.capex):'—'}</td></tr>`;}).join('')}</tbody></table></div>${rows.length?'':'<p class="note">Raportul apare după primul sezon.</p>'}<p class="note">${MFStudio.careerType(state)==='sandbox'?'Rezultate din carieră personalizată; nu sunt comparabile cu progresul autentic.':'Carieră autentică.'}</p></section>`;return;}
+  if(mode==='sponsor'){const c=state.club,o=c.sponsor||sponsorOffers(c.fans)[0];host.innerHTML=`<section class="mfstudio-section"><h3 data-mf-static>Contract sponsor Sandbox</h3><p class="note">Editează contractul pe sezon, fără încasări retroactive. Plafoanele financiare rămân valabile.</p><label>Nume sponsor<input id="mfstudio-name" maxlength="48" value="${esc(o.name)}"></label>${grid(input('weekly','Sumă / etapă',o.weekly,0,100000000)+input('win','Bonus victorie',o.win||0,0,100000000)+input('top3','Bonus top 3',o.top3||0,0,1000000000)+input('top5','Bonus top 5',o.top5||0,0,1000000000))}${confirm}</section>`;return;}
+  if(mode==='aiclub'){const clubs=[...state.teams,...state.foreign].filter(t=>t.id!==0);host.innerHTML=`<section class="mfstudio-section"><h3 data-mf-static>Economia și facilitățile cluburilor AI</h3><p class="note" data-mf-static>Modificări Sandbox, fără schimbarea regulilor sau a veniturilor calculate de motor.</p><label>Club<select id="mfstudio-club">${clubs.map(t=>option(t.id,displayClub(state,t.name)+' · '+t.country+' · L'+t.div)).join('')}</select></label><div id="mfstudio-ai-fields"></div>${confirm}</section>`;const select=host.querySelector('#mfstudio-club'),show=()=>{const t=T(+select.value);host.querySelector('#mfstudio-ai-fields').innerHTML=grid(input('money','Numerar',Math.round(t.money||0),0,1e10)+input('debt','Datorie',Math.round(t.debt||0),0,1e10)+input('rep','Reputație',Math.round(t.rep||0),0,100)+input('capacity','Capacitate stadion',t.capacity||100,100,100000)+input('training','Antrenamente',t.training||1,1,5)+input('academy','Academie',t.academy||1,1,5))+`<label>Proprietar<select id="mfstudio-owner">${Object.entries(OWNER178).map(([k,v])=>option(k,v.label)).join('')}</select></label>`;host.querySelector('#mfstudio-owner').value=t.ownerType178||'business';};select.onchange=show;show();return;}
+  if(mode==='finance'){const c=state.club;host.innerHTML=`<section class="mfstudio-section"><h3 data-mf-static>Economia clubului propriu</h3><p class="note" data-mf-static>Ajustarea capitalului și creditelor intră în registru. Nu modificăm FFP sau regulile economice.</p>${grid(input('budget','Sold (€)',c.budget,-1000000000,10000000000)+input('debt','Credit bancar (€)',c.debt,0,10000000000))}<label>Proprietar<select id="mfstudio-owner">${Object.entries(OWNER178).map(([k,v])=>option(k,v.label)).join('')}</select></label>${confirm}</section>`;host.querySelector('#mfstudio-owner').value=c.ownerType178||'business';return;}
+  if(mode==='manager'){host.innerHTML=`<section class="mfstudio-section"><h3 data-mf-static>Manager și conducere</h3><label>Nume manager<input id="mfstudio-name" maxlength="48" value="${esc(state.managerCareer.name)}"></label>${grid(input('rep','Reputație',state.managerCareer.rep,0,100)+input('conf','Încredere',state.board.conf,0,100))}${confirm}</section>`;return;}
+  if(mode==='facility'){host.innerHTML=`<section class="mfstudio-section"><h3 data-mf-static>Infrastructura clubului propriu</h3><p class="note" data-mf-static>Nivelurile sunt aplicate direct numai în Sandbox. Lucrările în curs și redresarea nu pot fi ocolite.</p>${grid(studioFacilities.map(([k,label,min,max])=>input(k,label,state.club[k],min,Math.max(max,state.club[k]||0))).join(''))}${confirm}</section>`;return;}
+  if(mode==='staff'){host.innerHTML=`<section class="mfstudio-section"><h3 data-mf-static>Specialiștii clubului propriu</h3><label>Post<select id="mfstudio-key">${Object.entries(STAFF).map(([k,v])=>option(k,v.name)).join('')}</select></label><div id="mfstudio-staff-fields"></div>${confirm}</section>`;const select=host.querySelector('#mfstudio-key');select.value=staffKey;const show=()=>{staffKey=select.value;const rec=state.club.staffPeople?.[staffKey],level=state.club.staff[staffKey]||0;host.querySelector('#mfstudio-staff-fields').innerHTML=`<label>Nume specialist (opțional)<input id="mfstudio-name" maxlength="48" value="${esc(rec?.name||'')}"></label>${grid(input('level','Nivel (0 = post liber)',level,0,5)+input('years','Ani contract',Math.max(1,(rec?.until26??state.season)-state.season+1),1,5))}<p class="note">Salariu actual ${money(staffWage(level,staffKey))}/săpt. Salariul nou se calculează cu regulile existente.</p>`;};select.onchange=show;show();return;}
+  if(mode==='create'){host.innerHTML=`<section class="mfstudio-section"><h3 data-mf-static>Creează un fotbalist</h3><p class="note">Lot propriu: ${state.squad.length}/24 · academie: ${state.youth.length}/8. Identitatea este generată de motor.</p><label>Destinație<select id="mfstudio-target">${option('senior','Lot principal')}${option('youth','Academie')}</select></label><label>Nume<input id="mfstudio-name" maxlength="48"></label><label>Post<select id="mfstudio-pos">${Object.entries(POS_PL).filter(([k])=>Object.hasOwn(ATTRS,k)).map(([k,v])=>option(k,v)).join('')}</select></label>${grid(input('age','Vârstă',17,14,39)+input('rating','Rating',45,20,99)+input('pot','Potențial',65,20,99)+input('wage','Salariu / săpt.',200,0,10000000))}${confirm}</section>`;return;}
+  if(mode==='scenario'){const presets=MFStudio.presets(),eligible=studioScenarioEligible();host.innerHTML=`<section class="mfstudio-section"><h3 data-mf-static>Creator de șabloane Sandbox</h3><p class="note" data-mf-static>Alege un șablon, modifică JSON-ul sau importă un fișier. Setările sunt aplicate numai înainte de prima etapă. Țara, dificultatea, calendarul și regulile ligii nu se modifică. Exportul reține doar condițiile de start: reputația este plafonată la 30, soldul negativ devine 0, creditele și salvarea completă nu sunt incluse.</p><label>Șablon<select id="mfstudio-preset">${option('current','Condițiile clubului actual')}${presets.map((x,i)=>option(String(i),x.name)).join('')}</select></label><label>Fișier șablon (.json)<input type="file" id="mfstudio-file" accept=".json,application/json"></label><label>Șablon editabil (JSON)<textarea id="mfstudio-scenario" rows="10" spellcheck="false" maxlength="8192"></textarea></label><div class="mfstudio-toolbar"><button type="button" class="btn ghost small" data-mf-template-download data-mf-static>Exportă șablonul</button>${eligible?confirm:'<p class="note" data-mf-static>Aplicarea este indisponibilă în această carieră; poți exporta șablonul.</p>'}</div></section>`;const select=host.querySelector('#mfstudio-preset'),area=host.querySelector('#mfstudio-scenario');const show=()=>{try{area.value=JSON.stringify(select.value==='current'?currentStudioScenario():presets[+select.value],null,2);}catch(err){status(err.message,true);}};select.onchange=show;host.querySelector('#mfstudio-file').onchange=async e=>{try{const file=e.target.files?.[0];if(!file)return;if(file.size>8192)throw Error('Fișierul scenariu este prea mare.');area.value=JSON.stringify(MFStudio.parseScenario(await file.text()),null,2);status('Șablon încărcat. Verifică înainte de aplicare.');}catch(err){status(err.message,true);}};show();return;}
+  if(mode==='history'){const rows=state.mfStudioHistory||[];host.innerHTML=`<section class="mfstudio-section"><h3 data-mf-static>Jurnalul editorului</h3><p class="note" data-mf-static>Ultimele 50 de editări confirmate. Istoricul este salvat în carieră.</p><ol class="mfstudio-log">${rows.map(e=>`<li><b>${esc(e.subject)}</b><small>S${e.season} · etapa ${e.step}</small><details><summary>${e.changes.length} modificări</summary>${e.changes.map(([k,a,b])=>`<p>${esc(k)}: ${esc(a)} → ${esc(b)}</p>`).join('')}</details></li>`).join('')||'<li>Nu există editări.</li>'}</ol></section>`;return;}
+  if(mode==='reports'){const fin=new Map((state.financeYears||[]).map(x=>[x.season,x])),rows=MFStudio.hasAdvanced()?(state.history||[]):(state.history||[]).slice(0,30);host.innerHTML=`<section class="mfstudio-section"><h3>Raport istoric · ${MFStudio.hasAdvanced()?'toate sezoanele păstrate':'ultimele 30 de sezoane'}</h3>${MFStudio.hasAdvanced()?'<button type="button" class="btn ghost small" data-mf-report-download data-mf-static>Exportă CSV</button>':''}<p class="note" data-mf-static>Date reale din salvare; nu completăm sezoanele care nu mai există în arhivă.</p>${MFStudio.hasAdvanced()?`<div class="cardmetrics"><div><small>Sezoane arhivate</small><b>${rows.length}</b></div><div><small>Titluri prima ligă</small><b>${rows.filter(x=>x.div===1&&x.pos===1).length}</b></div><div><small>Cupe</small><b>${rows.filter(x=>x.cupW).length}</b></div><div><small>Promovări</small><b>${rows.filter(x=>x.move==='up').length}</b></div><div><small>Investiții arhivate</small><b>${money((state.financeYears||[]).reduce((a,x)=>a+(Number(x.capex)||0),0))}</b></div></div>`:''}<div class="mfstudio-scroll"><table class="mfstudio-table"><thead><tr><th>S</th><th data-mf-static>Liga</th><th data-mf-static>Loc</th><th data-mf-static>Pct.</th><th>Sal./ven.</th><th data-mf-static>Investiții</th></tr></thead><tbody>${rows.map(x=>{const f=fin.get(x.season);return `<tr><td>${x.season}</td><td>${esc(x.div)}</td><td>${esc(x.pos)}</td><td>${esc(x.pts)}</td><td>${Number.isFinite(f?.wageRatio)?Math.round(f.wageRatio*100)+'%':'—'}</td><td>${Number.isFinite(f?.capex)?money(f.capex):'—'}</td></tr>`;}).join('')}</tbody></table></div>${rows.length?'':'<p class="note" data-mf-static>Raportul apare după primul sezon.</p>'}<p class="note">${MFStudio.careerType(state)==='sandbox'?'Rezultate din carieră personalizată; nu sunt comparabile cu progresul autentic.':'Carieră autentică.'}</p></section>`;return;}
 
   if(mode==='season'){
-   if(MFStudio.hasAdvanced()&&!state.seasonOver&&!state.fired){host.innerHTML=`<section class="mfstudio-section"><h3>Simulare avansată</h3><p class="note">Motorul original, fără accelerarea dezvoltării. Limita: 100 meciuri sau 3 sezoane. Oprire la oferte, aprobări, demitere sau obiectiv. Contractele expiră normal.</p><label>Obiectiv<select id="mfstudio-simtype">${option('matches','Număr de meciuri')}${option('seasons','Număr de sezoane')}${option('promotion','Prima promovare')}${option('trophy','Primul trofeu')}</select></label>${input('simcount','Limită',3,1,100)}<label><input id="mfstudio-rollover" type="checkbox"> Autorizez începerea sezoanelor următoare, cu expirările și regulile normale</label><button class="btn big" type="button" data-mf-plan-run>Pornește simularea</button><button class="btn ghost" type="button" data-mf-sim-season>Simulare standard până la finalul sezonului</button></section>`;const select=host.querySelector('#mfstudio-simtype'),count=host.querySelector('#mfstudio-simcount');select.onchange=()=>{count.max=select.value==='matches'?100:3;count.value=Math.min(Number(count.value)||1,Number(count.max));};return;}
+   if(MFStudio.hasAdvanced()&&!state.seasonOver&&!state.fired){host.innerHTML=`<section class="mfstudio-section"><h3 data-mf-static>Simulare avansată</h3><p class="note" data-mf-static>Motorul original, fără accelerarea dezvoltării. Limita: 100 meciuri sau 3 sezoane. Oprire la oferte, aprobări, demitere sau obiectiv. Contractele expiră normal.</p><label>Obiectiv<select id="mfstudio-simtype">${option('matches','Număr de meciuri')}${option('seasons','Număr de sezoane')}${option('promotion','Prima promovare')}${option('trophy','Primul trofeu')}</select></label>${input('simcount','Limită',3,1,100)}<label><input id="mfstudio-rollover" type="checkbox"> Autorizez începerea sezoanelor următoare, cu expirările și regulile normale</label><button class="btn big" type="button" data-mf-plan-run data-mf-static>Pornește simularea</button><button class="btn ghost" type="button" data-mf-sim-season data-mf-static>Simulare standard până la finalul sezonului</button></section>`;const select=host.querySelector('#mfstudio-simtype'),count=host.querySelector('#mfstudio-simcount');select.onchange=()=>{count.max=select.value==='matches'?100:3;count.value=Math.min(Number(count.value)||1,Number(count.max));};return;}
    host.innerHTML=state.seasonOver||state.fired
-    ? '<p class="note">Simularea este disponibilă în timpul unui sezon activ.</p>'
-    : '<p class="note">Simularea se oprește la o ofertă nouă de transfer sau dacă există o decizie de staff de aprobat.</p><button class="btn big" type="button" data-mf-sim-season>Simulează până la finalul sezonului</button>';
+    ? '<p class="note" data-mf-static>Simularea este disponibilă în timpul unui sezon activ.</p>'
+    : '<p class="note" data-mf-static>Simularea se oprește la o ofertă nouă de transfer sau dacă există o decizie de staff de aprobat.</p><button class="btn big" type="button" data-mf-sim-season data-mf-static>Simulează până la finalul sezonului</button>';
    return;
   }
   if(mode==='competition'){
-   host.innerHTML=`<label>Competiție<select id="mfweComp">${competitions.map(k=>option(k,k)).join('')}</select></label><p class="note">Denumirea diviziei se aplică în toate țările.</p><label>Denumire nouă<input id="mfweName" maxlength="48"></label><button class="btn big" type="button" data-mf-save>Verifică modificările</button><button class="btn ghost small" type="button" data-mf-reset-item hidden>Revino la denumirea implicită</button>`;
+   host.innerHTML=`<label>Competiție<select id="mfweComp">${competitions.map(k=>option(k,k)).join('')}</select></label><p class="note" data-mf-static>Denumirea diviziei se aplică în toate țările.</p><label>Denumire nouă<input id="mfweName" maxlength="48"></label><button class="btn big" type="button" data-mf-save data-mf-static>Verifică modificările</button><button class="btn ghost small" type="button" data-mf-reset-item hidden data-mf-static>Revino la denumirea implicită</button>`;
    const select=host.querySelector('#mfweComp');
    select.value=compKey;
    const load=()=>{
@@ -2844,15 +5385,15 @@ function open(first='club',productId=null){
  function details(){
   const target=d.querySelector('#mfweDetails'),t=findClub(teamId);if(!target)return;
   if(!t){target.textContent='Niciun club găsit.';return;}
-  if(mode==='club'){target.innerHTML=`<label>Denumire nouă<input id="mfweName" maxlength="48" value="${esc(displayClub(state,t.name))}"></label><button class="btn big" type="button" data-mf-save>Verifică modificările</button>${own(editorData(state)?.clubs,t.name)?'<button class="btn ghost small" type="button" data-mf-reset-item>Revino la denumirea implicită</button>':''}`;return;}
-  const ps=players(t);target.innerHTML=ps.length?`<label>Jucător<select id="mfwePlayer">${ps.map(p=>option(p.id,`${p.name} · ${p.pos} · OVR ${p.ovr}`)).join('')}</select></label><div id="mfweCurrent" class="mfwe-current"></div><label>Nume<input id="mfweName" maxlength="48"></label><div class="mfwe-grid"><label>Rating actual<input id="mfweRating" type="number" inputmode="numeric" step="1" min="${t.id===0?20:40}" max="99"></label><label>Potențial<input id="mfwePot" type="number" inputmode="numeric" step="1" min="20" max="99"></label></div><details class="mfstudio-section"><summary>Atribute, vârstă și contract</summary><div id="mfstudio-player-extra"></div></details><p class="note" id="mfwePlayerNote"></p><button class="btn big" type="button" data-mf-save>Verifică modificările</button>`:'<p class="note">Acest club nu are lot disponibil.</p>';
+  if(mode==='club'){target.innerHTML=`<label>Denumire nouă<input id="mfweName" maxlength="48" value="${esc(displayClub(state,t.name))}"></label><button class="btn big" type="button" data-mf-save data-mf-static>Verifică modificările</button>${own(editorData(state)?.clubs,t.name)?'<button class="btn ghost small" type="button" data-mf-reset-item data-mf-static>Revino la denumirea implicită</button>':''}`;return;}
+  const ps=players(t);target.innerHTML=ps.length?`<label>Jucător<select id="mfwePlayer">${ps.map(p=>option(p.id,`${p.name} · ${p.pos} · OVR ${p.ovr}`)).join('')}</select></label><div id="mfweCurrent" class="mfwe-current"></div><label>Nume<input id="mfweName" maxlength="48"></label><div class="mfwe-grid"><label>Rating actual<input id="mfweRating" type="number" inputmode="numeric" step="1" min="${t.id===0?20:40}" max="99"></label><label>Potențial<input id="mfwePot" type="number" inputmode="numeric" step="1" min="20" max="99"></label></div><details class="mfstudio-section"><summary data-mf-static>Atribute, vârstă și contract</summary><div id="mfstudio-player-extra"></div></details><p class="note" id="mfwePlayerNote"></p><button class="btn big" type="button" data-mf-save data-mf-static>Verifică modificările</button>`:'<p class="note">Acest club nu are lot disponibil.</p>';
   if(!ps.length)return;
   const select=target.querySelector('#mfwePlayer');if(ps.some(p=>p.id===playerId))select.value=playerId;
   const load=()=>{const p=ps.find(x=>x.id===select.value);if(!p)return;playerId=p.id;target.querySelector('#mfweName').value=p.name;target.querySelector('#mfweRating').value=p.ovr;target.querySelector('#mfwePot').value=p.pot;
    target.querySelector('#mfweCurrent').textContent=`${p.age} ani · OVR ${p.ovr} · POT ${p.pot} · ${money(p.value)}`;
    const num=(key,label,value,min,max)=>`<label>${esc(label)}<input type="number" id="mfstudio-${key}" step="1" min="${min}" max="${max}" value="${esc(value)}"></label>`;
    const senior=(t.id!==0||state.squad.includes(p))&&!p.loanIn;
-   target.querySelector('#mfstudio-player-extra').innerHTML=`<div class="mfstudio-fields">${num('age','Vârstă',p.age,14,Math.max(45,p.age))}${senior?num('wage','Salariu / săpt.',p.wage,0,Math.max(10000000,p.wage))+num('cy','Ani contract',p.cy??1,0,Math.max(10,p.cy||0)):''}</div><p class="note">Atributele sunt abateri față de OVR. Cele de bază sunt recentrate pentru a păstra ratingul ponderat. Valorile efective rămân 20–99.</p><div class="mfstudio-attrs">${Object.keys(ATTRS[p.pos]).map(k=>num('attr-'+k,ATTR_NAME[k],p.at?.[k]||0,-Math.max(30,Math.abs(p.at?.[k]||0)),Math.max(30,Math.abs(p.at?.[k]||0)))).join('')}</div><p class="note">Atribute tactice suplimentare</p><div class="mfstudio-attrs">${Object.keys(EX_NAMES).map(k=>{const v=p.extra?.[k]??((hashHue(p.id+k)%19)-9);return num('extra-'+k,EX_NAMES[k],v,-Math.max(30,Math.abs(v)),Math.max(30,Math.abs(v)));}).join('')}</div>`;
+   target.querySelector('#mfstudio-player-extra').innerHTML=`<div class="mfstudio-fields">${num('age','Vârstă',p.age,14,Math.max(45,p.age))}${senior?num('wage','Salariu / săpt.',p.wage,0,Math.max(10000000,p.wage))+num('cy','Ani contract',p.cy??1,0,Math.max(10,p.cy||0)):''}</div><p class="note" data-mf-static>Atributele sunt abateri față de OVR. Cele de bază sunt recentrate pentru a păstra ratingul ponderat. Valorile efective rămân 20–99.</p><div class="mfstudio-attrs">${Object.keys(ATTRS[p.pos]).map(k=>num('attr-'+k,ATTR_NAME[k],p.at?.[k]||0,-Math.max(30,Math.abs(p.at?.[k]||0)),Math.max(30,Math.abs(p.at?.[k]||0)))).join('')}</div><p class="note">Atribute tactice suplimentare</p><div class="mfstudio-attrs">${Object.keys(EX_NAMES).map(k=>{const v=p.extra?.[k]??((hashHue(p.id+k)%19)-9);return num('extra-'+k,EX_NAMES[k],v,-Math.max(30,Math.abs(v)),Math.max(30,Math.abs(v)));}).join('')}</div>`;
    const blocked=occupied(p);
    target.querySelector('#mfwePlayerNote').textContent=blocked
     ? 'Jucător implicat într-o tranzacție sau într-o decizie de staff.'
@@ -2901,10 +5442,10 @@ function open(first='club',productId=null){
   d.querySelector('#mfweEditing').hidden=true;
   for(const section of d.querySelectorAll('.mfwe-switch'))section.inert=true;
   d.querySelector('.mfwe-content').insertAdjacentHTML('beforeend',`<section id="mfweReview" aria-labelledby="mfweReviewTitle">
-   <h3 id="mfweReviewTitle" tabindex="-1">Verifică înainte de salvare</h3>
-   <p>${esc(edit.subject)}</p>${edit.simulation?'<p class="mfstudio-review-warning">Această editare schimbă simularea. Cariera va fi marcată Sandbox. Exportă un backup dacă dorești să păstrezi traseul autentic.</p>':''}
+   <h3 id="mfweReviewTitle" tabindex="-1" data-mf-static>Verifică înainte de salvare</h3>
+   <p>${esc(edit.subject)}</p>${edit.simulation?'<p class="mfstudio-review-warning" data-mf-static>Această editare schimbă simularea. Cariera va fi marcată Sandbox. Exportă un backup dacă dorești să păstrezi traseul autentic.</p>':''}
    <dl class="mfwe-reviewChanges">${edit.changes.map(([label,before,after])=>`<div><dt>${esc(label)}</dt><dd><span>Acum · ${esc(before)}</span><strong>Propus · ${esc(after)}</strong></dd></div>`).join('')}</dl>
-   <div class="mfwe-switchReview"><button class="btn big" type="button" data-mf-confirm>Confirmă și salvează</button><button class="btn ghost" type="button" data-mf-cancel-review>Înapoi la editare</button></div>
+   <div class="mfwe-switchReview"><button class="btn big" type="button" data-mf-confirm data-mf-static>Confirmă și salvează</button><button class="btn ghost" type="button" data-mf-cancel-review data-mf-static>Înapoi la editare</button></div>
   </section>`);
   status('');
   d.querySelector('#mfweReviewTitle').focus();
@@ -2984,7 +5525,7 @@ function open(first='club',productId=null){
 }
  // Saved identity remains visible even after demo grants reset. No sporting effect.
  const originalCrestMON02=crest;crest=function(id,size){const style=MFStudio.appearance(state).badges;return state&&id===0&&style!=='classic'?`<span class="crest shield ${esc(size||'')} mfproduct-crest" aria-hidden="true">${MFStudio.graphic('badges',style,initials(displayClub(state,teamName(0))))}</span>`:originalCrestMON02(id,size);};
- const renderMON02=render;render=function(...args){const result=renderMON02.apply(this,args);const styles=MFStudio.appearance(state),root=document.documentElement;root.dataset.mfPremiumTheme=styles.themes;root.dataset.mfPremiumStadium=styles.stadiums;const view=document.getElementById('view');if(!state||!view)return result;view.querySelectorAll('.mfproduct-identity,.mfproduct-challenge').forEach(e=>e.remove());const top=document.getElementById('clubName');top?.querySelectorAll('.mfproduct-top-kit').forEach(e=>e.remove());if(styles.kits!=='classic'&&top){const kit=document.createElement('span');kit.className='mfproduct-top-kit';kit.title='Echipament personalizat';kit.setAttribute('aria-hidden','true');kit.innerHTML=MFStudio.graphic('kits',styles.kits,initials(displayClub(state,teamName(0))));top.append(kit);}if(tab==='meci'&&current173('meci')==='home'&&!state.live&&!state.seasonOver&&!state.fired){const goal=MFStudio.challengeProgress(state),id=state.mfStudioProducts?.challenge?.id;if(goal){const panel=document.createElement('section');panel.className='panel mfproduct-challenge';panel.innerHTML=`<h2>${esc(MFStudio.product(id).name)}</h2>${globalThis.mfChallengeProgressHTML(goal)}<button class="btn ghost small" data-mf-challenge-center>Vezi provocarea</button>`;view.append(panel);}if(styles.kits!=='classic'||styles.badges!=='classic'||styles.stadiums!=='classic'){const panel=document.createElement('section');panel.className='panel mfproduct-identity';panel.innerHTML=`<h2>Identitatea clubului</h2><div class="mfproduct-assets">${styles.kits==='classic'?'':MFStudio.graphic('kits',styles.kits,initials(teamName(0)))}${styles.badges==='classic'?'':MFStudio.graphic('badges',styles.badges,initials(teamName(0)))}${styles.stadiums==='classic'?'':MFStudio.graphic('stadiums',styles.stadiums)}</div>`;view.append(panel);}}return result;};
+ const renderMON02=render;render=function(...args){const result=renderMON02.apply(this,args);const styles=MFStudio.appearance(state),root=document.documentElement;root.dataset.mfPremiumTheme=styles.themes;root.dataset.mfPremiumStadium=styles.stadiums;const view=document.getElementById('view');if(!state||!view)return result;view.querySelectorAll('.mfproduct-identity,.mfproduct-challenge').forEach(e=>e.remove());const top=document.getElementById('clubName');top?.querySelectorAll('.mfproduct-top-kit').forEach(e=>e.remove());if(styles.kits!=='classic'&&top){const kit=document.createElement('span');kit.className='mfproduct-top-kit';kit.title='Echipament personalizat';kit.setAttribute('aria-hidden','true');kit.innerHTML=MFStudio.graphic('kits',styles.kits,initials(displayClub(state,teamName(0))));top.append(kit);}if(tab==='meci'&&current173('meci')==='home'&&!state.live&&!state.seasonOver&&!state.fired){const goal=MFStudio.challengeProgress(state),id=state.mfStudioProducts?.challenge?.id;if(goal){const panel=document.createElement('section');panel.className='panel mfproduct-challenge';panel.innerHTML=`<h2>${esc(MFStudio.product(id).name)}</h2>${globalThis.mfChallengeProgressHTML(goal)}<button class="btn ghost small" data-mf-challenge-center data-mf-static>Vezi provocarea</button>`;view.append(panel);}if(styles.kits!=='classic'||styles.badges!=='classic'||styles.stadiums!=='classic'){const panel=document.createElement('section');panel.className='panel mfproduct-identity';panel.innerHTML=`<h2 data-mf-static>Identitatea clubului</h2><div class="mfproduct-assets">${styles.kits==='classic'?'':MFStudio.graphic('kits',styles.kits,initials(teamName(0)))}${styles.badges==='classic'?'':MFStudio.graphic('badges',styles.badges,initials(teamName(0)))}${styles.stadiums==='classic'?'':MFStudio.graphic('stadiums',styles.stadiums)}</div>`;view.append(panel);}}return result;};
  globalThis.mfOpenWorldStudio=open;
  document.addEventListener('click',e=>{if(e.target.closest('[data-mf-open]')){e.preventDefault();open();}});
 })();
