@@ -2,6 +2,15 @@
 
 Istoricul patch-urilor pentru Manager Fotbal, cu modificările, testele executate și linkurile GitHub.
 
+## UX-01 · Centru de comandă compact · 6 decembrie 2026
+
+Build `2.9.5-ux01-centru-rc1` · candidat TEST pe baza `b80dfd09` (MON-03).
+
+- Patru panouri: următorul meci, necesită atenție, clubul tău și centrul meciului.
+- O singură listă de priorități, cu maximum trei alerte vizibile și acces la restul prin extindere. Elimină dublurile de contracte și oferte, păstrează avertismentele de lot și deciziile staffului.
+- Antet mobil compact; păstrează accesul la ghid, meniul Joc și secțiunile meciului. Provocările premium și identitatea vizuală sunt grupate în rezumatul clubului.
+- Motorul, salvările și monetizarea rămân neschimbate. Inventarul PWA actualizat. Detalii și limite: [UX-01](docs/ux01-centru.md).
+
 ## MON-03 · Pregătirea produsului · 6 decembrie 2026
 
 Build `2.9.5-mon03-launch-rc1` · candidat TEST pe baza `a73efe21`.

@@ -48,7 +48,18 @@
   if(!state)return result;
   if(state.live||seasonWorker176||diagWorker29)return result;
   const section=current173(tab);
-  if(tab==='meci'&&section==='home'&&!guide.hidden)add(guidePanel(),'prepend');
+  if(tab==='meci'&&section==='home'){
+   const club=v.querySelector('.hq-compact-grid .hq-club-summary');
+   if(club){
+    const challenge=v.querySelector(':scope > .mfproduct-challenge');if(challenge){challenge.classList.remove('panel');challenge.classList.add('hq-challenge-compact');club.append(challenge);}
+    const identity=v.querySelector(':scope > .mfproduct-identity');if(identity){const details=document.createElement('details');details.className='hq-identity-compact hq-more-routes';details.innerHTML='<summary>Identitatea clubului</summary>';identity.querySelector('h2')?.remove();identity.classList.remove('panel');details.append(identity);club.append(details);}
+   }
+  }
+  if(tab==='meci'&&section==='home'&&!guide.hidden){
+   const hub=v.querySelector('.hq-compact-grid .hq-hub');
+   if(hub){const line=document.createElement('div');line.className='launch-extra launch-guide-compact';line.innerHTML=`<span><b>Primii pași</b><small>${guide.done.length}/${lessons.length} capitole</small></span>${btn('guide-open',guide.done.length===lessons.length?'Reia ghidul':'Deschide ghidul','btn ghost small')}${btn('guide-hide','Ascunde','btn ghost small')}`;hub.append(line);}
+   else add(guidePanel(),'prepend');
+  }
   if(tab==='club'&&section==='realizari')add(recordPanel(),'prepend');
   if(tab==='ghid'&&section==='diagnostic')add(supportPanel(),'prepend');
   if(tab==='ghid'&&section==='reguli')add(`<section class="panel launch-panel"><h2>Primii pași practici</h2>${link('ghid','primii-pasi','Deschide tutorialul','btn hq-primary')}</section>`,'prepend');

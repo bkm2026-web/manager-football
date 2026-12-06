@@ -23,3 +23,13 @@
 .launch-start-actions{text-align:left;}
 .launch-context{border-left:3px solid var(--hq-focus)!important;}
 @media(max-width:600px){.launch-lessons{grid-template-columns:1fr;}.launch-metrics{grid-template-columns:repeat(2,minmax(0,1fr));}.launch-actions>.btn{flex:1 1 11rem;}.launch-head>.btn{min-height:44px;}}
+/* UX-01: the optional guide remains available without taking over the dashboard. */
+.launch-guide-compact{display:flex;align-items:center;gap:.4rem;border-top:1px solid var(--line);padding-top:.55rem;margin-top:.4rem;flex-wrap:wrap;}
+.launch-guide-compact>span{flex:1;min-width:70px;font-size:.85rem;}
+.launch-guide-compact small{display:block;color:var(--muted);font-size:.72rem;}
+.launch-guide-compact .btn{min-height:44px;font-size:.78rem;padding:.35rem .5rem;}
+.hq-challenge-compact{border-top:1px solid var(--line);margin:.55rem 0 0;padding-top:.45rem;}
+.hq-challenge-compact h2{font-size:.92rem!important;margin:0 0 .2rem;}
+.hq-challenge-compact p{font-size:.82rem;margin:.2rem 0;}
+.hq-challenge-compact progress{width:100%;height:7px;}
+.hq-identity-compact .mfproduct-identity{padding:0!important;margin:0;}

@@ -145,50 +145,81 @@
     const el=document.createElement('section');el.className='panel hq-tile '+cls;el.innerHTML=`<div class="hq-tile-head"><h2>${esc(title)}</h2>${more}</div>${body}`;return el;
   }
   function percent(v){return Math.max(0,Math.min(100,Number(v)||0));}
-  function bar(label,v){const n=percent(v);return `<div class="hq-meter-label"><span>${esc(label)}</span><b>${Math.round(n)}%</b></div><progress class="hq-progress" aria-label="${esc(label)}" max="100" value="${n}"></progress>`;}
-  function priorities(S,finance={}) {
-    const rows=[],add=(kind,title,detail,t,v)=>rows.push({kind,title,detail,t,v});
+  // UX-01: one list for all actionable pre-match information. No routine reminders
+  // about tactics (already on the match card) or repetition of the old preparation panel.
+  function priorities(S,finance={},advice=[]) {
+    const rows=[],add=(key,kind,title,detail,t,v)=>rows.push({key,kind,title,detail,t,v});
     const c=S.club,inj=S.squad.filter(p=>p.inj).length,ban=S.squad.filter(p=>p.ban).length,due=S.squad.filter(p=>!p.loanIn&&p.cy<=1).length;
-    if(c.budget<0)add('urgent','Buget negativ','Verifică planul de redresare înainte de alte cheltuieli.','club','redresare');
-    else if(finance.blocked)add('urgent','Limita salarială','Verifică veniturile eligibile și salariile înainte de achiziții.','club',infoRoute('club','finante-detaliate')?'finante-detaliate':'finante');
-    if(!S.seasonOver&&!c.sponsor)add('urgent','Alege sponsorul','Verifică ofertele și condițiile contractuale.','club','sponsor');
-    if(S.press)add('attention','Conferință de presă','Ai o întrebare așteptând răspunsul tău.','mesaje','actiuni');
-    if(inj||ban)add('attention','Disponibilitatea lotului',`${inj} accidentați · ${ban} suspendați`,'lot','jucatori');
-    if(due)add('attention',`${due} contract${due===1?'':'e'} la termen`,'Verifică salariile și riscul de plecare.','lot','contracte');
-    if(S.offers?.length)add('attention',`${S.offers.length} oferte primite`,'Compară suma și rolul jucătorului în lot.','piata','primite');
-    if(!S.seasonOver)add('normal','Pregătirea tactică','Compară planul actual și recomandarea staffului.','meci','tactica');
-    if(S.youth?.some(p=>p.age>=17))add('normal','Dezvoltarea juniorilor','Verifică potențialul și minutele disponibile.','lot','academie');
-    return rows;
+    if(c.budget<0)add('budget','urgent','Buget negativ','Verifică planul de redresare înainte de alte cheltuieli.','club','redresare');
+    else if(finance.blocked)add('payroll','urgent','Limita salarială','Achizițiile sunt blocate. Verifică veniturile eligibile și salariile.','club','finante-detaliate');
+    if(!S.seasonOver&&!c.sponsor)add('sponsor','urgent','Alege sponsorul sezonului','Verifică ofertele și condițiile contractuale.','club','sponsor');
+    const d=c.deleg241,approvals=(d?.pending||[]).filter(q=>q.step===S.stepN&&q.minute===(S.live?.mode23?S.live.minute23:null)&&d.modes?.[q.task]==='approval').length;
+    if(approvals)add('staff','urgent',approvals===1?'1 propunere staff de aprobat':`${approvals} propuneri staff de aprobat`,'Acceptă sau refuză înainte de a continua.','mesaje','actiuni');
+    if(S.press)add('press','attention','Conferință de presă','Răspunde înaintea meciului următor.','mesaje','actiuni');
+    const lineup=advice.find(x=>x.t==='lot'&&x.v==='jucatori'&&['Verifică primul 11','Rotește echipa'].includes(x.title));
+    if(inj||ban||lineup){const unavailable=inj||ban?`${inj} accidentați · ${ban} suspendați`:'',detail=[unavailable,lineup?.reason].filter(Boolean).join(' · ');add('squad',lineup?.level===0?'urgent':'attention',lineup?.title||'Jucători indisponibili',detail,'lot','jucatori');}
+    if(due)add('contracts','attention',due===1?'1 contract expiră în vară':`${due} contracte expiră în vară`,'Verifică jucătorii înainte să plece liberi.','lot','contracte');
+    const offers=S.offers?.length||0;
+    if(offers)add('offers','attention',offers===1?'1 ofertă de transfer':`${offers} oferte de transfer`,'Verifică termenul, suma și rolul jucătorului.','piata','primite');
+    if(!S.seasonOver&&S.youth?.some(p=>p.age>=17))add('academy','normal','Juniori de evaluat','Compară potențialul și minutele disponibile.','lot','academie');
+    const weight={urgent:0,attention:1,normal:2};return rows.sort((a,b)=>weight[a.kind]-weight[b.kind]);
   }
-  function priorityTile(S,finance){const rows=priorities(S,finance);return tile('Deciziile tale',`<ul class="hq-task-list">${rows.slice(0,4).map(r=>`<li><a href="${esc(infoHref(infoRoute(r.t,r.v)))}" data-info-route><span class="hq-task-dot ${r.kind}"></span><span><b>${esc(r.title)}</b><small>${esc(r.detail)}</small></span><span aria-hidden="true">›</span></a></li>`).join('')||'<li class="note">Nu există priorități urgente.</li>'}</ul>`,link('mesaje','actiuni','De rezolvat'),'hq-tasks');}
-  function inboxTile(S){const entries=(S.inbox||[]).slice(0,4);const unread=(S.inbox||[]).filter(m=>m.unread).length;return tile('Mesaje recente',`<p class="hq-meta">${unread} necitite${S.press?' · presă în așteptare':''}</p><ul class="hq-inbox-list">${entries.map(m=>`<li><span class="hq-task-dot ${m.unread?'normal':'read'}"></span><span>${esc(m.text)}<small>Sezon ${esc(m.season??S.season)} · etapa ${esc(m.week??0)}</small></span></li>`).join('')||'<li class="note">Nu ai mesaje momentan.</li>'}</ul>`,link('mesaje','home','Mesaje'),'hq-inbox');}
-  function calendarTile(S){const fixtures=S.fixtures?.[myDiv()]||[];const rows=[];for(let i=S.week;i<fixtures.length&&rows.length<3;i++){const m=fixtures[i]?.find(x=>x.includes(0));if(!m)continue;const id=m[0]===0?m[1]:m[0];rows.push({week:i+1,name:teamName(id),home:m[0]===0});}return tile('Calendarul clubului',`<p class="hq-meta">Următoarele etape de campionat</p><ul class="hq-calendar-list">${rows.map((r,i)=>`<li><span class="hq-round ${i===0?'next':''}"><small>ETAPA</small><b>${r.week}</b></span><span><b>${esc(r.name)}</b><small>${r.home?'Acasă':'Deplasare'}</small></span></li>`).join('')||'<li class="note">Nu mai sunt etape de campionat programate.</li>'}</ul>`,link('meci','calendar','Calendar'),'hq-calendar');}
-  function storyTile(S,rank,place){const msg=(S.inbox||[]).find(m=>m.kind==='press');const title=msg?'Din presa sportivă':place>=0?`${teamName(0)} · locul ${place+1}`:'Parcursul sezonului';const text=msg?msg.text:place>=0?`${DIVS[myDiv()].name} · ${rank[place].pts||0} puncte după ${rank[place].p||0} meciuri.`:'Clasamentul se actualizează după etape.';return tile('Gazeta ligii',`<h3>${esc(title)}</h3><p>${esc(text)}</p><p class="hq-meta">${esc(S.board?.obj?.label||'Obiectivul sezonului')}</p>`,link('meci','rezultate','Rezultate'),'hq-story');}
-  function statusTile(S){const owned=typeof ownedClubLW31==='function'&&ownedClubLW31({...S});return tile('Profilul managerului',`<div class="hq-manager"><span class="hq-avatar">MF</span><div><b>${esc(S.managerCareer?.name||'Manager')}</b><small>${owned?'Club fondat · carieră protejată':'Mandat de manager'}</small></div></div>${bar('Reputație',S.managerCareer?.rep??0)}${bar('Încredere',S.board?.conf??0)}`,link('club','cariera','Profil'),'hq-manager-tile');}
+  function priorityTile(S,finance,advice){
+    const rows=priorities(S,finance,advice).filter(r=>infoRoute(r.t,r.v)),limit=3;
+    const row=r=>`<li data-hq-alert="${esc(r.key)}"><a href="${esc(infoHref(infoRoute(r.t,r.v)))}" data-info-route><span class="hq-task-dot ${r.kind}" aria-hidden="true"></span><span><b>${esc(r.title)}</b><small>${esc(r.detail)}</small></span><span aria-hidden="true">›</span></a></li>`;
+    const list=xs=>`<ul class="hq-task-list">${xs.map(row).join('')}</ul>`;
+    const more=rows.length>limit?`<details class="hq-more-alerts"><summary>Încă ${rows.length-limit} ${rows.length-limit===1?'element':'elemente'}</summary>${list(rows.slice(limit))}</details>`:'';
+    const urgent=rows.filter(r=>r.kind!=='normal').length;
+    return tile('Necesită atenție',rows.length?list(rows.slice(0,limit))+more:'<p class="hq-clear">Ești la zi. Poți continua cu următorul meci.</p>',`<span class="hq-count">${urgent?urgent+' de verificat':'La zi'}</span>`,'hq-tasks');
+  }
+  function clubTile(S,rank,place){
+    const metric=(t,v,label,value,detail='',cls='',aria='')=>{const route=infoRoute(t,v),body=`<small>${esc(label)}</small><b>${esc(value)}</b>${detail?`<span>${esc(detail)}</span>`:''}`;return route?`<div class="hq-club-metric ${cls}"><a href="${esc(infoHref(route))}" data-info-route${aria?` aria-label="${esc(aria)}"`:''}>${body}</a></div>`:`<div class="hq-club-metric ${cls}">${body}</div>`;};
+    const metrics=[
+      metric('liga',String(myDiv()),'Clasament',place>=0?`${place+1} / ${rank.length}`:'—',place>=0?`${rank[place].pts||0} pct`:''),
+      metric('club','conducere','Încredere',`${Math.round(percent(S.board?.conf))}%`,S.board?.obj?.label||'Obiectivul sezonului','hq-board','Vezi obiectivul'),
+      metric('lot','jucatori','Lot principal',`${S.squad.length} jucători`),
+      metric('club','finante-detaliate','Finanțe','Vezi detaliile')
+    ].join('');
+    return tile('Clubul tău',`<div class="hq-club-metrics">${metrics}</div>` ,link('club','home','Detalii club'),'hq-club-summary');
+  }
+  function hubTile(view,S){
+    const menu=view.querySelector('.st-command-menu');
+    const entries=[['adversar','Adversar'],['calendar','Calendar'],['analiza','Analiză tactică'],['rezultate','Rezultate'],['schimbari','Schimbări live'],['simulare','Simulare rapidă']];
+    const last=S.last?.mine;
+    const result=last?`<a class="hq-last-result" href="${esc(infoHref(infoRoute('meci','raport')))}" data-info-route><span><small>Ultimul meci</small><b>${esc(teamName(last.h))} ${esc(last.gh)}–${esc(last.ga)} ${esc(teamName(last.a))}</b></span><span aria-hidden="true">›</span></a>`:link('meci','raport','Meci live și raport','hq-shortcut');
+    const body=`${result}<div class="hq-shortcut-grid">${entries.slice(0,2).map(([v,n])=>link('meci',v,n,'hq-shortcut')).join('')}</div><details class="hq-more-routes"><summary>Mai multe secțiuni</summary><div class="hq-shortcut-grid">${entries.slice(2).map(([v,n])=>link('meci',v,n,'hq-shortcut')).join('')}${link('mesaje','presa','Gazeta ligii','hq-shortcut')}${link('club','cariera','Profil manager','hq-shortcut')}</div></details>`;
+    const el=tile('Centrul meciului',body,'','hq-hub');
+    // All eight original match routes are reachable: tactics on the main card,
+    // report here, the others in the hub. Messages / press and manager have routes.
+    menu?.remove();return el;
+  }
   function layoutDashboard(view,S) {
     const grid=view.querySelector('.st-command-grid'),match=grid?.querySelector('.st-command');if(!grid||!match||grid.classList.contains('hq-grid'))return;
-    const rank=sortedTable(myDiv()),place=rank.findIndex(t=>t.id===0);
-    // Keep every original match control and contextual help node alive (move, never clone).
-    const side=grid.querySelector('.st-command-side'), prep=grid.querySelector('.st-prep');
-    const sidePanels=side?Array.from(side.querySelectorAll(':scope > .panel')):[];
-    const league=sidePanels.find(el=>el.classList.contains('st-command-rank'));
-    const board=sidePanels.find(el=>el.querySelector('[data-v="conducere"]'));
+    const rank=sortedTable(myDiv()),place=rank.findIndex(t=>t.id===0),finance=payrollRule176();
+    // Reuse the already computed assistant output, specifically any XI / rotation advice.
+    // Other assistant items are represented by their canonical state flags above.
+    const assistant=view.querySelector('.advice177');
+    const advice=Array.from(assistant?.querySelectorAll('.advice177row')||[]).map(el=>{
+      const target=el.querySelector('a[href],button[data-target]'),route=target?.getAttribute('href')||'';
+      const isSquad=route==='#mf/lot/jucatori'||target?.dataset.target==='lot'&&target?.dataset.v==='jucatori';
+      const title=el.querySelector('b')?.textContent||'';
+      return {t:isSquad?'lot':'',v:isSquad?'jucatori':'',title,reason:el.querySelector('p')?.textContent||'',level:title==='Verifică primul 11'?0:1};
+    });
     match.classList.add('hq-match');
-    const tasks=priorityTile(S,payrollRule176()),story=storyTile(S,rank,place),inbox=inboxTile(S),cal=calendarTile(S),manager=statusTile(S);
-    const club=tile('Clubul tău',`<div class="hq-club-links">${link('club','finante','Bugetul echipei')}${link('club','finante-detaliate','Finanțe detaliate')}</div>`,'','hq-finance');
-    if(league){league.classList.add('hq-standings');for(const li of league.querySelectorAll('.st-command-near li'))if(Number(li.firstElementChild?.textContent)===place+1){li.classList.add('hq-mine');li.setAttribute('aria-label','Clubul tău · '+li.textContent);}}
-    if(board)board.classList.add('hq-board');
-    const other=sidePanels.filter(el=>el!==league&&el!==board);other.forEach(el=>el.classList.add('hq-extra-tile'));
-    // The existing preparation and manager-assistant panels remain available in the dashboard.
-    if(prep){prep.classList.add('hq-prep-original');prep.querySelector('h2')?.classList.add('hq-kicker');}
-    const ordered=[match,tasks,club,story,league,inbox,cal,manager,board,...other,prep].filter(Boolean);
-    grid.classList.add('hq-grid');grid.replaceChildren(...ordered);
-    view.classList.add('hq-dashboard');
-    const heading=view.querySelector('.ux173heading');if(heading&&!heading.querySelector('.hq-kicker'))heading.querySelector('div')?.insertAdjacentHTML('afterbegin',`<span class="hq-kicker">${esc(teamName(0))} / SEZONUL ${S.season}</span>`);
+    const tasks=priorityTile(S,finance,advice),club=clubTile(S,rank,place),hub=hubTile(view,S);
+    // Keep the original match card and its exact DOM controls, including LW32 help.
+    // Replace both old preparation/assistant copies and separate information panels.
+    grid.classList.add('hq-grid','hq-compact-grid');grid.replaceChildren(match,tasks,club,hub);
+    assistant?.remove();
+    // The global negative-budget warning is already in the canonical list on this screen.
+    // Save failures and all other system warnings must remain visible.
+    if(S.club.budget<0)for(const warn of view.querySelectorAll(':scope > .warn'))if(warn.textContent.trim().startsWith('Bugetul este negativ.'))warn.remove();
+    view.classList.add('hq-dashboard','hq-compact-dashboard');root.classList.add('hq-command-home');
+    const heading=view.querySelector('.ux173heading');if(heading){const p=heading.querySelector('p');if(p)p.textContent=`${activeCountry} · sezonul ${S.season}`;}
   }
   function decorate() {
     const view=document.getElementById('view');if(!view)return;
-    view.classList.remove('hq-dashboard');
+    view.classList.remove('hq-dashboard','hq-compact-dashboard');root.classList.remove('hq-command-home');
     if(!state){document.getElementById('hq-menu-dialog')?.close();return;}
     syncNav();
     if(tab==='meci'&&current173('meci')==='home'&&!state.live&&!state.seasonOver&&!state.fired)layoutDashboard(view,state);

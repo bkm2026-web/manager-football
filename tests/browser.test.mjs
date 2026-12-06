@@ -78,6 +78,16 @@ test('opens the current game through the legacy preview alias on mobile', { time
   assert.deepEqual(errors, []);
 });
 
+// The compact mobile command centre exposes Joc via the full Club HQ menu.
+async function openGameMenuUX01(page) {
+  const button = page.locator('#top .gameMenuTrigger');
+  if (await button.isVisible()) await button.click();
+  else {
+    await page.getByRole('button', { name: 'Meniu complet Club HQ' }).click();
+    await page.locator('#hq-menu-dialog [data-hq-key="joc/home"]').click();
+  }
+}
+
 async function createCanadianCareer(page, { slotNumber = 2, navigate = true } = {}) {
   if (navigate) await page.goto(`${origin}/?error=isolated-test`);
   await page.locator(`[data-action="w171open"][data-slot="${slotNumber}"]`).click();
@@ -175,7 +185,7 @@ test('keeps the previous durable save on interrupted writes and quota errors, th
   assert.equal(observed.after, observed.before);
   assert.match(await page.locator('.save176status').textContent(), /Salvare eșuată/);
 
-  await page.locator('#top').getByRole('button', { name: 'Joc', exact: true }).click();
+  await openGameMenuUX01(page);
   await page.locator('#view').getByRole('link', { name: /Despre joc/ }).click();
   await page.getByRole('button', { name: 'Raportează o problemă' }).click();
   const report = page.getByRole('dialog', { name: 'Raportează o problemă' });
@@ -293,7 +303,7 @@ test('opens the game menu and display preferences before selecting a career on d
   assert.equal(await page.locator('#gameMenuTitle:focus').count(), 1);
   await page.getByRole('link', { name: /Despre joc/ }).click();
   const release = await page.locator('meta[name="mf-release"]').getAttribute('content');
-  assert.equal(release, '2.9.5-mon03-launch-rc1');
+  assert.equal(release, '2.9.5-ux01-centru-rc1');
   await page.getByText(release.replace(/-beta$/, ' beta'), { exact: true }).waitFor();
   await page.getByRole('heading', { name: 'Ajutor și diagnostic', exact: true }).waitFor();
   await page.getByRole('button', { name: 'Raportează o problemă' }).click();
@@ -413,7 +423,7 @@ test('previews PRO edits, retries a failed write and resets only the selected al
   const { page, errors } = await isolatedPage(t, { width: 320, height: 720 });
   await createCanadianCareer(page);
   const original = await page.evaluate(() => state.teams[0].name);
-  await page.locator('#top').getByRole('button', { name: 'Joc', exact: true }).click();
+  await openGameMenuUX01(page);
   await page.locator('#view').getByRole('button', { name: /Editor carieră/ }).click();
   const editor = page.getByRole('dialog', { name: 'Editor PRO' });
   const review = editor.getByRole('button', { name: 'Verifică modificările' });
@@ -777,7 +787,7 @@ test('gates season simulation to PRO and cancels without advancing the career', 
   await page.getByRole('button', { name: 'Simulează un meci', exact: true }).waitFor();
   assert.equal(await page.getByRole('button', { name: /finalul sezonului/ }).count(), 0);
 
-  await page.locator('#top').getByRole('button', { name: 'Joc', exact: true }).click();
+  await openGameMenuUX01(page);
   await page.locator('#view').getByRole('button', { name: /Editor carieră/ }).click();
   const editor = page.getByRole('dialog', { name: 'Editor PRO' });
   const season = editor.getByRole('button', { name: 'Simulare', exact: true });
@@ -844,7 +854,7 @@ test('opens precise navigation links on Android-sized and desktop layouts', { ti
   assert.equal(await view.locator('[data-target="club"][data-v="finante"]').count(),0);
   await page.locator('#budget').click();
   assert.equal(new URL(page.url()).hash, '#mf/club/finante');
-  await page.locator('#top .gameMenuTrigger').click();
+  await openGameMenuUX01(page);
   await page.locator('#im28subnav').getByRole('button', { name: 'Contul meu' }).click();
   await page.getByRole('dialog', { name: /Contul meu/ }).waitFor();
   assert.deepEqual(errors, []);
@@ -880,7 +890,7 @@ test('ignores a stale match-start action after returning to the career slots', {
   const { page, errors } = await isolatedPage(t, { width: 390, height: 844 });
   await createCanadianCareer(page);
   await page.locator(':is(#playbar,.st-command) [data-action="play"]').filter({ visible:true }).waitFor();
-  await page.locator('#top .gameMenuTrigger').click();
+  await openGameMenuUX01(page);
   await page.getByRole('link', { name: /Salvări și sloturi/ }).click();
   await page.getByRole('button', { name: /Schimbă cariera/ }).click();
 
@@ -1056,8 +1066,8 @@ test('Club HQ applies and restores mobile shortcuts while keeping the full menu 
   const { page, errors } = await isolatedPage(t, { width: 390, height: 844 });
   await createCanadianCareer(page);
   await page.locator('.hq-grid .hq-match').waitFor();
-  assert.doesNotMatch(await page.locator('.hq-finance').innerText(), /[€%]/);
-  assert.equal(await page.locator('.hq-finance a[href="#mf/club/finante-detaliate"]').count(),1);
+  assert.doesNotMatch(await page.locator('.hq-club-summary').innerText(), /€|Salarii \/ venituri/);
+  assert.equal(await page.locator('.hq-club-summary a[href="#mf/club/finante-detaliate"]').count(),1);
   const dock=page.locator('#dock .tabs');
   const menu=page.getByRole('button',{name:'Meniu complet Club HQ'});
   const dialog=page.getByRole('dialog',{name:'Scurtăturile mele'});
@@ -1097,7 +1107,7 @@ test('MF Store demo and Studio preserve the free career, preview and save Sandbo
   const { page, errors } = await isolatedPage(t, { width: 390, height: 844 });
   await createCanadianCareer(page);
   const original = await page.evaluate(() => ({ budget: state.club.budget, type: MFStudio.careerType(state), step: state.stepN }));
-  await page.locator('#top').getByRole('button', { name: 'Joc', exact: true }).click();
+  await openGameMenuUX01(page);
   await page.locator('#view [data-mf-store-open]').click();
   const store = page.getByRole('dialog', { name: 'MF STORE' });
   await store.waitFor();
@@ -1264,4 +1274,51 @@ test('MON-03 extra slot survives offline in FREE with tutorial, records and sepa
   await backup.locator('#mfTransferLink2912').click();
   assert.match((await download).suggestedFilename(), /\.json\.gz$/);
   assert.deepEqual(errors, []);
+});
+
+
+test('UX-01 compact command centre preserves controls and deduplicates all alerts at mobile and desktop widths', {timeout: 120_000}, async t => {
+  const {page,errors}=await isolatedPage(t,{width:390,height:844});
+  await createCanadianCareer(page);
+  await page.evaluate(()=>{
+    state.club.sponsor=sponsorOffers(state.club.fans)[0];
+    state.squad.forEach((p,i)=>{p.cy=i<3?1:Math.max(2,p.cy||2);p.inj=0;p.ban=0;});
+    state.offers=[{id:'ux01-test',pid:state.squad[0].id,club:teamName(state.teams.find(x=>x.id!==0).id),amount:100000,until:state.stepN+3}];
+    state.press=null;state.youth=[];render();window.__ux01Before=JSON.stringify(state);
+  });
+  const grid=page.locator('.hq-compact-grid');
+  assert.equal(await grid.locator(':scope > section').count(),4);
+  assert.equal(await page.locator('[data-hq-alert="contracts"]').count(),1);
+  assert.equal(await page.locator('[data-hq-alert="offers"]').count(),1);
+  await page.getByText('1 ofertă de transfer',{exact:true}).waitFor();
+  assert.equal(await page.locator('.st-prep,.advice177,.st-command-menu').count(),0);
+  for(const w of [320,390,768,1536]){
+    await page.setViewportSize({width:w,height:844});
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+    assert.equal(await page.locator('.hq-compact-grid > section').count(),4);
+  }
+  assert.ok(await page.evaluate(()=>JSON.stringify(state)===window.__ux01Before));
+  await page.setViewportSize({width:390,height:844});
+  assert.equal(await page.locator('#top .gameMenuTrigger').isVisible(),false);
+  await page.locator('.st-command-actions .lw32help').click();
+  await page.locator('.lw32dialog[open]').waitFor();
+  await page.locator('.lw32dialog button').first().click();
+  await page.locator('[data-hq-alert="contracts"] a').click();
+  assert.equal(await page.evaluate(()=>tab==='lot'&&current173('lot')==='contracte'),true);
+  await page.locator('.tabs [data-tab="meci"]').click();
+  await page.locator('.hq-hub .hq-more-routes summary').click();
+  await page.locator('.hq-hub a[href="#mf/meci/analiza"]').click();
+  assert.equal(await page.evaluate(()=>tab==='meci'&&current173('meci')==='analiza'),true);
+  await page.locator('.tabs [data-tab="meci"]').click();
+  await openGameMenuUX01(page);
+  assert.equal(await page.evaluate(()=>tab==='joc'),true);
+  await page.locator('.tabs [data-tab="meci"]').click();
+  await page.evaluate(()=>{state.club.budget=-1000;state.club.sponsor=null;state.squad[4].inj=2;state.press={text:'Test',opts:[]};state.youth=[{age:17}];render();});
+  const keys=await page.locator('[data-hq-alert]').evaluateAll(nodes=>nodes.map(n=>n.dataset.hqAlert));
+  assert.equal(keys.length,new Set(keys).size);
+  for(const key of ['budget','sponsor','press','squad','contracts','offers','academy'])assert.ok(keys.includes(key));
+  assert.equal(await page.locator('.hq-task-list > li:visible').count(),3);
+  await page.locator('.hq-more-alerts summary').click();
+  assert.equal(await page.locator('.hq-task-list > li:visible').count(),keys.length);
+  assert.deepEqual(errors,[]);
 });
