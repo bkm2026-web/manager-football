@@ -1,6 +1,6 @@
 # Manager Fotbal 2.9.5 Complete
 
-Joc de management fotbalistic cu echipe fictive, cariere solo și acces offline după pregătirea resurselor. Buildul **`2.9.5-complete`** aduce 20 de provocări, World Studio Full Control cu World Builder, profilul global local și până la șase sloturi locale și Drive în edițiile demo eligibile. [Jurnalul de modificări](CHANGELOG.md)
+Joc de management fotbalistic cu echipe fictive, cariere solo și acces offline după pregătirea resurselor. Buildul **`2.9.5-complete-rc2`** aduce 20 de provocări, World Studio Full Control cu World Builder, profilul global local și până la șase sloturi locale și Drive în edițiile demo eligibile. [Jurnalul de modificări](CHANGELOG.md)
 
 [Joacă pe GitHub Pages](https://bkm2026-web.github.io/manager-football/) · [Changelog](CHANGELOG.md) · [Dezvoltare și lansare](docs/development.md) · [Roadmap](docs/roadmap.md) · [Planul Google Play](docs/play-store.md)
 

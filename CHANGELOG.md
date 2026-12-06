@@ -2,6 +2,13 @@
 
 Istoricul patch-urilor pentru Manager Fotbal, cu modificările, testele executate și linkurile GitHub.
 
+## 2.9.5 Complete RC2 · 6 decembrie 2026
+
+Build `2.9.5-complete-rc2`, pe baza `6fa1d02`, cu modificarea de interfață validată în TEST la `08e634b`. [Jocul pe GitHub Pages](https://bkm2026-web.github.io/manager-football/).
+
+- Magazinul MF, pachetele tematice, centrul Provocări și World Studio afișează edițiile și produsele demo fără prețuri comerciale. Activările demo păstrează drepturile din Complete Edition.
+- Au trecut 183 de verificări statice, 10 teste Studio, două verificări de catalog și drepturi și șase teste Chromium de interfață și PWA. Actualizarea de la `2.9.5-complete` a păstrat toate cele șase sloturi locale de test.
+
 ## 2.9.5 Complete · 6 decembrie 2026
 
 Build `2.9.5-complete`, cu MON-04–MON-07 portate din `5071e64` peste `58d3b25`. [Jocul pe GitHub Pages](https://bkm2026-web.github.io/manager-football/).
