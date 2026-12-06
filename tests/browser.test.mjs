@@ -117,6 +117,43 @@ async function createCanadianCareer(page, { slotNumber = 2, navigate = true } = 
   return clubName;
 }
 
+test('shows career data in the office, stadium, match centre and heritage', { timeout: 90_000 }, async t => {
+  const { page, errors } = await isolatedPage(t, { width: 390, height: 844 });
+  await createCanadianCareer(page);
+  const navigate = hash => page.evaluate(value => { location.hash = value; }, hash);
+  const office = page.locator('.mf-office');
+  await office.getByRole('heading', { name: 'Biroul managerului' }).waitFor();
+  assert.equal(await office.locator('[data-mf-office-module]').count(), 8);
+  const stadium = office.locator('[data-mf-office-module=club] svg');
+  await stadium.waitFor({ state: 'attached' });
+  await office.getByText('Personalizează biroul', { exact: true }).click();
+  await office.locator('[data-office-module=club]').uncheck();
+  assert.equal(await office.locator('[data-mf-office-module=club]').count(), 0);
+  await page.reload();
+  await office.waitFor();
+  assert.equal(await office.locator('[data-mf-office-module]').count(), 7);
+
+  await navigate('#mf/club/facilitati');
+  await page.locator('#dept297facility').selectOption('stadium');
+  await page.locator('.st-stadium .mf-living-club').waitFor();
+  await navigate('#mf/club/patrimoniu');
+  await page.locator('.mf-legacy').getByRole('heading', { name: 'Patrimoniul carierei' }).waitFor();
+  await navigate('#mf/liga/world');
+  await page.locator('.mf-legacy').getByRole('heading', { name: 'Explorarea lumii' }).waitFor();
+
+  const recorded = await page.evaluate(async () => {
+    runStep();
+    await window.mfAwaitLocal2915();
+    return [state.last.mine.gh, state.last.mine.ga].join(' : ');
+  });
+  await navigate('#mf/meci/raport');
+  const centre = page.locator('.mf-match-centre');
+  await centre.waitFor();
+  assert.equal(await centre.locator('.mf-mc-result').textContent(), recorded);
+  assert.ok(await centre.locator('.mf-mc-metric').count() > 0);
+  assert.deepEqual(errors, []);
+});
+
 test('switches all seven themes, synchronizes their controls and keeps career data', { timeout: 90_000 }, async t => {
   const { page, errors } = await isolatedPage(t, { width: 390, height: 844 });
   await createCanadianCareer(page);
@@ -178,11 +215,13 @@ test('persists a delegated economy policy and transfers demo activations between
   assert.equal(await policy.inputValue(), 'original');
   const budget = await page.evaluate(() => state.club.budget);
   await policy.selectOption('balanced');
+  await page.locator('#mf31protectedcapital').fill('25000');
   await page.locator('[data-action="d241limits"]').click();
   await page.evaluate(() => window.mfAwaitLocal2915());
   await page.reload();
   await page.locator('#d241tab').selectOption('limits');
   assert.equal(await policy.inputValue(), 'balanced');
+  assert.equal(await page.locator('#mf31protectedcapital').inputValue(), '25000');
   assert.equal(await page.evaluate(() => state.club.budget), budget);
 
   await page.evaluate(() => mfOpenStore('editions'));
@@ -436,7 +475,7 @@ test('opens the game menu and display preferences before selecting a career on d
   assert.equal(await page.locator('#gameMenuTitle:focus').count(), 1);
   await page.getByRole('link', { name: /Despre joc/ }).click();
   const release = await page.locator('meta[name="mf-release"]').getAttribute('content');
-  assert.equal(release, '3.1-seven-worlds-preview2');
+  assert.equal(release, '3.1-seven-worlds-preview10');
   await page.getByText(release.replace(/-beta$/, ' beta'), { exact: true }).waitFor();
   await page.getByRole('heading', { name: 'Ajutor și diagnostic', exact: true }).waitFor();
   await page.getByRole('button', { name: 'Raportează o problemă' }).click();
@@ -923,7 +962,7 @@ test('gates season simulation to PRO and cancels without advancing the career', 
   assert.equal(await page.getByRole('button', { name: /finalul sezonului/ }).count(), 0);
 
   await page.evaluate(()=>mfOpenWorldStudio('tools'));
-  const editor = page.getByRole('dialog', { name: 'Instrumente PRO' });
+  const editor = page.getByRole('dialog', { name: 'PRO Simulation Command Centre' });
   const season = editor.getByRole('button', { name: 'Simulare', exact: true });
   assert.equal(await season.count(), 0);
   await editor.locator('[data-mf-shop]').click();
@@ -971,7 +1010,7 @@ test('runs continuous PRO simulation, saves a manual stop and resumes to the sea
   await openGameMenuUX01(page);
   await page.locator('#view [data-mf-tools-open]').click();
 
-  const tools = page.getByRole('dialog', { name: 'Instrumente PRO' });
+  const tools = page.getByRole('dialog', { name: 'PRO Simulation Command Centre' });
   assert.deepEqual(await tools.locator('[data-mf-long]').evaluateAll(buttons =>
     buttons.map(button => button.dataset.mfLong)), ['1', '5', '10']);
   const overlay = page.locator('#sim176overlay');
@@ -985,9 +1024,7 @@ test('runs continuous PRO simulation, saves a manual stop and resumes to the sea
   await page.evaluate(() => window.mfAwaitLocal2915());
   assert.deepEqual(dialogs, []);
   assert.equal(await page.evaluate(() => state.live?.minute23), 45);
-  await page.reload();
-  await page.waitForFunction(() => state?.live?.minute23 === 45);
-  assert.equal(await page.evaluate(() => MFStudio.edition()), 'pro');
+  assert.equal(await page.evaluate(() => parseCareer177(cacheSlots.get(slot)).live.minute23), 45);
 
   await page.evaluate(async () => {
     setDelegMode241('auto');
@@ -996,12 +1033,15 @@ test('runs continuous PRO simulation, saves a manual stop and resumes to the sea
     if (!workerSource176) workerSource176 = buildWorker176(await (await fetch(script.src)).text());
     mfOpenWorldStudio('tools');
   });
-  await tools.getByRole('button', { name: '1 sezon', exact: true }).click();
+  await tools.locator('[data-mf-command-resume]').click();
   await overlay.waitFor({ state: 'hidden', timeout: 80_000 });
   await page.evaluate(() => window.mfAwaitLocal2915());
   assert.deepEqual(dialogs, []);
   assert.equal(await page.evaluate(() => state.seasonOver), true);
   assert.equal(await page.evaluate(() => state.history.at(0)?.season), 1);
+  await page.reload();
+  await page.waitForFunction(() => state?.seasonOver);
+  assert.equal(await page.evaluate(() => MFStudio.edition()), 'pro');
   assert.deepEqual(errors, []);
 });
 

@@ -1,3 +1,37 @@
+## MF 3.1 Seven Worlds Preview 10 · 6 decembrie 2026
+
+Build `3.1-seven-worlds-preview10`, aplicat peste Preview 2 (`bcfb0b4`). [Jocul pe GitHub Pages](https://bkm2026-web.github.io/manager-football/).
+
+- Adaugă biroul configurabil, centrul de meci, ilustrații pentru stadioane și panorame ale patrimoniului clubului, managerului și lumii, bazate pe datele carierei.
+- Îmbunătățește simularea PRO cu raportul staffului și reluarea până la ținta aleasă în cadrul aceleiași sesiuni. Deciziile manuale opresc rularea.
+- Extinde mandatul financiar cu rezervă protejată și plafon comun pentru cheltuielile delegate. Păstrează activările demo și compatibilitatea cu carierele Anglia D6.
+- Node 24: 282 verificări statice. Am simulat câte un sezon în România, Anglia și Canada, cu seed 2917. Chromium a verificat modulele noi, reluarea simulării PRO în aceeași sesiune și actualizarea PWA din Preview 2 cu șase cariere sintetice.
+
+## 3.1 Seven Worlds - Preview 9 (2026-12-06)
+
+- Base: supplied Preview 8 ZIP. Living Club adds four original offline SVG stadium illustrations based on current capacity (below 3,000; 3,000–19,999; 20,000–59,999; 60,000+). These are visual categories, not league or professional status. Current capacity, fans, estimated occupancy, academy and training levels are read from the active career. Ongoing stadium projects show current versus projected capacity and remaining steps; no historical data is invented.
+- Available in the optional Club & Stadium office module and the existing Facilities stadium card. Updates on render and dashboard customization; no editing controls, new save keys, or engine changes. Existing investment controls are untouched. RO/EN, existing seven theme styles and offline inventory retained.
+- Verification: 267/267 static checks; 25 targeted Node tests (6 Living Club tests including mock DOM route refresh; 19 regression tests across office, themes, match centre, command centre and offline). Eight core files byte-identical to Preview 8. Browser, physical device, real PWA upgrade, full economic audit and commercial licensing not validated in this patch. No deployment. Historical stadium timeline is not implemented.
+
+## 3.1 Seven Worlds - Preview 8 (2026-12-06)
+
+- Base: supplied Preview 7 archive. PRO Command Centre adds read-only cash, squad value and recent staff log during long simulation and session-local report. Removes manual-decision bypass from UI and worker. Resume retains target end season within current career object and page session; cancellation still discards uncommitted worker run. No changes to sport/economic engine, save schema or entitlement policy.
+- Advanced editor remains separate; tool dialog accepts only navigation, backup, reporting and simulation actions. Existing simulations and manual staff controls elsewhere remain available. 252/252 static checks; 22 targeted tests passed (2 simulation worker, 2 command-centre, 18 regression). First command-centre test setup lacked MF Challenges; loaded dependency and reran. Full browser, real long seasons, commercial licensing and resume after reload not validated.
+
+## 3.1 Seven Worlds - Preview 4 (2026-12-06)
+
+- Base: supplied Preview 3 ZIP; no Git history. Non-original profiles with dynamic limits and automatic finance can propose essential academy promotions or zero-fee free-agent recruitment when squad size is under 18 or a starting position is uncovered. Cost of the full two/three-year wage commitment plus projected baseline deficit must fit above the protected floor; recurring payroll and profile-specific revenue caps and existing signing rules remain in force. Buy/youth approval modes retain their normal approval workflow; manual finance does not enable the exception.
+- Preventive sale proposals target surplus non-starters with significant wages in a recurring deficit, only in transfer windows and with delegated finance and sale authority. Existing market execution and approval rules apply. No forced sale or automatic infrastructure reduction added. Financial policy wage-growth checks also cover approval-mode contracts. Original profile retains existing rules.
+- Verification: 222/222 static checks; five distinct targeted tests passed (three prior regression tests, two new policy tests using synthetic Canadian careers seed 2917 and mocked financial inputs). An initial sale test failed due to a test fixture attempting to overwrite a const; corrected and rerun successfully. Full transfer execution, season transitions, long-run financial results, browser and commercial billing not validated. No production deployment. Existing emergency season rollover recruitment is unchanged.
+
+## 3.1 Seven Worlds - Preview 3 (2026-12-06)
+
+- Base: supplied Preview 2 archive (not a Git checkout). Retains seven themes and local demo activation persistence; no real commerce integration.
+- Optional fixed capital reserve per career (0–10 billion EUR), with new editor equity injections recorded separately. Existing careers default to Original and a zero configured reserve; historical equity is not reconstructed. Non-original profiles apply when finance is delegated. Existing wages, mandatory costs, manual transactions and sporting outcomes can still reduce cash below the reserve.
+- Shared annual discretionary spending ceiling across staff, transfers and facilities; checks immediate cash and incremental annual wage exposure. Staff wages were already included in weeklyWages and are not deducted twice. Recovery renewal offers can use an existing wage as the ceiling instead of the zero growth allowance, subject to existing affordability/contract rules. Conservative and Balanced may decline optional staff renewals at natural expiry when both staff hiring and finance are automatic, estimated operations are in deficit and staff payroll exceeds 8% of recurring revenue. Core roles and explicitly assigned specialists are excluded from this new rule.
+- Original economy mandate unchanged. No promise of profit, no retroactive refund, no new independent world economy. Essential recruitment under a zero discretionary envelope and full long-term sustainability remain open.
+- Verification: 222/222 static checks; 3/3 targeted Node tests (synthetic Canadian career seed 2917, codec persistence, original parity, reserve and annual cap, local demo activation). Real supplied FC Ambitia S138 save parsed, validated and migrated in memory; five profile snapshots and fixed-reserve check passed. No full season, browser, physical mobile, actual purchases or cloud validation. No deployment. Audit command: node scripts/audit-mf31-capital.mjs /path/to/save.json.gz.
+
 ## MF 3.1 Seven Worlds Preview 2 · 6 decembrie 2026
 
 Build `3.1-seven-worlds-preview2`, aplicat peste Preview 1 (`cd4ffb4`). [Jocul pe GitHub Pages](https://bkm2026-web.github.io/manager-football/).

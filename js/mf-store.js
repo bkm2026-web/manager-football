@@ -75,7 +75,7 @@
   if(kind==='stadiums'){const seat={classic:'#16523b',arena:'#366f80',heritage:'#9b794b',modern:'#7565a2',oval:'#386858',terrace:'#a3544d'}[value]||'#16523b';return `<svg viewBox="0 0 160 100" role="img" aria-label="Design stadion"><rect x="5" y="5" width="150" height="90" rx="${value==='oval'?44:value==='terrace'?7:25}" fill="#14251e" stroke="#a2b5a9"/><rect x="12" y="12" width="136" height="76" rx="${value==='oval'?36:value==='terrace'?4:20}" fill="${seat}"/><rect x="35" y="22" width="90" height="56" rx="4" fill="#28744a" stroke="#eef4ee"/><path d="M80 22v56M35 38h15v24H35m90-24h-15v24h15" stroke="#eef4ee" fill="none"/><circle cx="80" cy="50" r="10" stroke="#eef4ee" fill="none"/></svg>`;}
   const accent={classic:'#d9f36b',ocean:'#73dbed',amber:'#ffc46c',violet:'#d0b1ff',ruby:'#ffa1aa',ice:'#a7c7ff'}[value]||'#d9f36b';return `<svg viewBox="0 0 160 100" role="img" aria-label="Temă vizuală"><rect width="160" height="100" rx="8" fill="#101a16"/><rect x="8" y="8" width="144" height="15" rx="4" fill="#1a2821"/><rect x="96" y="11" width="52" height="9" rx="3" fill="${accent}"/><rect x="8" y="30" width="86" height="34" rx="4" fill="#1a2821"/><rect x="102" y="30" width="50" height="34" rx="4" fill="#1a2821"/><rect x="8" y="72" width="144" height="20" rx="4" fill="#1a2821"/><path d="M16 40h46M16 48h30M110 40h32M16 82h120" stroke="${accent}" stroke-width="3"/></svg>`;
  }
- function simulationSpec(v){if(v?.type==='long'){const count=Number(v.count);if(![1,5,10].includes(count))throw Error('Alege 1, 5 sau 10 sezoane.');return {type:'long',count,rollover:true,skipManual:v.skipManual===true};}const type=v?.type;if(!['matches','seasons','promotion','trophy'].includes(type))throw Error('Obiectiv de simulare invalid.');return {type,count:safeInt(v.count,1,type==='matches'?100:3,'Limită de simulare'),rollover:v.rollover===true};}
+ function simulationSpec(v){if(v?.type==='long'){const count=Number(v.count);if(![1,5,10].includes(count))throw Error('Alege 1, 5 sau 10 sezoane.');return {type:'long',count,rollover:true,skipManual:false};}const type=v?.type;if(!['matches','seasons','promotion','trophy'].includes(type))throw Error('Obiectiv de simulare invalid.');return {type,count:safeInt(v.count,1,type==='matches'?100:3,'Limită de simulare'),rollover:v.rollover===true};}
  // This function is serialized into the engine worker, never called in the page.
  function planWorker(event){try{const data=event.data;state=JSON.parse(data.raw);uidCounter=data.uid;configureCountry(state.country);const p=data.plan;if(p.type==='long'){return longSeasonWorker(p);}let steps=0,completed=0,reason='Limită de siguranță';const firstSeason=state.season;const blocked=()=>state.offers?.length?'Oferte de transfer de rezolvat':delegation241().pending.length?'Decizii staff de aprobat':null;const goals=()=>{const h=state.history?.[0];return p.type==='promotion'&&h?.season===state.season&&h.move==='up'||p.type==='trophy'&&state.lastSeason?.won?.length;};
   while(steps<300){if(state.fired){reason='Manager demis';break;}if(state.live)throw Error('Meci activ.');const wait=blocked();if(wait){reason=wait;break;}if(p.type==='matches'&&steps>=p.count){reason='Numărul de meciuri atins';break;}
@@ -86,24 +86,24 @@
  }catch(err){self.postMessage({error:String(err.stack||err)});}}
  // Long simulation uses the normal staff mandate, not an artificial override.
  function longSeasonWorker(p){
-  let steps=0,completed=0,reason='',skip=p.skipManual===true;
+  let steps=0,completed=0,reason='';
   const first=state.season+(state.seasonOver?1:0);
-  const manual=(keys)=>{const d=delegation241();if(skip)return null;for(const k of keys){if(d.modes[k]==='manual'){const q=staffCandidate241(k);if(q)return 'Decizie manuală: '+q.text;}}return null;};
+  const manual=(keys)=>{const d=delegation241();for(const k of keys){if(d.modes[k]==='manual'){const q=staffCandidate241(k);if(q)return 'Decizie manuală: '+q.text;}}return null;};
   const decisions=()=>{const d=delegation241();if(d.pending.length)return 'Decizii staff de aprobat';if(!state.live&&state.offers?.length){if(d.modes.sell!=='auto'||d.paused===state.stepN)return 'Oferte de transfer de rezolvat';for(const o of [...state.offers]){const q=staffCandidate241('sell');if(q?.args?.id===o.id)executeStaff241(q);if(state.offers.some(x=>x.id===o.id)){resolveOffer(o.id,'reject');delegationLog241({task:'sell',text:'Ofertă refuzată în limitele mandatului',role:staffFor241('sell').role},'Executat');}}}return null;};
   while(steps<2000){
    if(state.fired){reason='Manager demis';break;}
    if(delegation241().paused===state.stepN){reason='Delegarea staffului este suspendată';break;}
-   if(state.seasonOver){if(state.season>=first)completed=state.season-first+1;if(completed>=p.count){reason='Limita de sezoane atinsă';break;}reviewStaff241('post');reason=decisions()||manual(['renew','hire']);if(reason)break;const old=state.season;newSeason();if(state.season<=old||state.seasonOver)throw Error('Trecere de sezon fără progres.');skip=false;continue;}
+   if(state.seasonOver){if(state.season>=first)completed=state.season-first+1;if(completed>=p.count){reason='Limita de sezoane atinsă';break;}reviewStaff241('post');reason=decisions()||manual(['renew','hire']);if(reason)break;const old=state.season;newSeason();if(state.season<=old||state.seasonOver)throw Error('Trecere de sezon fără progres.');continue;}
    if(!state.live){reviewStaff241('pre');reason=decisions()||manual(['lineup','tactic','fixed','training','dressing','scout','buy','renew','youth','loan','sponsor','tickets','projects','hire','finance','press']);if(reason)break;}
    else if(delegation241().pending.length){reason='Decizii staff de aprobat';break;}
    const before=state.stepN,d=delegation241();
    if(state.live||['tactic','subs','mark','talk'].some(k=>d.modes[k]!=='auto')){
     if(!state.live&&!startLive23())throw Error('Meci indisponibil.');
-    while(state.live){const m=state.live.minute23;advanceLive23(1,false);if(!state.live)break;if(state.live.minute23===m)throw Error('Meci fără progres.');skip=false;const n=state.live.minute23;if(d.pending.length){reason='Decizii staff de aprobat';break;}const incident=priorCards().some(c=>c.us&&c.min===n&&c.type!=='yellow');if([15,30,45,60,75,85].includes(n)||incident){reason=manual(n===45?['talk','subs','tactic','mark']:['subs','tactic','mark']);if(reason)break;}}
+    while(state.live){const m=state.live.minute23;advanceLive23(1,false);if(!state.live)break;if(state.live.minute23===m)throw Error('Meci fără progres.');const n=state.live.minute23;if(d.pending.length){reason='Decizii staff de aprobat';break;}const incident=priorCards().some(c=>c.us&&c.min===n&&c.type!=='yellow');if([15,30,45,60,75,85].includes(n)||incident){reason=manual(n===45?['talk','subs','tactic','mark']:['subs','tactic','mark']);if(reason)break;}}
    }else runStep();
-   if(state.stepN!==before)steps++;else if(!reason)throw Error('Simulare fără progres.');skip=false;
+   if(state.stepN!==before)steps++;else if(!reason)throw Error('Simulare fără progres.');
    if(reason)break;
-   if(steps===1||steps%3===0)self.postMessage({progress:Math.min(99,Math.round(100*((state.season-first)+Math.min(1,state.week/Math.max(1,seasonLen())))/p.count)),steps,season:state.season,week:state.week});
+   if(steps===1||steps%3===0)self.postMessage({progress:Math.min(99,Math.round(100*((state.season-first)+Math.min(1,state.week/Math.max(1,seasonLen())))/p.count)),steps,season:state.season,week:state.week,completed:Math.max(0,state.season-first+(state.seasonOver?1:0)),balance:state.club?.budget,squadValue:state.squad?.reduce((a,p)=>a+(Number(p.value)||0),0),staffLog:(delegation241().log||[]).slice(-5)});
   }
   self.postMessage({raw:JSON.stringify(state),uid:uidCounter,steps,reason:reason||'Limită de siguranță',completed:Math.max(0,state.season-first+(state.seasonOver?1:0))});
  }
