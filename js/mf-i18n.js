@@ -2,6 +2,39 @@
 (function(root){
  'use strict';
  const EN=Object.freeze({
+  "Limbă": "Language",
+  "Monedă": "Currency",
+  "Profilul și rezerva se salvează automat la modificare.": "The profile and reserve are saved automatically when changed.",
+  "Politică economică delegată": "Delegated economic policy",
+  "Motor original": "Original economy",
+  "Conservator": "Conservative",
+  "Echilibrat": "Balanced",
+  "Ambițios": "Ambitious",
+  "Agresiv": "Aggressive",
+  "Rezervă de capital protejată (€)": "Protected capital reserve (€)",
+  "Sezon cu sezon": "Season by season",
+  "Cluburi AI": "AI clubs",
+  "Înlocuiește club": "Replace club",
+  "Creează jucător": "Create player",
+  "Mută jucător": "Move player",
+  "Reguli competiții": "Competition rules",
+  "Componența ligilor": "League membership",
+  "Editare în masă": "Bulk editing",
+  "Personal": "Personnel",
+  "Jurnal": "Log",
+  "Scenarii": "Scenarios",
+  "Facilități": "Facilities",
+  "Sponsori": "Sponsors",
+  "Analiză": "Analysis",
+  "Simulare": "Simulation",
+  "Mai multe": "Show more",
+  "Teren 2D": "2D pitch",
+
+  "Profilurile limitează cheltuielile delegate, nu garantează profitul. Motorul original rămâne disponibil.": "Profiles limit delegated spending; they do not guarantee profit. The original economy remains available.",
+  "Testare demonstrativă, fără plăți. Prețurile comerciale nu sunt afișate în această etapă. Activările demo permanente se păstrează local la actualizare. Nu sunt licențe comerciale. Exportă o copie pentru restaurare pe alt dispozitiv.": "Demo testing, no payments. Commercial prices are not displayed at this stage. Permanent demo grants are retained locally on updates. These are not commercial licences. Export a backup to restore on another device.",
+  "Continuă obiectivul / Resume target": "Resume target",
+  "Mandatul staffului este doar informativ aici. Deciziile manuale și aprobările nu pot fi ocolite.": "Staff authority is displayed for information only. Manual decisions and approvals cannot be bypassed.",
+
   "Apasă Pregătește fișierul.": "Select Prepare file.",
   "Se pregătește copia…": "Preparing backup…",
   "Descărcarea a fost solicitată. Verifică folderul Descărcări; dacă nu apare, încearcă Partajează sau un browser obișnuit.": "Download requested. Check your Downloads folder; if the file is missing, try Share or a regular browser.",
@@ -448,10 +481,6 @@
   "Continuă peste decizia manuală curentă": "Continue past the current manual decision",
   "Sezoanele următoare pornesc automat. Demiterea, anularea și erorile opresc simularea.": "New seasons start automatically. Dismissal, cancellation and errors stop the simulation.",
   "Oprirea manuală anulează întreaga simulare neconfirmată. În simularea lungă, stafful automat decide în limitele mandatului. Deciziile manuale sau aprobările opresc simularea; rezultatul valid se salvează.": "Cancelling discards the unconfirmed simulation. In long simulations, automatic staff act within their mandate. Manual decisions and approvals pause the simulation and valid progress is saved.",
-  "Profilurile limitează cheltuielile delegate, nu garantează profitul. Motorul original rămâne disponibil.": "Profiles cap delegated spending without guaranteeing a profit. The original engine remains available.",
-  "Testare demonstrativă, fără plăți. Prețurile comerciale nu sunt afișate în această etapă. Activările demo permanente se păstrează local la actualizare. Nu sunt licențe comerciale. Exportă o copie pentru restaurare pe alt dispozitiv.": "Demo mode without payments. Retail prices are hidden at this stage. Permanent demo activations are kept locally when the game updates. Export a copy to restore them on another device.",
-  "Continuă obiectivul / Resume target": "Resume target",
-  "Mandatul staffului este doar informativ aici. Deciziile manuale și aprobările nu pot fi ocolite.": "Review the staff mandate here. The simulation pauses for manual decisions and approvals.",
   "Simulare PRO": "PRO simulation",
   "Simulare avansată": "Advanced simulation",
   "Simulare standard până la finalul sezonului": "Standard simulation to season end",
@@ -1079,6 +1108,7 @@
    const label=el.querySelector('span:last-child');if(label)for(const node of label.childNodes)if(node.nodeType===3)update(node);
    if(el.hasAttribute('aria-label'))update(el,'aria-label');
   }
+  for(const el of doc.querySelectorAll('#mf31economy option,[data-mf-economy-label],.mf-header-choice label,.mf-header-choice select[aria-label],.mf-editor-group summary,.mfwe-tabs button')){for(const node of el.childNodes)if(node.nodeType===3)update(node);if(el.hasAttribute('aria-label'))update(el,'aria-label');}
   // Navigation descriptions are source-owned, not club or player names.
   for(const el of doc.querySelectorAll('.ux173heading h2,.ux173heading p,.hq-menu-group > h3,#hq-menu-title,.hq-edit,.hq-choice > span'))for(const node of el.childNodes)if(node.nodeType===3)update(node);
   for(const el of doc.querySelectorAll('.ux173menu .ux173tile > b,.ux173menu .ux173tile > small:not([data-mf-cloud-status]),#ux173section > option'))for(const node of el.childNodes)if(node.nodeType===3)update(node);

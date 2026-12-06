@@ -62,3 +62,5 @@
 .mf-interface-setting small:empty{display:none}
 .hq-dialog-body .mf-interface-setting{padding:.7rem;border:1px solid var(--line);border-radius:var(--hq-radius);background:var(--surface);margin-bottom:.6rem}
 .hq-dialog-body .mf-interface-setting select{min-height:44px}
+
+.mf-header-choice{display:flex;align-items:center;gap:.4rem;min-width:0}.mf-language-bar .mf-header-choice select{font:inherit;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:var(--hq-radius,8px);min-height:36px;min-width:0;max-width:100%}@media(max-width:700px){.mf-language-bar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem .6rem}.mf-header-choice{display:grid;grid-template-columns:auto minmax(0,1fr)}.mf-header-choice select{width:100%}.mf-language-bar>.mf-interface-setting{grid-column:1/-1;justify-content:flex-end}.mf-language-bar>.mf-interface-setting label{flex-wrap:nowrap}.mf-language-bar>.mf-interface-setting select{max-width:55vw}}

@@ -1,3 +1,12 @@
+## MF 3.1 Seven Worlds RC1 · 6 decembrie 2026
+
+Build `3.1-seven-worlds-rc1`, aplicat peste Preview 10 (`ae783ff`). [Jocul pe GitHub Pages](https://bkm2026-web.github.io/manager-football/).
+
+- Profilul economic și rezerva se salvează automat. Profilul ales este vizibil și în finanțele detaliate, la birou și în simularea PRO.
+- Raportul de meci permite comutarea între terenul 2D și Match Centre 2.0. Biroul se poate restrânge, patrimoniul afișează istoricul în tranșe, iar World Studio grupează instrumentele.
+- Păstrează corecția pentru salvările Anglia D6, accesul la culorile clubului și etichetele accesibile ale selectorului de temă.
+- Node 24: 282 verificări statice și 63 de teste țintite. Chromium a verificat salvarea automată a mandatului, comenzile meciului în ambele afișări, paginarea patrimoniului și grupurile World Studio. Actualizarea PWA din Preview 10 a păstrat șase cariere sintetice.
+
 ## MF 3.1 Seven Worlds Preview 10 · 6 decembrie 2026
 
 Build `3.1-seven-worlds-preview10`, aplicat peste Preview 2 (`bcfb0b4`). [Jocul pe GitHub Pages](https://bkm2026-web.github.io/manager-football/).

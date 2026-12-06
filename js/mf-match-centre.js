@@ -21,6 +21,7 @@
  }
  root.MFMatchCentre=Object.freeze({snapshot});
  if(typeof render!=='function')return;
+ let preference='pitch';try{if(root.localStorage.getItem('mf.match.view.v1')==='centre')preference='centre';}catch(_){}
  const tr=(ro,en)=>root.MFI18n?.getLanguage()==='en'?en:ro;
  const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=String(text);return n;};
  function split(a,b){const bar=el('div','mf-mc-split');const total=a+b;if(total>0){const left=el('i'),right=el('i');left.style.flexGrow=String(a);right.style.flexGrow=String(b);bar.append(left,right);}else bar.classList.add('mf-mc-empty');bar.setAttribute('aria-hidden','true');return bar;}
@@ -36,7 +37,12 @@
   if(!grid.children.length)section.append(el('p','note',tr('Statisticile nu sunt încă disponibile.','Statistics are not available yet.')));
   if(s.windows.length){const details=el('details','mf-mc-windows');details.append(el('summary','',tr('Dinamica ocaziilor · xG pe 15 minute','Chance momentum · xG per 15 minutes')));for(const w of s.windows){const line=el('div','mf-mc-line');line.append(el('b','',w.xg[0].toFixed(2)),el('span','',`${w.start}–${w.end}′`),el('b','',w.xg[1].toFixed(2)));details.append(line,split(...w.xg));}details.append(el('p','note',tr('Doar intervalele cu jurnal complet; xG nu reprezintă posesia.','Complete recorded intervals only; xG is not possession.')));section.append(details);}
   section.append(el('p','note',tr('Gazde – oaspeți. Date din simulare; terenul 2D și comenzile existente rămân neschimbate.','Home – away. Simulation data; existing 2D pitch and controls are unchanged.')));
-  stage.after(section);
+  view.querySelector('.mf-match-view-picker')?.remove();
+  const picker=el('div','mf-match-view-picker');
+  for(const [id,label] of [['pitch',tr('Teren 2D','2D pitch')],['centre','Match Centre 2.0']]){const b=el('button','btn ghost small',label);b.type='button';b.setAttribute('aria-pressed',String(preference===id));b.addEventListener('click',()=>{preference=id;try{root.localStorage.setItem('mf.match.view.v1',id);}catch(_){}render();});picker.append(b);}
+  stage.before(picker);stage.classList.toggle('mf-centre-only',preference==='centre');
+  if(preference==='centre'){stage.before(section);}else stage.after(section);
+
  }
  const previous=render;render=function(...args){const result=previous.apply(this,args);try{decorate();}catch(e){console.warn('MF Match Centre:',e);}return result;};
 })(window);

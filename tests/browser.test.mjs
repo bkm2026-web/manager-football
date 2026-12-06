@@ -89,6 +89,13 @@ async function openGameMenuUX01(page) {
   }
 }
 
+async function selectStudioTab(dialog, term) {
+  const button = dialog.locator(`[data-mf-tab="${term}"]`);
+  const summary = dialog.locator(`details.mf-editor-group:not([open]):has([data-mf-tab="${term}"]) > summary`);
+  if (await summary.count()) await summary.click();
+  await button.click();
+}
+
 async function createCanadianCareer(page, { slotNumber = 2, navigate = true } = {}) {
   if (navigate) await page.goto(`${origin}/?error=isolated-test`);
   await page.locator(`[data-action="w171open"][data-slot="${slotNumber}"]`).click();
@@ -122,8 +129,11 @@ test('shows career data in the office, stadium, match centre and heritage', { ti
   await createCanadianCareer(page);
   const navigate = hash => page.evaluate(value => { location.hash = value; }, hash);
   const office = page.locator('.mf-office');
-  await office.getByRole('heading', { name: 'Biroul managerului' }).waitFor();
+  await office.waitFor();
   assert.equal(await office.locator('[data-mf-office-module]').count(), 8);
+  const disclosure = office.locator('.mf-office-disclosure');
+  assert.equal(await disclosure.getAttribute('open'), null);
+  await disclosure.locator('summary').click();
   const stadium = office.locator('[data-mf-office-module=club] svg');
   await stadium.waitFor({ state: 'attached' });
   await office.getByText('Personalizează biroul', { exact: true }).click();
@@ -140,6 +150,12 @@ test('shows career data in the office, stadium, match centre and heritage', { ti
   await page.locator('.mf-legacy').getByRole('heading', { name: 'Patrimoniul carierei' }).waitFor();
   await navigate('#mf/liga/world');
   await page.locator('.mf-legacy').getByRole('heading', { name: 'Explorarea lumii' }).waitFor();
+  const world = page.locator('.mf-legacy-group');
+  await world.locator('summary').click();
+  await world.locator('.mf-legacy-row').nth(19).waitFor();
+  assert.equal(await world.locator('.mf-legacy-row').count(), 20);
+  await world.getByRole('button', { name: 'Mai multe' }).click();
+  assert.equal(await world.locator('.mf-legacy-row').count(), 40);
 
   const recorded = await page.evaluate(async () => {
     runStep();
@@ -151,6 +167,15 @@ test('shows career data in the office, stadium, match centre and heritage', { ti
   await centre.waitFor();
   assert.equal(await centre.locator('.mf-mc-result').textContent(), recorded);
   assert.ok(await centre.locator('.mf-mc-metric').count() > 0);
+  await page.evaluate(() => { startLive23(); render(); });
+  const picker = page.locator('.mf-match-view-picker');
+  await picker.getByRole('button', { name: 'Match Centre 2.0' }).click();
+  assert.equal(await picker.getByRole('button', { name: 'Match Centre 2.0' }).getAttribute('aria-pressed'), 'true');
+  await page.locator('.match294stage [data-action=live23advance]').first().click();
+  await page.waitForFunction(() => state.live?.minute23 > 0);
+  assert.equal(await picker.getByRole('button', { name: 'Match Centre 2.0' }).getAttribute('aria-pressed'), 'true');
+  await picker.getByRole('button', { name: 'Teren 2D' }).click();
+  assert.equal(await picker.getByRole('button', { name: 'Teren 2D' }).getAttribute('aria-pressed'), 'true');
   assert.deepEqual(errors, []);
 });
 
@@ -216,13 +241,15 @@ test('persists a delegated economy policy and transfers demo activations between
   const budget = await page.evaluate(() => state.club.budget);
   await policy.selectOption('balanced');
   await page.locator('#mf31protectedcapital').fill('25000');
-  await page.locator('[data-action="d241limits"]').click();
+  await page.locator('#mf31protectedcapital').blur();
   await page.evaluate(() => window.mfAwaitLocal2915());
   await page.reload();
   await page.locator('#d241tab').selectOption('limits');
   assert.equal(await policy.inputValue(), 'balanced');
   assert.equal(await page.locator('#mf31protectedcapital').inputValue(), '25000');
   assert.equal(await page.evaluate(() => state.club.budget), budget);
+  await page.evaluate(() => { location.hash = '#mf/club/finante-detaliate'; });
+  await page.locator('[data-mf-economy-label]').getByText('Echilibrat', { exact: true }).waitFor();
 
   await page.evaluate(() => mfOpenStore('editions'));
   const store = page.getByRole('dialog', { name: 'MF STORE' });
@@ -475,7 +502,7 @@ test('opens the game menu and display preferences before selecting a career on d
   assert.equal(await page.locator('#gameMenuTitle:focus').count(), 1);
   await page.getByRole('link', { name: /Despre joc/ }).click();
   const release = await page.locator('meta[name="mf-release"]').getAttribute('content');
-  assert.equal(release, '3.1-seven-worlds-preview10');
+  assert.equal(release, '3.1-seven-worlds-rc1');
   await page.getByText(release.replace(/-beta$/, ' beta'), { exact: true }).waitFor();
   await page.getByRole('heading', { name: 'Ajutor și diagnostic', exact: true }).waitFor();
   await page.getByRole('button', { name: 'Raportează o problemă' }).click();
@@ -1368,7 +1395,7 @@ test('MF Store demo and Studio preserve the free career, preview and save Sandbo
   await page.locator('#view [data-mf-store-open]').click();
   await store.locator('[data-mf-store-tab="editor"]').click();
   await store.locator('[data-mf-product="editor"]').click();
-  await studio.locator('[data-mf-tab="finance"]').click();
+  await selectStudioTab(studio, 'finance');
   const target = Math.round(original.budget + 100000);
   await studio.locator('#mfstudio-budget').fill(String(target));
   await page.evaluate(() => { window.__studioBefore = JSON.stringify(state); });
@@ -1379,13 +1406,13 @@ test('MF Store demo and Studio preserve the free career, preview and save Sandbo
   await studio.getByRole('status').getByText('Salvat local: Finanțele clubului.').waitFor();
   assert.ok(await page.evaluate(v => { const s = parseCareer177(cacheSlots.get(slot)); return s.club.budget === v && s.worldEditor2913.simulation && s.mfStudioHistory.length === 1; }, target));
   await studio.getByText('Carieră Sandbox', { exact: true }).waitFor();
-  await studio.locator('[data-mf-tab="history"]').click();
+  await selectStudioTab(studio, 'history');
   await studio.locator('.mfstudio-log').getByText('Finanțele clubului', { exact: true }).waitFor();
   await studio.locator('[data-mf-undo]').click();
   await studio.locator('[data-mf-confirm]').click();
   await studio.getByRole('status').getByText('Salvat local: ultima editare a fost anulată.').waitFor();
   assert.deepEqual(await page.evaluate(() => ({ budget: state.club.budget, type: MFStudio.careerType(state), step: state.stepN })), original);
-  await studio.locator('[data-mf-tab="manager"]').click();
+  await selectStudioTab(studio, 'manager');
   await studio.locator('#mfstudio-conf').fill('37');
   await studio.locator('#mfstudio-rep').fill('22');
   await studio.locator('[data-mf-save]').click();
@@ -1586,7 +1613,7 @@ test('MON-04 challenge catalogue filters, editor entitlement and persisted certi
   await page.evaluate(()=>mfOpenStore('editor'));
   await store.locator('[data-mf-product="editor"]').click();
   dialog=page.getByRole('dialog',{name:'World Studio Full Control'});
-  await dialog.locator('[data-mf-tab="finance"]').click();
+  await selectStudioTab(dialog, 'finance');
   const budget=await page.evaluate(()=>state.club.budget);
   await dialog.locator('#mfstudio-budget').fill(String(budget+100000));await dialog.locator('[data-mf-save]').click();await dialog.locator('[data-mf-confirm]').click();
   await page.waitForFunction(()=>document.querySelector('[data-mf-status]')?.textContent.startsWith('Salvat local:'));
@@ -1609,7 +1636,7 @@ test('MON-07 Complete saves a Canada expansion and exports one Sandbox profile o
   await store.locator('[data-mf-store-tab="editor"]').click();
   await store.locator('[data-mf-product="editor"]').click();
   const studio = page.getByRole('dialog', { name: 'World Studio Full Control' });
-  await studio.locator('[data-mf-tab="worldbuilder"]').click();
+  await selectStudioTab(studio, 'worldbuilder');
   const division = await page.evaluate(() => myDiv());
   await studio.locator('#mfstudio-div').selectOption(String(division));
   const before = await page.evaluate(n => ({ count: divIds(n).length, state: JSON.stringify(state) }), division);
@@ -1680,7 +1707,7 @@ test('MON-07 RC2 keeps all demo products usable without displaying commercial pr
   await store.locator('[data-mf-product="editor"]').click();
   const editor = page.getByRole('dialog', { name: 'World Studio Full Control' });
   await noPrices(editor);
-  await editor.locator('[data-mf-tab="finance"]').click();
+  await selectStudioTab(editor, 'finance');
   await editor.locator('#mfstudio-budget').waitFor();
   await noPrices(editor);
   await editor.locator('[data-mf-close]').click();

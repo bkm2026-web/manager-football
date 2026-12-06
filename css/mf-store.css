@@ -32,3 +32,5 @@
 :root[data-mf-premium-stadium="oval"] .st-stadium-plan rect:nth-of-type(2){fill:#386858;rx:36px}
 :root[data-mf-premium-stadium="terrace"] .st-stadium-plan rect:nth-of-type(2){fill:#a3544d;rx:4px}
 @media(max-width:600px){.mfstore-editions{grid-template-columns:1fr}.mfchallenge-filters{grid-template-columns:1fr}.mfstore-tabs button{font-size:.72rem;overflow-wrap:anywhere}}
+
+.mfwe-tabs:has(.mf-editor-group){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:.5rem}.mf-editor-group{min-width:0;border:1px solid var(--line);border-radius:var(--hq-radius,8px);padding:.5rem}.mf-editor-group summary{cursor:pointer;font-weight:600;padding:.35rem}.mf-editor-group button{display:block;width:100%;margin:.3rem 0}

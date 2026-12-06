@@ -90,6 +90,7 @@
   const first=state.season+(state.seasonOver?1:0);
   const manual=(keys)=>{const d=delegation241();for(const k of keys){if(d.modes[k]==='manual'){const q=staffCandidate241(k);if(q)return 'Decizie manuală: '+q.text;}}return null;};
   const decisions=()=>{const d=delegation241();if(d.pending.length)return 'Decizii staff de aprobat';if(!state.live&&state.offers?.length){if(d.modes.sell!=='auto'||d.paused===state.stepN)return 'Oferte de transfer de rezolvat';for(const o of [...state.offers]){const q=staffCandidate241('sell');if(q?.args?.id===o.id)executeStaff241(q);if(state.offers.some(x=>x.id===o.id)){resolveOffer(o.id,'reject');delegationLog241({task:'sell',text:'Ofertă refuzată în limitele mandatului',role:staffFor241('sell').role},'Executat');}}}return null;};
+  let lastProgress=0;
   while(steps<2000){
    if(state.fired){reason='Manager demis';break;}
    if(delegation241().paused===state.stepN){reason='Delegarea staffului este suspendată';break;}
@@ -103,7 +104,7 @@
    }else runStep();
    if(state.stepN!==before)steps++;else if(!reason)throw Error('Simulare fără progres.');
    if(reason)break;
-   if(steps===1||steps%3===0)self.postMessage({progress:Math.min(99,Math.round(100*((state.season-first)+Math.min(1,state.week/Math.max(1,seasonLen())))/p.count)),steps,season:state.season,week:state.week,completed:Math.max(0,state.season-first+(state.seasonOver?1:0)),balance:state.club?.budget,squadValue:state.squad?.reduce((a,p)=>a+(Number(p.value)||0),0),staffLog:(delegation241().log||[]).slice(-5)});
+   if(steps===1||Date.now()-lastProgress>=250){lastProgress=Date.now();self.postMessage({progress:Math.min(99,Math.round(100*((state.season-first)+Math.min(1,state.week/Math.max(1,seasonLen())))/p.count)),steps,season:state.season,week:state.week,completed:Math.max(0,state.season-first+(state.seasonOver?1:0)),balance:state.club?.budget,squadValue:state.squad?.reduce((a,p)=>a+(Number(p.value)||0),0),staffLog:(delegation241().log||[]).slice(-5)});}
   }
   self.postMessage({raw:JSON.stringify(state),uid:uidCounter,steps,reason:reason||'Limită de siguranță',completed:Math.max(0,state.season-first+(state.seasonOver?1:0))});
  }
