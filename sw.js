@@ -1,11 +1,13 @@
 /* Manager Fotbal — cache of verified, complete PWA releases. */
 // BEGIN GENERATED PWA RELEASE
-const RELEASE = "3.0-global-pro-simulation";
-const SIGNATURE = "ad6ada1342fef4468da0a7af869d7eefc09eaf2a7fcd5a8bae162f2307e80ac1";
+const RELEASE = "3.1-seven-worlds-preview1";
+const SIGNATURE = "8f708ce43d6c1f6bd13122a3ee8dfa74a27873ac4cad590d16fe40a09010c09f";
 const ASSET_HASHES = {
-  "index.html": "8d78ae4fe971160a9ca2e7dec04cc5edff3292f4350e7aae40eb70467231f01b",
-  "start.html": "8d78ae4fe971160a9ca2e7dec04cc5edff3292f4350e7aae40eb70467231f01b",
+  "index.html": "9ba3ae3f970c2ee439caee2942a9bb007e3cb0292f7cb8daab5f9df1c90e0b13",
+  "start.html": "9ba3ae3f970c2ee439caee2942a9bb007e3cb0292f7cb8daab5f9df1c90e0b13",
   "css/game.css": "48b7077a6cdf721ca1dc81823a19750d4ca07e4cd57d116784c8f028151a7253",
+  "css/mf-interface.css": "7a35136fe9b4e18d88a253bdab749c869c1a753ef9d95d891d5b38277f4f2344",
+  "js/mf-interface.js": "d8dcb477aee4d1becc0da5646a749a9c73dcf16caedf43b36b1c6a9ffbe45ad3",
   "js/mf-i18n.js": "2a2ead68e743d429e7230ef2796519055afc596211be2e7294f00e316f9101ed",
   "js/mf-money.js": "90f38c1a09a4047ac9ab74911fe533c7d23ec991c41df192b36e887fe35122d5",
   "js/mf-challenges.js": "d8a9db5e1ab30da0c34ed6b4f7966db6bcf2649bc367489a9e91e16568b2d49c",
@@ -15,7 +17,7 @@ const ASSET_HASHES = {
   "js/drive-config.js": "70c6c806f00fce626162215e3d5f8ed788aac8de5e4b12225574dacf1bb43684",
   "js/stability.js": "e83f126f6f7ec705e1803987fdf0656d6688e2077a59ed9c7da985a9983e341a",
   "js/cloud-save.js": "3819abd2b2f36828f2f876b7b54e29a50cb1ef0d5608b23165b8e6285c7c1ee2",
-  "manifest.webmanifest": "dea8c896ebb188aa4b961aa512d1b311258ce9bb729ed9820b68e1cdd69948b3",
+  "manifest.webmanifest": "b949e4592e666fa86613ab36b89af62dcf384788c08dbda3981e67bd15e11dcc",
   "icon-192.png": "c0bda29287eb6557cdb1263edae92837f0f6944dc1ba7027b04e7b15cb603706",
   "icon-512.png": "1d26ce93e994da8a0fc277ea7e3efa0432ac97117c92002d27994d590e7967ac",
   "icon-maskable-512.png": "87b358d8ccc076bab9ae3aa34d5f4e7806c8d291effcd2170fc7b60e40954bb3",
@@ -26,7 +28,7 @@ const ASSET_HASHES = {
   "fonts/Barlow/Barlow-SemiBold.ttf": "86577cb32f8abe3673db53ca0f4221e6856751a4f6730c867e00f720f8bb1fc5",
   "fonts/Barlow/Barlow-Bold.ttf": "84e6a4d61e7c3e21f3c50ea6a4f7e5303a3467864c038be6ea3759bab8d547f9",
   "css/club-hq.css": "9458e9ef4b8557b00f6bf6aa2cd357b0f1948f7d834e45894bdcb4096ab14de2",
-  "js/club-hq.js": "a7a508960fd86e15d65c9babc2f950d5a3c518f018607dfc5a3e6fe0117a2fd2",
+  "js/club-hq.js": "c2bb04c1205a54ee56dd4fffb88ec919e1d2497cf24aeb288b2f7e62cd0f55cf",
   "css/mf-store.css": "5afb5516cbe475be64bd8594e2ed26414603e4bcc23bfeec951c487c77caa005",
   "js/mf-store.js": "7d202a6fef8ad6e10a5861f1333e981d75dcd49324c7659864035bce2abd2dac",
   "css/launch-hq.css": "0bf79ca31b3ea1b1ef1207827381b02acf3af392e8864b272f3e3778343f8fe1",

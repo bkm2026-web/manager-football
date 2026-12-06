@@ -1,3 +1,11 @@
+## MF 3.1 Seven Worlds Preview 1 · 6 decembrie 2026
+
+Build `3.1-seven-worlds-preview1`, aplicat peste Global PRO Simulation (`ad4186e`). [Jocul pe GitHub Pages](https://bkm2026-web.github.io/manager-football/).
+
+- Șapte teme gratuite, selectabile din bara de sus, meniul Club HQ și **Joc → Afișare**. Modern Football este implicită. Mobile First mută navigarea jos și pe desktop.
+- Tema se salvează pe dispozitiv. Preferința rămâne separată de carieră și de accentele premium. Sunt păstrate simularea PRO și corecțiile pentru salvările din Anglia D6.
+- Node 24: 222 verificări statice și 37 de teste țintite. Chromium a verificat toate cele șapte teme pe mobil și desktop, sincronizarea selectoarelor, persistența și salvarea carierei. Actualizarea PWA din Global PRO Simulation a păstrat șase cariere sintetice.
+
 ## MF 3.0 Global PRO Simulation · 6 decembrie 2026
 
 Build `3.0-global-pro-simulation`, pornind de la Global Final Build (`835a96b`). [Jocul pe GitHub Pages](https://bkm2026-web.github.io/manager-football/).

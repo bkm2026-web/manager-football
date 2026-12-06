@@ -117,6 +117,7 @@
       dialog.innerHTML=`<div class="hq-dialog-head"><div><span class="hq-kicker">CLUB HQ</span><h2 id="hq-menu-title">${editing?'Scurtăturile mele':'Meniul clubului'}</h2></div><button type="button" class="btn ghost small" data-hq-close data-mf-static>Închide</button></div><div class="hq-dialog-body"></div>`;
       const body=dialog.querySelector('.hq-dialog-body');
       if(!editing){
+        window.MFInterface?.mount(body);
         const edit=document.createElement('button');edit.type='button';edit.className='btn hq-primary hq-edit';edit.textContent='Personalizează navigarea';edit.addEventListener('click',()=>{editing=true;draw();});body.append(edit);
         for(const group of groups){const section=document.createElement('section');section.className='hq-menu-group';section.innerHTML=`<h3>${esc(group)}</h3><div class="hq-menu-grid"></div>`;for(const item of items.filter(x=>x[5]===group&&validItem(x))){const a=makeLink(item);a.addEventListener('click',e=>{if(!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey)dialog.close();});section.lastElementChild.append(a);}body.append(section);}
       } else {

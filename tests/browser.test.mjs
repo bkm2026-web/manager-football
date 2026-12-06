@@ -117,6 +117,58 @@ async function createCanadianCareer(page, { slotNumber = 2, navigate = true } = 
   return clubName;
 }
 
+test('switches all seven themes, synchronizes their controls and keeps career data', { timeout: 90_000 }, async t => {
+  const { page, errors } = await isolatedPage(t, { width: 390, height: 844 });
+  await createCanadianCareer(page);
+  const preference = page.locator('.mf-language-bar [data-mf-interface-select]');
+  assert.equal(await preference.inputValue(), 'modern');
+  const fingerprint = () => page.evaluate(() => [state.country, state.club.budget, state.stepN, slot]);
+  const before = await fingerprint();
+
+  await page.getByRole('button', { name: 'Meniu complet Club HQ' }).click();
+  const menu = page.locator('#hq-menu-dialog');
+  const menuPicker = menu.getByLabel('Temă interfață', { exact: true });
+  assert.equal(await menuPicker.inputValue(), 'modern');
+  await menuPicker.selectOption('elite');
+  assert.equal(await preference.inputValue(), 'elite');
+  await menu.getByRole('button', { name: 'Închide', exact: true }).click();
+
+  const themes = ['classic', 'modern', 'mobile', 'elite', 'minimal', 'retro', 'stadium'];
+  assert.deepEqual(await preference.locator('option').evaluateAll(options => options.map(option => option.value)), themes);
+  const backgrounds = new Set();
+  for (const width of [390, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const theme of themes) {
+      await preference.selectOption(theme);
+      assert.equal(await page.locator('html').getAttribute('data-mf-interface'), theme);
+      const layout = await page.evaluate(() => ({
+        background: getComputedStyle(document.documentElement).getPropertyValue('--bg').trim(),
+        pageFits: document.documentElement.scrollWidth <= innerWidth,
+        dockAtBottom: Math.abs(document.getElementById('dock').getBoundingClientRect().bottom - innerHeight) <= 1,
+      }));
+      assert.ok(layout.pageFits, `${theme} at ${width}px`);
+      if (theme === 'mobile') assert.ok(layout.dockAtBottom);
+      backgrounds.add(layout.background);
+    }
+  }
+  assert.equal(backgrounds.size, 7);
+  assert.deepEqual(await fingerprint(), before);
+
+  await page.reload();
+  await page.locator('#clubName').waitFor();
+  assert.equal(await preference.inputValue(), 'stadium');
+  assert.deepEqual(await fingerprint(), before);
+  await openGameMenuUX01(page);
+  await page.locator('#view').getByRole('link', { name: /Afișare/ }).click();
+  const settings = page.locator('.perf29panel').getByLabel('Temă interfață', { exact: true });
+  assert.equal(await settings.inputValue(), 'stadium');
+  await settings.selectOption('minimal');
+  assert.equal(await preference.inputValue(), 'minimal');
+  await page.locator('#mf-language').selectOption('en');
+  await page.locator('.perf29panel').getByLabel('Interface theme', { exact: true }).waitFor();
+  assert.deepEqual(errors, []);
+});
+
 test('starts an English career in the lowest English tier and persists GBP display', { timeout: 90_000 }, async t => {
   const { page, errors } = await isolatedPage(t, { width: 390, height: 844 });
   await page.goto(`${origin}/?error=isolated-test`);
@@ -337,7 +389,7 @@ test('opens the game menu and display preferences before selecting a career on d
   assert.equal(await page.locator('#gameMenuTitle:focus').count(), 1);
   await page.getByRole('link', { name: /Despre joc/ }).click();
   const release = await page.locator('meta[name="mf-release"]').getAttribute('content');
-  assert.equal(release, '3.0-global-pro-simulation');
+  assert.equal(release, '3.1-seven-worlds-preview1');
   await page.getByText(release.replace(/-beta$/, ' beta'), { exact: true }).waitFor();
   await page.getByRole('heading', { name: 'Ajutor și diagnostic', exact: true }).waitFor();
   await page.getByRole('button', { name: 'Raportează o problemă' }).click();

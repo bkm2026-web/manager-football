@@ -1,4 +1,4 @@
-# MF – Football World | 3.0 Global PRO Simulation
+# MF – Football World | 3.1 Seven Worlds Preview 1
 
 Beta disponibilă pe GitHub Pages. Administrezi un club fictiv, îți poți fonda propria echipă și joci offline după prima încărcare completă. Carierele noi au 79 de asociații, 174 de ligi și 2.590 de cluburi. Interfața este disponibilă în română și engleză, cu unele mesaje încă în română.
 
@@ -12,6 +12,7 @@ MF-009 actualizează recrutarea cluburilor AI. Motivele tranzacțiilor sunt vizi
 
 | Ce vrei să faci | Unde găsești opțiunea |
 | --- | --- |
+| Schimbă tema interfeței | Alege una dintre cele șapte teme gratuite din selectorul **Temă interfață**, din meniul Club HQ sau din **Joc → Afișare**. |
 | Fondează un club | Într-un slot liber, alege **Carieră nouă → Carieră liberă**. După dificultate și țară, apasă **Fondează** la pasul **Alege clubul**. |
 | Schimbă cariera sau mută salvarea | **Joc → Salvări și sloturi**. Aici găsești schimbarea slotului, importul și exportul. |
 | Deschide contul sau editorul | **Joc → Contul meu** pentru Google Drive. Pentru editor, activează **Full Control** ori **COMPLETE demo** din Magazinul MF, apoi deschide **Joc → World Studio Full Control**. |
