@@ -1,3 +1,11 @@
+## MF 3.0 Global PRO Simulation · TEST · 6 decembrie 2026
+
+Build `3.0-global-pro-simulation-test1`, pornind de la `d590fe9`.
+
+- În **Joc → Instrumente PRO → Simulare**, opțiunile de 1, 5 și 10 sezoane folosesc mandatul staffului. Simularea se oprește la decizii manuale sau la aprobări și salvează progresul valid. Anularea abandonează rularea curentă.
+- Verificări Node 24 pe TEST: 210 verificări statice, 11 teste Studio, 4 offline și 5 de confidențialitate. Chromium a verificat anularea, oprirea la pauză, redeschiderea carierei și reluarea până la finalul sezonului.
+- Intrările PRIV-01 sunt disponibile pe TEST. Mediul include corecțiile Global Final pentru culorile clubului, navigarea cu tastatura și salvările din Anglia D6.
+
 ## 3.0-global-final-build-test1 · Salvări în ligile extinse · 6 decembrie 2026
 
 - Corectează redeschiderea carierelor din piramidele cu peste 90 de cluburi interne, inclusiv carierele fondate în divizia 6 din Anglia. Limita la citire este acum de 120, iar fișierele păstrează formatul existent.

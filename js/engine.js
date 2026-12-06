@@ -3932,7 +3932,7 @@ let clubSub = 'general';
 const CLUB_SUBS = [['general','General'],['facilitati','Facilități'],['staff','Staff'],['finante','Finanțe'],['istoric','Istoric'],['setari','Identitatea clubului']];
 function viewClub(){
   const all = viewClubAll().split(/(?=\s*<section class="panel">)/).filter(x => x.trim());
-  const which = sec => { const m = sec.match(/<h2>([^<]+)/); const h = m ? m[1].trim() : '';
+  const which = sec => { const m = sec.match(/<h2\b[^>]*>([^<]+)/); const h = m ? m[1].trim() : '';
     if (/^Clubul|^Conducerea|^Bugetul/.test(h)) return 'general';
     if (/^Facilit/.test(h)) return 'facilitati';
     if (/^Staff/.test(h)) return 'staff';
