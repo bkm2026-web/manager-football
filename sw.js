@@ -1,20 +1,22 @@
 /* Manager Fotbal — cache of verified, complete PWA releases. */
 // BEGIN GENERATED PWA RELEASE
-const RELEASE = "2.9.5-mon07-complete-rc2";
-const SIGNATURE = "1e701d950777188ec19517792c43d2f1a451486290ad3c5fa3e88961099241b7";
+const RELEASE = "3.0-global-final-build";
+const SIGNATURE = "ad4bf22e47aac5385042a0b6dd2cca3540e0a0f3df2f21327dfa1561d9524b5a";
 const ASSET_HASHES = {
-  "index.html": "b78c002d78d17122f6058650624103db52166fe237d742667151b1eab51c7fc6",
-  "start.html": "b78c002d78d17122f6058650624103db52166fe237d742667151b1eab51c7fc6",
+  "index.html": "a9b44d0c653c0bf6bdb8325c3f4a43fd3a66855f8d64fe0de9e836db68755137",
+  "start.html": "a9b44d0c653c0bf6bdb8325c3f4a43fd3a66855f8d64fe0de9e836db68755137",
   "privacy.html": "450a289968f8ee6c81580342cfa23ebbecbebfb3d29d634f69b3cf7a89d1885d",
-  "css/game.css": "984c884b5fca24cca01eb5b6d5851cbce62e30bd5fb06a0d4c595048ad2d5f38",
+  "css/game.css": "48b7077a6cdf721ca1dc81823a19750d4ca07e4cd57d116784c8f028151a7253",
+  "js/mf-i18n.js": "2786f5412ac1ef3af02d802e68c0e7b667fd75039eb1d96ca584d8887c819876",
+  "js/mf-money.js": "90f38c1a09a4047ac9ab74911fe533c7d23ec991c41df192b36e887fe35122d5",
   "js/mf-challenges.js": "d8a9db5e1ab30da0c34ed6b4f7966db6bcf2649bc367489a9e91e16568b2d49c",
-  "js/engine.js": "3347ddc730fcf6f264fee94656337757fe779461f6b132a0a3ae03aa1e3b2c28",
-  "js/ui.js": "3c5969ad6a3d01cd0078d22f5a18b62056ebe6ec1de97d33f809e6fcd83f1d0a",
-  "js/world-editor.js": "604a9de8a4d531185e77f03ace43b1309f55f85d22feac6f9ab016e7b04a8ed2",
+  "js/engine.js": "104ffb150c3818decf912a9a94260be046f4d00f8f928d5908bdc4e5e12e1fd2",
+  "js/ui.js": "71fc6740f5d83b68f7aa431a72aba4e511a8016ef6770d814cb63a8a82a2d298",
+  "js/world-editor.js": "8f207c0326f465034bb181945530935dc08f231d218bd118b4bdeb84d1773789",
   "js/drive-config.js": "70c6c806f00fce626162215e3d5f8ed788aac8de5e4b12225574dacf1bb43684",
   "js/stability.js": "e83f126f6f7ec705e1803987fdf0656d6688e2077a59ed9c7da985a9983e341a",
   "js/cloud-save.js": "20f7b695605c787bb03ff0889709179a4612b2f2c3533d9524a77d2f61e0ad66",
-  "manifest.webmanifest": "4306049839429cc9542096c9ec3a7b4920d5d74a0b01c31227c4c8f17ab02889",
+  "manifest.webmanifest": "3b6e2d0e1870fee29d332da2f290df21bbaeb31ad66cb28955962aa130b29a77",
   "icon-192.png": "c0bda29287eb6557cdb1263edae92837f0f6944dc1ba7027b04e7b15cb603706",
   "icon-512.png": "1d26ce93e994da8a0fc277ea7e3efa0432ac97117c92002d27994d590e7967ac",
   "icon-maskable-512.png": "87b358d8ccc076bab9ae3aa34d5f4e7806c8d291effcd2170fc7b60e40954bb3",
@@ -25,12 +27,13 @@ const ASSET_HASHES = {
   "fonts/Barlow/Barlow-SemiBold.ttf": "86577cb32f8abe3673db53ca0f4221e6856751a4f6730c867e00f720f8bb1fc5",
   "fonts/Barlow/Barlow-Bold.ttf": "84e6a4d61e7c3e21f3c50ea6a4f7e5303a3467864c038be6ea3759bab8d547f9",
   "css/club-hq.css": "9458e9ef4b8557b00f6bf6aa2cd357b0f1948f7d834e45894bdcb4096ab14de2",
-  "js/club-hq.js": "090cf898e1d58ab73ba1f784f69ee12e2e631b906f7cede388048b8c225a355a",
+  "js/club-hq.js": "a7a508960fd86e15d65c9babc2f950d5a3c518f018607dfc5a3e6fe0117a2fd2",
   "css/mf-store.css": "5afb5516cbe475be64bd8594e2ed26414603e4bcc23bfeec951c487c77caa005",
-  "js/mf-store.js": "a2bf7852c310b043ec08941c8bdf54546d4b341fb541751958289567ab599a03",
-  "css/launch-hq.css": "44af6ffd1492651fcf11f19ef4ff474e398feacdbd6d2d233433e0a79b950149",
-  "js/launch-hq.js": "370ac1a37f7ba3b144084f771477d9afb19a434f04aa66af08dd8af60fe7495f",
-  "js/mf-profile.js": "0a58214de7ee6a5089193c041e66023c67748e3739625cbb8e99c41ebd5ec8fe"
+  "js/mf-store.js": "b5e7b4aac1d23fba6c14513b8d609231ec5c430347306b547142aaecacfbaa93",
+  "css/launch-hq.css": "0bf79ca31b3ea1b1ef1207827381b02acf3af392e8864b272f3e3778343f8fe1",
+  "js/launch-hq.js": "481ba988b8c16f3f44c339cdca8c2d9ea5dd75b23be41d83f70364130fa33c6a",
+  "js/mf-profile.js": "0a58214de7ee6a5089193c041e66023c67748e3739625cbb8e99c41ebd5ec8fe",
+  "js/mf-community.js": "4ee08b522d66a4238fee9e33067ccdb59cf4f8e1b24fab9c45b74b4a40cf7f98"
 };
 // END GENERATED PWA RELEASE
 
@@ -106,8 +109,8 @@ function repairRelease() {
     const missing = await Promise.all([...assets.keys()].map(async asset =>
       await cache.match(asset) ? null : asset,
     ));
-    const entries = await Promise.all(missing.filter(Boolean).map(async asset => [asset, await verifiedFetch(asset)]));
-    await Promise.all(entries.map(([asset, response]) => cache.put(asset, response)));
+    // Repair one verified resource at a time to bound memory on mobile.
+    for (const asset of missing.filter(Boolean)) await cache.put(asset, await verifiedFetch(asset));
     await recordRelease(cache);
     return cache;
   })().finally(() => { repairTask = null; });
@@ -127,11 +130,11 @@ async function installRelease() {
     return;
   }
 
-  // Fetch and verify every file before populating the release cache. The marker is written last.
-  const entries = await Promise.all([...assets.keys()].map(async asset => [asset, await verifiedFetch(asset)]));
+  // Stage verified files sequentially; the marker is written only after all succeed.
+  // The new worker cannot activate until installation succeeds.
   const cache = await caches.open(CACHE);
   try {
-    await Promise.all(entries.map(([asset, response]) => cache.put(asset, response)));
+    for (const asset of assets.keys()) await cache.put(asset, await verifiedFetch(asset));
     await recordRelease(cache);
   } catch (error) {
     await caches.delete(CACHE);

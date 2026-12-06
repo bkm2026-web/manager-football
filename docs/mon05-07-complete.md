@@ -2,6 +2,10 @@
 
 Build `2.9.5-mon07-complete-rc1`. Bază GitHub: PRIV-01, `64c34ce28e3ff36bbc592642daa5ade1cd58672d`. Include toate fișierele pachetului MON-04. Nu publicați direct pe main. Toate prețurile și activările sunt demonstrative; nu există checkout, facturare sau licențe comerciale active.
 
+## Publicare web
+
+Funcțiile MON-04–MON-07 au fost pregătite pentru buildul de producție `2.9.5-complete`, pe baza `58d3b25`. Politica revizuită din PRIV-01 rămâne în TEST. Rezultatele de mai jos descriu candidatul de test și integrarea sa. Pentru punctele deschise, vezi [roadmap](roadmap.md).
+
 ## MON-04 — catalog și provocări
 
 Catalogul și cele 20 de provocări sunt descrise în `docs/mon04-full-control.md`. PRO și ULTIMATE nu includ editorul; Full Control este separat sau inclus în COMPLETE. Prețurile rămân cele aprobate. În acest build, beneficiul PRO de șase sloturi este extins la Drive.

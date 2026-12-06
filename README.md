@@ -1,6 +1,16 @@
-# Manager Fotbal 2.9.5 LW32 RC2
+# MF – Football World | 3.0 Final Build
 
-Joc de management fotbalistic cu echipe fictive, cariere solo și acces offline după pregătirea resurselor. Buildul **2.9.5 LW32 RC2** adaugă recomandări pentru tactică, finanțe, lot și investiții. [Jurnalul de modificări](CHANGELOG.md)
+**Public-beta test build — not approved for production.** Manage a fictional club across 79 associations and 174 leagues, with 2,590 club identities in the expanded catalog for new careers. Play solo, found a club, build your legacy and share a self-reported career summary. English and Romanian are available; dynamic localization remains incomplete. Offline play requires initial resource preparation.
+
+## Getting started
+
+Use Node.js 24 and run `npm ci`, then serve the repository through a local HTTP server (for example `python3 -m http.server 8080`). Open `index.html` through that server. Run `npm run check:static` and `npm test` from the repository root. Historical save tests require the original Git history. Do not deploy this candidate before the [release gates](docs/final-build/acceptance.md) pass.
+
+The documentation below describes earlier releases and retains historical context; its production link is not a deployment of this Final Build.
+
+# Manager Fotbal 2.9.5 Complete
+
+Joc de management fotbalistic cu echipe fictive, cariere solo și acces offline după pregătirea resurselor. Buildul **`2.9.5-complete-rc2`** aduce 20 de provocări, World Studio Full Control cu World Builder, profilul global local și până la șase sloturi locale și Drive în edițiile demo eligibile. [Jurnalul de modificări](CHANGELOG.md)
 
 [Joacă pe GitHub Pages](https://bkm2026-web.github.io/manager-football/) · [Changelog](CHANGELOG.md) · [Dezvoltare și lansare](docs/development.md) · [Roadmap](docs/roadmap.md) · [Planul Google Play](docs/play-store.md)
 
@@ -12,8 +22,9 @@ MF-009 actualizează recrutarea cluburilor AI. Motivele tranzacțiilor sunt vizi
 | --- | --- |
 | Fondează un club | Într-un slot liber, alege **Carieră nouă → Carieră liberă**. După dificultate și țară, apasă **Fondează** la pasul **Alege clubul**. |
 | Schimbă cariera sau mută salvarea | **Joc → Salvări și sloturi**. Aici găsești schimbarea slotului, importul și exportul. |
-| Deschide contul sau editorul | **Joc → Contul meu** pentru sincronizarea Google Drive și **Joc → Editor carieră** pentru personalizare în PRO demo. |
-| Simulează un meci sau restul sezonului | **Meci → Simulare rapidă** pentru un meci. **Joc → Editor carieră → PRO demo → Simulare sezon** pentru restul sezonului. |
+| Deschide contul sau editorul | **Joc → Contul meu** pentru Google Drive. Pentru editor, activează **Full Control** ori **COMPLETE demo** din Magazinul MF, apoi deschide **Joc → World Studio Full Control**. |
+| Simulează un meci sau restul sezonului | **Simulează** pe cardul meciului pentru o etapă. Deschide **Joc → Instrumente PRO → Simulare** după activarea unei ediții demo eligibile pentru simularea avansată. |
+| Consultă profilul global | **Club → Profil global**. Exportul JSON al profilului este separat de backupurile carierelor. |
 | Verifică versiunea și actualizările | Versiunea apare în **Joc → Despre joc**. Comanda **Verifică actualizările** este în **Joc → Salvări și sloturi**. În aplicația instalată, apasă **Actualizează** când apare notificarea. |
 | Raportează o problemă | **Joc → Despre joc → Raportează o problemă** sau **Ghid → Ajutor și feedback**. Poți partaja, copia sau descărca raportul ca să îl trimiți dezvoltatorului. |
 
@@ -23,7 +34,7 @@ MF-010/011 adaugă progresul jucătorilor la **Lot → Antrenament** și aliniaz
 
 MF-012 adaugă previzualizarea modificărilor și revenirea la denumirea implicită pentru elementul selectat în **Joc → Editor carieră → PRO demo**. [Detaliile patch-ului](docs/mf-012.md)
 
-În timpul carierei, butonul **Joc** este în bara de sus. Din ecranul cu sloturi este disponibil **Meniu joc**. În **Club** găsești administrarea echipei, finanțele, facilitățile și identitatea clubului.
+În timpul carierei, deschide **Joc** din bara de sus sau din meniul complet Club HQ pe mobil. Din ecranul cu sloturi este disponibil **Meniu joc**. În **Club** găsești administrarea echipei, finanțele, facilitățile și identitatea clubului.
 
 ## Patch-uri publicate
 
@@ -298,3 +309,15 @@ Vezi docs/tests.md pentru testele preview-ului si limitele lor. Istoricul interm
 - La fiecare release, actualizeaza `mf-release` si `?v=` din ambele pagini, `RELEASE` / `CACHE_SUFFIX` din `js/stability.js` si identificatorul/verificarea din `sw.js`. Daca apar resurse noi, actualizeaza ambele liste offline.
 - Nu modifica ID-urile de salvare, cheile IndexedDB/localStorage sau configuratia OAuth pentru o simpla redenumire.
 - Instructiunile istorice de mai sus pot contine cai vechi; nu sunt instructiuni pentru repo1.
+
+### Global Alpha 3
+From Scratch is available in all associations, starting in the lowest playable division. See CHANGELOG.md for tests and limitations.
+
+### Alpha 4C: expansion preview
+`catalog/global-expansion-preview.json` lists 19 proposed lower divisions (12 fictional placeholder clubs each), with stable prospective keys and initial ratings. The same inventory is generated by `globalExpansionInventory()` in the engine. This is development data, not playable content; existing careers and catalog remain unchanged. The provisional names do not represent verified localities.
+
+### Alpha 6 — From Village to World Champion
+In the From Scratch challenge, open Club > Career to see the founding-club journey. Milestones are recorded from the start of tracking and remain after relegation. No financial rewards. Unknown legacy origins are not reconstructed.
+
+### Alpha 7: Global Community
+Club / Career offers a public summary, native share or clipboard, and JSON export. Review club names before sharing. Reports are self-reported, not certified. No server, no shared challenge seeds or club import in this build.

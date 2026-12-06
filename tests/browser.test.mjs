@@ -12,6 +12,7 @@ const mimeTypes = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
+  '.json': 'application/json',
   '.webmanifest': 'application/manifest+json',
   '.png': 'image/png',
   '.ttf': 'font/ttf',
@@ -55,7 +56,7 @@ after(async () => {
 });
 
 async function isolatedPage(testContext, viewport, serviceWorkers = 'block') {
-  const context = await browser.newContext({ viewport, serviceWorkers });
+  const context = await browser.newContext({ viewport, serviceWorkers, locale: 'ro-RO' });
   testContext.after(() => context.close());
   await context.route('**/*', route =>
     new URL(route.request().url()).origin === origin ? route.continue() : route.abort(),
@@ -95,7 +96,10 @@ async function createCanadianCareer(page, { slotNumber = 2, navigate = true } = 
     await page.locator('.w171steps[aria-label="Pas ' + step + ' din 6"]').waitFor();
     if (step === 3) {
       const country = page.locator('#w171country');
-      assert.equal(await country.locator('option').count(), 79);
+      assert.equal(await country.locator('optgroup option').count(), 79);
+      assert.equal(await country.locator('optgroup').count(), 6);
+      assert.equal(await country.inputValue(), '');
+      assert.ok(await page.getByRole('button', { name: 'Continuă', exact: true }).isDisabled());
       await country.selectOption('Canada');
     }
     await page.getByRole('button', { name: 'Continuă', exact: true }).click();
@@ -112,6 +116,36 @@ async function createCanadianCareer(page, { slotNumber = 2, navigate = true } = 
   await page.evaluate(() => window.mfAwaitLocal2915());
   return clubName;
 }
+
+test('starts an English career in the lowest English tier and persists GBP display', { timeout: 90_000 }, async t => {
+  const { page, errors } = await isolatedPage(t, { width: 390, height: 844 });
+  await page.goto(`${origin}/?error=isolated-test`);
+  await page.locator('#mf-language').selectOption('en');
+  await page.waitForFunction(() => document.documentElement.lang === 'en');
+  await page.locator('#mf-currency').selectOption('GBP');
+  await page.locator('[data-action="w171open"][data-slot="1"]').click();
+  await page.locator('[data-action="w171path"][data-v="zero"]').click();
+  const next = page.getByRole('button', { name: 'Continue', exact: true });
+  await next.click();
+  await next.click();
+  await page.locator('#w171country').selectOption('Anglia');
+  await next.click();
+  await next.click();
+  await next.click();
+  await page.locator('[data-action="w171start"]').click();
+  await page.locator('#clubName').waitFor();
+  await page.evaluate(() => window.mfAwaitLocal2915());
+  const initialBudget = await page.evaluate(() => state.club.budget);
+  assert.equal(await page.evaluate(() => myDiv()), 6);
+  assert.match(await page.locator('#budget').textContent(), /GBP/);
+
+  await page.reload();
+  await page.locator('#clubName').waitFor();
+  assert.equal(await page.locator('html').getAttribute('lang'), 'en');
+  assert.equal(await page.locator('#mf-currency').inputValue(), 'GBP');
+  assert.equal(await page.evaluate(() => state.club.budget), initialBudget);
+  assert.deepEqual(errors, []);
+});
 
 test('creates a career in slot 2 and restores it from IndexedDB after a reload', { timeout: 90_000 }, async t => {
   const { page, errors } = await isolatedPage(t, { width: 1280, height: 800 });
@@ -303,7 +337,7 @@ test('opens the game menu and display preferences before selecting a career on d
   assert.equal(await page.locator('#gameMenuTitle:focus').count(), 1);
   await page.getByRole('link', { name: /Despre joc/ }).click();
   const release = await page.locator('meta[name="mf-release"]').getAttribute('content');
-  assert.equal(release, '2.9.5-mon07-complete-rc2');
+  assert.equal(release, '3.0-global-final-build');
   await page.getByText(release.replace(/-beta$/, ' beta'), { exact: true }).waitFor();
   await page.getByRole('heading', { name: 'Ajutor și diagnostic', exact: true }).waitFor();
   await page.getByRole('button', { name: 'Raportează o problemă' }).click();
@@ -1326,48 +1360,6 @@ test('UX-01 compact command centre preserves controls and deduplicates all alert
 });
 
 
-test('PRIV-01 policy is accessible before opening a career and from support', { timeout: 60_000 }, async t => {
-  const { page, errors, context } = await isolatedPage(t, { width: 390, height: 844 }, 'allow');
-  await page.goto(`${origin}/?error=isolated-test`);
-  const entry = page.getByRole('link', {name:'Politica de confidențialitate',exact:true});
-  await entry.waitFor();
-  const popupPromise = page.waitForEvent('popup');
-  await entry.click();
-  const policy = await popupPromise;
-  await policy.getByRole('heading', {name:'Politica de confidențialitate',exact:true}).waitFor();
-  assert.equal(new URL(policy.url()).pathname, '/privacy.html');
-  assert.equal(await policy.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
-  assert.equal(await policy.locator('script').count(),0);
-  await policy.close();
-  await page.getByRole('button', {name:'Meniu joc',exact:true}).click();
-  await page.getByRole('link', {name:'Politica de confidențialitate',exact:true}).waitFor();
-  await page.getByRole('link', {name:/Despre joc/}).click();
-  await page.getByRole('link', {name:'Politica de confidențialitate',exact:true}).waitFor();
-  await page.getByRole('button', {name:'Raportează o problemă'}).click();
-  await page.getByRole('dialog',{name:'Raportează o problemă'}).getByRole('link',{name:'Politica de confidențialitate'}).waitFor();
-  await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
-  const standalone = await context.newPage();
-  const externalRequests = [];
-  standalone.on('request', request => {
-    if (new URL(request.url()).origin !== origin) externalRequests.push(request.url());
-  });
-  const direct = await standalone.goto(`${origin}/privacy.html`);
-  assert.equal(direct.status(), 200);
-  const policyHeading = standalone.getByRole('heading', { name: 'Politica de confidențialitate', exact: true });
-  await policyHeading.waitFor();
-  for (const width of [320, 390, 768, 1536]) {
-    await standalone.setViewportSize({ width, height: 844 });
-    assert.equal(await standalone.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
-  }
-  await context.setOffline(true);
-  const offline = await standalone.reload();
-  assert.equal(offline.status(), 200);
-  assert.equal(offline.fromServiceWorker(), true);
-  await policyHeading.waitFor();
-  assert.deepEqual(externalRequests, []);
-  assert.deepEqual(errors, []);
-});
-
 test('MON-04 challenge catalogue filters, editor entitlement and persisted certification', { timeout: 120_000 }, async t => {
   const { page, errors } = await isolatedPage(t, { width:390, height:844 });
   await createCanadianCareer(page);
@@ -1500,5 +1492,47 @@ test('MON-07 RC2 keeps all demo products usable without displaying commercial pr
   await center.getByRole('heading', { name: 'Provocări MF' }).waitFor();
   await noPrices(center);
   assert.equal(await center.getByRole('button', { name: 'Vezi în magazin', exact: true }).count(), 20);
+  assert.deepEqual(errors, []);
+});
+
+test('PRIV-01 policy is accessible before opening a career and from support', { timeout: 60_000 }, async t => {
+  const { page, errors, context } = await isolatedPage(t, { width: 390, height: 844 }, 'allow');
+  await page.goto(`${origin}/?error=isolated-test`);
+  const entry = page.getByRole('link', {name:'Politica de confidențialitate',exact:true});
+  await entry.waitFor();
+  const popupPromise = page.waitForEvent('popup');
+  await entry.click();
+  const policy = await popupPromise;
+  await policy.getByRole('heading', {name:'Politica de confidențialitate',exact:true}).waitFor();
+  assert.equal(new URL(policy.url()).pathname, '/privacy.html');
+  assert.equal(await policy.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+  assert.equal(await policy.locator('script').count(),0);
+  await policy.close();
+  await page.getByRole('button', {name:'Meniu joc',exact:true}).click();
+  await page.getByRole('link', {name:'Politica de confidențialitate',exact:true}).waitFor();
+  await page.getByRole('link', {name:/Despre joc/}).click();
+  await page.getByRole('link', {name:'Politica de confidențialitate',exact:true}).waitFor();
+  await page.getByRole('button', {name:'Raportează o problemă'}).click();
+  await page.getByRole('dialog',{name:'Raportează o problemă'}).getByRole('link',{name:'Politica de confidențialitate'}).waitFor();
+  await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
+  const standalone = await context.newPage();
+  const externalRequests = [];
+  standalone.on('request', request => {
+    if (new URL(request.url()).origin !== origin) externalRequests.push(request.url());
+  });
+  const direct = await standalone.goto(`${origin}/privacy.html`);
+  assert.equal(direct.status(), 200);
+  const policyHeading = standalone.getByRole('heading', { name: 'Politica de confidențialitate', exact: true });
+  await policyHeading.waitFor();
+  for (const width of [320, 390, 768, 1536]) {
+    await standalone.setViewportSize({ width, height: 844 });
+    assert.equal(await standalone.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+  }
+  await context.setOffline(true);
+  const offline = await standalone.reload();
+  assert.equal(offline.status(), 200);
+  assert.equal(offline.fromServiceWorker(), true);
+  await policyHeading.waitFor();
+  assert.deepEqual(externalRequests, []);
   assert.deepEqual(errors, []);
 });

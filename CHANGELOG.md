@@ -1,40 +1,171 @@
+# 3.0-global-final-build — 2026-12-06
+
+- Base: RC8 archive; no Git history. Public-beta test candidate, not stable production.
+- Financial and league audit tools now enumerate the expanded pyramid, validate the actual starting division, and reject incomplete financial runs. Added a configurable short AI financial stress test.
+- English localization of save transfer status, destination, and format messages; no sporting engine or save schema changes.
+- Geographic uniqueness and rural classification improvements deferred to 3.1 by owner agreement.
+- Node 22: 207 static checks, 24 targeted tests, one English D6 financial season and separate D6 rollover audit passed; 69 AI clubs in nine associations passed two synthetic settlement cycles. 500-cycle stress run timed out. Browser, physical mobile, real Drive, historic saves and complete dynamic localization remain open. See docs/final-build/acceptance.md.
+
+## Integrare pe TEST · 6 decembrie 2026
+
+- Baza ramurii de test: MON-07 RC2 (`08e634b`). Pachetul Global adaugă interfața RO/EN, afișarea opțională în alte monede și extinderea piramidei, inclusiv șase divizii în Anglia.
+- Politica PRIV-01 rămâne accesibilă online și offline pe TEST. Detaliile versiunilor MON-07 RC2 și PRIV-01 se păstrează în [istoricul ramurii](https://github.com/bkm2026-web/manager-football/blob/08e634bf794429710eb295f48facd58bc44b0279/CHANGELOG.md).
+- Node 24: 210 verificări statice și 4 teste offline trecute. În Chromium, actualizarea PWA din MON-07 RC2 a respins resurse lipsă sau amestecate și a păstrat toate cele șase cariere sintetice.
+- Verificările pentru instalare pe telefoane și sincronizarea Google Drive cu două dispozitive rămân în [planul de acceptare](docs/final-build/acceptance.md).
+
+# Global RC 8 — Release readiness (2026-12-06)
+
+- Updated release metadata and offline inventory; no gameplay or save schema changes. Static 207/207 and targeted tests 23/23 passed on Node 22.16.0. Chromium navigation blocked by administrator policy. Geographic gates remain open. Added manual acceptance matrix in docs/rc8/release-gates.md. No deployment; NO-GO.
+
+# Global RC 7 — Production validation
+
+- Release identifier updated; no sporting engine changes.
+- 207 static checks and 74 selected unit tests passed on Node 22.16.0. Two synthetic migrations from the original supplied archive passed. Browser suite blocked by missing playwright-core. Geographic gates remain unmet. No deployment or production approval. See docs/rc7/release-gates.md.
+
+## 3.0-global-rc6 — English live polish (2026-12-06)
+
+- Localize the live key-moment display, shots, opposition tactical decisions, substitution reasons and replay fallback labels; retain original saved strings and unknown events.
+- Base RC5 Preparation ZIP SHA-256 ebb4c4d8862324beea3a9d13578da018b769372c9bc35ec704139c525ea6243e. Node 22.16.0: static 207/207, localization 10/10, offline simulated 4/4. Static audit 628 marked nodes, zero candidates under its limited heuristic. Browser, full dynamic coverage, historic saves and real Drive not verified. Geographic gates remain open. No deployment.
+
+# RC5 geographic preparation (runtime RC4)
+
+- Added a read-only replacement planner and a 380-entry geographic backlog. No catalog replacements made: source extracts unavailable. Existing release gates remain open. See docs/rc5.
+
+## 3.0-global-rc4 — Final release audit (2026-12-06)
+
+- Updated release metadata, offline inventory and README. No sporting, storage or Drive code changes.
+- Base RC3 ZIP SHA-256 dbe545d14a25761586a2884901ac29ac1e9f0a30438ab6d5e82c380a9a6675ef. Node 22.16.0. Static 207/207; selected unit tests including offline 73/73; England season 50 matches, no reported errors or warnings. Strict geographic audit fails two gates; production approval withheld. See docs/rc4. No deployment.
+
+## 3.0-global-rc2 — Targeted release validation (2026-12-06)
+
+- Ten additional English match commentary patterns; original saved text and sporting engine unchanged. Added repeated synthetic lower-pyramid exchange test (10 cycles, 160 moves).
+- Base RC1 ZIP SHA-256 59f50551096dd679325e56c609ff59a6c1effeddf94ff645444119745f4ce6c2; Node 22.16.0. Targeted tests 15/15; static 207/207; heuristic static audit zero candidates. No full season, browser, historical migration or real Drive validation. See docs/rc2. No deployment.
+
+## 3.0-global-rc1 — Release preparation (2026-12-06)
+
+- English PWA metadata, release ID and asset versions, refreshed README and release gate checklist with draft store copy. No engine, save schema or Drive configuration changes.
+- Base Beta 5 ZIP (SHA-256 f404ac996ada02c1a578a75b942a10f6bb8dfbc020a416cdf7621b49b2387606); no Git history. Node 22.16.0. Static 207/207; selected global, engine, lineup, catalog and feedback tests 67/67; heuristic i18n audit zero candidates, 628 marked nodes. Logs in docs/rc1. Full suite, engine seasons, browser, historical saves, phone installation and real Drive not rerun. Production gates remain open; no deployment.
+
+## 3.0-global-beta5 — AI selection optimization (2026-12-06)
+
+- Cache effective player rating within each AI lineup sort only; retain stable order, tie-breaks and all sporting formulas.
+- Base: Beta 4 ZIP (no Git history). Node 22.16.0, seed 2917. Benchmark 200 clubs, 6000 plans per sample, five samples: median 250.66 ms baseline, 122.29 ms candidate; all sampled plans exactly equal. England D6 one-season audit 23 matches, 40067 AI matches, no errors/warnings; three-season audit 69 matches, no errors/warnings. Static 207/207; selected engine, lineup and activation tests 26/26. Raw reports in docs/beta5. No claims of mobile, memory, historical save or Drive validation; no deployment.
+
+## 3.0-global-beta4 — Stability validation (2026-12-06)
+
+- Added `--lowest` to the engine audit for From Scratch careers; report now includes season rows and AI match count. Added expansion identity tests to the default unit suite (suite not rerun here). No sporting engine or save changes.
+- Base: Beta 3 ZIP; no Git history. Node 22.16.0, seed 2917, accesibil. England top division and lowest division each completed one season (50 and 23 club matches respectively), no audit errors/warnings. Multi-country three-season command exceeded 240-second process limit; no completed report. Static 207/207. Raw reports in docs/beta4. No performance optimization demonstrated, browser, historical saves, phone or Drive validation; no deployment.
+
+## 3.0-global-beta2b — Challenge localization (2026-12-06)
+
+- English descriptions and goals for all 20 challenges, categories, eligibility, status and known progress details; preserve Romanian source strings, filter values and certification logic. Additional static gameplay labels localized.
+- Static audit: 432 marked nodes, 193 remaining heuristic candidates (previously 240). Not full English coverage.
+- Base: Beta 2 ZIP; Git SHA unavailable. Static 207/207; localization 7/7; full MON-04 run timed out after seven activation/codec cases. Browser, historical saves, full seasons and real Drive not verified. No deployment.
+
+## 3.0-global-beta2 — International localization candidate (2026-12-06)
+
+- Expanded the English dictionary by 386 entries compared with Beta 1; 372 literal interface elements explicitly marked for translation, plus controlled navigation labels and 14 legacy match-commentary templates. Original Romanian text, state values and IDs remain unchanged; unmatched commentary is preserved.
+- Added `node scripts/audit-i18n.mjs`, a heuristic inventory of untranslated static literals with Romanian diacritics (240 unique candidates remain; excludes dynamic text and strings without diacritics). English localization remains incomplete.
+- Base: Beta 1 ZIP, Git SHA unavailable. Node 22.16.0. Static 207/207; Global tests 33/33; core/lineup/catalog/feedback 31/31. Chromium launched but local HTTP navigation failed with ERR_BLOCKED_BY_ADMINISTRATOR. Full seasons, historical saves, offline phone installation and real Drive not tested. No deployment.
+
+## 3.0-global-beta1 — Stability candidate (2026-12-06)
+
+- Updated engine audit to include 19 expansion leagues and 228 provisional clubs; catalog gate now checks 174 leagues and 2590 unique names. No sporting or save schema changes.
+- Base: Alpha 7 ZIP; Git SHA unavailable. Node 22.16.0 (documented target Node 24). Global tests 30/30, core/catalog/lineup/feedback tests 31/31; catalog audit 5/5. Romania season seed 2917, accesibil, timed out at 9000 ms; no completed season established. Historical saves, browser, phone PWA and real Drive not verified. No deployment.
+
+## 3.0-global-alpha7 - Global Community (2026-12-06)
+
+- Public career summary in Club / Career, bilingual text sharing and JSON export, without account identifiers or financial data. Self-reported, sandbox and partial-history labels. No server or leaderboard.
+- Base: Alpha 6 archive; Git commit unavailable. Static 207/207 and community tests 3/3 passed. Browser sharing, historical saves, phone installation and Drive not tested. No deployment.
+
+## 3.0-global-alpha6 (2026-12-06) — From Village to World Champion
+
+- Free milestone journal in the existing From Scratch career screen, tracking the founding club, first promotion, top tier, academy level 3, 10,000-seat stadium, national, continental and world titles. RO/EN panel; observed milestones retain their season and stop updating after leaving the founding club. No gameplay or monetary rewards. Unknown legacy origins are not inferred.
+- Base: supplied Alpha 5B archive; no Git history. Static 199/199; dedicated tests 3/3 including English tier six, seed 2917, and synthetic milestones. Full seasons, browser, historical saves, phone PWA and Drive not verified; no deployment.
+
+## 3.0-global-alpha5b (2026-12-06)
+
+- Lower-tier recurring revenue ceilings derive from national second-tier ceilings (42% per additional tier); Romanian ceilings unchanged. Wage scaling uses the same base. New non-Romanian lower-tier clubs receive smaller starting budgets and venues. Existing balances and contracts are not rewritten; future revenue and wage offers can change. Parameters are fictional, not calibrated against real accounts.
+- Base: Alpha 5 ZIP, no Git commit available. Static 199/199; economy and currency tests 4/4; activation test passed (England tier 6, seed 2917). No full season, browser, historical saves, phone or Drive validation; no deployment.
+
+## 3.0-global-alpha5 — International Economy (display foundation)
+
+- Optional EUR equivalents in GBP, USD, BRL, JPY and RON on main engine-rendered screens; fixed fictional rates, not live FX. EUR remains the primary amount, accounting and input currency. Preference separate from saves. Historical messages and hard-coded EUR fields unchanged.
+- No changes to sporting or economic balance formulas. Base: supplied Alpha 4D archive; no Git history.
+- Static 199/199; global tests 22/22 (including English tier-six initialization, seed 2917). English full-season command timed out; browser, historical saves, phone PWA and Drive not verified. No deployment.
+
+## 3.0-global-alpha4d — Expanded World
+
+- New careers use 174 leagues and 2,590 clubs, including 19 additional divisions and 228 provisional fictional clubs. Existing careers without deepPyramidVersion retain the original structure.
+- Dynamic domestic and foreign fixtures, onboarding and tier 5/6 economic defaults. Save validation permits up to 99 domestic clubs (IDs below 100).
+- Node VM: 12 focused tests passed, seed 2917; English sixth-tier career, calendar and save validation. Full seasons, browser, historical saves and Drive remain unverified.
+
+## 3.0-global-alpha4b — Deep Football Pyramid (foundation)
+
+- Generic adjacent lower-tier exchanges for domestic and foreign season settlement, excluding clubs already selected for tier 1/2 exchange; two direct exchanges per boundary. Romanian special rules unchanged.
+- Cup preliminary selection includes all domestic tiers.
+- No new divisions activated: catalog, career construction, finance, save validation and UI still require versioned integration. Existing IDs and catalog unchanged.
+- Checks: static 191/191; synthetic pyramid 5/5; catalog identity, onboarding and localization 8/8. Full seasons, browser, historical saves, phone PWA and real Drive not run. No deployment. Base: supplied Alpha 4 ZIP, no Git history.
+
+## 3.0-global-alpha4 — National identity (partial expansion)
+
+- 405 display-only club aliases across 10 associations using existing GeoNames localities; Romanian labels, engine keys and geography catalog unchanged. Fictional combinations, not licensed real clubs. Existing geographic careers also display the updated aliases; custom names take precedence.
+- Expanded player first/surname pools in the same 10 associations; existing saved player names are not rewritten. Future generated names may differ for identical seeds.
+- No league expansion or promotion/relegation changes: requires a separate versioned simulation migration.
+- Checks: 191 static, 7 catalog/onboarding/localization tests, 2 identity tests (see test run). Browser, historical saves, full seasons and real Drive not verified. Base: supplied Alpha 3 ZIP; no Git history or deployment.
+
+## 3.0 Global Alpha 3 - 2026-12-06
+
+- From Scratch now supports all 79 associations and starts in their lowest playable tier. Romania retains four tiers. Promotion achievements only credit tiers actually reached from below; existing achievement IDs and legacy defaults remain.
+- Shared division lookup for onboarding and career creation; removed the inactive zero-valued continental boost. RO/EN onboarding wording updated.
+- Base: supplied Alpha 2 ZIP; Git commit unavailable. Static checks 191/191; localization/onboarding 6/6; synthetic career creation (seed 2917, Realist, Romania, England, Canada) 3/3. No full season, browser, historical save or cloud verification. No deployment. Country economy and competition rules remain partly Romania-based.
+
+## 3.0 Global Alpha 2 — 2026-12-06
+
+- Base: supplied MF-3.0-Global-Alpha1.zip (no Git history).
+- RO/EN selector, browser-language default, independent local preference, presentation-only dictionary and English country labels. Initial onboarding and main navigation partially localized; untranslated strings retain Romanian. No simulation or save schema changes.
+- Offline inventory includes the localization module; active entry aliases and release URLs updated. Legacy entry and Drive configuration unchanged.
+- Checks: 191/191 static; 5/5 focused localization/onboarding tests. Six historical save tests blocked by missing Git history. Chromium navigation blocked by administrator policy; real browser, offline installation and cloud acceptance remain outstanding.
+- No deployment or merge. Full gameplay localization remains a separate task.
+
 # Changelog
 
 Istoricul patch-urilor pentru Manager Fotbal, cu modificările, testele executate și linkurile GitHub.
 
-## MON-07 RC2 · Magazin fără prețuri afișate · 6 decembrie 2026
+## 3.0 Global Alpha 1 · 6 decembrie 2026
 
-Build `2.9.5-mon07-complete-rc2`, patch TEST peste MON-07 RC1 (`5071e644`).
+Build local `3.0-global-alpha1`, bază `01affac186121a0795b3e7996ac035e4cb8b9e4e`; nepublicat.
 
-- Elimină afișarea prețurilor comerciale din cardurile tuturor categoriilor MF Store, pachetele tematice, centrul provocărilor și antetul World Studio. Catalogul, valorile interne și drepturile demo rămân neschimbate; plățile sunt dezactivate. Nu este o ascundere a valorilor din codul-sursă sau istoricul Git.
-- Au trecut 186/186 verificări statice, 10/10 teste Studio, două verificări de catalog și drepturi și patru teste Chromium. Actualizarea PWA din RC1 a păstrat cele trei sloturi de test. Motorul este identic cu RC1.
+- Identitate de lansare MF – Football World; selecție explicită a țării, grupată pe șase regiuni, cu alegere aleatorie. Fără țară preselectată pentru carierele obișnuite.
+- Catalogul, motorul sportiv, cheile și formatele salvărilor și accesul offline sunt păstrate. Provocarea existentă De la zero rămâne legată de România și Liga 4.
+- Verificări: 183/183 statice PASS; 3/3 teste catalog și onboarding PASS; un sezon România PASS (seed 2917, 53 meciuri, fără erori sau avertismente). Auditul Anglia/Canada nu a fost finalizat; browser, PWA pe dispozitiv, migrare istorică și Drive real nevalidate. Nu este o versiune de producție.
+- Interfața rămâne în română, cu branding englezesc; traducerea integrală, economia, extinderea ligilor și Road to Glory global rămân etape următoare. Vezi `docs/global-roadmap.md`.
 
-## MON-05–07 · Complete Edition · 6 decembrie 2026
+## 2.9.5 Complete RC2 · 6 decembrie 2026
 
-Build `2.9.5-mon07-complete-rc1`, candidat cumulativ TEST pe baza PRIV-01 (`64c34ce28`), cu MON-04 inclus.
+Build `2.9.5-complete-rc2`, pe baza `6fa1d02`, cu modificarea de interfață validată în TEST la `08e634b`. [Jocul pe GitHub Pages](https://bkm2026-web.github.io/manager-football/).
 
-- World Builder: cluburi noi în ligi regulate, 2/4 manșe, fond de premiere, cupă și promovări directe configurabile în sistemele eligibile. Validare, preview și Sandbox; fără ligi noi sau formate arbitrare.
-- Profil global local al carierelor confirmate: UUID, deduplicare, statistici și trofee separate autentic/Sandbox, export/import, ștergere separată. Fără clasament online.
-- Șase sloturi Drive pentru PRO/ULTIMATE/COMPLETE, marcaje compatibile 1–3 și 4–6, conflicte și legături existente protejate. Contract de verificare a licențelor semnate, prototip neconectat la joc. Nicio plată reală.
-- Static 186/186, teste noi 8/8, regresii 39/39. Sezon Canada extins complet și sezon următor; Chromium inline și Drive simulat. QA-FINAL real rămâne necesar. [Raport](docs/mon05-07-complete.md).
+- Magazinul MF, pachetele tematice, centrul Provocări și World Studio afișează edițiile și produsele demo fără prețuri comerciale. Activările demo păstrează drepturile din Complete Edition.
+- Au trecut 183 de verificări statice, 10 teste Studio, două verificări de catalog și drepturi și șase teste Chromium de interfață și PWA. Actualizarea de la `2.9.5-complete` a păstrat toate cele șase sloturi locale de test.
 
-## MON-04 · Full Control & Challenges · 6 decembrie 2026
+## 2.9.5 Complete · 6 decembrie 2026
 
-Build `2.9.5-mon04-full-control-rc1`, candidat TEST pe baza `64c34ce28` (PRIV-01).
+Build `2.9.5-complete`, cu MON-04–MON-07 portate din `5071e64` peste `58d3b25`. [Jocul pe GitHub Pages](https://bkm2026-web.github.io/manager-football/).
 
-- Drepturi separate: PRO 49,99 lei, ULTIMATE 89,99 lei, World Studio Full Control 139,99 lei, Complete Edition 179,99 lei. Colecții vizuale 4,99 lei fiecare, cinci variante premium; pachete tematice și pachet complet de provocări. Exclusiv demo.
-- 20 de provocări cu progres persistat, obiective măsurabile, centru și palmares local. Hook-uri comune pagină/Worker, fără modificarea formulelor sportive/economice. Editările artificiale invalidează certificarea.
-- Editor extins: sponsori, cluburi și contracte AI. Formatele ligilor și limitele de integritate sunt păstrate.
-- Static 178/178; MON-04 10/10 (inclusiv sezon real U23 și editor extins), regresii 29/29; cinci etape identice cu PRIV-01 fără provocare. Chromium inline, stocare simulată, Worker real; testele publice complete rămân necesare. [Detalii](docs/mon04-full-control.md).
+- Magazin demo cu 20 de provocări, World Studio Full Control separat și COMPLETE cu acces la World Builder.
+- World Builder extinde ligile regulate eligibile, regenerează calendarul și aplică fondul de premiere într-o carieră Sandbox. Profilul global local se poate exporta și importa separat de cariere.
+- PRO, ULTIMATE și COMPLETE oferă până la șase sloturi locale și Drive. Legăturile existente se păstrează și după revenirea la FREE.
+- Au trecut 183 de verificări statice și simulări în România, Anglia și Canada. Actualizarea PWA din Early Access a păstrat toate cele șase sloturi locale populate cu cariere sintetice.
+- PRIV-01 rămâne în TEST. Pentru verificările reale și dependențele de lansare, vezi [roadmapul actual](docs/roadmap.md).
 
-## PRIV-01 · Politica de confidențialitate · 6 decembrie 2026
+## 2.9.5 Early Access · 6 decembrie 2026
 
-Build `2.9.5-priv01-policy-rc1`, candidat TEST instalat peste UX-01 (`97d42be`).
+Build `2.9.5-early-access`, pe baza UX-01 (`97d42be`). [Jocul pe GitHub Pages](https://bkm2026-web.github.io/manager-football/).
 
-- Pagină în română, adaptată pentru mobil și desktop, disponibilă offline și accesibilă fără cont de joc. Acces din ecranul de pornire, Joc, Despre joc, Contul meu și formularul de feedback.
-- Descrie stocarea locală, sincronizarea Drive, Cloudflare Web Analytics, GitHub Pages/Issues, exportul și ștergerea datelor, edițiile demo și drepturile RGPD. Nu modifică motorul, salvările sau configurarea OAuth și Cloudflare.
-- Proiect TEST: identitatea operatorului, contactul privat, temeiurile juridice și condițiile de retenție/transfer rămân de confirmat înainte de publicare. Vezi `docs/priv01-policy.md`.
-- Static 170/170. Chromium a verificat accesul direct online și offline, precum și afișarea la patru lățimi, fără cereri externe de pe pagina politicii.
+- Centru de comandă compact, cu alerte grupate, tutorial, recorduri și suport.
+- Magazin MF demo și World Studio, cu ediții demonstrative, produse de personalizare și simulare avansată. Jocul de bază rămâne gratuit.
+- Șase sloturi locale în PRO/ULTIMATE demo. Google Drive sincronizează sloturile 1–3. Carierele existente în sloturile 4–6 se pot deschide și exporta și în FREE.
+- Au trecut verificările statice (167/167), testele unitare și simulările din România, Anglia și Canada. Actualizarea PWA de la LW33 a păstrat toate cele trei sloturi din proba sintetică.
 
 ## UX-01 · Centru de comandă compact · 6 decembrie 2026
 
@@ -337,3 +468,26 @@ Build `2.9.17-preview1-repo1`, commit de producție `61af821`.
 
 - Carierele noi au 79 de țări și 155 de ligi, numărând toate diviziile. Lista **Străine** afișează 78 de țări, deoarece țara în care joci are propria secțiune. Carierele începute în catalogul anterior păstrează acel univers.
 - Catalogul de preview conține 1.604 denumiri provizorii. Detaliile versiunii și limitele testelor anterioare sunt documentate separat. [README](README.md) · [Teste istorice](docs/tests.md)
+
+## 3.0-global-alpha4c - expansion inventory preview
+- Based on the supplied Alpha 4B archive (Git commit unavailable).
+- Added deterministic, isolated inventory of 19 proposed leagues and 228 provisional fictional clubs. No live league activation or save migration. Existing club keys and Romanian competitions unchanged.
+- Blocking issue: domestic team IDs must remain below 100 in the existing lookup; England's planned 92 teams fit, but Argentina's planned 90 teams also need capacity checks, and all career setup, save and economic paths require integration. The current career builder handles only four tiers, and its lower tiers are Romania-specific.
+- Provisional labels are not real localities and are not GeoNames records. Browser, full-season and historic-save verification remain outstanding.
+
+## 3.0-global-beta2c — 2026-12-06
+- Base: supplied MF-3.0-Global-Beta2B.zip (no Git history available).
+- Added 193 English translations for the remaining static audit candidates and marked their literal presentation nodes; Romanian source text and save values retained. Updated release identifiers and PWA inventory.
+- Static checks 207/207; localization tests 8/8; heuristic static audit zero remaining candidates in its scanned elements. This is not a comprehensive UI or dynamic-message audit.
+- No sporting or financial formula changes intended. Browser, offline installation, historical saves, Drive and full seasons not verified. No deployment or merge performed.
+
+## 3.0-global-beta3 — Authentic Football World (partial)
+- Added 228 country-style display aliases for expansion clubs, using 224 existing attributed GeoNames localities; unchanged engine names, keys, ratings, and save schema. Shared localities are explicitly provisional.
+- Audit includes expansion aliases but strict release gate still rejects shared-locality placeholders and pending rural classifications.
+- No new source extracts or external rural verification; 152 pending classifications remain. Browser, full seasons and historical saves not verified.
+
+## 3.0-global-rc3 - 2026-12-06
+
+- Stage SHA-256 verified PWA resources sequentially during installation and repair to limit concurrent response buffering. Publish the release marker only after success; failed new installations delete the new cache, not the previous cache.
+- Added `npm run test:offline`: four synthetic service-worker tests for offline navigation/assets, rejected corrupt update, cache repair and previous-release fallback.
+- Static checks: 207/207 PASS; synthetic offline tests: 4/4 PASS (Node 22.16.0). Real browser/Android installation, historical migration, Drive and memory benchmark NOT RUN. Engine and save formats unchanged. Base: supplied RC2 ZIP; no Git history or deployment.

@@ -1,4 +1,24 @@
-# v2.9.17 – World Expansion Stable
+# Roadmap Manager Fotbal
+
+## După Complete Edition
+
+Referință web `2.9.5-complete`. MON-04–MON-07 livrează cele 20 de provocări, World Builder pentru ligi regulate eligibile, profilul global local și șase sloturi Drive pentru edițiile demo eligibile. Activările sunt demonstrative. [Funcții și limite MON-04–MON-07](mon05-07-complete.md)
+
+| Punct | Ce rămâne | Dependențe și criteriu de acceptare |
+| --- | --- | --- |
+| QA-FINAL · dispozitive | Test pe Android fizic și desktop pentru actualizarea PWA, mod offline, IndexedDB, șase sloturi, import/export, navigare și performanță. | Două dispozitive, versiuni de browser consemnate și copii sintetice din versiunea anterioară. Verifică fiecare slot după actualizare și revenirea cu backup compatibil. |
+| MON-07 · Google Drive real | Exercită sloturile 4–6 pe două dispozitive, recuperarea, reviziile concurente, expirarea sesiunii și izolarea conturilor. | Două conturi Google de test, aplicația actualizată pe ambele dispozitive și copii sintetice. Testul trece când datele se păstrează la recuperare și conflictul păstrează ambele revizii. Simularea automată a serviciului a trecut. |
+| QA-FINAL · cariere lungi | Verifică trecerile de sezon într-un univers extins, schimbarea țării, provocările lungi și echilibrul la mărimea maximă a ligii. | Fixture-uri reproductibile pentru univers standard și Sandbox. Audit de 100 de sezoane cu verificarea calendarelor, promovărilor, premiilor și integrității salvării. Un sezon complet în Canada extinsă a trecut deja. |
+| PRIV-01 · PLAY-01–03 | Completează identitatea operatorului, contactul privat, temeiurile, retenția, transferurile și decizia privind analiticele. Actualizează inventarul datelor cu profilul global și sloturile Drive 4–6. | Date și aprobare de la proprietar, configurări reale Cloudflare și Google. Publică politica HTTPS aprobată și înregistrează URL-ul în OAuth. [Proiectul din TEST](https://github.com/bkm2026-web/manager-football/blob/codex/test-environment/docs/priv01-policy.md) · [Inventarul datelor](data-safety.md) |
+| Distribuție Android | Continuă traseul PLAY-06–PLAY-16 cu domeniu, identificator Android, pachet semnat, Digital Asset Links, declarații și pistă de test. | Cont Play Console, originea definitivă, politica publică și QA real pe telefon. [Roadmap Google Play](play-store.md) |
+| Licențiere și plăți | Implementează un backend pentru conturi și drepturi, achiziții, restaurare, rambursări și revocare. | Decizie pe canalul de vânzare, furnizor de plată și reguli comerciale aprobate. Validează tot fluxul în sandbox înainte de activare. Verificatorul de licențe rămâne un prototip independent. |
+| World Builder · extinderi | Decide dacă sunt necesare ligi și țări noi, reducerea numărului de echipe, formate speciale și cupe continentale personalizate. | QA pe universurile curente, reguli aprobate pentru calendar și promovări, plan de compatibilitate înaintea oricărei extinderi de format. |
+| Profil global · sincronizare | Decide dacă profilul trebuie sincronizat automat între dispozitive. | Model de cont și reguli de deduplicare și conflict. Exportul și importul JSON acoperă deja transferul manual. |
+| MF-015 · suport | Confirmă livrarea prin e-mail la prima aprobare reală. Canalul privat pentru rapoarte rămâne amânat. | Preferințe de notificare GitHub ale proprietarului. Canalul privat depinde de alegerea și accesul la serviciul de primire. [Fluxul de raportare](mf-015.md) |
+
+Ordinea propusă este QA-FINAL și Google Drive real în paralel cu finalizarea PRIV-01. După aceste verificări, continuă distribuția Android și decide dacă lansezi licențierea comercială. Extinderile World Builder și sincronizarea profilului au nevoie de o decizie separată de produs.
+
+## Arhivă · v2.9.17 World Expansion Stable
 
 Preview 1 are 79 de asociații jucabile și 1.604 denumiri provizorii. Milestone-ul vizează verificarea catalogului, stabilitatea salvărilor și completarea testelor înainte de lansarea stabilă.
 

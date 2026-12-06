@@ -25,3 +25,7 @@ python scripts/catalog-localities.py /cale/catre/extrase /tmp/mf-inventory.json 
 node --test tests/catalog.test.mjs
 npm run pwa:generate
 ```
+
+## Beta 3: expansion identities
+
+`expansion-identity.json` assigns 228 fictional display labels to the existing expansion keys. It reuses 224 previously attributed GeoNames localities from the v1 register (same country, PPL, population 1–5000); multiple independent fictional clubs may share a locality. No new locality records were downloaded or independently verified. These are shared-locality placeholders, not unique new villages; the 152 pending rural classifications in v1 remain open. Real-club name collisions have not been independently checked. Source attribution and licence above apply. Regenerate with `python3 scripts/expansion-identity.py` and `npm run pwa:generate`.
