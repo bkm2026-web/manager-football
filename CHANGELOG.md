@@ -2,6 +2,15 @@
 
 Istoricul patch-urilor pentru Manager Fotbal, cu modificările, testele executate și linkurile GitHub.
 
+## 3.0 Global Alpha 1 · 6 decembrie 2026
+
+Build `3.0-global-alpha1`, pe baza `01affac`. [Jocul pe GitHub Pages](https://bkm2026-web.github.io/manager-football/).
+
+- Identitate de lansare MF – Football World; selecție explicită a țării, grupată pe șase regiuni, cu alegere aleatorie. Fără țară preselectată pentru carierele obișnuite.
+- Catalogul, motorul sportiv, cheile și formatele salvărilor și accesul offline sunt păstrate. Provocarea existentă De la zero rămâne legată de România și Liga 4.
+- Au trecut 183 de verificări statice și probele de catalog și onboarding. În Chromium au fost verificate alegerea aleatorie, revenirea din provocarea românească la selecția liberă și fondarea unui club în Canada. Actualizarea PWA din Complete RC2 a păstrat toate cele șase sloturi de test. Simulările în România, Anglia și Canada au trecut.
+- Interfața rămâne în română, cu branding englezesc; traducerea integrală, economia, extinderea ligilor și Road to Glory global rămân etape următoare. Vezi `docs/global-roadmap.md`.
+
 ## 2.9.5 Complete RC2 · 6 decembrie 2026
 
 Build `2.9.5-complete-rc2`, pe baza `6fa1d02`, cu modificarea de interfață validată în TEST la `08e634b`. [Jocul pe GitHub Pages](https://bkm2026-web.github.io/manager-football/).

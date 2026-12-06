@@ -74,7 +74,7 @@ test('opens the current game through the legacy preview alias on mobile', { time
   const slots = page.getByRole('button', { name: 'Carieră nouă' });
   await slots.first().waitFor();
   assert.equal(await slots.count(), 3);
-  assert.equal(await page.title(), 'Manager Fotbal');
+  assert.equal(await page.title(), 'MF – Football World');
   assert.deepEqual(errors, []);
 });
 
@@ -95,7 +95,10 @@ async function createCanadianCareer(page, { slotNumber = 2, navigate = true } = 
     await page.locator('.w171steps[aria-label="Pas ' + step + ' din 6"]').waitFor();
     if (step === 3) {
       const country = page.locator('#w171country');
-      assert.equal(await country.locator('option').count(), 79);
+      assert.equal(await country.locator('optgroup option').count(), 79);
+      assert.equal(await country.locator('optgroup').count(), 6);
+      assert.equal(await country.inputValue(), '');
+      assert.ok(await page.getByRole('button', { name: 'Continuă', exact: true }).isDisabled());
       await country.selectOption('Canada');
     }
     await page.getByRole('button', { name: 'Continuă', exact: true }).click();
@@ -303,7 +306,7 @@ test('opens the game menu and display preferences before selecting a career on d
   assert.equal(await page.locator('#gameMenuTitle:focus').count(), 1);
   await page.getByRole('link', { name: /Despre joc/ }).click();
   const release = await page.locator('meta[name="mf-release"]').getAttribute('content');
-  assert.equal(release, '2.9.5-complete-rc2');
+  assert.equal(release, '3.0-global-alpha1');
   await page.getByText(release.replace(/-beta$/, ' beta'), { exact: true }).waitFor();
   await page.getByRole('heading', { name: 'Ajutor și diagnostic', exact: true }).waitFor();
   await page.getByRole('button', { name: 'Raportează o problemă' }).click();
@@ -1457,5 +1460,45 @@ test('MON-07 RC2 keeps all demo products usable without displaying commercial pr
   await center.getByRole('heading', { name: 'Provocări MF' }).waitFor();
   await noPrices(center);
   assert.equal(await center.getByRole('button', { name: 'Vezi în magazin', exact: true }).count(), 20);
+  assert.deepEqual(errors, []);
+});
+
+test('Global Alpha country choice supports random selection, a founder and the Romanian Zero challenge', { timeout: 90_000 }, async t => {
+  const { page, errors } = await isolatedPage(t, { width: 390, height: 844 });
+  await page.goto(`${origin}/?error=isolated-test`);
+  const next = page.getByRole('button', { name: 'Continuă', exact: true });
+  const back = page.locator('[data-action="w171back"]');
+  const slot = page.locator('[data-action="w171open"][data-slot="2"]');
+  await slot.click();
+  await page.locator('[data-action="w171path"][data-v="zero"]').click();
+  await next.click();
+  await next.click();
+  await page.getByText('Provocarea De la zero pornește din Liga 4.', { exact: true }).waitFor();
+  assert.equal(await page.locator('#w171country').count(), 0);
+  assert.equal(await next.isEnabled(), true);
+  await back.click();
+  await back.click();
+  await page.locator('[data-action="w171path"][data-v="normal"]').click();
+  await next.click();
+  await next.click();
+  const country = page.locator('#w171country');
+  assert.equal(await country.inputValue(), '');
+  assert.equal(await next.isDisabled(), true);
+  await page.getByRole('button', { name: 'Alege o țară aleatoriu' }).click();
+  assert.ok(await country.inputValue());
+  await country.selectOption('România');
+  await next.click();
+  await back.click();
+  assert.equal(await country.inputValue(), 'România');
+  await country.selectOption('Canada');
+  await next.click();
+  await page.locator('[data-action="w171kind"][data-v="found"]').click();
+  await page.locator('#w171name').fill('FC Nord Global Test');
+  await next.click();
+  await next.click();
+  await page.getByRole('button', { name: 'Începe cariera', exact: true }).click();
+  await page.locator('#clubName').getByText('FC Nord Global Test', { exact: true }).waitFor();
+  await page.evaluate(() => window.mfAwaitLocal2915());
+  assert.equal(await page.evaluate(() => validateSave(state) ?? state.country), 'Canada');
   assert.deepEqual(errors, []);
 });
