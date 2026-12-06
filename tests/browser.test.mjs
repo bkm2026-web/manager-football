@@ -783,6 +783,7 @@ test('gates season simulation to PRO and cancels without advancing the career', 
   await page.evaluate(() => render());
   assert.equal((await page.locator('#clubName > span:not([aria-hidden])').textContent()).trim(), 'AFC Viscri');
   await page.locator('.tabs [data-tab="meci"]').click();
+  await page.locator('.hq-hub .hq-more-routes summary').click();
   await page.locator('#view').getByRole('link', { name: /Simulare rapidă/ }).click();
   await page.getByRole('button', { name: 'Simulează un meci', exact: true }).waitFor();
   assert.equal(await page.getByRole('button', { name: /finalul sezonului/ }).count(), 0);

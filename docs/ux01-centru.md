@@ -24,3 +24,5 @@ Build `2.9.5-ux01-centru-rc1`, candidat TEST. Bază: `b80dfd09edc0f25ea9abd98a2c
 - Chromium a verificat afișarea centrului la 320, 390, 768 și 1536 px, alertele unice, afișarea primelor trei alerte și extinderea listei, meniul Joc și rutele către contracte și analiză. Probele au folosit cariere sintetice.
 - Actualizarea PWA de la MON-03 a păstrat toate cele trei sloturi de test. Testul verifică și revenirea offline la copia anterioară când lipsește o resursă din cache.
 - Validarea pe telefon fizic și pe un cont Google Drive real rămâne separată.
+
+Pe site-ul de test am verificat Tactică, Calendar, simularea rapidă, ultimul rezultat, pornirea și redeschiderea offline a unui meci live și ecranul după încheierea sezonului.
