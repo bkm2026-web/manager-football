@@ -4,7 +4,7 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 export const pwaAssets = [
-  'index.html', 'start.html', 'css/game.css', 'js/engine.js', 'js/ui.js',
+  'index.html', 'start.html', 'privacy.html', 'css/game.css', 'js/engine.js', 'js/ui.js',
   'js/world-editor.js', 'js/drive-config.js', 'js/stability.js', 'js/cloud-save.js',
   'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png',
   'apple-touch-icon.png', 'fonts/BigShoulders/BigShoulders.ttf',

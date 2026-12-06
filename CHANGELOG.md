@@ -2,6 +2,15 @@
 
 Istoricul patch-urilor pentru Manager Fotbal, cu modificările, testele executate și linkurile GitHub.
 
+## PRIV-01 · Politica de confidențialitate · 6 decembrie 2026
+
+Build `2.9.5-priv01-policy-rc1`, candidat TEST instalat peste UX-01 (`97d42be`).
+
+- Pagină în română, adaptată pentru mobil și desktop, disponibilă offline și accesibilă fără cont de joc. Acces din ecranul de pornire, Joc, Despre joc, Contul meu și formularul de feedback.
+- Descrie stocarea locală, sincronizarea Drive, Cloudflare Web Analytics, GitHub Pages/Issues, exportul și ștergerea datelor, edițiile demo și drepturile RGPD. Nu modifică motorul, salvările sau configurarea OAuth și Cloudflare.
+- Proiect TEST: identitatea operatorului, contactul privat, temeiurile juridice și condițiile de retenție/transfer rămân de confirmat înainte de publicare. Vezi `docs/priv01-policy.md`.
+- Static 170/170. Chromium a verificat accesul direct online și offline, precum și afișarea la patru lățimi, fără cereri externe de pe pagina politicii.
+
 ## UX-01 · Centru de comandă compact · 6 decembrie 2026
 
 Build `2.9.5-ux01-centru-rc1` · candidat TEST pe baza `b80dfd09` (MON-03).

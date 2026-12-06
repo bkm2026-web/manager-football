@@ -303,7 +303,7 @@ test('opens the game menu and display preferences before selecting a career on d
   assert.equal(await page.locator('#gameMenuTitle:focus').count(), 1);
   await page.getByRole('link', { name: /Despre joc/ }).click();
   const release = await page.locator('meta[name="mf-release"]').getAttribute('content');
-  assert.equal(release, '2.9.5-ux01-centru-rc1');
+  assert.equal(release, '2.9.5-priv01-policy-rc1');
   await page.getByText(release.replace(/-beta$/, ' beta'), { exact: true }).waitFor();
   await page.getByRole('heading', { name: 'Ajutor și diagnostic', exact: true }).waitFor();
   await page.getByRole('button', { name: 'Raportează o problemă' }).click();
@@ -345,6 +345,7 @@ test('puts account, editor and saves in Joc and keeps team identity in Club on m
   await view.getByRole('button', { name: /Contul meu/ }).click();
   const account = page.getByRole('dialog', { name: 'Contul meu' });
   await account.waitFor();
+  assert.equal(await account.getByRole('link', { name: 'Politica de confidențialitate', exact: true }).getAttribute('href'), './privacy.html');
   await account.getByRole('button', { name: 'Închide', exact: true }).click();
 
   await game.click();
@@ -1322,4 +1323,47 @@ test('UX-01 compact command centre preserves controls and deduplicates all alert
   await page.locator('.hq-more-alerts summary').click();
   assert.equal(await page.locator('.hq-task-list > li:visible').count(),keys.length);
   assert.deepEqual(errors,[]);
+});
+
+
+test('PRIV-01 policy is accessible before opening a career and from support', { timeout: 60_000 }, async t => {
+  const { page, errors, context } = await isolatedPage(t, { width: 390, height: 844 }, 'allow');
+  await page.goto(`${origin}/?error=isolated-test`);
+  const entry = page.getByRole('link', {name:'Politica de confidențialitate',exact:true});
+  await entry.waitFor();
+  const popupPromise = page.waitForEvent('popup');
+  await entry.click();
+  const policy = await popupPromise;
+  await policy.getByRole('heading', {name:'Politica de confidențialitate',exact:true}).waitFor();
+  assert.equal(new URL(policy.url()).pathname, '/privacy.html');
+  assert.equal(await policy.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+  assert.equal(await policy.locator('script').count(),0);
+  await policy.close();
+  await page.getByRole('button', {name:'Meniu joc',exact:true}).click();
+  await page.getByRole('link', {name:'Politica de confidențialitate',exact:true}).waitFor();
+  await page.getByRole('link', {name:/Despre joc/}).click();
+  await page.getByRole('link', {name:'Politica de confidențialitate',exact:true}).waitFor();
+  await page.getByRole('button', {name:'Raportează o problemă'}).click();
+  await page.getByRole('dialog',{name:'Raportează o problemă'}).getByRole('link',{name:'Politica de confidențialitate'}).waitFor();
+  await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
+  const standalone = await context.newPage();
+  const externalRequests = [];
+  standalone.on('request', request => {
+    if (new URL(request.url()).origin !== origin) externalRequests.push(request.url());
+  });
+  const direct = await standalone.goto(`${origin}/privacy.html`);
+  assert.equal(direct.status(), 200);
+  const policyHeading = standalone.getByRole('heading', { name: 'Politica de confidențialitate', exact: true });
+  await policyHeading.waitFor();
+  for (const width of [320, 390, 768, 1536]) {
+    await standalone.setViewportSize({ width, height: 844 });
+    assert.equal(await standalone.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+  }
+  await context.setOffline(true);
+  const offline = await standalone.reload();
+  assert.equal(offline.status(), 200);
+  assert.equal(offline.fromServiceWorker(), true);
+  await policyHeading.waitFor();
+  assert.deepEqual(externalRequests, []);
+  assert.deepEqual(errors, []);
 });
