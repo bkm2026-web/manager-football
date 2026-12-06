@@ -19,9 +19,10 @@ test('MON-02 catalog unlocks every individual item without granting the complete
  assert.equal(items.length,28);assert.equal(new Set(items.map(x=>x.id)).size,28);
  for(const item of items){assert.equal(a.hasProduct(item.id),false);a.grant(item.id);assert.equal(a.hasProduct(item.id),true);assert.equal(a.hasPro(),false);assert.equal(a.hasAdvanced(),false);}
  a.grant('editor');assert.equal(a.hasPro(),true);assert.equal(a.hasAdvanced(),false);
- a.setDemo('free');assert.equal(a.individual().length,0);assert.equal(a.hasPro(),false);
- a.setDemo('pro');assert.equal(a.hasAdvanced(),true);assert.equal(a.hasProduct('kits'),false);
- a.setDemo('ultimate');assert.ok([...a.packs(),...a.cosmetics()].every(x=>a.hasProduct(x.id)));assert.ok(a.capital().every(x=>!a.hasProduct(x.id)));
+ a.setDemo('free');assert.equal(a.individual().length,items.length+1);assert.equal(a.hasPro(),true);
+ const fresh=load();
+ fresh.setDemo('pro');assert.equal(fresh.hasAdvanced(),true);assert.equal(fresh.hasProduct('kits'),false);
+ fresh.setDemo('ultimate');assert.ok([...fresh.packs(),...fresh.cosmetics()].every(x=>fresh.hasProduct(x.id)));assert.ok(fresh.capital().every(x=>!fresh.hasProduct(x.id)));
  assert.throws(()=>a.grant('unknown'));assert.deepEqual(plain(a.capital().map(x=>x.amount)),[500000,2000000,10000000,50000000]);
 });
 test('MON-02 challenge presets, goals and saved cosmetics validate independently of demo activation',()=>{

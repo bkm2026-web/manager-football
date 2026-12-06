@@ -1,3 +1,12 @@
+## MF 3.1 Seven Worlds Preview 2 · 6 decembrie 2026
+
+Build `3.1-seven-worlds-preview2`, aplicat peste Preview 1 (`cd4ffb4`). [Jocul pe GitHub Pages](https://bkm2026-web.github.io/manager-football/).
+
+- Magazinul MF păstrează ediția și activările demo permanente pe dispozitiv. **Export demo** și **Restaurare demo** transferă activările între dispozitive. Pachetele de capital rămân în afara exportului.
+- În **Club → Responsabilități → Mandat**, profilurile Conservator, Echilibrat, Ambițios și Agresiv stabilesc plafoane pentru cheltuielile delegate. Carierele existente pornesc cu **Motor original**.
+- Păstrează cele șapte teme, simularea PRO și compatibilitatea cu salvările Anglia D6.
+- Node 24: 222 verificări statice și 32 de teste țintite. Chromium a verificat preferința economică, transferul activărilor demo, cele șapte teme, o carieră din Anglia D6 și simularea PRO. Actualizarea PWA din Preview 1 a păstrat toate cele șase cariere sintetice.
+
 ## MF 3.1 Seven Worlds Preview 1 · 6 decembrie 2026
 
 Build `3.1-seven-worlds-preview1`, aplicat peste Global PRO Simulation (`ad4186e`). [Jocul pe GitHub Pages](https://bkm2026-web.github.io/manager-football/).
