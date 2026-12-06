@@ -24,6 +24,9 @@
     ['club/facilitati', 'Facilități', 'Facilități', 'club', 'facilitati', 'Club'],
     ['club/conducere', 'Conducere', 'Conducere', 'club', 'conducere', 'Club'],
     ['club/cariera', 'Manager', 'Manager', 'club', 'cariera', 'Club'],
+    ['club/realizari', 'Realizări și recorduri', 'Recorduri', 'club', 'realizari', 'Carieră'],
+    ['ghid/primii-pasi', 'Primii pași', 'Tutorial', 'ghid', 'primii-pasi', 'Carieră'],
+    ['ghid/diagnostic', 'Ajutor și suport', 'Suport', 'ghid', 'diagnostic', 'Carieră'],
     ['club/istoric', 'Palmares', 'Palmares', 'club', 'istoric', 'Club'],
     ['mesaje/home', 'Mesaje', 'Mesaje', 'mesaje', 'home', 'Carieră'],
     ['ghid/home', 'Ghid', 'Ghid', 'ghid', 'home', 'Carieră'],
@@ -46,7 +49,7 @@
   const root = document.documentElement;
   root.classList.add('hq-theme');
   const glyphs={home:'M3 10 12 3 21 10v10h-6v-6H9v6H3z',team:'M4 20v-3a4 4 0 0 1 4-4h3a4 4 0 0 1 4 4v3M16 13a4 4 0 0 1 4 4v3M13 5a4 4 0 1 0 0 5M18 5a3 3 0 0 1 0 6',swap:'M3 7h17m-5-5 5 5-5 5M21 17H4m5-5-5 5 5 5',cup:'M8 3h8v6a4 4 0 0 1-8 0zM8 5H3v2a4 4 0 0 0 5 4M16 5h5v2a4 4 0 0 1-5 4M12 13v5m-4 3h8',club:'M3 21V10l9-7 9 7v11M7 21v-7h10v7M3 21h18',tactic:'M3 3h18v18H3zM12 3v18M3 8h4v8H3m18-8h-4v8h4M10 12h4',cal:'M3 5h18v16H3zM3 10h18M8 3v4m8-4v4',chart:'M4 3v18h17M8 16v-4m5 4V8m5 8V5',doc:'M6 3h9l4 4v14H6zM14 3v5h5M9 12h7m-7 4h7',star:'M12 3l2.8 6 6.7.8-5 4.7 1.3 6.5-5.8-3.3L6.2 21l1.3-6.5-5-4.7 6.7-.8z',staff:'M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-7 10v-3a7 7 0 0 1 14 0v3',cash:'M3 5h18v14H3zM3 8h18m-5 6h2',mail:'M3 5h18v14H3zM3 6l9 7 9-7',help:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18M9 9a3 3 0 1 1 4 3c-1 .4-1 1-1 2m0 3h.01',menu:'M4 6h16M4 12h16M4 18h16',settings:'M4 6h16M4 12h16M4 18h16M8 4v4m8 2v4m-6 2v4'};
-  const byRoute={'meci/home':'home','lot/home':'team','piata/home':'swap','liga/home':'cup','club/home':'club','meci/tactica':'tactic','meci/calendar':'cal','meci/rezultate':'chart','lot/jucatori':'team','lot/contracte':'doc','lot/academie':'star','lot/antrenament':'chart','piata/oferte':'swap','piata/primite':'mail','club/staff':'staff','club/finante':'cash','club/finante-detaliate':'cash','club/facilitati':'club','club/conducere':'doc','club/cariera':'staff','club/istoric':'cup','mesaje/home':'mail','ghid/home':'help','joc/home':'settings'};
+  const byRoute={'meci/home':'home','lot/home':'team','piata/home':'swap','liga/home':'cup','club/home':'club','meci/tactica':'tactic','meci/calendar':'cal','meci/rezultate':'chart','lot/jucatori':'team','lot/contracte':'doc','lot/academie':'star','lot/antrenament':'chart','piata/oferte':'swap','piata/primite':'mail','club/staff':'staff','club/finante':'cash','club/finante-detaliate':'cash','club/facilitati':'club','club/conducere':'doc','club/cariera':'staff','club/realizari':'cup','ghid/primii-pasi':'help','ghid/diagnostic':'help','club/istoric':'cup','mesaje/home':'mail','ghid/home':'help','joc/home':'settings'};
   function icon(key) {return `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${glyphs[key]||glyphs.menu}"/></svg>`;}
   function validItem(item) { return !!infoRoute(item[3],item[4]); }
   function makeLink(item, cls='hq-route') {

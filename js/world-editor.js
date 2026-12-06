@@ -2615,6 +2615,56 @@ function planScenarioEdit(text){
  const changes=[['Sold',c.budget,x.budget],['Proprietar',c.ownerType178||'business',x.owner],['Antrenamente',c.trainingLvl,x.training],['Academie',c.academyLvl,x.academy],['Scouting',c.scoutLvl,x.scouting],['Reputație',m.rep,x.reputation],['Încredere',state.board.conf,x.confidence]];
  return sandboxPlan('Șablon · '+x.name,changes,()=>{const delta=x.budget-c.budget;if(delta)logFin('Studio Sandbox · capital inițial',delta>0?{equity:delta}:{owner:delta});c.ownerType178=x.owner;c.trainingLvl=x.training;c.academyLvl=x.academy;c.scoutLvl=x.scouting;m.rep=x.reputation;state.board.conf=x.confidence;},saved=>saved.club.budget===x.budget&&saved.club.ownerType178===x.owner&&saved.club.trainingLvl===x.training&&saved.club.academyLvl===x.academy&&saved.club.scoutLvl===x.scouting&&saved.managerCareer.rep===x.reputation&&saved.board.conf===x.confidence);
 }
+// MON-03: constrained, explicitly Sandbox-only world changes.
+function worldStartMON03(){return studioScenarioEligible()&&state.week===0&&!state.offers?.length&&!delegation241().pending.length;}
+function editableClubMON03(t){return !!t&&t.id>0&&t.id<100&&t.div>1&&!t.euroGuarantee179;}
+function newClubEligibleMON03(t){return editableClubMON03(t)&&!state.loans.some(l=>l.club===t.id)&&!state.market.some(p=>p.sourceId===t.id||p.loanSource===t.id)&&!(t.sq||[]).some(occupied);}
+function requireWorldStartMON03(){if(!worldStartMON03())throw Error('Disponibil numai în S1 înaintea primului meci, fără oferte sau aprobări restante.');}
+function planClubCreateMON03(values){
+ requireWorldStartMON03();const t=findClub(values.replace);if(!newClubEligibleMON03(t))throw Error('Alege un club AI eligibil dintr-o ligă inferioară, fără operațiuni active.');
+ const name=cleanName(values.name);const names=[...state.teams,...state.foreign].flatMap(x=>[x.name,displayClub(state,x.name)]);
+ if(names.some(n=>searchName(n)===searchName(name))||rural.has(name)||competitions.includes(name))throw Error('Numele este deja utilizat sau rezervat.');
+ const rating=MFStudio.safeInt(values.rating,40,Math.min(94,DIVS[t.div].avg+8),'Nivel inițial'),cash=MFStudio.safeInt(values.cash,0,10000000,'Capital inițial');
+ const oldName=t.name,id=t.id,key=t.clubKey176||((t.cc||activeCode())+'|'+t.name);let ids=[];
+ return sandboxPlan('Club creat · '+name,[['Loc în univers',oldName,name],['Lot seniori','Lot anterior','22 jucători noi'],['Nivel orientativ',t.str,rating],['Numerar',t.money,cash]],()=>{
+  const alias=editorData(state)?.clubs;if(alias&&Object.hasOwn(alias,oldName))delete alias[oldName];
+  const fresh={id,name,div:t.div,cc:t.cc,country:t.country,bias:0,str:rating,anchor:rating,money:cash,clubKey176:key,academy:Math.max(1,Math.min(3,t.academy||1)),training:Math.max(1,Math.min(3,t.training||1)),capacity:Math.max(100,Math.min(30000,t.capacity||2000)),rep:rating,debt:0};
+  for(const k of Object.keys(t))delete t[k];Object.assign(t,fresh);aiInit(t);genAISquad(t);initialPayroll179(t.sq,estimatedAIRevenue178(t),.54);t.startPayroll178=true;ids=t.sq.map(p=>p.id);
+  setAIExpectations178();state.board.obj=ownerObjective178(makeObjective());state.board.start25=boardSnapshot25();
+ },saved=>{const x=saved.teams[id];return x?.name===name&&x.money===cash&&x.clubKey176===key&&x.sq.length===22&&ids.every(pid=>x.sq.some(p=>p.id===pid));});
+}
+function planLeagueSwapMON03(values){
+ requireWorldStartMON03();const a=findClub(values.from),b=findClub(values.to);if(!editableClubMON03(a)||!editableClubMON03(b)||a.id===b.id||a.div===b.div)throw Error('Alege două cluburi AI din ligi inferioare diferite.');
+ const ad=a.div,bd=b.div,aid=a.id,bid=b.id;
+ return sandboxPlan('Componența ligilor',[ [a.name,'Liga '+ad,'Liga '+bd],[b.name,'Liga '+bd,'Liga '+ad] ],()=>{
+  a.div=bd;b.div=ad;state.fixtures=makeAllFixtures();state.table=emptyTable();state.cup=buildCup();setAIExpectations178();state.board.obj=ownerObjective178(makeObjective());state.board.start25=boardSnapshot25();pickRival();
+ },saved=>saved.teams[aid]?.div===bd&&saved.teams[bid]?.div===ad&&Object.values(saved.table).every(r=>r.p===0));
+}
+function transferRosterMON03(t){return t?.id===0?state.squad:t?.sq||[];}
+function transferableMON03(t,p,dest){
+ if(!t||!p||!dest||t.id===dest.id||(dest.id!==0&&!Array.isArray(dest.sq))||p.age<16||p.loanIn||occupied(p)||state.sellOn176?.[p.id])return false;
+ const source=transferRosterMON03(t),target=transferRosterMON03(dest);
+ if(source.length<=14||target.length>=24||source.filter(x=>x.pos===p.pos).length<=({P:2,F:4,M:4,A:2}[p.pos]))return false;
+ if(dest.id!==0&&(p.ovr>94||p.ovr<40))return false;
+ return !target.some(x=>x.id===p.id);
+}
+function planTransferMON03(values){
+ if(state.seasonOver||state.fired||state.club.recovery27?.active)throw Error('Disponibil într-un sezon activ, fără redresare în curs.');
+ if(delegation241().pending.length||state.offers.length)throw Error('Rezolvă ofertele și propunerile staffului înainte de transfer.');
+ const from=findClub(values.from),to=findClub(values.to),p=from&&transferRosterMON03(from).find(x=>x.id===values.pid);
+ if(!transferableMON03(from,p,to))throw Error('Transfer indisponibil: contract, operațiune activă, limită de lot sau acoperire insuficientă.');
+ // This is a commissioner move, not a market purchase: no artificial cash or transfer records.
+ const id=p.id,fromId=from.id,toId=to.id,oldWage=p.wage;
+ return sandboxPlan('Mutare Sandbox · '+p.name,[['Club',displayClub(state,from.name),displayClub(state,to.name)],['Cost de transfer','—','0 € · mutare editor']],()=>{
+  const source=transferRosterMON03(from),target=transferRosterMON03(to);source.splice(source.indexOf(p),1);
+  if(fromId===0){state.club.lineup=state.club.lineup.filter(x=>x!==id);const t=state.club.tac22;if(t){const clear=o=>{if(!o||typeof o!=='object')return;for(const k of Object.keys(o)){if(o[k]===id)delete o[k];else if(o[k]&&typeof o[k]==='object')clear(o[k]);}};clear(t.lines);for(const plan of t.plans||[])if(plan)clear(plan.slots);for(const k of ['corner','freekick23','penalty23'])if(t[k]===id)delete t[k];}noteWages178('Studio · mutare ieșire',oldWage,0);}
+  else syncAISquad(from);
+  for(const k of ['loanIn','loanSource','sourceId','price','kind','rivals','est','terms26','lastNegotiation26','signedStep','signedSeason','freeSigned'])delete p[k];
+  if(toId===0){delete p.rel;noteWages178('Studio · mutare intrare',0,p.wage);}else{p.rel=p.ovr-to.base;}
+  target.push(p);if(toId!==0)syncAISquad(to);if(toId===0)legacyPlayer27(p);
+ },saved=>{const ro=t=>t===0?saved.squad:[...saved.teams,...saved.foreign].find(x=>x.id===t)?.sq||[];return !ro(fromId).some(x=>x.id===id)&&ro(toId).filter(x=>x.id===id).length===1;});
+}
+
 function planProductEdit(id,choice){
  if(!MFStudio.hasProduct(id))throw Error('Activează produsul demo.');const x=MFStudio.product(id);if(!x)throw Error('Produs necunoscut.');
  if(x.amount){const before=state.club.budget,after=before+x.amount;if(!Number.isSafeInteger(after)||after>10000000000)throw Error('Capitalul depășește limita editorului.');return sandboxPlan(x.name,[['Capital adăugat',0,x.amount],['Sold',before,after]],()=>{logFin('Studio Sandbox · '+x.name,{equity:x.amount});},saved=>saved.club.budget===after&&saved.finLog.some(f=>f.label==='Studio Sandbox · '+x.name&&f.equity===x.amount));}
@@ -2654,14 +2704,14 @@ function open(first='club',productId=null){
  pauseAuto23();stopReplay();
  const d=document.createElement('dialog');dialog=d;d.className='mfwe-dialog';d.dataset.mfEditor='1';d.setAttribute('aria-labelledby','mfweTitle');document.body.append(d);
  studioProduct=first==='product'?productId:null;
- let mode=['club','scenario','finance','product','bulk','season','reports'].includes(first)?first:'club',teamId='0',qtext='',playerId='',compKey=competitions[0],staffKey='secund',busy=false,pendingSave=null,review=null;
+ let mode=['club','scenario','finance','product','bulk','season','reports','clubnew','leagueedit','transfer'].includes(first)?first:'club',teamId='0',qtext='',playerId='',compKey=competitions[0],staffKey='secund',busy=false,pendingSave=null,review=null;
  const status=(m,bad=false)=>{const el=d.querySelector('[data-mf-status]');if(el){el.textContent=m;el.classList.toggle('neg-v',bad);el.classList.toggle('mfwe-success',!bad&&m.startsWith('Salvat'));}};
  const option=(value,label)=>`<option value="${esc(value)}">${esc(label)}</option>`;
  function paint(msg=''){
   const pro=hasPro(),enabled=pro&&state,blocked=!!state?.live;
   if(studioProduct){const item=MFStudio.product(studioProduct);d.innerHTML=`<header class="mfwe-head"><div><span class="mfstudio-flag">MF STORE · DEMO</span><h2 id="mfweTitle">${esc(item.name)}</h2></div><button class="btn ghost small" type="button" data-mf-close aria-label="Închide">✕</button></header><div class="mfwe-content">${!state?'<p class="note">Deschide o carieră înainte de utilizare.</p>':blocked?'<p class="warn">Încheie meciul înainte de aplicare.</p>':`<div class="mfstudio-intro"><b>${MFStudio.careerType(state)==='sandbox'?'Carieră Sandbox':'Carieră autentică'}</b> · Activare demonstrativă individuală</div><div class="mfwe-switch mfstudio-toolbar"><button class="btn ghost small" type="button" data-mf-backup>Exportă backup</button><button class="btn ghost small" type="button" data-mf-shop>Magazin</button></div><div id="mfweEditing"><div id="mfweFields"></div></div>`}</div><footer class="mfwe-footer"><p data-mf-status role="status" aria-live="polite"></p><button class="btn ghost small" type="button" data-mf-retry hidden>Reîncearcă salvarea</button></footer>`;if(state&&!blocked)fields();status(msg||'');return;}
 
-  d.innerHTML=`<header class="mfwe-head"><div><span class="mfstudio-flag">WORLD STUDIO</span><h2 id="mfweTitle">Editor PRO</h2></div><button class="btn ghost small" type="button" data-mf-close aria-label="Închide">✕</button></header><div class="mfwe-content"><div class="mfwe-switch"><button class="btn ${pro?'ghost':''}" type="button" data-mf-mode="free" aria-pressed="${!pro}">FREE</button><button class="btn ${pro?'':'ghost'}" type="button" data-mf-mode="pro" aria-pressed="${pro}">${pro?'PRO demo activ':'Activează PRO demo'}</button></div>${!state?'<p class="note">Deschide o carieră pentru a folosi editorul.</p>':!enabled?'<p class="note">Testează gratuit funcțiile PRO. Demo de sesiune, fără plată.</p><button class="btn ghost" type="button" data-mf-shop>Vezi magazinul</button>':blocked?'<p class="warn">Încheie meciul înainte de editare.</p>':`<div class="mfstudio-intro"><b>${MFStudio.careerType(state)==='sandbox'?'Carieră Sandbox':'Carieră autentică'}</b> · Demo ${esc(MFStudio.edition().toUpperCase())}. Modificările sportive și economice marchează salvarea ca personalizată.</div><div class="mfwe-switch mfstudio-toolbar"><button class="btn ghost small" type="button" data-mf-backup>Exportă backup</button><button class="btn ghost small" type="button" data-mf-undo ${canStudioUndo()?'':'disabled'}>Anulează ultima editare</button><button class="btn ghost small" type="button" data-mf-shop>Magazin</button></div><div class="mfwe-switch mfwe-tabs">${[['club','Cluburi'],['competition','Competiții'],['player','Jucători'],['create','Creează jucător'],['finance','Finanțe'],['manager','Manager'],['staff','Staff'],['facility','Facilități'],['scenario','Scenarii'],['reports','Analiză'],['history','Jurnal'],['season','Simulare'],...(MFStudio.hasAdvanced()?[['bulk','Editare în masă']]:[])].map(([k,v])=>`<button class="btn ${mode===k?'':'ghost'}" type="button" data-mf-tab="${k}" aria-pressed="${mode===k}">${v}</button>`).join('')}</div><div id="mfweEditing"><div id="mfweFields"></div>${['club','competition'].includes(mode)?'<button class="btn ghost small" type="button" data-mf-reset>Resetează toate denumirile</button>':''}</div>`}</div><footer class="mfwe-footer"><p data-mf-status role="status" aria-live="polite"></p><button class="btn ghost small" type="button" data-mf-retry hidden>Reîncearcă salvarea</button></footer>`;
+  d.innerHTML=`<header class="mfwe-head"><div><span class="mfstudio-flag">WORLD STUDIO</span><h2 id="mfweTitle">Editor PRO</h2></div><button class="btn ghost small" type="button" data-mf-close aria-label="Închide">✕</button></header><div class="mfwe-content"><div class="mfwe-switch"><button class="btn ${pro?'ghost':''}" type="button" data-mf-mode="free" aria-pressed="${!pro}">FREE</button><button class="btn ${pro?'':'ghost'}" type="button" data-mf-mode="pro" aria-pressed="${pro}">${pro?'PRO demo activ':'Activează PRO demo'}</button></div>${!state?'<p class="note">Deschide o carieră pentru a folosi editorul.</p>':!enabled?'<p class="note">Testează gratuit funcțiile PRO. Demo de sesiune, fără plată.</p><button class="btn ghost" type="button" data-mf-shop>Vezi magazinul</button>':blocked?'<p class="warn">Încheie meciul înainte de editare.</p>':`<div class="mfstudio-intro"><b>${MFStudio.careerType(state)==='sandbox'?'Carieră Sandbox':'Carieră autentică'}</b> · Demo ${esc(MFStudio.edition().toUpperCase())}. Modificările sportive și economice marchează salvarea ca personalizată.</div><div class="mfwe-switch mfstudio-toolbar"><button class="btn ghost small" type="button" data-mf-backup>Exportă backup</button><button class="btn ghost small" type="button" data-mf-undo ${canStudioUndo()?'':'disabled'}>Anulează ultima editare</button><button class="btn ghost small" type="button" data-mf-shop>Magazin</button></div><div class="mfwe-switch mfwe-tabs">${[['club','Cluburi'],['competition','Competiții'],['player','Jucători'],['create','Creează jucător'],['clubnew','Creează club'],['leagueedit','Componența ligilor'],['transfer','Mută jucător'],['finance','Finanțe'],['manager','Manager'],['staff','Staff'],['facility','Facilități'],['scenario','Scenarii'],['reports','Analiză'],['history','Jurnal'],['season','Simulare'],...(MFStudio.hasAdvanced()?[['bulk','Editare în masă']]:[])].map(([k,v])=>`<button class="btn ${mode===k?'':'ghost'}" type="button" data-mf-tab="${k}" aria-pressed="${mode===k}">${v}</button>`).join('')}</div><div id="mfweEditing"><div id="mfweFields"></div>${['club','competition'].includes(mode)?'<button class="btn ghost small" type="button" data-mf-reset>Resetează toate denumirile</button>':''}</div>`}</div><footer class="mfwe-footer"><p data-mf-status role="status" aria-live="polite"></p><button class="btn ghost small" type="button" data-mf-retry hidden>Reîncearcă salvarea</button></footer>`;
   if(enabled&&!blocked)fields();status(msg||'');
  }
  function fields(){
@@ -2669,6 +2719,26 @@ function open(first='club',productId=null){
   const input=(key,label,value,min,max)=>`<label>${esc(label)}<input type="number" id="mfstudio-${key}" inputmode="numeric" step="1" min="${min}" max="${max}" value="${esc(Math.round(value??0))}"></label>`;
   const confirm='<button class="btn big" type="button" data-mf-save>Verifică modificările</button>';
   const grid=content=>`<div class="mfstudio-fields">${content}</div>`;
+  if(mode==='clubnew'||mode==='leagueedit'){
+   if(!worldStartMON03()){host.innerHTML='<section class="mfstudio-section"><h3>Configurare univers Sandbox</h3><p class="note">Deschide o carieră nouă, înainte de primul meci, fără oferte sau propuneri restante.</p></section>';return;}
+   const eligible=state.teams.filter(mode==='clubnew'?newClubEligibleMON03:editableClubMON03);
+   const opts=eligible.map(t=>option(t.id,displayClub(state,t.name)+' · Liga '+t.div)).join('');
+   if(!eligible.length||mode==='leagueedit'&&new Set(eligible.map(t=>t.div)).size<2){host.innerHTML='<p class="note">Nu există locuri eligibile pentru această configurare în țara curentă.</p>';return;}
+   if(mode==='clubnew'){
+    host.innerHTML=`<section class="mfstudio-section"><h3>Înființează un club AI</h3><p class="note">Înlocuiește un club inferior existent cu o identitate, capital și lot nou. Numărul echipelor și locul din calendar rămân identice. Cariera devine Sandbox.</p><label>Loc disponibil<select id="mfstudio-replace">${opts}</select></label><label>Nume club<input id="mfstudio-name" maxlength="48" placeholder="FC ..."></label>${grid(input('rating','Nivel orientativ',Math.max(40,DIVS[eligible[0].div].avg-3),40,DIVS[eligible[0].div].avg+8)+input('cash','Capital inițial',126000,0,10000000))}${confirm}</section>`;
+    host.querySelector('#mfstudio-replace').onchange=e=>{const t=T(+e.target.value),el=host.querySelector('#mfstudio-rating');el.max=Math.min(94,DIVS[t.div].avg+8);el.value=Math.max(40,DIVS[t.div].avg-3);};
+   }else{
+    host.innerHTML=`<section class="mfstudio-section"><h3>Configurează componența ligilor</h3><p class="note">Schimbă locurile a două cluburi AI din ligi inferioare. Calendarul și cupa sunt regenerate înainte de debut; numărul echipelor, regulile și locurile europene rămân neschimbate.</p><label>Primul club<select id="mfstudio-from">${opts}</select></label><label>Al doilea club<select id="mfstudio-to"></select></label>${confirm}</section>`;
+    const from=host.querySelector('#mfstudio-from'),to=host.querySelector('#mfstudio-to'),sync=()=>{to.innerHTML=eligible.filter(x=>x.div!==T(+from.value).div).map(t=>option(t.id,displayClub(state,t.name)+' · Liga '+t.div)).join('');};from.onchange=sync;sync();
+   }return;
+  }
+  if(mode==='transfer'){
+   const teams=[state.teams[0],...state.teams.filter(t=>t.id!==0),...state.foreign];
+   const teamOpts=teams.map(t=>option(t.id,displayClub(state,t.name)+' · '+t.country+' · L'+t.div)).join('');
+   host.innerHTML=`<section class="mfstudio-section"><h3>Mutare directă de jucător</h3><p class="note">Mutare gratuită de tip commissioner, exclusiv Sandbox. Păstrează identitatea și salariul; nu generează o tranzacție comercială. Lotul sursă trebuie să rămână acoperit.</p><label>Club sursă<select id="mfstudio-from">${teamOpts}</select></label><label>Club destinație<select id="mfstudio-to">${teamOpts}</select></label><label>Jucător eligibil<select id="mfstudio-pid"></select></label>${confirm}</section>`;
+   const from=host.querySelector('#mfstudio-from'),to=host.querySelector('#mfstudio-to'),pid=host.querySelector('#mfstudio-pid');to.value=String(teams[1].id);
+   const sync=()=>{const a=T(+from.value),b=T(+to.value);pid.innerHTML=transferRosterMON03(a).filter(p=>transferableMON03(a,p,b)).map(p=>option(p.id,p.name+' · '+POS_PL[p.pos]+' · '+p.ovr)).join('');host.querySelector('[data-mf-save]').disabled=!pid.options.length;};from.onchange=to.onchange=sync;sync();return;
+  }
   if(mode==='product'){
    const id=studioProduct,x=MFStudio.product(id),opts=MFStudio.choices(id);if(opts.length){host.innerHTML=`<section class="mfstudio-section"><h3>${esc(x.name)}</h3><p class="note">Aspect vizual, fără schimbări de rating, venituri sau capacitate. Alege și previzualizează.</p><label>Model<select id="mfstudio-choice">${opts.map(([k,label])=>option(k,label)).join('')}</select></label><div class="mfproduct-preview"></div>${confirm}</section>`;const select=host.querySelector('#mfstudio-choice');select.value=MFStudio.appearance(state)[id];const show=()=>host.querySelector('.mfproduct-preview').innerHTML=MFStudio.graphic(id,select.value,initials(displayClub(state,teamName(0))));select.onchange=show;show();return;}
    if(x.amount){host.innerHTML=`<section class="mfstudio-section"><h3>Capital Sandbox</h3><p class="note">Activare demo reutilizabilă. Confirmarea adaugă suma la soldul actual și marchează cariera Sandbox. Nu este venit recurent.</p><dl class="mfwe-reviewChanges"><div><dt>Sold actual</dt><dd>${money(state.club.budget)}</dd></div><div><dt>Capital adăugat</dt><dd>+ ${money(x.amount)}</dd></div><div><dt>Sold propus</dt><dd>${money(state.club.budget+x.amount)}</dd></div></dl>${confirm}</section>`;return;}
@@ -2852,9 +2922,9 @@ function open(first='club',productId=null){
      const target=[teamId,playerId,val('mfweName'),val('mfweRating'),val('mfwePot'),extra];
      reviewEdit(()=>planPlayerEdit(...target),b);
     }else if(mode==='scenario'){const text=val('mfstudio-scenario');reviewEdit(()=>planScenarioEdit(text),b);
-    }else if(['finance','manager','staff','facility','create'].includes(mode)){
+    }else if(['finance','manager','staff','facility','create','clubnew','leagueedit','transfer'].includes(mode)){
      const values=Object.fromEntries([...d.querySelectorAll('[id^="mfstudio-"]')].filter(el=>el.matches('input,select')).map(el=>[el.id.slice(9),el.value]));
-     const planner={finance:planFinanceEdit,manager:planManagerEdit,staff:planStaffEdit,facility:planFacilityEdit,create:planCreatePlayer}[mode];reviewEdit(()=>planner(values),b);
+     const planner={finance:planFinanceEdit,manager:planManagerEdit,staff:planStaffEdit,facility:planFacilityEdit,create:planCreatePlayer,clubnew:planClubCreateMON03,leagueedit:planLeagueSwapMON03,transfer:planTransferMON03}[mode];reviewEdit(()=>planner(values),b);
     }else{
      const target=[mode,teamId,compKey,val('mfweName')];
      reviewEdit(()=>planNameEdit(...target),b);

@@ -2,6 +2,15 @@
 
 Istoricul patch-urilor pentru Manager Fotbal, cu modificările, testele executate și linkurile GitHub.
 
+## MON-03 · Pregătirea produsului · 6 decembrie 2026
+
+Build `2.9.5-mon03-launch-rc1` · candidat TEST pe baza `a73efe21`.
+
+- Editor Sandbox: club AI nou prin înlocuirea unui loc, schimbarea componenței ligilor inferioare și mutări de jucători fără taxe de transfer.
+- PRO/ULTIMATE: șase sloturi locale, cu acces la carierele existente și după revenirea la FREE.
+- Tutorial, recorduri, obiective de 50/100 sezoane, identitate Club HQ și suport. Fără plăți.
+- Detalii și limite: [MON-03](docs/mon03-launch.md).
+
 ## MON-02 · Produse premium funcționale · 5 decembrie 2026
 
 Build `2.9.5-mon02-products-rc1`, candidat TEST pe baza MON-01 (`4fd3a53`).

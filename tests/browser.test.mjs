@@ -54,8 +54,8 @@ after(async () => {
   }
 });
 
-async function isolatedPage(testContext, viewport) {
-  const context = await browser.newContext({ viewport, serviceWorkers: 'block' });
+async function isolatedPage(testContext, viewport, serviceWorkers = 'block') {
+  const context = await browser.newContext({ viewport, serviceWorkers });
   testContext.after(() => context.close());
   await context.route('**/*', route =>
     new URL(route.request().url()).origin === origin ? route.continue() : route.abort(),
@@ -64,7 +64,7 @@ async function isolatedPage(testContext, viewport) {
   page.setDefaultTimeout(15_000);
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
-  return { page, errors };
+  return { page, errors, context };
 }
 
 test('opens the current game through the legacy preview alias on mobile', { timeout: 30_000 }, async t => {
@@ -78,9 +78,9 @@ test('opens the current game through the legacy preview alias on mobile', { time
   assert.deepEqual(errors, []);
 });
 
-async function createCanadianCareer(page) {
-  await page.goto(`${origin}/?error=isolated-test`);
-  await page.locator('[data-action="w171open"][data-slot="2"]').click();
+async function createCanadianCareer(page, { slotNumber = 2, navigate = true } = {}) {
+  if (navigate) await page.goto(`${origin}/?error=isolated-test`);
+  await page.locator(`[data-action="w171open"][data-slot="${slotNumber}"]`).click();
   for (let step = 1; step <= 5; step++) {
     await page.locator('.w171steps[aria-label="Pas ' + step + ' din 6"]').waitFor();
     if (step === 3) {
@@ -293,9 +293,9 @@ test('opens the game menu and display preferences before selecting a career on d
   assert.equal(await page.locator('#gameMenuTitle:focus').count(), 1);
   await page.getByRole('link', { name: /Despre joc/ }).click();
   const release = await page.locator('meta[name="mf-release"]').getAttribute('content');
-  assert.equal(release, '2.9.5-mon02-products-rc1');
+  assert.equal(release, '2.9.5-mon03-launch-rc1');
   await page.getByText(release.replace(/-beta$/, ' beta'), { exact: true }).waitFor();
-  await page.getByText('Pornire stabilă fără carieră deschisă.', { exact: true }).waitFor();
+  await page.getByRole('heading', { name: 'Ajutor și diagnostic', exact: true }).waitFor();
   await page.getByRole('button', { name: 'Raportează o problemă' }).click();
   const report = page.getByRole('dialog', { name: 'Raportează o problemă' });
   await report.waitFor();
@@ -1223,4 +1223,45 @@ test('MON-02 individual products preview, save and survive reload; Ultimate diff
   await page.evaluate(() => window.mfAwaitLocal2915());
   assert.equal(await page.evaluate(() => parseCareer177(cacheSlots.get(slot)).stepN), step + 1);
   assert.deepEqual(errors,[]);
+});
+
+
+test('MON-03 extra slot survives offline in FREE with tutorial, records and separate backup', { timeout: 120_000 }, async t => {
+  const { page, errors, context } = await isolatedPage(t, { width: 390, height: 844 }, 'allow');
+  await page.goto(`${origin}/?error=isolated-test`);
+  await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
+  assert.equal(await page.locator('[data-action="w171open"]').count(), 3);
+  await page.getByRole('button', { name: 'Magazin MF · demo' }).click();
+  const store = page.getByRole('dialog', { name: 'MF STORE' });
+  await store.getByRole('button', { name: 'Testează PRO', exact: true }).click();
+  await store.getByRole('button', { name: 'Închide magazinul' }).click();
+  await page.locator('[data-action="w171open"][data-slot="6"]').waitFor();
+  const clubName = await createCanadianCareer(page, { slotNumber: 4, navigate: false });
+  await page.getByRole('button', { name: 'Deschide ghidul' }).click();
+  await page.getByRole('heading', { name: 'Primii pași', exact: true }).last().waitFor();
+  const before = await page.evaluate(() => JSON.stringify(state));
+  await page.locator('[data-launch-action="complete:start"]').click();
+  await page.getByText('1/6 capitole parcurse').waitFor();
+  assert.equal(await page.evaluate(() => JSON.stringify(state)), before);
+  await page.goto(`${origin}/#mf/club/realizari`);
+  await page.getByRole('heading', { name: 'Recordurile managerului' }).waitFor();
+
+  await context.setOffline(true);
+  await page.reload();
+  await page.getByRole('heading', { name: 'Recordurile managerului' }).waitFor();
+  const persisted = await page.evaluate(() => ({
+    edition: MFStudio.edition(), slot, storage: Boolean(saveDB), club: state.teams[0].name,
+  }));
+  assert.deepEqual(persisted, { edition: 'free', slot: 4, storage: true, club: await page.evaluate(() => parseCareer177(cacheSlots.get(4)).teams[0].name) });
+  assert.equal((await page.locator('#clubName > span:not([aria-hidden])').textContent()).trim(), clubName);
+  await page.goto(`${origin}/#mf/ghid/diagnostic`);
+  await page.getByRole('heading', { name: 'Ajutor și diagnostic' }).waitFor();
+  await page.getByRole('button', { name: 'Exportă backup separat', exact: true }).click();
+  const backup = page.getByRole('dialog', { name: 'Exportă pe alt dispozitiv' });
+  assert.equal(await backup.locator('#mfTransferSlot2912').inputValue(), '4');
+  await backup.locator('#mfTransferPrepare2912').click();
+  const download = page.waitForEvent('download');
+  await backup.locator('#mfTransferLink2912').click();
+  assert.match((await download).suggestedFilename(), /\.json\.gz$/);
+  assert.deepEqual(errors, []);
 });

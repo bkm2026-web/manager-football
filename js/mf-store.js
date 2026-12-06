@@ -3,7 +3,7 @@
  'use strict';
  const editions=[
   {id:'free',name:'FREE',price:0,tag:'Carieră completă',desc:'Motorul integral, toate dificultățile, toate țările și funcțiile normale.',features:['Sezoane nelimitate','Staff 1–5 și ajutor contextual','Salvări și export de bază']},
-  {id:'pro',name:'PRO',price:4999,tag:'Libertate creativă',desc:'World Studio PRO și instrumente de analiză și simulare.',features:['Editor avansat, editare în masă și jurnal','Analiză istorică, export CSV și șabloane Sandbox','Simulare până la 3 sezoane, cu oprire la decizii']},
+  {id:'pro',name:'PRO',price:4999,tag:'Libertate creativă',desc:'World Studio PRO și instrumente de analiză și simulare.',features:['Editor avansat, transferuri și configurare ligi Sandbox, jurnal','Analiză istorică, export CSV și șabloane Sandbox','Simulare până la 3 sezoane, cu oprire la decizii','3 sloturi locale suplimentare (6 în total; Drive rămâne 1–3)']},
   {id:'ultimate',name:'ULTIMATE',price:8999,tag:'Ediție extinsă',desc:'PRO plus cele patru provocări și toate colecțiile vizuale disponibile.',features:['Toate funcțiile PRO demo','4 provocări Sandbox cu obiective urmărite','4 colecții vizuale · echipamente, embleme, teme, stadion']}
  ];
  const packs=[
@@ -99,7 +99,7 @@
    d.innerHTML=`<header class="mfstore-head"><div><span class="mfstore-tag">MANAGER FOTBAL / CLUB HQ</span><h2 id="mfStoreTitle">MF STORE</h2></div><button class="btn ghost" type="button" data-mf-store-close aria-label="Închide magazinul">✕</button></header><div class="mfstore-body"><section class="mfstore-hero"><span class="mfstore-tag">EDIȚIA TA · ${esc(selected.toUpperCase())} DEMO</span><h3>Joacă liber. Personalizează în ritmul tău.</h3><p>Magazin demonstrativ. Nu se solicită date de plată și nu există achiziții reale. Ediția și activările individuale se resetează la reîncărcare; personalizările salvate rămân.</p></section><nav class="mfstore-tabs" aria-label="Categorii magazin">${tabs.map(([k,label])=>`<button type="button" class="btn ghost" data-mf-store-tab="${k}" aria-pressed="${section===k}">${label}</button>`).join('')}</nav>${body}</div><footer class="mfstore-foot">Motorul și funcțiile normale ale carierei rămân gratuite.</footer>`;
   }
   d.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-mf-store-close'))d.close();else if(b.dataset.mfStoreTab){section=b.dataset.mfStoreTab;paint();d.querySelector(`[data-mf-store-tab="${section}"]`)?.focus();}else if(b.dataset.mfEdition){setDemo(b.dataset.mfEdition);paint();d.querySelector('.mfstore-tabs button[aria-pressed="true"]')?.focus();}else if(b.dataset.mfProduct){const id=b.dataset.mfProduct;grant(id);d.close();globalThis.mfOpenWorldStudio?.('product',id);}else if(b.hasAttribute('data-mf-studio')){grant('editor');d.close();globalThis.mfOpenWorldStudio?.(b.dataset.mfStudio||'club');}});
-  d.addEventListener('close',()=>{d.remove();dialog=null;},{once:true});document.body.append(d);paint();d.showModal();
+  d.addEventListener('close',()=>{d.remove();dialog=null;if(!state&&!setup171)render();},{once:true});document.body.append(d);paint();d.showModal();
  }
  globalThis.mfOpenStore=openStore;
  document.addEventListener('click',e=>{const b=e.target.closest?.('[data-mf-store-open]');if(!b)return;e.preventDefault();openStore();});

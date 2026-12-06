@@ -1,31 +1,33 @@
 /* Manager Fotbal — cache of verified, complete PWA releases. */
 // BEGIN GENERATED PWA RELEASE
-const RELEASE = "2.9.5-mon02-products-rc1";
-const SIGNATURE = "a8d7f50044ea45882101aa065ba1823b4eafd0c5549305ad615a3df8ffa2c0cb";
+const RELEASE = "2.9.5-mon03-launch-rc1";
+const SIGNATURE = "037f20f0bbab53f4f8f70da996d28c0fd8d8bd606b863ddbe8b470b34ae67211";
 const ASSET_HASHES = {
-  "index.html": "35ea85097f4408d01df0e535ed433910ae7c3ee7a4dc838036bc17d6ca813f33",
-  "start.html": "35ea85097f4408d01df0e535ed433910ae7c3ee7a4dc838036bc17d6ca813f33",
+  "index.html": "c5f80ddfd1da30fadcc2708d7bf17ba9c1becac7608afb6a10285abf03fd9091",
+  "start.html": "c5f80ddfd1da30fadcc2708d7bf17ba9c1becac7608afb6a10285abf03fd9091",
   "css/game.css": "984c884b5fca24cca01eb5b6d5851cbce62e30bd5fb06a0d4c595048ad2d5f38",
-  "js/engine.js": "bf9cd391ebcfd43196d3ca709a854ec29e112c9c3057b64760e0cd8750aba010",
-  "js/ui.js": "95e3bcfcb6c405ababbb500cce2edcd77d4ce0832ecc487b418f79b0e339b8ed",
-  "js/world-editor.js": "12ffd4df77916852aa12a802f34f61be9f886bbf75dd72ab0906ce4df1f45832",
+  "js/engine.js": "d6dcafdd14467c4731b1af35e2b233b3181858551a8dd8943ed47ff5d1c9834c",
+  "js/ui.js": "3c5969ad6a3d01cd0078d22f5a18b62056ebe6ec1de97d33f809e6fcd83f1d0a",
+  "js/world-editor.js": "15d0ee8a2f136168f178565b028099d73b5f9389ecca17e4208c06b0a8d0d854",
   "js/drive-config.js": "70c6c806f00fce626162215e3d5f8ed788aac8de5e4b12225574dacf1bb43684",
   "js/stability.js": "e83f126f6f7ec705e1803987fdf0656d6688e2077a59ed9c7da985a9983e341a",
   "js/cloud-save.js": "1b081a1d0e8ac8d5f189a6dec8a3d83a36137e1d511ad409d2951dbc733b387e",
-  "manifest.webmanifest": "580c998cecc0d6d363807629e94b3c75acebd961473d7b8f07865baf002a6e17",
-  "icon-192.png": "6200b2ed28b344ae89cfb5947538f60b14b130236a3055212020e75f07411946",
-  "icon-512.png": "08fac2acc4cc0a439bf0c72748dd2b29aa8dc91b77303a22bca71df2d76b0343",
-  "icon-maskable-512.png": "42315fc9a1d00a970e68944c3d944a89e4e0755efd22e0654b0d55253383fe2f",
-  "apple-touch-icon.png": "b11c7a91bc3843022da64cfafead771818475cbc9a3e1d8500a323c3dece1b65",
+  "manifest.webmanifest": "54d8e53cbcd2f40ae74bdfb73dcdcbaa6dd22929197b56eca509c3a06639eae1",
+  "icon-192.png": "c0bda29287eb6557cdb1263edae92837f0f6944dc1ba7027b04e7b15cb603706",
+  "icon-512.png": "1d26ce93e994da8a0fc277ea7e3efa0432ac97117c92002d27994d590e7967ac",
+  "icon-maskable-512.png": "87b358d8ccc076bab9ae3aa34d5f4e7806c8d291effcd2170fc7b60e40954bb3",
+  "apple-touch-icon.png": "fd6cbae8bf4d9074c4542742ce91749347e765fe3f36a6a651dbfb9cfd6a1d09",
   "fonts/BigShoulders/BigShoulders.ttf": "4b4b24aa6f799aa73cdcd5b6fa840cbcbbb38b81fa9fa82c25126a4530c1ba44",
   "fonts/Barlow/Barlow-Regular.ttf": "95aa02c7c43096e0dd44d787ba6216864a67157e402adab59b35572e0c1577ea",
   "fonts/Barlow/Barlow-Medium.ttf": "f8906f762cb73dca441da034bc363b2d8e2e68bc10d5c05e58717646c20cc4b4",
   "fonts/Barlow/Barlow-SemiBold.ttf": "86577cb32f8abe3673db53ca0f4221e6856751a4f6730c867e00f720f8bb1fc5",
   "fonts/Barlow/Barlow-Bold.ttf": "84e6a4d61e7c3e21f3c50ea6a4f7e5303a3467864c038be6ea3759bab8d547f9",
   "css/club-hq.css": "8aae131c33e77a45aa2d9791f6a9f4107e027cad4218659950a3a3facfa1c8dd",
-  "js/club-hq.js": "0368e022ddf75303a4d764df66f4f4e7a815d518a3a0b2c0354273e6cba8ca35",
+  "js/club-hq.js": "a4e47c8f29171a33bf1f23fbe2bce444abf0b9285262fed7250fda2d1b0daae0",
   "css/mf-store.css": "9d57deb7b782b8f082d9885527f593bb28cecda96c49d7d289bbecc030d7f55d",
-  "js/mf-store.js": "8bce97ed0558b5639e6576cb724f2c5a0c643e3da43a115661726a97000f38cd"
+  "js/mf-store.js": "d3f0f136740fad51ba53c0ef29f5de05bff9ec69c617136f8c0586298aa9d19f",
+  "css/launch-hq.css": "a8bbfaf9d02f3cd7c9f1b3f943083c02ee0c80c9f69647b4bff236eed1971768",
+  "js/launch-hq.js": "75418172a9576b0a7c34c64bf942132452fccab0e135d43c83084fa9697e96cd"
 };
 // END GENERATED PWA RELEASE
 
