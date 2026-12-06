@@ -10,7 +10,7 @@ const api=hq.MFLaunchHQ;
 test('guide state accepts only known unique steps and survives malformed input',()=>{assert.equal(api.lessons().length,6);assert.deepEqual(plain(api.normalize({done:['start','start','fake','staff'],hidden:true})),{done:['start','staff'],hidden:true});assert.deepEqual(plain(api.normalize(null)),{done:[],hidden:false});});
 test('records use only documented journal counters and never mutate a career',()=>{const s={journal171:{count:{seasons:100,matches:4500,wins:2300,promotions:3},best:{cash:5000000,winStreak:12},legacy:true}};const before=JSON.stringify(s);assert.deepEqual(plain(api.metrics(s)),{seasons:100,matches:4500,wins:2300,promotions:3,cash:5000000,streak:12,legacy:true});assert.equal(JSON.stringify(s),before);assert.equal(api.metrics({}).wins,null);assert.equal(api.metrics({journal171:{count:{},best:{},legacy:false}}).wins,0);});
 test('slot rules, World Studio transaction plans and a real match',()=>{
- const ctx=createEngineContext(read('js/engine.js'));ctx.assert=assert;vm.runInContext(read('js/mf-store.js'),ctx);
+ const ctx=createEngineContext(read('js/engine.js'));ctx.assert=assert;vm.runInContext(read('js/mf-challenges.js'),ctx);vm.runInContext(read('js/mf-store.js'),ctx);
  const source=read('js/world-editor.js');
  // Extract the actual non-DOM functions, retaining the editor's closure and source definitions.
  const section=(a,b)=>{const start=source.indexOf(a),end=source.indexOf(b,start);assert.ok(start>=0&&end>start);return source.slice(start,end);};

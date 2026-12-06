@@ -2,6 +2,24 @@
 
 Istoricul patch-urilor pentru Manager Fotbal, cu modificările, testele executate și linkurile GitHub.
 
+## MON-05–07 · Complete Edition · 6 decembrie 2026
+
+Build `2.9.5-mon07-complete-rc1`, candidat cumulativ TEST pe baza PRIV-01 (`64c34ce28`), cu MON-04 inclus.
+
+- World Builder: cluburi noi în ligi regulate, 2/4 manșe, fond de premiere, cupă și promovări directe configurabile în sistemele eligibile. Validare, preview și Sandbox; fără ligi noi sau formate arbitrare.
+- Profil global local al carierelor confirmate: UUID, deduplicare, statistici și trofee separate autentic/Sandbox, export/import, ștergere separată. Fără clasament online.
+- Șase sloturi Drive pentru PRO/ULTIMATE/COMPLETE, marcaje compatibile 1–3 și 4–6, conflicte și legături existente protejate. Contract de verificare a licențelor semnate, prototip neconectat la joc. Nicio plată reală.
+- Static 186/186, teste noi 8/8, regresii 39/39. Sezon Canada extins complet și sezon următor; Chromium inline și Drive simulat. QA-FINAL real rămâne necesar. [Raport](docs/mon05-07-complete.md).
+
+## MON-04 · Full Control & Challenges · 6 decembrie 2026
+
+Build `2.9.5-mon04-full-control-rc1`, candidat TEST pe baza `64c34ce28` (PRIV-01).
+
+- Drepturi separate: PRO 49,99 lei, ULTIMATE 89,99 lei, World Studio Full Control 139,99 lei, Complete Edition 179,99 lei. Colecții vizuale 4,99 lei fiecare, cinci variante premium; pachete tematice și pachet complet de provocări. Exclusiv demo.
+- 20 de provocări cu progres persistat, obiective măsurabile, centru și palmares local. Hook-uri comune pagină/Worker, fără modificarea formulelor sportive/economice. Editările artificiale invalidează certificarea.
+- Editor extins: sponsori, cluburi și contracte AI. Formatele ligilor și limitele de integritate sunt păstrate.
+- Static 178/178; MON-04 10/10 (inclusiv sezon real U23 și editor extins), regresii 29/29; cinci etape identice cu PRIV-01 fără provocare. Chromium inline, stocare simulată, Worker real; testele publice complete rămân necesare. [Detalii](docs/mon04-full-control.md).
+
 ## PRIV-01 · Politica de confidențialitate · 6 decembrie 2026
 
 Build `2.9.5-priv01-policy-rc1`, candidat TEST instalat peste UX-01 (`97d42be`).

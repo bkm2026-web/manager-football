@@ -5,14 +5,16 @@
     "pwa:generate": "node scripts/pwa-release.mjs",
     "check:static": "node scripts/check-project.mjs",
     "test:engine": "node scripts/check-engine.mjs --countries ROU,ENG,CAN --seasons 1 --seed 2917",
-    "test:unit": "node --test tests/engine.test.mjs tests/lineup.test.mjs tests/save-compatibility.test.mjs tests/catalog.test.mjs tests/feedback.test.cjs && npm run test:lw32 && npm run test:hq && npm run test:studio && npm run test:launch && npm run test:privacy",
+    "test:unit": "node --test tests/engine.test.mjs tests/lineup.test.mjs tests/save-compatibility.test.mjs tests/catalog.test.mjs tests/feedback.test.cjs && npm run test:lw32 && npm run test:hq && npm run test:studio && npm run test:launch && npm run test:privacy && npm run test:mon04 && npm run test:mon07",
     "test:browser": "node --test --test-concurrency=1 tests/browser.test.mjs tests/pwa.test.mjs",
     "test": "npm run check:static && npm run test:unit && npm run test:engine && npm run test:browser",
     "test:lw32": "node tests/lw31.test.mjs && node --test tests/lw32.test.mjs",
     "test:hq": "node --test tests/club-hq.test.mjs",
     "test:studio": "node --test tests/mf-studio.test.mjs",
     "test:launch": "node --test tests/mon03-launch.test.mjs",
-    "test:privacy": "node --test tests/privacy.test.mjs"
+    "test:privacy": "node --test tests/privacy.test.mjs",
+    "test:mon04": "node --test tests/mon04-challenges.test.mjs",
+    "test:mon07": "node --test tests/mon07-complete.test.mjs tests/mon07-drive.test.mjs tests/mon07-license.test.mjs"
   },
   "devDependencies": {
     "playwright-core": "1.65.2"

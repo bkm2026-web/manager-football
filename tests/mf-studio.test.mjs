@@ -2,11 +2,12 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {runInNewContext} from 'node:vm';
+const challenges=readFileSync(new URL('../js/mf-challenges.js',import.meta.url),'utf8');
 const src=readFileSync(new URL('../js/mf-store.js',import.meta.url),'utf8');
-function load(){const ctx={};runInNewContext(src,ctx);return ctx.MFStudio;}
+function load(){const ctx={};runInNewContext(challenges,ctx);runInNewContext(src,ctx);return ctx.MFStudio;}
 const plain=x=>JSON.parse(JSON.stringify(x));
-test('all three editions are demo only and reset on fresh page',()=>{const a=load();assert.equal(a.edition(),'free');assert.equal(a.hasPro(),false);a.setDemo('pro');assert.equal(a.hasPro(),true);a.setDemo('ultimate');assert.equal(a.hasPro(),true);assert.equal(load().edition(),'free');a.setDemo('free');assert.equal(a.hasPro(),false);assert.throws(()=>a.setDemo('paid'));});
-test('catalog is isolated and uses integer cents',()=>{const a=load(),e=a.editions();assert.deepEqual(plain(e.map(x=>x.id)),['free','pro','ultimate']);e[0].price=4000;assert.equal(a.editions()[0].price,0);assert.ok([...a.editions(),...a.packs(),...a.cosmetics()].every(x=>Number.isSafeInteger(x.price)&&x.price>=0));assert.equal(a.price(4999),'49,99 lei');});
+test('all four editions are demo only and Full Control is separate',()=>{const a=load();assert.equal(a.edition(),'free');assert.equal(a.hasPro(),false);a.setDemo('pro');assert.equal(a.hasPro(),false);a.setDemo('ultimate');assert.equal(a.hasPro(),false);a.setDemo('complete');assert.equal(a.hasPro(),true);assert.equal(load().edition(),'free');a.setDemo('free');assert.equal(a.hasPro(),false);assert.throws(()=>a.setDemo('paid'));});
+test('catalog is isolated and uses integer cents',()=>{const a=load(),e=a.editions();assert.deepEqual(plain(e.map(x=>x.id)),['free','pro','ultimate','complete']);e[0].price=4000;assert.equal(a.editions()[0].price,0);assert.ok([...a.editions(),...a.packs(),...a.cosmetics()].every(x=>Number.isSafeInteger(x.price)&&x.price>=0));assert.equal(a.price(4999),'49,99 lei');});
 test('career type is not determined by purchase/demo entitlement',()=>{const a=load(),s={worldEditor2913:{custom:false,simulation:false}};a.setDemo('pro');assert.equal(a.careerType(s),'authentic');s.worldEditor2913.custom=true;assert.equal(a.careerType(s),'identity');s.worldEditor2913.simulation=true;assert.equal(a.careerType(s),'sandbox');a.setDemo('free');assert.equal(a.careerType(s),'sandbox');assert.equal(a.careerType({}),'authentic');});
 test('integer validation rejects invalid, empty, fractional and out of range values',()=>{const a=load();for(const v of ['',null,undefined,true,'1.2','Infinity','NaN','101',-1])assert.throws(()=>a.safeInt(v,0,100,'test'));assert.equal(a.safeInt('0',0,100,'test'),0);assert.equal(a.safeInt('100',0,100,'test'),100);});
 test('journal is bounded, validates its shape and preserves legacy saves',()=>{const a=load(),s={season:1,stepN:0};a.historyValid(s);for(let i=0;i<55;i++){a.appendHistory(s,'Edit '+i,[['Value',i,i+1]]);}assert.equal(s.mfStudioHistory.length,50);assert.equal(s.mfStudioHistory[0].subject,'Edit 54');assert.equal(s.mfStudioHistory.at(-1).subject,'Edit 5');a.historyValid(s);assert.throws(()=>a.historyValid({mfStudioHistory:[{season:1,step:0,subject:'bad',changes:[['x',4,'6']]}]}));assert.throws(()=>a.historyValid({mfStudioHistory:{}}));});
@@ -15,7 +16,7 @@ test('scenario blueprints round-trip and reject unknown fields or structural mod
 
 test('MON-02 catalog unlocks every individual item without granting the complete editor',()=>{
  const a=load(),items=[...a.packs(),...a.cosmetics(),...a.capital()];
- assert.equal(items.length,12);assert.equal(new Set(items.map(x=>x.id)).size,12);
+ assert.equal(items.length,28);assert.equal(new Set(items.map(x=>x.id)).size,28);
  for(const item of items){assert.equal(a.hasProduct(item.id),false);a.grant(item.id);assert.equal(a.hasProduct(item.id),true);assert.equal(a.hasPro(),false);assert.equal(a.hasAdvanced(),false);}
  a.grant('editor');assert.equal(a.hasPro(),true);assert.equal(a.hasAdvanced(),false);
  a.setDemo('free');assert.equal(a.individual().length,0);assert.equal(a.hasPro(),false);
@@ -27,9 +28,9 @@ test('MON-02 challenge presets, goals and saved cosmetics validate independently
  const a=load();for(const p of a.packs())assert.deepEqual(plain(a.parseScenario(JSON.stringify(a.productScenario(p.id)))),plain(a.productScenario(p.id)));
  const s={country:'ROU',teams:[{name:'Orizont',cc:'ROU'}],history:[{div:1,pos:1,cupW:true}],squad:[{aca:true},{aca:true}],managerCareer:{clubs:[{country:'ROU'},{country:'CAN'},{country:'ROU'}]}};
  s.mfStudioProducts={style:{club:a.clubKey(s),kits:'stripes',badges:'round',themes:'ocean',stadiums:'modern'},challenge:{id:'world'}};
- a.productMetadataValid(s);assert.equal(a.appearance(s).kits,'stripes');assert.equal(a.challengeProgress(s).value,2);assert.equal(a.challengeProgress(s,'road').value,1);assert.equal(a.challengeProgress(s,'giants').value,1);assert.equal(a.challengeProgress(s,'academy').value,2);
+ a.productMetadataValid(s);assert.equal(a.appearance(s).kits,'stripes');assert.equal(a.challengeProgress(s).value,2);assert.equal(a.challengeProgress(s,'road').value,0);assert.equal(a.challengeProgress(s,'giants').value,0);assert.equal(a.challengeProgress(s,'academy').value,0);assert.equal(a.challengeProgress(s).certified,false);
  s.teams[0].name='Different';assert.equal(a.appearance(s).kits,'classic');assert.equal(a.appearance(s).themes,'ocean');
- for(const p of a.cosmetics()){const opts=a.choices(p.id);assert.equal(opts.length,4);for(const [v] of opts)assert.match(a.graphic(p.id,v,'<script>'),/^<svg/);assert.equal(new Set(opts.slice(1).map(([v])=>a.graphic(p.id,v))).size,3);}
+ for(const p of a.cosmetics()){const opts=a.choices(p.id);assert.equal(opts.length,6);for(const [v] of opts)assert.match(a.graphic(p.id,v,'<script>'),/^<svg/);assert.equal(new Set(opts.slice(1).map(([v])=>a.graphic(p.id,v))).size,5);}
  assert.throws(()=>a.productMetadataValid({mfStudioProducts:{style:{club:'x',kits:'invalid'}}}));assert.throws(()=>a.productMetadataValid({mfStudioProducts:{challenge:{id:'invalid'}}}));
 });
 test('MON-02 simulation plans have explicit bounds and stop for decisions',()=>{

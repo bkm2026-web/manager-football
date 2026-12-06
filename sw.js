@@ -1,19 +1,20 @@
 /* Manager Fotbal — cache of verified, complete PWA releases. */
 // BEGIN GENERATED PWA RELEASE
-const RELEASE = "2.9.5-priv01-policy-rc1";
-const SIGNATURE = "d70ddfa434c7b154ce80ff9ea5eee64ff340fe7288b3ac94fd58ff57e0733c4c";
+const RELEASE = "2.9.5-mon07-complete-rc1";
+const SIGNATURE = "c8474b2106835e76e45c7456180937eb7be487a59df6d9a2b61e4c967cf49175";
 const ASSET_HASHES = {
-  "index.html": "af450a09ff04df57529d428921cc8dadebec370098e02f622e9ea43d9592dec7",
-  "start.html": "af450a09ff04df57529d428921cc8dadebec370098e02f622e9ea43d9592dec7",
-  "privacy.html": "cdf46903eba843bbac79f8a5abe3a836398f82183c48573e163017bcecdb252d",
+  "index.html": "82d6530e84c5bf52fd3965215b34a8663125ec6c7e220d102d3a70c5155526e6",
+  "start.html": "82d6530e84c5bf52fd3965215b34a8663125ec6c7e220d102d3a70c5155526e6",
+  "privacy.html": "450a289968f8ee6c81580342cfa23ebbecbebfb3d29d634f69b3cf7a89d1885d",
   "css/game.css": "984c884b5fca24cca01eb5b6d5851cbce62e30bd5fb06a0d4c595048ad2d5f38",
-  "js/engine.js": "d6dcafdd14467c4731b1af35e2b233b3181858551a8dd8943ed47ff5d1c9834c",
+  "js/mf-challenges.js": "d8a9db5e1ab30da0c34ed6b4f7966db6bcf2649bc367489a9e91e16568b2d49c",
+  "js/engine.js": "3347ddc730fcf6f264fee94656337757fe779461f6b132a0a3ae03aa1e3b2c28",
   "js/ui.js": "3c5969ad6a3d01cd0078d22f5a18b62056ebe6ec1de97d33f809e6fcd83f1d0a",
-  "js/world-editor.js": "15d0ee8a2f136168f178565b028099d73b5f9389ecca17e4208c06b0a8d0d854",
+  "js/world-editor.js": "b0bbd44d2159958d5446e3f916a383116f17040a809591c364a49e08481eb070",
   "js/drive-config.js": "70c6c806f00fce626162215e3d5f8ed788aac8de5e4b12225574dacf1bb43684",
   "js/stability.js": "e83f126f6f7ec705e1803987fdf0656d6688e2077a59ed9c7da985a9983e341a",
-  "js/cloud-save.js": "e8d9552db9c3cd7b1bac13d90bbc7c2f38128c107f22182f5e71e10ea87a841e",
-  "manifest.webmanifest": "fea3212ee71814b3705f544875d316e0a047e1bab1eb4efaf79bfd9cac565bf7",
+  "js/cloud-save.js": "20f7b695605c787bb03ff0889709179a4612b2f2c3533d9524a77d2f61e0ad66",
+  "manifest.webmanifest": "cfd5884412c22de6bb145cd23a6889b73832326883516e27c382094942b8e515",
   "icon-192.png": "c0bda29287eb6557cdb1263edae92837f0f6944dc1ba7027b04e7b15cb603706",
   "icon-512.png": "1d26ce93e994da8a0fc277ea7e3efa0432ac97117c92002d27994d590e7967ac",
   "icon-maskable-512.png": "87b358d8ccc076bab9ae3aa34d5f4e7806c8d291effcd2170fc7b60e40954bb3",
@@ -24,11 +25,12 @@ const ASSET_HASHES = {
   "fonts/Barlow/Barlow-SemiBold.ttf": "86577cb32f8abe3673db53ca0f4221e6856751a4f6730c867e00f720f8bb1fc5",
   "fonts/Barlow/Barlow-Bold.ttf": "84e6a4d61e7c3e21f3c50ea6a4f7e5303a3467864c038be6ea3759bab8d547f9",
   "css/club-hq.css": "9458e9ef4b8557b00f6bf6aa2cd357b0f1948f7d834e45894bdcb4096ab14de2",
-  "js/club-hq.js": "b35bf5b0d55b59a869cf0e5b1e557c0200927081aca01c234c184d19aed64ac1",
-  "css/mf-store.css": "9d57deb7b782b8f082d9885527f593bb28cecda96c49d7d289bbecc030d7f55d",
-  "js/mf-store.js": "d3f0f136740fad51ba53c0ef29f5de05bff9ec69c617136f8c0586298aa9d19f",
+  "js/club-hq.js": "090cf898e1d58ab73ba1f784f69ee12e2e631b906f7cede388048b8c225a355a",
+  "css/mf-store.css": "d257731094d1d30e04faded7e2b778c44c7e154093254d4f87749d7e81290719",
+  "js/mf-store.js": "3ace0de9353c6c894a5a5f7219e3ee9c2723c99d2b6501f13f540b7f025716e1",
   "css/launch-hq.css": "44af6ffd1492651fcf11f19ef4ff474e398feacdbd6d2d233433e0a79b950149",
-  "js/launch-hq.js": "672c41753c850342a8e9652d5f8ac4c77265c106923772b34837d9c6a1f2e42a"
+  "js/launch-hq.js": "370ac1a37f7ba3b144084f771477d9afb19a434f04aa66af08dd8af60fe7495f",
+  "js/mf-profile.js": "0a58214de7ee6a5089193c041e66023c67748e3739625cbb8e99c41ebd5ec8fe"
 };
 // END GENERATED PWA RELEASE
 

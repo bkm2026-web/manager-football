@@ -303,7 +303,7 @@ test('opens the game menu and display preferences before selecting a career on d
   assert.equal(await page.locator('#gameMenuTitle:focus').count(), 1);
   await page.getByRole('link', { name: /Despre joc/ }).click();
   const release = await page.locator('meta[name="mf-release"]').getAttribute('content');
-  assert.equal(release, '2.9.5-priv01-policy-rc1');
+  assert.equal(release, '2.9.5-mon07-complete-rc1');
   await page.getByText(release.replace(/-beta$/, ' beta'), { exact: true }).waitFor();
   await page.getByRole('heading', { name: 'Ajutor și diagnostic', exact: true }).waitFor();
   await page.getByRole('button', { name: 'Raportează o problemă' }).click();
@@ -349,8 +349,8 @@ test('puts account, editor and saves in Joc and keeps team identity in Club on m
   await account.getByRole('button', { name: 'Închide', exact: true }).click();
 
   await game.click();
-  await view.getByRole('button', { name: /Editor carieră/ }).click();
-  const editor = page.getByRole('dialog', { name: 'Editor PRO' });
+  await view.getByRole('button', { name: /World Studio Full Control/ }).click();
+  const editor = page.getByRole('dialog', { name: 'World Studio Full Control' });
   await editor.waitFor();
   await editor.getByRole('button', { name: 'Închide', exact: true }).click();
 
@@ -425,15 +425,16 @@ test('previews PRO edits, retries a failed write and resets only the selected al
   await createCanadianCareer(page);
   const original = await page.evaluate(() => state.teams[0].name);
   await openGameMenuUX01(page);
-  await page.locator('#view').getByRole('button', { name: /Editor carieră/ }).click();
-  const editor = page.getByRole('dialog', { name: 'Editor PRO' });
+  await page.locator('#view').getByRole('button', { name: /World Studio Full Control/ }).click();
+  const editor = page.getByRole('dialog', { name: 'World Studio Full Control' });
   const review = editor.getByRole('button', { name: 'Verifică modificările' });
   const confirm = editor.getByRole('button', { name: 'Confirmă și salvează' });
   const reset = editor.getByRole('button', { name: 'Revino la denumirea implicită' });
   const status = editor.getByRole('status');
   const rename = editor.getByRole('textbox', { name: 'Denumire nouă' });
   assert.equal(await review.count(), 0);
-  await editor.getByRole('button', { name: 'Activează PRO demo' }).click();
+  await editor.locator('[data-mf-shop]').click();
+  await page.locator('.mfstore-dialog [data-mf-product="editor"]').click();
   const search = editor.getByRole('searchbox', { name: 'Caută club sau țară' });
   await search.fill('sirnea romania');
   assert.deepEqual(await editor.locator('#mfweClub option').allTextContents(), ['FC Șirnea · România · L1']);
@@ -789,16 +790,15 @@ test('gates season simulation to PRO and cancels without advancing the career', 
   await page.getByRole('button', { name: 'Simulează un meci', exact: true }).waitFor();
   assert.equal(await page.getByRole('button', { name: /finalul sezonului/ }).count(), 0);
 
-  await openGameMenuUX01(page);
-  await page.locator('#view').getByRole('button', { name: /Editor carieră/ }).click();
-  const editor = page.getByRole('dialog', { name: 'Editor PRO' });
+  await page.evaluate(()=>mfOpenWorldStudio('tools'));
+  const editor = page.getByRole('dialog', { name: 'Instrumente PRO' });
   const season = editor.getByRole('button', { name: 'Simulare', exact: true });
   assert.equal(await season.count(), 0);
-  await editor.getByRole('button', { name: 'Activează PRO demo', exact: true }).click();
-  await season.click();
-  await editor.getByRole('button', { name: 'FREE', exact: true }).click();
-  assert.equal(await season.count(), 0);
-  await editor.getByRole('button', { name: 'Activează PRO demo', exact: true }).click();
+  await editor.locator('[data-mf-shop]').click();
+  await page.locator('.mfstore-dialog [data-mf-edition="pro"]').click();
+  await page.locator('.mfstore-dialog [data-mf-store-close]').click();
+  assert.equal(await page.evaluate(()=>MFStudio.hasEditor()),false);
+  await page.evaluate(()=>mfOpenWorldStudio('tools'));
   await season.click();
   await editor.getByRole('button', { name: 'Simulare standard până la finalul sezonului', exact: true }).click();
   const progress = page.locator('#sim176overlay');
@@ -1113,14 +1113,15 @@ test('MF Store demo and Studio preserve the free career, preview and save Sandbo
   await page.locator('#view [data-mf-store-open]').click();
   const store = page.getByRole('dialog', { name: 'MF STORE' });
   await store.waitFor();
-  assert.equal(await store.locator('.mfstore-card').count(), 3);
+  assert.equal(await store.locator('.mfstore-card').count(), 4);
   assert.equal(await page.evaluate(() => MFStudio.hasPro()), false);
   for (const section of ['editor','packs','club','sandbox','editions']) await store.locator(`[data-mf-store-tab="${section}"]`).click();
   await store.locator('[data-mf-edition="pro"]').click();
+  assert.equal(await page.evaluate(()=>MFStudio.hasEditor()),false);
   assert.deepEqual(await page.evaluate(() => ({ budget: state.club.budget, type: MFStudio.careerType(state), step: state.stepN })), original);
   await store.locator('[data-mf-store-tab="editor"]').click();
-  await store.locator('[data-mf-studio]').click();
-  const studio = page.getByRole('dialog', { name: 'Editor PRO' });
+  await store.locator('[data-mf-product="editor"]').click();
+  const studio = page.getByRole('dialog', { name: 'World Studio Full Control' });
   await studio.waitFor();
   await studio.getByRole('button', { name: 'Exportă backup' }).click();
   const backup = page.getByRole('dialog', { name: 'Exportă pe alt dispozitiv' });
@@ -1135,7 +1136,7 @@ test('MF Store demo and Studio preserve the free career, preview and save Sandbo
   await backup.locator('#mfTransferClose2912').click();
   await page.locator('#view [data-mf-store-open]').click();
   await store.locator('[data-mf-store-tab="editor"]').click();
-  await store.locator('[data-mf-studio]').click();
+  await store.locator('[data-mf-product="editor"]').click();
   await studio.locator('[data-mf-tab="finance"]').click();
   const target = Math.round(original.budget + 100000);
   await studio.locator('#mfstudio-budget').fill(String(target));
@@ -1167,7 +1168,7 @@ test('MF Store demo and Studio preserve the free career, preview and save Sandbo
 });
 
 
-test('MON-02 individual products preview, save and survive reload; Ultimate differs from Pro', { timeout: 180_000 }, async t => {
+test('MON-04 individual products save, survive reload and invalidate modified challenges', { timeout: 180_000 }, async t => {
   const { page, errors } = await isolatedPage(t, { width: 390, height: 844 });
   await createCanadianCareer(page);
   const open = async (category,id) => {
@@ -1191,16 +1192,15 @@ test('MON-02 individual products preview, save and survive reload; Ultimate diff
     assert.equal(await page.evaluate(()=>MFStudio.hasPro()),false);
   }
   assert.notEqual(await page.evaluate(()=>MFStudio.careerType(state)),'sandbox');
+  await apply(await open('packs','world'));
+  assert.equal(await page.evaluate(()=>state.mfChallenge04.status),'active');
   for (const [id, amount] of [['capital0', 500000], ['capital1', 2000000], ['capital2', 10000000], ['capital3', 50000000]]) {
     const budget = await page.evaluate(() => state.club.budget);
     await apply(await open('sandbox', id));
     assert.equal(await page.evaluate(() => state.club.budget), budget + amount);
     assert.equal(await page.evaluate(() => state.finLog[0].equity), amount);
   }
-  for (const id of ['road', 'giants', 'academy', 'world']) {
-    await apply(await open('packs', id));
-    assert.equal(await page.evaluate(() => state.mfStudioProducts.challenge.id), id);
-  }
+  assert.equal(await page.evaluate(()=>state.mfChallenge04.status),'invalid');
   assert.equal(await page.evaluate(()=>MFStudio.careerType(state)),'sandbox');
   await page.evaluate(()=>window.mfAwaitLocal2915());await page.reload();
   await page.locator('#clubName > span:not([aria-hidden])').waitFor();
@@ -1211,8 +1211,8 @@ test('MON-02 individual products preview, save and survive reload; Ultimate diff
     const eligible = state.squad.find(p => p.ovr < 99 && !p.loanIn && !state.market.some(entry => entry.id === p.id));
     return { id: eligible.id, ovr: eligible.ovr };
   });
-  await page.evaluate(() => mfOpenWorldStudio('bulk'));
-  const bulk = page.getByRole('dialog', { name: 'Editor PRO' });
+  await page.evaluate(() => {MFStudio.grant('editor');mfOpenWorldStudio('bulk');});
+  const bulk = page.getByRole('dialog', { name: 'World Studio Full Control' });
   await bulk.locator('#mfstudio-delta').fill('1');
   await apply(bulk);
   assert.equal(await page.evaluate(id => state.squad.find(p => p.id === id).ovr, player.id), player.ovr + 1);
@@ -1365,5 +1365,100 @@ test('PRIV-01 policy is accessible before opening a career and from support', { 
   assert.equal(offline.fromServiceWorker(), true);
   await policyHeading.waitFor();
   assert.deepEqual(externalRequests, []);
+  assert.deepEqual(errors, []);
+});
+
+test('MON-04 challenge catalogue filters, editor entitlement and persisted certification', { timeout: 120_000 }, async t => {
+  const { page, errors } = await isolatedPage(t, { width:390, height:844 });
+  await createCanadianCareer(page);
+  await page.evaluate(()=>mfOpenStore('editions'));
+  const store=page.getByRole('dialog',{name:'MF STORE'});
+  assert.equal(await store.locator('.mfstore-editions .mfstore-card').count(),4);
+  await store.locator('[data-mf-edition="pro"]').click();
+  assert.deepEqual(await page.evaluate(()=>[MFStudio.hasAdvanced(),MFStudio.hasEditor()]),[true,false]);
+  await store.locator('[data-mf-edition="ultimate"]').click();
+  assert.deepEqual(await page.evaluate(()=>[MFStudio.hasProduct('treble'),MFStudio.hasEditor()]),[true,false]);
+  await store.locator('[data-mf-store-tab="packs"]').click();
+  await store.locator('[data-mf-category]').selectOption('youth');
+  assert.equal(await store.locator('[data-mf-card="golden"]').count(),1);
+  assert.equal(await store.locator('[data-mf-card="road"]').count(),0);
+  await store.locator('[data-mf-category]').selectOption('all');
+  await store.locator('[data-mf-product="world"]').click();
+  let dialog=page.locator('.mfwe-dialog[open]');
+  await dialog.locator('[data-mf-save]').click();await dialog.locator('[data-mf-confirm]').click();
+  await page.waitForFunction(()=>document.querySelector('[data-mf-status]')?.textContent.startsWith('Salvat local:'));
+  await dialog.locator('[data-mf-close]').click();
+  await page.goto(`${origin}/#mf/club/provocari`);
+  await page.locator('.mfchallenge-current').waitFor();
+  for(const width of [320,390,768,1536]){await page.setViewportSize({width,height:844});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);}
+  await page.reload();await page.locator('.mfchallenge-current').waitFor();
+  assert.deepEqual(await page.evaluate(()=>[MFStudio.edition(),state.mfChallenge04.id,state.mfChallenge04.status]),['free','world','active']);
+  await page.evaluate(()=>mfOpenStore('editor'));
+  await store.locator('[data-mf-product="editor"]').click();
+  dialog=page.getByRole('dialog',{name:'World Studio Full Control'});
+  await dialog.locator('[data-mf-tab="finance"]').click();
+  const budget=await page.evaluate(()=>state.club.budget);
+  await dialog.locator('#mfstudio-budget').fill(String(budget+100000));await dialog.locator('[data-mf-save]').click();await dialog.locator('[data-mf-confirm]').click();
+  await page.waitForFunction(()=>document.querySelector('[data-mf-status]')?.textContent.startsWith('Salvat local:'));
+  assert.equal(await page.evaluate(()=>state.mfChallenge04.status),'invalid');
+  assert.deepEqual(errors,[]);
+});
+
+test('MON-07 Complete saves a Canada expansion and exports one Sandbox profile offline', { timeout: 120_000 }, async t => {
+  const { page, context, errors } = await isolatedPage(t, { width: 390, height: 844 }, 'allow');
+  await createCanadianCareer(page);
+  await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
+  await openGameMenuUX01(page);
+  await page.locator('#view [data-mf-store-open]').click();
+  const store = page.getByRole('dialog', { name: 'MF STORE' });
+  await store.locator('[data-mf-edition="complete"]').click();
+  const rights = await page.evaluate(() => MFStudio.entitlementSnapshot());
+  assert.equal(rights.edition, 'complete');
+  assert.equal(rights.editor, true);
+  assert.equal(rights.paymentEnabled, false);
+  await store.locator('[data-mf-store-tab="editor"]').click();
+  await store.locator('[data-mf-product="editor"]').click();
+  const studio = page.getByRole('dialog', { name: 'World Studio Full Control' });
+  await studio.locator('[data-mf-tab="worldbuilder"]').click();
+  const division = await page.evaluate(() => myDiv());
+  await studio.locator('#mfstudio-div').selectOption(String(division));
+  const before = await page.evaluate(n => ({ count: divIds(n).length, state: JSON.stringify(state) }), division);
+  await studio.locator('#mfstudio-add').selectOption('2');
+  await studio.locator('#mfstudio-prefix').fill('FC Nord Test');
+  await studio.locator('#mfstudio-legs').selectOption('4');
+  await studio.locator('#mfstudio-prize').fill('1500000');
+  await studio.locator('[data-mf-save]').click();
+  await studio.locator('#mfweReview').waitFor();
+  assert.equal(await page.evaluate(() => JSON.stringify(state)), before.state);
+  await studio.locator('[data-mf-confirm]').click();
+  await studio.getByRole('status').getByText(/Salvat local/).waitFor();
+  await studio.locator('[data-mf-close]').click();
+  await page.evaluate(() => window.mfAwaitLocal2915());
+  await context.setOffline(true);
+  await page.reload();
+  await page.locator('#clubName > span:not([aria-hidden])').waitFor();
+  const saved = await page.evaluate(n => {
+    validateSave(state);
+    const rule = worldRule05(activeCode(), n);
+    return {
+      edition: MFStudio.edition(),
+      count: divIds(n).length,
+      legs: rule.legs,
+      prize: rule.prize,
+      rounds: state.fixtures[n].length,
+      sandbox: MFStudio.careerType(state),
+    };
+  }, division);
+  assert.deepEqual(saved, { edition: 'free', count: before.count + 2, legs: 4, prize: 1500000, rounds: (before.count + 1) * 4, sandbox: 'sandbox' });
+  await page.goto(`${origin}/#mf/club/profil-global`);
+  await page.getByRole('heading', { name: 'Profil global al managerului' }).waitFor();
+  const downloadPromise = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Exportă profilul' }).click();
+  const download = await downloadPromise;
+  assert.equal(download.suggestedFilename(), 'MF-profil-manager.json');
+  const profile = JSON.parse(await readFile(await download.path(), 'utf8'));
+  assert.equal(profile.format, 'MF-PROFILE-06');
+  assert.equal(profile.careers.length, 1);
+  assert.equal(profile.careers[0].sandbox, true);
   assert.deepEqual(errors, []);
 });

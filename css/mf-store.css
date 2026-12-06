@@ -23,3 +23,12 @@
 :root[data-mf-premium-stadium="heritage"] .st-stadium-plan rect:nth-of-type(2){fill:#9b794b}
 :root[data-mf-premium-stadium="modern"] .st-stadium-plan rect:nth-of-type(2){fill:#7565a2}
 @media(max-width:600px){.mfproduct-preview svg{height:135px}.mfproduct-top-kit{width:20px;height:20px;flex-basis:20px}.mfproduct-assets svg{width:84px;height:76px}}
+/* MON-04 catalog, challenge centre and five visual variants. */
+.mfstore-owned{display:block;color:var(--hq-link);font-weight:700;font-size:.86rem;padding:.7rem;border:1px solid var(--line);border-radius:8px}.mfchallenge-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:end}.mfchallenge-filters label{min-width:0;font-size:.85rem;color:var(--muted)}.mfchallenge-filters select{display:block;width:100%;margin-top:4px;min-width:0;min-height:44px}.mfchallenge-current{padding:1rem;border:1px solid var(--line);border-radius:10px;background:var(--chip);margin:10px 0}.mfchallenge-progress progress{width:100%;accent-color:var(--hq-accent);height:8px}.mfchallenge-progress p{font-size:.86rem;margin:.45rem 0}.mfchallenge-center .mfstore-grid{margin-top:12px}.mfchallenge-center .mfstore-card h3{margin:.4rem 0}.mfstore-theme-bundles{border:1px solid var(--line);border-radius:10px;padding:.7rem}.mfstore-theme-bundles summary{cursor:pointer;font-weight:700;padding:.5rem}.mfstore-goal{font-size:.85rem;color:var(--muted)}.mfstore-editions{grid-template-columns:repeat(2,minmax(0,1fr))}
+:root.hq-theme[data-mf-premium-theme="ruby"]{--hq-accent:#ffa1aa;--hq-accent-ink:#35141d;--hq-focus:#963e50;--st-accent:var(--hq-accent)}
+:root.hq-theme[data-mf-premium-theme="ice"]{--hq-accent:#a7c7ff;--hq-accent-ink:#172a49;--hq-focus:#38649b;--st-accent:var(--hq-accent)}
+:root.hq-theme[data-theme="dark"]:is([data-mf-premium-theme="ruby"],[data-mf-premium-theme="ice"]){--hq-link:var(--hq-accent);--hq-focus:var(--hq-accent)}
+@media(prefers-color-scheme:dark){:root.hq-theme:not([data-theme="light"]):is([data-mf-premium-theme="ruby"],[data-mf-premium-theme="ice"]){--hq-link:var(--hq-accent);--hq-focus:var(--hq-accent)}}
+:root[data-mf-premium-stadium="oval"] .st-stadium-plan rect:nth-of-type(2){fill:#386858;rx:36px}
+:root[data-mf-premium-stadium="terrace"] .st-stadium-plan rect:nth-of-type(2){fill:#a3544d;rx:4px}
+@media(max-width:600px){.mfstore-editions{grid-template-columns:1fr}.mfchallenge-filters{grid-template-columns:1fr}.mfstore-tabs button{font-size:.72rem;overflow-wrap:anywhere}}

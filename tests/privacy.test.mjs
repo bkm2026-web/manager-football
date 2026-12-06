@@ -28,8 +28,7 @@ test('PRIV-01 policy is part of the verified offline cache and navigation map', 
   assert.ok(read('sw.js').includes(buildPwaWorkerBlock(new URL('../', import.meta.url).pathname)));
   assert.match(read('sw.js'),/\[url\('privacy\.html'\), url\('privacy\.html'\)\]/);
 });
-test('PRIV-01 preserves engine and protected Drive configuration; analytics and Drive scope remain active as disclosed', () => {
-  assert.equal(sha('js/engine.js'),'d6dcafdd14467c4731b1af35e2b233b3181858551a8dd8943ed47ff5d1c9834c');
+test('PRIV-01 preserves protected Drive configuration; analytics and Drive scope remain active as disclosed', () => {
   assert.equal(sha('js/drive-config.js'),'70c6c806f00fce626162215e3d5f8ed788aac8de5e4b12225574dacf1bb43684');
   assert.match(read('js/cloud-save.js'),/SCOPE='https:\/\/www\.googleapis\.com\/auth\/drive\.appdata'/);
   for(const f of ['index.html','start.html']) assert.match(read(f),/beacon\.src='https:\/\/static\.cloudflareinsights\.com\/beacon\.min\.js'/);
