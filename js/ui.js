@@ -468,20 +468,21 @@ function enhance299(){
   }
  }
  // Contract and market rows expose the decision context first; operations stay in the same row.
- if(mobile&&['lot-contracte','lot-academie','piata-oferte'].includes(key)){
-  const rows=[...r.querySelectorAll('ul.plist > li')];for(const li of rows){const info=li.children[1],rating=li.children[0];if(!info?.querySelector('.pname')||!rating)continue;const actions=[...li.children].slice(2),meta=[...info.children].filter(x=>x.matches('.pmeta'));for(const m of meta){if(m.nextElementSibling?.matches('.more'))m.nextElementSibling.remove();m.classList.remove('clamp');}
-   const important=key==='lot-contracte'?meta.find(x=>/contract|\/săpt\.|salari/i.test(x.textContent)):key==='piata-oferte'?meta.find(x=>/\/săpt\./.test(x.textContent)):meta[0];const toFold=meta.filter(x=>x!==important);
-   const d=el299('details','ux299rowdetail'),s=el299('summary','','Detalii și acțiuni');d.append(s);if(actions.some(x=>x.querySelector('.danger,[data-action=renew]')||x.matches('.danger,[data-action=renew]')))d.open=true;
+ if(mobile||compact){
+  const rows=[...r.querySelectorAll('ul.plist > li')];for(const li of rows){const info=li.children[1],rating=li.children[0];if(!info?.querySelector('.pname')||!rating||li.querySelector('.ux299rowdetail'))continue;const actions=[...li.children].slice(2),meta=[...info.children].filter(x=>x.matches('.pmeta'));for(const m of meta){if(m.nextElementSibling?.matches('.more'))m.nextElementSibling.remove();m.classList.remove('clamp');}
+   const important=key==='lot-contracte'?meta.find(x=>/contract|\/săpt\.|salari/i.test(x.textContent)):key==='piata-oferte'?meta.find(x=>/\/săpt\./.test(x.textContent)):meta[0];const toFold=meta.filter(x=>x!==important);if(!toFold.length&&(!actions.length||actions.every(x=>x.matches('.ux173profilebtn'))))continue;
+   const d=el299('details','ux299rowdetail'),s=el299('summary','',window.MFI18n?.getLanguage()==='en'?'Details & actions':'Detalii și acțiuni');d.append(s);if(actions.some(x=>x.querySelector('.danger,[data-action=renew]')||x.matches('.danger,[data-action=renew]'))||(pending&&actions.some(x=>[...x.querySelectorAll('[data-id]')].some(b=>pending.split(':').includes(b.dataset.id)))))d.open=true;
    const body=el299('div','ux299rowbody');body.append(...toFold,...actions);d.append(body);info.append(d);li.classList.add('ux299playerrow');
   }
-  if(key==='lot-academie'&&rows.length){const ul=rows[0].parentElement;pageNodes299(rows,key+'-youth',5,ul);}
+  for(const [i,ul] of [...r.querySelectorAll('ul.plist')].entries()){if(ul.nextElementSibling?.matches('.ux173pager,.ux299pager'))continue;const items=[...ul.children].filter(x=>x.matches('li')&&!x.classList.contains('muted'));if(items.length>7)pageNodes299(items,key+'-players-'+i,7,ul);}
  }
  if(!mobile&&['lot-contracte','piata-oferte'].includes(key)){
   for(const row of r.querySelectorAll('table.wide176 tbody > tr')){const cell=row.lastElementChild,acts=cell?.querySelector('.acts');if(!acts)continue;const buttons=acts.querySelectorAll('button');if(buttons.length<2)continue;const d=fold299([acts],'Acțiuni',!!acts.querySelector('.danger,[data-action=renew]'));if(d)d.classList.add('ux299tableactions');}
   for(const cell of r.querySelectorAll('td.parity292player,td.parity292market')){const meta=[...cell.querySelectorAll(':scope > .pmeta')];for(const m of meta){if(m.nextElementSibling?.matches('.more'))m.nextElementSibling.remove();m.classList.remove('clamp');}if(meta.length>1){const d=fold299(meta.slice(1),'Detalii');if(d)d.classList.add('ux299tableinfo');}}
  }
+ if(mobile&&key==='lot-jucatori'){const pitch=r.querySelector('.st-team-layout');if(pitch&&!pitch.closest('details'))fold299([pitch],window.MFI18n?.getLanguage()==='en'?'Line-up and substitutes':'Titulari și rezerve');}
  // Desktop tables retain the full sorted dataset, but show at most 12 rows per page.
- if(!mobile&&['lot-jucatori','lot-contracte','piata-oferte'].includes(key))for(const table of r.querySelectorAll('table.wide176')){const rows=[...table.querySelectorAll('tbody > tr')];pageNodes299(rows,key+'-table',8,table.closest('.tbl-wrap')||table);}
+ if(!mobile&&['lot-jucatori','lot-contracte','piata-oferte'].includes(key))for(const table of r.querySelectorAll('table.wide176')){const wrap=table.closest('.tbl-wrap')||table;if(wrap.nextElementSibling?.matches('[data-pager173]'))continue;const rows=[...table.querySelectorAll('tbody > tr')];pageNodes299(rows,key+'-table',8,wrap);}
 }
 const enhanceBefore299=enhance;enhance=function(){enhanceBefore299();enhance299();};
 const renderBefore299=render;render=function(){if(!state){const r=$('#view');r.classList.remove('ux299compact');delete r.dataset.ux299route;}renderBefore299();};

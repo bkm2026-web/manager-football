@@ -124,6 +124,54 @@ async function createCanadianCareer(page, { slotNumber = 2, navigate = true } = 
   return clubName;
 }
 
+test('filters and pages league history and searches the roster across layouts', { timeout: 90_000 }, async t => {
+  const { page, errors } = await isolatedPage(t, { width: 390, height: 844 });
+  await createCanadianCareer(page);
+  const historyFingerprint = await page.evaluate(() => {
+    state.honours = Array.from({ length: 12 }, (_, i) => ({
+      season: i + 1, l1: i === 1 ? 'Șurdești Athletic' : 'Club Test ' + (i + 1),
+    }));
+    state.squad.at(-1).name = 'Ștefan Căutare';
+    state.market.at(-1).name = 'Ștefan Piață';
+    route173('liga', '1');
+    render();
+    return JSON.stringify(state.honours);
+  });
+
+  await page.getByRole('button', { name: 'Istoric', exact: true }).click();
+  const history = page.locator('.mf-smart-history');
+  const seasons = history.locator('.mf-smart-season');
+  assert.equal(await seasons.count(), 5);
+  assert.equal(await seasons.first().locator('.mf-smart-season-number').textContent(), 'S12');
+  await history.locator('[data-action=ux173page]').last().click();
+  assert.equal(await seasons.first().locator('.mf-smart-season-number').textContent(), 'S7');
+  const clubSearch = history.locator('[data-mf-history-field=club]');
+  await clubSearch.fill('surdesti');
+  await clubSearch.blur();
+  assert.equal(await seasons.count(), 1);
+  assert.match(await seasons.first().textContent(), /S2.*Șurdești/);
+  assert.equal(await page.evaluate(() => JSON.stringify(state.honours)), historyFingerprint);
+
+  await page.evaluate(() => { route173('lot', 'jucatori'); render(); });
+  const rosterSearch = page.locator('[data-mf-player-search=jucatori]');
+  await rosterSearch.fill('stefan cautare');
+  await rosterSearch.blur();
+  await page.locator('#view .plist .pname').getByText('Ștefan Căutare', { exact: true }).waitFor();
+  assert.equal(await page.locator('#view .plist .pname').count(), 1);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const table = page.locator('#view table.wide176');
+  await table.getByText('Ștefan Căutare', { exact: true }).waitFor();
+  assert.equal(await table.locator('tbody tr').count(), 1);
+  await page.evaluate(() => { route173('piata', 'oferte'); render(); });
+  const marketSearch = page.locator('[data-mf-player-search=market]');
+  await marketSearch.fill('stefan piata');
+  await marketSearch.blur();
+  await table.locator('tbody .pname').filter({ hasText: 'Ștefan Piață' }).waitFor();
+  assert.equal(await table.locator('tbody [data-action=buy]').count(), 1);
+  assert.equal(await table.locator('tbody tr').count(), 1);
+  assert.deepEqual(errors, []);
+});
+
 test('shows career data in the office, stadium, match centre and heritage', { timeout: 90_000 }, async t => {
   const { page, errors } = await isolatedPage(t, { width: 390, height: 844 });
   await createCanadianCareer(page);
@@ -152,10 +200,10 @@ test('shows career data in the office, stadium, match centre and heritage', { ti
   await page.locator('.mf-legacy').getByRole('heading', { name: 'Explorarea lumii' }).waitFor();
   const world = page.locator('.mf-legacy-group');
   await world.locator('summary').click();
-  await world.locator('.mf-legacy-row').nth(19).waitFor();
-  assert.equal(await world.locator('.mf-legacy-row').count(), 20);
+  await world.locator('.mf-legacy-row').nth(4).waitFor();
+  assert.equal(await world.locator('.mf-legacy-row').count(), 5);
   await world.getByRole('button', { name: 'Mai multe' }).click();
-  assert.equal(await world.locator('.mf-legacy-row').count(), 40);
+  assert.equal(await world.locator('.mf-legacy-row').count(), 10);
 
   const recorded = await page.evaluate(async () => {
     runStep();
@@ -502,7 +550,7 @@ test('opens the game menu and display preferences before selecting a career on d
   assert.equal(await page.locator('#gameMenuTitle:focus').count(), 1);
   await page.getByRole('link', { name: /Despre joc/ }).click();
   const release = await page.locator('meta[name="mf-release"]').getAttribute('content');
-  assert.equal(release, '3.1-seven-worlds-rc1');
+  assert.equal(release, '3.1-seven-worlds-rc2');
   await page.getByText(release.replace(/-beta$/, ' beta'), { exact: true }).waitFor();
   await page.getByRole('heading', { name: 'Ajutor și diagnostic', exact: true }).waitFor();
   await page.getByRole('button', { name: 'Raportează o problemă' }).click();

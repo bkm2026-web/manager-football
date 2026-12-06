@@ -1,3 +1,12 @@
+## MF 3.1 Seven Worlds RC2 · 6 decembrie 2026
+
+Build `3.1-seven-worlds-rc2`, aplicat peste RC1 (`8e2edcb`). [Jocul pe GitHub Pages](https://bkm2026-web.github.io/manager-football/).
+
+- Căutare după nume în lot, contracte, piață, academie, împrumuturi și loturile AI. Istoricul are filtre după sezon și club și afișează cinci înregistrări odată.
+- Clasamentul coeficienților folosește ultimele cinci sezoane înregistrate. La egalitate are prioritate sezonul cel mai recent care departajează asociațiile. Calificările europene folosesc aceeași formulă pentru titularii cluburilor gestionate și ai cluburilor AI.
+- Sunt păstrate compatibilitatea cu salvările Anglia D6, navigarea cu tastatura și selectorul accesibil de temă. [Detaliile pachetului](docs/rc2-smart-interface.md).
+- Node 24: 282 verificări statice. Chromium a verificat paginarea istoricului, căutarea în lot și piață, coeficienții și salvarea Anglia D6. Actualizarea PWA din RC1 a păstrat toate cele șase cariere sintetice. Un test cu seed 2917 a confirmat 36 de cluburi per cupă europeană și 108 cluburi distincte.
+
 ## MF 3.1 Seven Worlds RC1 · 6 decembrie 2026
 
 Build `3.1-seven-worlds-rc1`, aplicat peste Preview 10 (`ae783ff`). [Jocul pe GitHub Pages](https://bkm2026-web.github.io/manager-football/).
