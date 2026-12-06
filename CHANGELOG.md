@@ -2,6 +2,15 @@
 
 Istoricul patch-urilor pentru Manager Fotbal, cu modificările, testele executate și linkurile GitHub.
 
+## 2.9.5 Early Access · 6 decembrie 2026
+
+Build `2.9.5-early-access`, pe baza UX-01 (`97d42be`). [Jocul pe GitHub Pages](https://bkm2026-web.github.io/manager-football/).
+
+- Centru de comandă compact, cu alerte grupate, tutorial, recorduri și suport.
+- Magazin MF demo și World Studio, cu ediții demonstrative, produse de personalizare și simulare avansată. Jocul de bază rămâne gratuit.
+- Șase sloturi locale în PRO/ULTIMATE demo. Google Drive sincronizează sloturile 1–3. Carierele existente în sloturile 4–6 se pot deschide și exporta și în FREE.
+- Au trecut verificările statice (167/167), testele unitare și simulările din România, Anglia și Canada. Actualizarea PWA de la LW33 a păstrat toate cele trei sloturi din proba sintetică.
+
 ## UX-01 · Centru de comandă compact · 6 decembrie 2026
 
 Build `2.9.5-ux01-centru-rc1` · candidat TEST pe baza `b80dfd09` (MON-03).

@@ -1,10 +1,10 @@
 /* Manager Fotbal — cache of verified, complete PWA releases. */
 // BEGIN GENERATED PWA RELEASE
-const RELEASE = "2.9.5-ux01-centru-rc1";
-const SIGNATURE = "56b4cdcd401edd98aecd14827a049c70689d29933ba2852bf899a64d89aa8b57";
+const RELEASE = "2.9.5-early-access";
+const SIGNATURE = "5b0279bf02908acf920d97a085822bd5b253e8ac2592fce9d606925f35f53282";
 const ASSET_HASHES = {
-  "index.html": "c37ff2a968a11db327f6f32656b0c9810aefe03ee6d507400d3d58a685c87520",
-  "start.html": "c37ff2a968a11db327f6f32656b0c9810aefe03ee6d507400d3d58a685c87520",
+  "index.html": "3c41310ec96801f3eebaca617460c1d046d491608a38d940707c1ed26bd36921",
+  "start.html": "3c41310ec96801f3eebaca617460c1d046d491608a38d940707c1ed26bd36921",
   "css/game.css": "984c884b5fca24cca01eb5b6d5851cbce62e30bd5fb06a0d4c595048ad2d5f38",
   "js/engine.js": "d6dcafdd14467c4731b1af35e2b233b3181858551a8dd8943ed47ff5d1c9834c",
   "js/ui.js": "3c5969ad6a3d01cd0078d22f5a18b62056ebe6ec1de97d33f809e6fcd83f1d0a",
@@ -12,7 +12,7 @@ const ASSET_HASHES = {
   "js/drive-config.js": "70c6c806f00fce626162215e3d5f8ed788aac8de5e4b12225574dacf1bb43684",
   "js/stability.js": "e83f126f6f7ec705e1803987fdf0656d6688e2077a59ed9c7da985a9983e341a",
   "js/cloud-save.js": "1b081a1d0e8ac8d5f189a6dec8a3d83a36137e1d511ad409d2951dbc733b387e",
-  "manifest.webmanifest": "d5401066d356dde28e517dea60928976893dbe3abe3c176a251d2b47c3ac2ee7",
+  "manifest.webmanifest": "f2939694070733d1ac8c279f9f868b4530ea647623184f047bf991f06953d1b6",
   "icon-192.png": "c0bda29287eb6557cdb1263edae92837f0f6944dc1ba7027b04e7b15cb603706",
   "icon-512.png": "1d26ce93e994da8a0fc277ea7e3efa0432ac97117c92002d27994d590e7967ac",
   "icon-maskable-512.png": "87b358d8ccc076bab9ae3aa34d5f4e7806c8d291effcd2170fc7b60e40954bb3",
@@ -27,7 +27,7 @@ const ASSET_HASHES = {
   "css/mf-store.css": "9d57deb7b782b8f082d9885527f593bb28cecda96c49d7d289bbecc030d7f55d",
   "js/mf-store.js": "d3f0f136740fad51ba53c0ef29f5de05bff9ec69c617136f8c0586298aa9d19f",
   "css/launch-hq.css": "44af6ffd1492651fcf11f19ef4ff474e398feacdbd6d2d233433e0a79b950149",
-  "js/launch-hq.js": "1d05f17a743ce4d8c301041c3edacde1692e3cc4bc9861ed58cb6b6e6554b686"
+  "js/launch-hq.js": "2b5bdb5a47d924d00761579dcfc585de11fb077b2d5fbf311b065cc88b5153b4"
 };
 // END GENERATED PWA RELEASE
 
