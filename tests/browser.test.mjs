@@ -337,7 +337,7 @@ test('opens the game menu and display preferences before selecting a career on d
   assert.equal(await page.locator('#gameMenuTitle:focus').count(), 1);
   await page.getByRole('link', { name: /Despre joc/ }).click();
   const release = await page.locator('meta[name="mf-release"]').getAttribute('content');
-  assert.equal(release, '3.0-global-final-build');
+  assert.equal(release, '3.0-global-pro-simulation');
   await page.getByText(release.replace(/-beta$/, ' beta'), { exact: true }).waitFor();
   await page.getByRole('heading', { name: 'Ajutor și diagnostic', exact: true }).waitFor();
   await page.getByRole('button', { name: 'Raportează o problemă' }).click();
@@ -844,6 +844,65 @@ test('gates season simulation to PRO and cancels without advancing the career', 
   await page.locator('.tabs [data-tab="liga"]').click();
   await page.locator('#view [data-action="ux173go"][data-target="liga"][data-v="2"]').click();
   await page.getByText(/21 de etape în manșă unică/).waitFor({ state: 'attached' });
+  assert.deepEqual(errors, []);
+});
+
+test('runs continuous PRO simulation, saves a manual stop and resumes to the season end', { timeout: 150_000 }, async t => {
+  const { page, errors } = await isolatedPage(t, { width: 390, height: 844 });
+  const dialogs = [];
+  page.on('dialog', async dialog => {
+    dialogs.push(dialog.message());
+    await dialog.dismiss();
+  });
+  await page.addInitScript(() => {
+    let seed = 2917;
+    Math.random = () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296);
+  });
+  await createCanadianCareer(page);
+  await page.evaluate(async () => {
+    MFStudio.setDemo('pro');
+    setDelegMode241('auto');
+    delegation241().modes.talk = 'manual';
+    const script = document.getElementById('mf-engine');
+    if (!workerSource176) workerSource176 = buildWorker176(await (await fetch(script.src)).text());
+    startLive23();
+    await window.mfAwaitLocal2915();
+    render();
+  });
+  await openGameMenuUX01(page);
+  await page.locator('#view [data-mf-tools-open]').click();
+
+  const tools = page.getByRole('dialog', { name: 'Instrumente PRO' });
+  assert.deepEqual(await tools.locator('[data-mf-long]').evaluateAll(buttons =>
+    buttons.map(button => button.dataset.mfLong)), ['1', '5', '10']);
+  const overlay = page.locator('#sim176overlay');
+  await tools.getByRole('button', { name: '10 sezoane', exact: true }).click();
+  await overlay.getByRole('button', { name: 'Anulează', exact: true }).click();
+  assert.equal(await page.evaluate(() => state.live.minute23), 0);
+
+  await page.evaluate(() => mfOpenWorldStudio('tools'));
+  await tools.getByRole('button', { name: '1 sezon', exact: true }).click();
+  await overlay.waitFor({ state: 'hidden', timeout: 40_000 });
+  await page.evaluate(() => window.mfAwaitLocal2915());
+  assert.deepEqual(dialogs, []);
+  assert.equal(await page.evaluate(() => state.live?.minute23), 45);
+  await page.reload();
+  await page.waitForFunction(() => state?.live?.minute23 === 45);
+
+  await page.evaluate(async () => {
+    MFStudio.setDemo('pro');
+    setDelegMode241('auto');
+    state.board.conf = 100;
+    const script = document.getElementById('mf-engine');
+    if (!workerSource176) workerSource176 = buildWorker176(await (await fetch(script.src)).text());
+    mfOpenWorldStudio('tools');
+  });
+  await tools.getByRole('button', { name: '1 sezon', exact: true }).click();
+  await overlay.waitFor({ state: 'hidden', timeout: 80_000 });
+  await page.evaluate(() => window.mfAwaitLocal2915());
+  assert.deepEqual(dialogs, []);
+  assert.equal(await page.evaluate(() => state.seasonOver), true);
+  assert.equal(await page.evaluate(() => state.history.at(0)?.season), 1);
   assert.deepEqual(errors, []);
 });
 

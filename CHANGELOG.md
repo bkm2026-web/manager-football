@@ -1,3 +1,12 @@
+## MF 3.0 Global PRO Simulation · 6 decembrie 2026
+
+Build `3.0-global-pro-simulation`, pornind de la Global Final Build (`835a96b`). [Jocul pe GitHub Pages](https://bkm2026-web.github.io/manager-football/).
+
+- **Joc → Instrumente PRO → Simulare** oferă simulare continuă de 1, 5 sau 10 sezoane, cu trecere automată între sezoane și decizii ale staffului în limitele mandatului.
+- Simularea se oprește la decizii manuale sau la aprobări și salvează progresul valid. Anularea abandonează rularea curentă. Motorul folosește regulile și formatul existent al carierelor.
+- 207 verificări statice. În Chromium, simularea a fost anulată, oprită la pauză, redeschisă și reluată până la sfârșitul sezonului. Actualizarea PWA din Global Final Build a păstrat toate cele șase cariere sintetice și a respins resursele lipsă sau amestecate.
+- PRIV-01 rămâne pe TEST.
+
 ## MF 3.0 Global Final Build · 6 decembrie 2026
 
 Build `3.0-global-final-build`, publicat ca beta peste producția `724b3ca`, cu buildul TEST `d590fe9` ca sursă.
