@@ -1,3 +1,9 @@
+## V 1.0 Beta · Corecție de afișare · 7 decembrie 2026
+
+Build `3.1-seven-worlds-rc8-master-integration-r5-ui1`, aplicat peste R5 (`cf1dd7b`). [Jocul în producție](https://managerfootballworld.com/)
+
+- Ecranul cu sloturile de carieră afișează **V 1.0 Beta**. Mesajul despre plăți este disponibil în română și engleză.
+
 ## V 1.0 Beta · Master Engine v21 R5 · 7 decembrie 2026
 
 Build `3.1-seven-worlds-rc8-master-integration-r5`, aplicat peste R2 (`00ea81b`). [Jocul în producție](https://managerfootballworld.com/)

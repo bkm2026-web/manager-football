@@ -2,6 +2,7 @@
 (function(root){
  'use strict';
  const EN=Object.freeze({
+  "Fără plăți reale": "No real payments",
   "Motorul carierei": "Career engine",
   "Master Engine v21 (candidat)": "Master Engine v21 (candidate)",
   "Master Engine · Strategie delegată": "Master Engine · Delegated strategy",

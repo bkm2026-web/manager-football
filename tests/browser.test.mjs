@@ -77,6 +77,13 @@ test('opens the current game through the legacy preview alias on mobile', { time
   await slots.first().waitFor();
   assert.equal(await slots.count(), 3);
   assert.equal(await page.title(), 'Manager Fotbal');
+  const start = page.locator('.launch-start-actions');
+  await start.getByText('V 1.0 Beta', { exact: true }).waitFor();
+  await start.getByText('Fără plăți reale', { exact: true }).waitFor();
+  await page.locator('#mf-language').selectOption('en');
+  await start.getByText('No real payments', { exact: true }).waitFor();
+  await start.getByText('V 1.0 Beta', { exact: true }).waitFor();
+  assert.ok(!(await start.textContent()).includes(readPwaRelease(projectRoot)));
   assert.deepEqual(errors, []);
 });
 
