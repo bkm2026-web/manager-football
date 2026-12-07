@@ -6,6 +6,7 @@ import path from 'node:path';
 import { after, before, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
+import { readPwaRelease } from '../scripts/pwa-release.mjs';
 
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
 const mimeTypes = {
@@ -587,7 +588,7 @@ test('opens the game menu and display preferences before selecting a career on d
   assert.equal(await page.locator('#gameMenuTitle:focus').count(), 1);
   await page.getByRole('link', { name: /Despre joc/ }).click();
   const release = await page.locator('meta[name="mf-release"]').getAttribute('content');
-  assert.equal(release, '3.1-seven-worlds-rc5');
+  assert.equal(release, readPwaRelease(projectRoot));
   await page.getByText(release.replace(/-beta$/, ' beta'), { exact: true }).waitFor();
   await page.getByRole('heading', { name: 'Ajutor și diagnostic', exact: true }).waitFor();
   await page.getByRole('button', { name: 'Raportează o problemă' }).click();
