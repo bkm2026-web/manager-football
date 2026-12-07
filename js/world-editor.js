@@ -4969,7 +4969,7 @@ const baseNew=newGame;newGame=function(...args){baseNew(...args);editorData(stat
 const hasPro=()=>MFStudio.hasPro();
 let studioProduct=null;
 globalThis.mfHasProDemo=()=>hasPro()||MFStudio.hasAdvanced();
-function allowed(scope='editor'){if(studioProduct?!MFStudio.hasProduct(studioProduct):['tools','long'].includes(scope)?!(hasPro()||MFStudio.hasAdvanced()):!hasPro())throw Error('Activează dreptul corespunzător din MF Store.');if(!state)throw Error('Deschide mai întâi o carieră.');if((state.live&&scope!=='long')||seasonWorker176||diagWorker29)throw Error('Încheie meciul sau simularea înainte de editare.');if(noSave)throw Error('Salvarea nu este disponibilă în acest mod.');assertWriter2915();}
+function allowed(scope='editor'){if(MFStudio.catalogOnly&&(studioProduct||!['tools','long'].includes(scope)))throw Error('Editorul este suspendat.');if(studioProduct?!MFStudio.hasProduct(studioProduct):['tools','long'].includes(scope)?!(hasPro()||MFStudio.hasAdvanced()):!hasPro())throw Error('Activează dreptul corespunzător din MF Store.');if(!state)throw Error('Deschide mai întâi o carieră.');if((state.live&&scope!=='long')||seasonWorker176||diagWorker29)throw Error('Încheie meciul sau simularea înainte de editare.');if(noSave)throw Error('Salvarea nu este disponibilă în acest mod.');assertWriter2915();}
 function aliases(s,base){
  const x=editorData(s),m=new Map(base),founded=foundedName(s);
  if(s?.geographyVersion===1&&founded)m.delete(founded);
@@ -5276,12 +5276,14 @@ let dialog=null;
 // A failed write never gets a success message. Retry uses the same slot and current values.
 function open(first='club',productId=null){
  if(dialog?.open)return;
+ const toolEntry=['tools','reports','season'].includes(first);
+ if(MFStudio.catalogOnly&&!toolEntry){globalThis.mfOpenStore?.('editor');return;}
  if(first==='product'&&(!MFStudio.hasProduct(productId)||!MFStudio.product(productId)))return;
  if(seasonWorker176||diagWorker29){alert('Oprește simularea înainte de a deschide editorul.');return;}
  pauseAuto23();stopReplay();
  const d=document.createElement('dialog');dialog=d;d.className='mfwe-dialog';d.dataset.mfEditor='1';d.setAttribute('aria-labelledby','mfweTitle');document.body.append(d);
  studioProduct=first==='product'?productId:null;
- const toolEntry=['tools','reports','season'].includes(first);let mode=first==='tools'?'reports':['club','scenario','finance','product','bulk','season','reports','clubnew','leagueedit','transfer','sponsor','aiclub','worldbuilder','competitionrules'].includes(first)?first:'club',teamId='0',qtext='',playerId='',compKey=competitions[0],staffKey='secund',busy=false,pendingSave=null,review=null;
+ let mode=first==='tools'?'reports':['club','scenario','finance','product','bulk','season','reports','clubnew','leagueedit','transfer','sponsor','aiclub','worldbuilder','competitionrules'].includes(first)?first:'club',teamId='0',qtext='',playerId='',compKey=competitions[0],staffKey='secund',busy=false,pendingSave=null,review=null;
  const status=(m,bad=false)=>{const el=d.querySelector('[data-mf-status]');if(el){el.textContent=m;el.classList.toggle('neg-v',bad);el.classList.toggle('mfwe-success',!bad&&m.startsWith('Salvat'));}};
  const option=(value,label)=>`<option value="${esc(value)}">${esc(label)}</option>`;
  const editorTabs=[['club','Cluburi'],['aiclub','Cluburi AI'],['competition','Competiții'],['player','Jucători'],['create','Creează jucător'],['clubnew','Înlocuiește club'],['worldbuilder','World Builder'],['competitionrules','Reguli competiții'],['leagueedit','Componența ligilor'],['transfer','Mută jucător'],['finance','Finanțe'],['sponsor','Sponsori'],['manager','Manager'],['staff','Staff'],['facility','Facilități'],['scenario','Scenarii'],['history','Jurnal'],['bulk','Editare în masă']];

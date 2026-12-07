@@ -1,3 +1,11 @@
+## V 1.0 Beta · Navigare și activări demo · 7 decembrie 2026
+
+Build `3.1-seven-worlds-rc8-master-integration-r5-lock1`, aplicat peste `c1d7d2e`. [Jocul în producție](https://managerfootballworld.com/)
+
+- Meniul lateral de desktop urmărește marginea antetului, inclusiv la derularea paginii.
+- MF Store afișează catalogul. Activările demo și restaurarea lor sunt suspendate, iar World Studio Full Control și editarea prin produse sunt blocate. Edițiile și activările deja salvate se păstrează în registrul local. Instrumentele PRO rămân disponibile celor care aveau deja o ediție eligibilă.
+- Chromium a verificat poziția meniului la derulare, blocarea accesului la editor și actualizarea PWA cu trei cariere sintetice și drepturi demo deja înregistrate.
+
 ## V 1.0 Beta · Documente legale · 7 decembrie 2026
 
 Build `3.1-seven-worlds-rc8-master-integration-r5-legal1`, aplicat peste `07ddcad`. [Jocul în producție](https://managerfootballworld.com/)

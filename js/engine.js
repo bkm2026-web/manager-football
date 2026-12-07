@@ -5864,9 +5864,12 @@ function selectedStrips172(){for(const strip of $('#view').querySelectorAll('.se
 // layout-affecting CSS from that delivery; coalesce observations by frame.
 function updateViewport172(){
  const header=$('#top'),dock=$('#dock'),root=document.documentElement;
- const top=(header.hidden?0:Math.ceil(header.getBoundingClientRect().height)+8)+'px';
+ const bounds=header.getBoundingClientRect();
+ const top=(header.hidden?0:Math.ceil(bounds.height)+8)+'px';
+ const sidebarTop=(header.hidden?0:Math.ceil(bounds.bottom)+8)+'px';
  const bottom=(dock.hidden||desktop176()?16:Math.ceil(dock.getBoundingClientRect().height)+16)+'px';
  if(root.style.getPropertyValue('--uiTop172')!==top)root.style.setProperty('--uiTop172',top);
+ if(root.style.getPropertyValue('--uiSidebarTop172')!==sidebarTop)root.style.setProperty('--uiSidebarTop172',sidebarTop);
  if(root.style.getPropertyValue('--uiBottom172')!==bottom)root.style.setProperty('--uiBottom172',bottom);
 }
 let viewportFrame2916r3=null;
@@ -5875,8 +5878,9 @@ function queueViewport2916r3(){
  viewportFrame2916r3=requestAnimationFrame(()=>{viewportFrame2916r3=null;updateViewport172();});
 }
 window.addEventListener('resize',queueViewport2916r3);
+window.addEventListener('scroll',()=>{if(desktop176())queueViewport2916r3();},{passive:true});
 if(typeof ResizeObserver!=='undefined'){
- const obs=new ResizeObserver(queueViewport2916r3);obs.observe($('#top'));obs.observe($('#dock'));
+ const obs=new ResizeObserver(queueViewport2916r3);obs.observe($('#top'));obs.observe($('#dock'));if($('.mf-language-bar'))obs.observe($('.mf-language-bar'));
 }
 // Keep the territorial breakdown expanded even while the replay redraws the pitch.
 function paintField172(field,frames,h,mode,period){

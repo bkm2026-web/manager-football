@@ -2,6 +2,8 @@
 (function(root){
  'use strict';
  const EN=Object.freeze({
+  "Activările demo sunt suspendate.": "Demo activations are paused.",
+  "Activare suspendată": "Activation paused",
   "Informații legale": "Legal information",
   "Politica de confidențialitate": "Privacy Policy",
   "Termeni și condiții": "Terms of Service",

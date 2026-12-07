@@ -56,9 +56,16 @@ after(async () => {
   }
 });
 
-async function isolatedPage(testContext, viewport, serviceWorkers = 'block') {
+async function isolatedPage(testContext, viewport, { serviceWorkers = 'block', demoActivations = false } = {}) {
   const context = await browser.newContext({ viewport, serviceWorkers, locale: 'ro-RO' });
   testContext.after(() => context.close());
+  if (demoActivations) await context.addInitScript(() => {
+    // Product tests exercise the demo catalogue in their isolated browser only.
+    const querySelector = document.querySelector.bind(document);
+    document.querySelector = selector => selector === 'meta[name="mf-store-mode"]'
+      ? { content: 'demo' }
+      : querySelector(selector);
+  });
   await context.route('**/*', route =>
     new URL(route.request().url()).origin === origin ? route.continue() : route.abort(),
   );
@@ -137,6 +144,50 @@ async function createCanadianCareer(page, { slotNumber = 2, navigate = true } = 
   await page.evaluate(() => window.mfAwaitLocal2915());
   return clubName;
 }
+
+test('keeps the desktop sidebar below the header before and after scrolling', { timeout: 60_000 }, async t => {
+  const { page, errors } = await isolatedPage(t, { width: 1440, height: 900 });
+  await createCanadianCareer(page);
+  const belowHeader = () => {
+    const header = document.querySelector('#top').getBoundingClientRect();
+    const dock = document.querySelector('#dock').getBoundingClientRect();
+    return dock.top >= header.bottom && dock.top - header.bottom <= 10;
+  };
+  await page.evaluate(() => window.scrollTo(0, 0));
+  assert.ok(await page.locator('#top').evaluate(header => header.getBoundingClientRect().top > 0));
+  await page.waitForFunction(belowHeader);
+  await page.evaluate(() => window.scrollTo(0, 240));
+  await page.waitForFunction(() => window.scrollY > 0);
+  await page.waitForFunction(belowHeader);
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.waitForFunction(belowHeader);
+  assert.deepEqual(errors, []);
+});
+
+test('locks demo activations and World Studio while preserving existing grants', { timeout: 60_000 }, async t => {
+  const { page, errors } = await isolatedPage(t, { width: 390, height: 844 });
+  const saved = { schema: 1, mode: 'demo', edition: 'complete', products: ['editor', 'kits'] };
+  await page.addInitScript(record => localStorage.setItem('mf.entitlements.demo.v1', JSON.stringify(record)), saved);
+  await createCanadianCareer(page);
+  await page.evaluate(() => mfOpenWorldStudio('finance'));
+  const catalog = page.getByRole('dialog', { name: 'MF STORE' });
+  await catalog.getByText('Activările demo sunt suspendate.', { exact: true }).waitFor();
+  assert.equal(await page.locator('.mfwe-dialog').count(), 0);
+  assert.equal(await catalog.locator('[data-mf-product="editor"]').isDisabled(), true);
+  assert.equal(await catalog.locator('[data-mf-license-restore]').isDisabled(), true);
+  await catalog.locator('[data-mf-store-tab="editions"]').click();
+  assert.deepEqual(await catalog.locator('[data-mf-edition]').evaluateAll(buttons => buttons.map(button => button.disabled)), [true, true, true, true]);
+  const result = await page.evaluate(() => {
+    const calls = [() => MFStudio.setDemo('pro'), () => MFStudio.grant('themes'), () => MFStudio.restoreDemo('{"schema":1,"mode":"demo","edition":"complete","products":["themes"]}')];
+    const locked = calls.map(call => { try { call(); return false; } catch { return true; } });
+    return { locked, saved: JSON.parse(localStorage.getItem('mf.entitlements.demo.v1')), advanced: MFStudio.hasAdvanced(), editor: MFStudio.hasEditor() };
+  });
+  assert.deepEqual(result, { locked: [true, true, true], saved, advanced: true, editor: false });
+  await catalog.getByRole('button', { name: 'Închide magazinul' }).click();
+  await page.evaluate(() => mfOpenWorldStudio('tools'));
+  await page.getByRole('dialog', { name: 'PRO Simulation Command Centre' }).waitFor();
+  assert.deepEqual(errors, []);
+});
 
 test('opens, filters and compares the global rankings and shows staff effects', { timeout: 90_000 }, async t => {
   const { page, errors } = await isolatedPage(t, { width: 390, height: 844 });
@@ -355,7 +406,7 @@ test('switches all seven themes, synchronizes their controls and keeps career da
 });
 
 test('persists a delegated economy policy and transfers demo activations between profiles', { timeout: 90_000 }, async t => {
-  const { page, errors } = await isolatedPage(t, { width: 390, height: 844 });
+  const { page, errors } = await isolatedPage(t, { width: 390, height: 844 }, { demoActivations: true });
   await createCanadianCareer(page);
   await page.goto(`${origin}/#mf/club/responsabilitati`);
   await page.locator('#d241tab').selectOption('limits');
@@ -389,7 +440,7 @@ test('persists a delegated economy policy and transfers demo activations between
     schema: 1, mode: 'demo', edition: 'pro', products: ['editor'],
   });
 
-  const other = await isolatedPage(t, { width: 1280, height: 800 });
+  const other = await isolatedPage(t, { width: 1280, height: 800 }, { demoActivations: true });
   await other.page.goto(origin);
   await other.page.evaluate(() => mfOpenStore('editions'));
   assert.equal(await other.page.evaluate(() => MFStudio.edition()), 'free');
@@ -671,9 +722,9 @@ test('puts account, editor and saves in Joc and keeps team identity in Club on m
 
   await game.click();
   await view.getByRole('button', { name: /World Studio Full Control/ }).click();
-  const editor = page.getByRole('dialog', { name: 'World Studio Full Control' });
-  await editor.waitFor();
-  await editor.getByRole('button', { name: 'Închide', exact: true }).click();
+  const catalog = page.getByRole('dialog', { name: 'MF STORE' });
+  await catalog.getByText('Activările demo sunt suspendate.', { exact: true }).waitFor();
+  await catalog.getByRole('button', { name: 'Închide magazinul' }).click();
 
   await game.click();
   await view.getByRole('link', { name: /Salvări și sloturi/ }).click();
@@ -742,7 +793,7 @@ test('shares the same Lot and Piață navigation and shows saved development on 
 });
 
 test('previews PRO edits, retries a failed write and resets only the selected alias', { timeout: 90_000 }, async t => {
-  const { page, errors } = await isolatedPage(t, { width: 320, height: 720 });
+  const { page, errors } = await isolatedPage(t, { width: 320, height: 720 }, { demoActivations: true });
   await createCanadianCareer(page);
   const original = await page.evaluate(() => state.teams[0].name);
   await openGameMenuUX01(page);
@@ -1071,7 +1122,7 @@ test('Drive keeps three slots and account boundaries through failures and restor
 });
 
 test('gates season simulation to PRO and cancels without advancing the career', { timeout: 90_000 }, async t => {
-  const { page, errors } = await isolatedPage(t, { width: 390, height: 844 });
+  const { page, errors } = await isolatedPage(t, { width: 390, height: 844 }, { demoActivations: true });
   await page.addInitScript(() => {
     let seed = 2917;
     Math.random = () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296);
@@ -1136,7 +1187,7 @@ test('gates season simulation to PRO and cancels without advancing the career', 
 });
 
 test('runs continuous PRO simulation, saves a manual stop and resumes to the season end', { timeout: 150_000 }, async t => {
-  const { page, errors } = await isolatedPage(t, { width: 390, height: 844 });
+  const { page, errors } = await isolatedPage(t, { width: 390, height: 844 }, { demoActivations: true });
   const dialogs = [];
   page.on('dialog', async dialog => {
     dialogs.push(dialog.message());
@@ -1500,7 +1551,7 @@ test('Club HQ applies and restores mobile shortcuts while keeping the full menu 
 });
 
 test('MF Store demo and Studio preserve the free career, preview and save Sandbox edits', { timeout: 120_000 }, async t => {
-  const { page, errors } = await isolatedPage(t, { width: 390, height: 844 });
+  const { page, errors } = await isolatedPage(t, { width: 390, height: 844 }, { demoActivations: true });
   await createCanadianCareer(page);
   const original = await page.evaluate(() => ({ budget: state.club.budget, type: MFStudio.careerType(state), step: state.stepN }));
   await openGameMenuUX01(page);
@@ -1563,7 +1614,7 @@ test('MF Store demo and Studio preserve the free career, preview and save Sandbo
 
 
 test('MON-04 individual products save, survive reload and invalidate modified challenges', { timeout: 180_000 }, async t => {
-  const { page, errors } = await isolatedPage(t, { width: 390, height: 844 });
+  const { page, errors } = await isolatedPage(t, { width: 390, height: 844 }, { demoActivations: true });
   await createCanadianCareer(page);
   const open = async (category,id) => {
     await page.evaluate(c=>mfOpenStore(c),category);
@@ -1633,7 +1684,7 @@ test('MON-04 individual products save, survive reload and invalidate modified ch
 
 
 test('MON-03 extra slot survives offline in FREE with tutorial, records and separate backup', { timeout: 120_000 }, async t => {
-  const { page, errors, context } = await isolatedPage(t, { width: 390, height: 844 }, 'allow');
+  const { page, errors, context } = await isolatedPage(t, { width: 390, height: 844 }, { serviceWorkers: 'allow', demoActivations: true });
   await page.goto(`${origin}/?error=isolated-test`);
   await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
   assert.equal(await page.locator('[data-action="w171open"]').count(), 3);
@@ -1722,7 +1773,7 @@ test('UX-01 compact command centre preserves controls and deduplicates all alert
 
 
 test('MON-04 challenge catalogue filters, editor entitlement and persisted certification', { timeout: 120_000 }, async t => {
-  const { page, errors } = await isolatedPage(t, { width:390, height:844 });
+  const { page, errors } = await isolatedPage(t, { width:390, height:844 }, { demoActivations: true });
   await createCanadianCareer(page);
   await page.evaluate(()=>mfOpenStore('editions'));
   const store=page.getByRole('dialog',{name:'MF STORE'});
@@ -1758,7 +1809,7 @@ test('MON-04 challenge catalogue filters, editor entitlement and persisted certi
 });
 
 test('MON-07 Complete saves a Canada expansion and exports one Sandbox profile offline', { timeout: 120_000 }, async t => {
-  const { page, context, errors } = await isolatedPage(t, { width: 390, height: 844 }, 'allow');
+  const { page, context, errors } = await isolatedPage(t, { width: 390, height: 844 }, { serviceWorkers: 'allow', demoActivations: true });
   await createCanadianCareer(page);
   await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
   await openGameMenuUX01(page);
@@ -1817,7 +1868,7 @@ test('MON-07 Complete saves a Canada expansion and exports one Sandbox profile o
 });
 
 test('MON-07 RC2 keeps all demo products usable without displaying commercial prices', { timeout: 90_000 }, async t => {
-  const { page, errors } = await isolatedPage(t, { width: 390, height: 844 });
+  const { page, errors } = await isolatedPage(t, { width: 390, height: 844 }, { demoActivations: true });
   await createCanadianCareer(page);
   const noPrices = async scope => {
     assert.doesNotMatch(await scope.innerText(), /\b\d[\d.,\s]*\s*(?:lei|ron)\b/i);
