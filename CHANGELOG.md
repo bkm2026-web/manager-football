@@ -1,3 +1,31 @@
+## MF 3.1 Seven Worlds RC8 · Master Engine v21 R2 · 7 decembrie 2026
+
+Build `3.1-seven-worlds-rc8-master-integration-r2`, integrat peste `715793b`. [Jocul în producție](https://managerfootballworld.com/)
+
+- Poți activa profilul experimental **Master** din **Club → Facilități → Planul de investiții și condițiile strategice → Motorul carierei**. Carierele existente pornesc cu profilul RC8.
+- Master folosește o rezervă de șase luni la cheltuielile eligibile, înregistrează fluxurile de numerar și ajustează regulile salariale la retrogradare și recuperarea între sezoane. Indicatorii economici și sportivi se actualizează pentru asociațiile cu date suficiente.
+- Verificările statice și suita Master au trecut în Node 24. Profilurile Original din RC8 și R2 au avut rezultate identice pentru datele comparate în opt etape, cu seed 2917. [Detalii și limite](docs/master-integration-r2.md)
+- Câte un sezon complet Master și trecerea la sezonul 2 au trecut în România, Anglia și Canada. Chromium a verificat activarea Master, salvarea jurnalului după un meci, reîncărcarea offline și păstrarea celor șase cariere sintetice la actualizarea din RC8.
+
+## 2026-12-07 - 3.1-seven-worlds-rc8-master-integration (local candidate)
+
+Explicit Master profile, cent-based cash journal, AI wage protection, negotiated renewal floor, differentiated asset priorities and measured SPI persistence. Static 297/297; Master 22/22; selected RC5/RC7/RC8 8/8. Full season, browser, historical saves and cloud acceptance pending. See docs/master-integration.md. No deployment.
+
+## 3.1-seven-worlds-rc8-master-unified (candidate)
+
+Base 9e7d89a; cumulative local patch, not deployed. Two paid AI-to-AI paths use checked cent settlement for modern economy profiles. Seasonal diagnostic reports are retained for the last five seasons and displayed in the strategic plan. Original profile retains legacy behavior. Existing player, staff, league and competition engines retained. Full transaction/contract and migration acceptance pending; see docs/master-unified.md.
+
+- Includes CNT v1.9 reference indices and observed SPI; six optional delegated project priorities; bounded paired-transfer journal and codec checks.
+- Tests: static 297/297; Master 15/15; selected existing RC8 9/9. Romania full-season test interrupted (25 s); browser/cloud/history acceptance pending. Node 22.16.0. No deployment.
+
+## MF 3.1 Seven Worlds RC8 – Master IMP-01 (local candidate)
+
+Base archive `9e7d89a`; build `3.1-seven-worlds-rc8-master-imp01`. Not deployed.
+
+- Added a pure integer-cent transfer quote/commit contract, preserving RC8 4% commission rounding.
+- Added developer-only opt-in shadow audit for the AI buyer debit in modern economy profiles. Original and non-opt-in careers retain existing settlement; no visible player-facing changes.
+- Static 297/297 before and after; targeted baseline 9/9; candidate 14/14 (5 new). Node 22.16.0. Full engine, historical-save, browser, physical PWA and real Drive checks not run. See `docs/master-imp01.md`.
+
 ## MF 3.1 Seven Worlds RC8 · 7 decembrie 2026
 
 Build `3.1-seven-worlds-rc8`, aplicat peste RC7 (`b6e25d0`). [Jocul pe GitHub Pages](https://bkm2026-web.github.io/manager-football/)
@@ -608,3 +636,11 @@ Build `2.9.17-preview1-repo1`, commit de producție `61af821`.
 - Stage SHA-256 verified PWA resources sequentially during installation and repair to limit concurrent response buffering. Publish the release marker only after success; failed new installations delete the new cache, not the previous cache.
 - Added `npm run test:offline`: four synthetic service-worker tests for offline navigation/assets, rejected corrupt update, cache repair and previous-release fallback.
 - Static checks: 207/207 PASS; synthetic offline tests: 4/4 PASS (Node 22.16.0). Real browser/Android installation, historical migration, Drive and memory benchmark NOT RUN. Engine and save formats unchanged. Base: supplied RC2 ZIP; no Git history or deployment.
+
+## Master v21 integration continuation r2 — 2026-12-07 (local candidate)
+
+- Master profile only: six-month recurring-cost reserve for discretionary paid acquisitions and projects, including incremental wages; original RC8 path unchanged by this revision.
+- AI annual operating settlement in integer euro cents, with five reconciled legs, repeat-settlement protection and saved per-club record. European receipts already credited by RC8 are not credited twice. Debt service, dividends and project cash movements remain RC8-controlled.
+- Funded domestic receipts attributed in cents; FEI updates with CNT 40/35/25 weights for complete observed country cohorts. RC8 AI credits domestic income as one capped aggregate, so its breakdown is explicitly proportional accounting attribution, not an independently measured contract or a new source of money. No additional economic multiplier.
+- Master only: preserve existing player injuries across season transitions, recover idle free agents on elapsed annual intervals, avoid an automatic year-end sale of a contracted managed-club player, and apply explicit relegation clauses rather than blanket wage reductions. Staff limits and recovery remain RC8-controlled.
+- Added `tests/master-operating.test.mjs` and `scripts/check-master-season.mjs`. Build identifier and PWA inventory refreshed. See packaged QA logs for results; real Drive, historical migration, phone PWA and complete v21 acceptance remain separate checks.

@@ -2,6 +2,18 @@
 (function(root){
  'use strict';
  const EN=Object.freeze({
+  "Motorul carierei": "Career engine",
+  "Master Engine v21 (candidat)": "Master Engine v21 (candidate)",
+  "Master Engine · Strategie delegată": "Master Engine · Delegated strategy",
+  "Schimbă numai ordinea proiectelor eligibile. Bugetele, aprobările și regulile sportive RC8 rămân valabile.": "Changes the order of eligible projects. RC8 budgets, approvals and sporting rules still apply.",
+  "Primul raport este disponibil după încheierea sezonului.": "The first report is available at the end of the season.",
+  "Raport de diagnostic; nu modifică regulamentele, contractele sau rezultatele.": "A diagnostic report for the current rules, contracts and results.",
+  "Master Engine · Decontări AI": "Master Engine · AI settlements",
+  "Două trasee AI–AI; valorile sunt cumulative. Ultimele 256 de decontări sunt reținute pentru audit. Nu reprezintă întregul jurnal contabil al carierei.": "Two AI-to-AI transfer routes contribute to these totals. The audit retains the latest 256 settlements.",
+  "Master Engine · Indici naționali": "Master Engine · National indices",
+  "Indici CNT: SPI și FEI se actualizează pentru cohorte cu date complete. Fără multiplicatori suplimentari în joc.": "SPI and FEI update for associations with complete data. These are reporting indices.",
+  "SPI observat folosește forța cluburilor din L1, primele cinci și L2; normalizat doar în cohorta cu date complete. FEI: TV 40%, comercial 35%, bilete 25%; veniturile AI plafonate sunt repartizate proporțional numai pentru contabilizare. Indicii fără măsurători complete păstrează ultima valoare.": "SPI uses club strength across the first tier, its top five and the second tier. It is normalized across associations with complete data. FEI weights TV at 40%, commercial income at 35% and ticket sales at 25%. Capped AI revenue is allocated proportionally for accounting. Indices with incomplete observations retain their last value.",
+  "Master activează decontarea în cenți, protecția contractelor AI și investițiile legate de active. Nu convertește retroactiv cariera. Exportă salvarea înainte de activare.": "Master enables cent-based settlements, AI contract protections and asset-based investment for future decisions. Export your career before enabling it.",
   "Director general": "General director",
   "Fizioterapeut": "Physiotherapist",
   "Progresul clubului": "Club progress",
