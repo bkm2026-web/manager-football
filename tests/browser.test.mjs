@@ -80,10 +80,16 @@ test('opens the current game through the legacy preview alias on mobile', { time
   const start = page.locator('.launch-start-actions');
   await start.getByText('V 1.0 Beta', { exact: true }).waitFor();
   await start.getByText('Fără plăți reale', { exact: true }).waitFor();
+  await start.getByRole('link', { name: 'Politica de confidențialitate', exact: true }).waitFor();
   await page.locator('#mf-language').selectOption('en');
   await start.getByText('No real payments', { exact: true }).waitFor();
   await start.getByText('V 1.0 Beta', { exact: true }).waitFor();
   assert.ok(!(await start.textContent()).includes(readPwaRelease(projectRoot)));
+  await start.getByRole('link', { name: 'Terms of Service', exact: true }).click();
+  await page.waitForURL(`${origin}/terms.html`);
+  await page.getByRole('link', { name: 'Privacy', exact: true }).click();
+  await page.waitForURL(`${origin}/privacy.html`);
+  await page.getByRole('heading', { name: /Privacy Policy/ }).waitFor();
   assert.deepEqual(errors, []);
 });
 

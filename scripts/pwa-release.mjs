@@ -4,6 +4,7 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 export const pwaAssets = [
+  'privacy.html', 'terms.html',
   'index.html', 'start.html', 'js/mf-global-rankings.js', 'css/mf-global-rankings.css', 'js/mf-legacy.js', 'css/mf-legacy.css', 'js/mf-living-club.js', 'css/mf-living-club.css', 'js/mf-match-centre.js', 'css/mf-match-centre.css', 'js/mf-office.js', 'css/mf-office.css', 'css/game.css', 'css/mf-interface.css', 'js/mf-interface.js', 'js/mf-i18n.js', 'js/mf-money.js', 'js/mf-challenges.js', 'js/engine.js', 'js/ui.js',
   'js/world-editor.js', 'js/drive-config.js', 'js/stability.js', 'js/cloud-save.js',
   'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png',

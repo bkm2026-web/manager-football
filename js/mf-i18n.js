@@ -2,6 +2,9 @@
 (function(root){
  'use strict';
  const EN=Object.freeze({
+  "Informații legale": "Legal information",
+  "Politica de confidențialitate": "Privacy Policy",
+  "Termeni și condiții": "Terms of Service",
   "Fără plăți reale": "No real payments",
   "Motorul carierei": "Career engine",
   "Master Engine v21 (candidat)": "Master Engine v21 (candidate)",

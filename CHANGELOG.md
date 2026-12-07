@@ -1,3 +1,9 @@
+## V 1.0 Beta · Documente legale · 7 decembrie 2026
+
+Build `3.1-seven-worlds-rc8-master-integration-r5-legal1`, aplicat peste `07ddcad`. [Jocul în producție](https://managerfootballworld.com/)
+
+- Termenii și condițiile și Politica de confidențialitate sunt disponibile în română și engleză de pe ecranul de pornire și din **Joc → Despre joc**. Aplicația le stochează și pentru citire offline.
+
 ## V 1.0 Beta · Corecție de afișare · 7 decembrie 2026
 
 Build `3.1-seven-worlds-rc8-master-integration-r5-ui1`, aplicat peste R5 (`cf1dd7b`). [Jocul în producție](https://managerfootballworld.com/)

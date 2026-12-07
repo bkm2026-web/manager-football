@@ -203,6 +203,12 @@ test('installs cleanly and opens the legacy entry offline under the Pages scope'
     ));
   });
   assert.deepEqual(fontStatus, Array.from({ length: 5 }, () => ['loaded']));
+  await page.getByRole('link', { name: 'Politica de confidențialitate', exact: true }).click();
+  await page.waitForURL(base + 'privacy.html');
+  await page.getByRole('heading', { name: /Privacy Policy/ }).waitFor();
+  await page.getByRole('link', { name: 'Terms', exact: true }).click();
+  await page.waitForURL(base + 'terms.html');
+  await page.getByRole('heading', { name: /Terms of Service/ }).waitFor();
   assert.deepEqual(errors, []);
 });
 
