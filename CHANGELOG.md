@@ -1,3 +1,12 @@
+## V 1.0 Beta · Master Engine v21 R5 · 7 decembrie 2026
+
+Build `3.1-seven-worlds-rc8-master-integration-r5`, aplicat peste R2 (`00ea81b`). [Jocul în producție](https://managerfootballworld.com/)
+
+- **Joc → Despre joc** afișează **V 1.0 Beta**. Identificatorul tehnic R5 rămâne disponibil în diagnostice.
+- În profilul Master, plata principală și mutarea jucătorului se confirmă împreună în cele două fluxuri de transfer între cluburi AI. Clauzele de revânzare, actualizarea contractului și completarea lotului rămân operațiuni separate.
+- R5 include prioritizarea angajărilor după strategia delegată, protecția staffului activ împotriva retrogradărilor automate în criză și validarea istoricului financiar Master.
+- Au trecut 297 de verificări statice și 43 de teste Master. O carieră sintetică din Canada a trecut în sezonul 2, cu seed 2917. Actualizarea PWA din R2 a păstrat toate cele șase cariere sintetice, inclusiv una cu Master activ și cu jurnal financiar.
+
 ## MF 3.1 Seven Worlds RC8 · Master Engine v21 R2 · 7 decembrie 2026
 
 Build `3.1-seven-worlds-rc8-master-integration-r2`, integrat peste `715793b`. [Jocul în producție](https://managerfootballworld.com/)

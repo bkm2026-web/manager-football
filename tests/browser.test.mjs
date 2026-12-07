@@ -613,7 +613,7 @@ test('opens the game menu and display preferences before selecting a career on d
   await page.getByRole('link', { name: /Despre joc/ }).click();
   const release = await page.locator('meta[name="mf-release"]').getAttribute('content');
   assert.equal(release, readPwaRelease(projectRoot));
-  await page.getByText(release.replace(/-beta$/, ' beta'), { exact: true }).waitFor();
+  await page.getByText('V 1.0 Beta', { exact: true }).waitFor();
   await page.getByRole('heading', { name: 'Ajutor și diagnostic', exact: true }).waitFor();
   await page.getByRole('button', { name: 'Raportează o problemă' }).click();
   const report = page.getByRole('dialog', { name: 'Raportează o problemă' });
