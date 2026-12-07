@@ -1,4 +1,4 @@
-# MF – Football World | 3.1 Seven Worlds RC7
+# MF – Football World | 3.1 Seven Worlds RC8
 
 Beta disponibilă pe GitHub Pages. Administrezi un club fictiv, îți poți fonda propria echipă și joci offline după prima încărcare completă. Carierele noi au 79 de asociații, 174 de ligi și 2.590 de cluburi. Interfața este disponibilă în română și engleză, cu unele mesaje încă în română.
 

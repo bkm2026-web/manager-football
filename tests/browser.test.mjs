@@ -128,6 +128,20 @@ async function createCanadianCareer(page, { slotNumber = 2, navigate = true } = 
 test('opens, filters and compares the global rankings and shows staff effects', { timeout: 90_000 }, async t => {
   const { page, errors } = await isolatedPage(t, { width: 390, height: 844 });
   const own = await createCanadianCareer(page);
+  const player = await page.evaluate(() => {
+    const p = state.squad[0];
+    p.fit = 83.55661515151516;
+    p.mor = 75.164123;
+    route173('lot', 'jucatori');
+    render();
+    return p.id;
+  });
+  await page.evaluate(id => { location.hash = '#mf/jucator/' + encodeURIComponent(id); }, player);
+  const playerStats = page.locator('#view .stats');
+  await playerStats.getByText('83,6%', { exact: true }).waitFor();
+  await playerStats.getByText('75,2', { exact: true }).waitFor();
+  assert.equal(await page.evaluate(() => state.squad[0].fit), 83.55661515151516);
+
   await page.evaluate(() => {
     route173('liga', 'world');
     render();
@@ -1167,9 +1181,16 @@ test('runs continuous PRO simulation, saves a manual stop and resumes to the sea
   assert.equal(await page.evaluate(() => state.seasonOver), true);
   assert.equal(await page.evaluate(() => state.history.at(0)?.season), 1);
   assert.equal(await page.evaluate(() => state.club.governHistory7.at(-1)?.season), 1);
+  assert.equal(await page.evaluate(() => state.internationalRC8.history.at(-1)?.season), 1);
   await page.reload();
   await page.waitForFunction(() => state?.seasonOver);
   assert.equal(await page.evaluate(() => state.club.governHistory7.at(-1)?.season), 1);
+  await page.evaluate(() => { route173('liga', 'world'); render(); });
+  const rankings = page.locator('.mf-global-rankings');
+  await rankings.locator('.mf-rank-disclosure > summary').click();
+  await rankings.getByText(/Coeficient RC8.*1/).waitFor();
+  await rankings.getByText('Evoluție mondială · ultimele 5 sezoane', { exact: true }).click();
+  await rankings.locator('.mf-rank-history').getByText(/^S1 · Putere #/).waitFor();
   assert.equal(await page.evaluate(() => MFStudio.edition()), 'pro');
   assert.deepEqual(errors, []);
 });

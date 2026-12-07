@@ -1,3 +1,12 @@
+## MF 3.1 Seven Worlds RC8 · 7 decembrie 2026
+
+Build `3.1-seven-worlds-rc8`, aplicat peste RC7 (`b6e25d0`). [Jocul pe GitHub Pages](https://bkm2026-web.github.io/manager-football/)
+
+- **Competiții → Fotbal mondial → Clasament mondial al cluburilor** afișează coeficientul calculat din participări, rezultate și bonusuri de finală. Noua scară pornește după primul sezon încheiat în RC8. Poți vedea evoluția clubului pe ultimele cinci sezoane înregistrate.
+- Cupele regionale și mondiale și departajările simulate la penalty-uri folosesc aceeași formulă pentru puterea nominală a echipelor. Loviturile interactive păstrează evaluarea individuală a jucătorilor.
+- Forma și moralul se afișează cu o zecimală când este necesar. Valorile din salvări își păstrează precizia. [Formula coeficientului și limitele verificărilor](docs/rc8-international-balance.md)
+- Au trecut 297 de verificări statice, 15 teste țintite și câte un sezon în România, Anglia și Canada, cu seed 2917. Chromium a verificat afișarea valorilor și apariția istoricului după primul sezon. Actualizarea PWA din RC7 a păstrat toate cele șase cariere sintetice.
+
 ## MF 3.1 Seven Worlds RC7 · 7 decembrie 2026
 
 Build `3.1-seven-worlds-rc7`, aplicat peste RC6 (`7f87274`). [Jocul pe GitHub Pages](https://bkm2026-web.github.io/manager-football/)
