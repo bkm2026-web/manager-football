@@ -159,6 +159,16 @@ test('opens, filters and compares the global rankings and shows staff effects', 
   await effects.first().waitFor({ state: 'attached' });
   assert.match(await effects.first().textContent(), /Beneficii active/);
   assert.ok((await effects.allTextContents()).some(value => /Nivel următor/.test(value)));
+  await page.locator('#view').getByText('Director general', { exact: true }).first().waitFor();
+
+  await page.evaluate(() => { route173('club', 'responsabilitati'); render(); });
+  const progress = page.locator('#view section.panel').filter({ has: page.getByRole('heading', { name: 'Progresul clubului', exact: true }) });
+  await progress.getByText('Indicele de progres', { exact: true }).waitFor();
+  await progress.getByText('Ultimele 5 sezoane · indice de progres', { exact: true }).click();
+  await progress.getByText('Nu există încă sezoane înregistrate.', { exact: true }).waitFor();
+  await page.evaluate(() => { route173('club', 'facilitati'); render(); });
+  await page.locator('#view summary').getByText('Planul de investiții și condițiile strategice', { exact: true }).click();
+  await page.locator('#view').getByRole('heading', { name: 'Progresul clubului', exact: true }).waitFor();
   assert.deepEqual(errors, []);
 });
 
@@ -1156,8 +1166,10 @@ test('runs continuous PRO simulation, saves a manual stop and resumes to the sea
   assert.deepEqual(dialogs, []);
   assert.equal(await page.evaluate(() => state.seasonOver), true);
   assert.equal(await page.evaluate(() => state.history.at(0)?.season), 1);
+  assert.equal(await page.evaluate(() => state.club.governHistory7.at(-1)?.season), 1);
   await page.reload();
   await page.waitForFunction(() => state?.seasonOver);
+  assert.equal(await page.evaluate(() => state.club.governHistory7.at(-1)?.season), 1);
   assert.equal(await page.evaluate(() => MFStudio.edition()), 'pro');
   assert.deepEqual(errors, []);
 });

@@ -1,10 +1,10 @@
 /* Manager Fotbal — cache of verified, complete PWA releases. */
 // BEGIN GENERATED PWA RELEASE
-const RELEASE = "3.1-seven-worlds-rc6";
-const SIGNATURE = "fb2d12e582a16962d379eddcf8ed9ce5c36257c4f94a792a752a2c6504705ce4";
+const RELEASE = "3.1-seven-worlds-rc7";
+const SIGNATURE = "d79b4275878341f5bea0a4b8997ad8b9adba57ed1944ef1821ab5cff18d9d575";
 const ASSET_HASHES = {
-  "index.html": "87a9c0f99cbe5408165b19ad6ad36b2fd07c7d7d8bd6e6572736c41bb5f3e7c7",
-  "start.html": "87a9c0f99cbe5408165b19ad6ad36b2fd07c7d7d8bd6e6572736c41bb5f3e7c7",
+  "index.html": "6be870ad58169dcbdef37febd078ee566bfd10e5496dfe9f610bf62eb7885e6d",
+  "start.html": "6be870ad58169dcbdef37febd078ee566bfd10e5496dfe9f610bf62eb7885e6d",
   "js/mf-global-rankings.js": "df8b8e0863539ba6efda486019c941c141e382d2e9b0b5790182ae6904afcd75",
   "css/mf-global-rankings.css": "e535e6a22ff63b31ddf376d4890d40569f1746d190d200e166241a7fa0584b7b",
   "js/mf-legacy.js": "59649bb5f945d70c422039f4c1f424bf432b42c974638cc599eaf420f50c9973",
@@ -18,16 +18,16 @@ const ASSET_HASHES = {
   "css/game.css": "48b7077a6cdf721ca1dc81823a19750d4ca07e4cd57d116784c8f028151a7253",
   "css/mf-interface.css": "e515fd5f26a234828bed3191414e023788e20ea4ddbed75a3e14427d55474aad",
   "js/mf-interface.js": "d8dcb477aee4d1becc0da5646a749a9c73dcf16caedf43b36b1c6a9ffbe45ad3",
-  "js/mf-i18n.js": "3d45d625c737f021202a546b3af2f6f9e5862d3a09dc968f1c27bf70471cf814",
+  "js/mf-i18n.js": "30561eaabbe230cccffb251fc6c5bc637ec1aa09b7d526c10588b0dbb8dcf189",
   "js/mf-money.js": "90f38c1a09a4047ac9ab74911fe533c7d23ec991c41df192b36e887fe35122d5",
   "js/mf-challenges.js": "d8a9db5e1ab30da0c34ed6b4f7966db6bcf2649bc367489a9e91e16568b2d49c",
-  "js/engine.js": "e2687c0715102c1dc54f72efd397822a40a8ba2ed8ee357e264807c12bdf5cba",
-  "js/ui.js": "dc1ef767a2f569b9fa244a62f61381ff294ec31b0a9e8778f6e47fad8366aa13",
+  "js/engine.js": "437a361ecedd415f99e7df67471834e0916af37a6f4ee30436a5d3f447321b82",
+  "js/ui.js": "a34703ba4b52a82ddae1b16e92ecd17675ad0b6a4aad270b79d5ecfd52502bc2",
   "js/world-editor.js": "4aa84a393ef55f0cf2ae6e3f2f822baf11bbc7656f3832eb903cf8a8348a918f",
   "js/drive-config.js": "70c6c806f00fce626162215e3d5f8ed788aac8de5e4b12225574dacf1bb43684",
   "js/stability.js": "e83f126f6f7ec705e1803987fdf0656d6688e2077a59ed9c7da985a9983e341a",
   "js/cloud-save.js": "3819abd2b2f36828f2f876b7b54e29a50cb1ef0d5608b23165b8e6285c7c1ee2",
-  "manifest.webmanifest": "d43cb3a10d8c8e9bdf2eb84bdd36db62a1e03e25512cef4e0ff84434cf04db28",
+  "manifest.webmanifest": "9f77e796d08c3aba6ddd33d3fb03bf43f4c648086994b66897a6f228fd0ea6d8",
   "icon-192.png": "c0bda29287eb6557cdb1263edae92837f0f6944dc1ba7027b04e7b15cb603706",
   "icon-512.png": "1d26ce93e994da8a0fc277ea7e3efa0432ac97117c92002d27994d590e7967ac",
   "icon-maskable-512.png": "87b358d8ccc076bab9ae3aa34d5f4e7806c8d291effcd2170fc7b60e40954bb3",

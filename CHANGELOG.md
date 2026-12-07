@@ -1,3 +1,12 @@
+## MF 3.1 Seven Worlds RC7 · 7 decembrie 2026
+
+Build `3.1-seven-worlds-rc7`, aplicat peste RC6 (`7f87274`). [Jocul pe GitHub Pages](https://bkm2026-web.github.io/manager-football/)
+
+- Directorul general coordonează prioritățile de recrutare și investiții. Fizioterapeutul contribuie la recuperare alături de medic. Profilurile economice moderne prioritizează posturile esențiale și protejează jucătorii necesari lotului.
+- **Club → Responsabilități** și **Club → Facilități → Planul de investiții și condițiile strategice** afișează priorități, motivele amânărilor și progresul pe ultimele cinci sezoane înregistrate. Indicele este orientativ. Aprobările rămân obligatorii pentru acțiunile setate pe **Cu aprobare**.
+- Au trecut 297 de verificări statice și câte un sezon simulat în România, Anglia și Canada, cu seed 2917. Echilibrul pe termen lung rămâne de măsurat. [Detaliile patchului și formula indicelui](docs/rc7-governance.md)
+- Chromium a verificat panoul pe mobil, înregistrarea progresului la final de sezon și păstrarea lui după reîncărcare. Actualizarea PWA din RC6 a păstrat toate cele șase cariere sintetice.
+
 ## MF 3.1 Seven Worlds RC6 · 7 decembrie 2026
 
 Build `3.1-seven-worlds-rc6`, aplicat peste RC5 (`68326d1`). [Jocul pe GitHub Pages](https://bkm2026-web.github.io/manager-football/)

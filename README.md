@@ -1,4 +1,4 @@
-# MF – Football World | 3.1 Seven Worlds RC6
+# MF – Football World | 3.1 Seven Worlds RC7
 
 Beta disponibilă pe GitHub Pages. Administrezi un club fictiv, îți poți fonda propria echipă și joci offline după prima încărcare completă. Carierele noi au 79 de asociații, 174 de ligi și 2.590 de cluburi. Interfața este disponibilă în română și engleză, cu unele mesaje încă în română.
 
@@ -15,6 +15,7 @@ MF-009 actualizează recrutarea cluburilor AI. Motivele tranzacțiilor sunt vizi
 | Schimbă tema interfeței | Alege una dintre cele șapte teme gratuite din selectorul **Temă interfață**, din meniul Club HQ sau din **Joc → Afișare**. |
 | Salvează activările demo | Ediția și produsele demo permanente se păstrează pe dispozitiv. În **Magazin MF**, folosește **Export demo** și **Restaurare demo** pentru a le muta. |
 | Alege politica economică | **Club → Responsabilități → Mandat**. Profilul și rezerva se salvează automat când le modifici. Se aplică cheltuielilor delegate. |
+| Urmărește progresul clubului | **Club → Responsabilități → Progresul clubului**. Aici vezi posturile vacante, investițiile prioritare și evoluția sezonieră. |
 | Consultă clubul, stadionul și palmaresul | **Meci** include modulele configurabile ale biroului. **Club → Patrimoniu** afișează datele din carieră. |
 | Caută jucători și sezoane | Caută după nume în lot, contracte și piață. În istoricul competițiilor poți filtra după sezon și club. |
 | Compară cluburi și efectele staffului | **Ligi → Fotbal mondial → Clasament mondial al cluburilor**. În **Club → Staff**, fișa fiecărui post arată efectul nivelului și costul următorului nivel. |
