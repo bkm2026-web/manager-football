@@ -1,3 +1,45 @@
+## V 1.0 Beta · R11 · 7 decembrie 2026
+
+Build `3.1-seven-worlds-rc8-master-integration-r11-3`, integrat peste `22e2fcf`. [Jocul în producție](https://managerfootballworld.com/)
+
+- În profilul Master, ofertele rămân disponibile dacă un meci în desfășurare sau un lot prea mic împiedică transferul. După o vânzare reușită, ofertele concurente se închid.
+- Motorul verifică bugetul și comisioanele înainte de transfer. Dacă operațiunea eșuează, reface în memorie starea carierei. Jurnalele financiare verifică decontările la cent.
+- Au trecut 299 de verificări statice și 76 de teste Master. În Chromium, actualizarea din R10 QA3 a păstrat trei cariere sintetice, inclusiv una Master, iar o carieră Master a fost redeschisă offline după un meci.
+- Simularea Master din Canada a încheiat primul sezon și a trecut în sezonul al doilea. O salvare sintetică R10 QA3 din România a trecut din sezonul 3 în sezonul 4 sub R11. Sincronizarea prin Google Drive și simulările de 10 sau 25 de sezoane rămân de verificat.
+
+## R11.3 - Financial journal reconciliation (candidate)
+
+- Validate cumulative AI transfer fees and commissions against all retained events (exact for complete histories; lower bounds for truncated histories). Reject missing or malformed journal records; verify cash leg sums with exact integer arithmetic. No new save schema or sporting formula changes.
+- Targeted suite: 16/16 passed. Historical save migration, full Master suite and seasonal acceptance remain outstanding.
+
+## R11.2 - Avoid unnecessary transfer snapshots (candidate)
+
+- Master only: missing targets, live match and minimum roster rejection skip the full career snapshot where the existing operation would be a no-op. Valid operations retain full rollback; no change to Original.
+- Added a traversal guard regression test. Full-career performance and seasonal acceptance remain unmeasured.
+
+## R11 - Master transfer consistency (candidate)
+
+- Preserve offers when minimum roster or live match prevents transfer; reject invalid offer actions.
+- Use common AI signing path for Master offer acceptance, clear former-club terms and record outgoing wage before repricing.
+- Remove competing offers after successful sale. Original profile retains previous behavior.
+- Targeted transaction suite: 13/13 passed. Full Master, long-running gameplay and real browser/cloud acceptance remain outstanding.
+
+## 2026-12-07 — R10 QA6 user transaction rollback
+
+- Master purchase, sale and offer resolution use a synchronous in-memory rollback boundary, preserving object references and random/identity counters. Save/render calls inside the operation are deferred until commit.
+- Fault-injection tests cover generic rollback and the purchase path with a counterparty mutation followed by accounting failure. Persistence failures after commit remain handled by existing RC8 save recovery; no claim of durable cross-service atomicity. Full-season tests need rerun.
+
+## R10 QA6 user transfer preflight - candidate (not final)
+
+- Master only: validate user transfer cash journal, sell-on beneficiary, roster identity and buyer fee plus commission before moving funds or players. Reject expired offers and keep invalid financial offers unconsumed. Existing Original path retained.
+- Added two targeted tests for read-only preflight and rejected operations. This is not a full atomic commit or rollback; actual user transfer integration and full seasonal acceptance remain open.
+- Build `3.1-seven-worlds-rc8-master-integration-r10-qa6-user1`; no deployment.
+
+## R10 QA6 - candidate (not final)
+
+- Master AI paid transfer: allow buyer as sell-on beneficiary, with gross affordability retained and exact net cents in the journal and audit. Existing third-party events remain compatible.
+- New test covers netting, journal tampering and replay. User-initiated transfer atomicity and real browser/Drive acceptance remain open. Prior multiseason checkpoints apply only to the earlier engine hash; rerun required for final acceptance. No deployment.
+
 ## V 1.0 Beta · R10 QA3 · 7 decembrie 2026
 
 Build `3.1-seven-worlds-rc8-master-integration-r10-qa3`, integrat peste `6af8eec`. [Jocul în producție](https://managerfootballworld.com/)
