@@ -1,7 +1,10 @@
 
 // C1 experimental finance: amounts in EUR; debt principal is already included in t.debt.
 function c1VenueCost(capacity,matches){const home=Math.ceil(matches/2),away=matches-home;return Math.round(capacity*(1.5*home+.65*away));}
-function c1ScheduleFactor(code,div){if(code==='ROU')return 1;const l=WORLD.find(x=>x[1]===code);if(!l)return 1;const n=leagueRatings(l,div).length;return Math.sqrt(Math.max(1,domesticMatchCount007(code,div,n)/38));}
+// RC3: cache only immutable catalog counts, never career-specific rules or finance.
+let rc3CatalogMode=-1;const rc3CatalogCounts=new Map();
+function rc3LeagueCount(code,div){if(rc3CatalogMode!==worldMode2917){rc3CatalogCounts.clear();rc3CatalogMode=worldMode2917;}const key=code+':'+div;if(rc3CatalogCounts.has(key))return rc3CatalogCounts.get(key);const l=WORLD.find(x=>x[1]===code);const n=l?leagueRatings(l,div).length:null;rc3CatalogCounts.set(key,n);return n;}
+function c1ScheduleFactor(code,div){if(code==='ROU')return 1;const n=rc3LeagueCount(code,div);if(n===null)return 1;return Math.sqrt(Math.max(1,domesticMatchCount007(code,div,n)/38));}
 function c1AIPrincipal(t){return Math.min(Math.max(0,t.debt||0),Math.max(0,t.c1Credit?.principal||0));}
 function c1AIInterest(t,rev){const p=c1AIPrincipal(t),d=Math.max(0,(t.debt||0)-p);return p*.03+d*debtRate178(d,rev);}
 function c1AIService(t){return Math.min(c1AIPrincipal(t),(t.c1Credit?.annual||0)+(t.c1Credit?.arrears||0));}
@@ -1197,7 +1200,7 @@ function teamPower(squad, tactic, selectedXi=null){
   def += clamp(attrEdge(xi.F, 'MAR')*0.3, -2, 2);           // fundași buni la marcaj
   if (t.key === 'VIT') att += clamp(attrEdge([...xi.A, ...xi.M], 'VIT')*0.5, -3, 3);   // contraatacul cere viteză
   if (t.key === 'PAS') att += clamp(attrEdge(xi.M, 'PAS')*0.5, -3, 3);                 // posesia cere pase bune
-  att += 0.25*se(st.secund) + trainBonus(); def += 0.25*se(st.secund) + 0.25*se(st.portari) + trainBonus();    // staff tehnic
+  att += 0.25*se(st.secund) + trainBonus()+staffBonusRC5("ofensiv",st.ofensiv)/20; def += 0.25*se(st.secund) + 0.25*se(st.portari) + trainBonus()+staffBonusRC5("defensiv",st.defensiv)/20;    // staff tehnic
   const tune=tacticalEffects22(xi);return {att:att+tune.att, def:def+tune.def, xi,tactical:tune};
 }
 // No country-specific continental power boost.
@@ -1669,6 +1672,13 @@ const stLvl = k => se((state.club.staff || {})[k]);   // efectul, nu nivelul bru
 const taxRate = () => 0.16 - 0.03*stLvl('finante');
 // Staff: local, național, cu experiență, european, de top mondial. Nivelurile 4–5 vin doar în Liga 1.
 const STAFF_WAGE = [0, 500, 1100, 1900, 2800, 3500];
+// RC5: preserve the existing salary scale to avoid unexpected payroll inflation.
+const staffCurveRC5 = [0, 2, 5, 9, 14, 20];
+function staffBonusRC5(k,level=state.club.staff?.[k]||0){return staffCurveRC5[clamp(Math.trunc(level)||0,0,5)];}
+function staffModernRC5(){return economyMF31()!=="original";}
+function squadGuardRC5(p,skill){if(!p)return false;if(!staffModernRC5())return true;const S=state,need=FORMATIONS[S.club.formation].need[p.pos]||1;const peers=S.squad.filter(x=>x.pos===p.pos).sort((a,b)=>b.ovr-a.ovr||b.pot-a.pot||String(a.id).localeCompare(String(b.id)));const extra=skill>=4?1:0;return peers.length>need+1&&!peers.slice(0,need+extra).some(x=>x.id===p.id);}
+function successionScoreRC5(p,skill){if(!staffModernRC5())return 0;const share={conservative:.4,balanced:.65,ambitious:.85,aggressive:1}[economyMF31()]||0;return share*(skill-1)*(.3*Math.max(0,28-p.age)+.15*Math.max(0,(p.pot||p.ovr)-p.ovr));}
+function staffEffectsRC5(k,l){const e=se(l),b=staffBonusRC5(k,l),f=n=>Number(n.toFixed(2));const direct={secund:`Atac / apărare +${f(.25*e)}; dezvoltare +${b}%`,fizic:`Recuperare între meciuri +${b}%`,portari:`Apărare +${f(.25*e)}`,psiholog:`Coeficient moral ${e}`,contracte:`Cerere salarială -${f(5*e)}%; contraofertă +${f(10*e)} pp (plafon 95%)`,finante:`Întreținere -${f(5*e)}%; impozit ${f(16-3*e)}%; sponsori +${f(5*e)}%`,media:`Magazin +${f(10*e)}%`,ofensiv:`Atac +${f(b/20)}`,defensiv:`Apărare +${f(b/20)}`,academie:`Șansă talent de generație +${f(b/10)} pp`,medic:`Recuperare suplimentară până la ${b}%`};return (direct[k]||"Fără bonus pasiv; responsabilități delegate")+` · Competență decizională ${l}/5`; }
 const STAFF_MAX = () => myDiv() === 1 ? 5 : myDiv()===2?3:2;
 const SEFF = [0, 1, 2, 3, 3.5, 4];   // efectul pe nivel: 4 și 5 adaugă tot mai puțin
 const se = l => SEFF[clamp(l || 0, 0, 5)];
@@ -2702,7 +2712,7 @@ function youthIntake(){
     const ovr = Math.max(Math.round(ri(42,50)+lv*2+Math.max(0,DIVS[myDiv()].avg-65)*.55),Math.min(76,DIVS[myDiv()].avg-15+lv+ri(-2,2)));
     const p = makePlayer(pick(['P','F','F','M','M','A','A']), ovr, ri(16,17));
     const r = rng();
-    if (r < 0.02 + 0.012*lv){ p.pot = ri(84, 92); p.talent = 'gen'; }
+    if (r < 0.02 + 0.012*lv + staffBonusRC5("academie")/1000){ p.pot = ri(84, 92); p.talent = 'gen'; }
     else if (r < 0.25 + 0.06*lv){ p.pot = Math.min(90, ovr + ri(22, 30) + lv); p.talent = 'tal'; }
     else p.pot = Math.min(90, ovr + ri(12, 20) + lv*2);
     p.pot = Math.max(p.pot, ovr + 8);
@@ -4936,7 +4946,7 @@ function financialYearEnd(){const S=state,c=S.club,f=projectedFinance(),a=accoun
 function growthRate010(p, fac, minutes){
   const mentor = state.club.mentors?.[p.id];
   const valid = mentor && state.squad.some(x => x.id === mentor && x.age >= 29 && x.pos === p.pos);
-  return baseGrowth010(p, fac, minutes) * (valid ? 1.18 : 1);
+  return baseGrowth010(p, fac, minutes) * (valid ? 1.18 : 1) * (1+staffBonusRC5("secund")/100);
 }
 function developmentMeter010(p){
   const progress = developmentProgress010(p);
@@ -4962,7 +4972,7 @@ function trainingProgress010(squad){
       }</li>`
     ).join('')}</ul></section>`;
 }
-function applyDiscipline(m){applyDisciplineBase177(m);const c=state.club;c.familiarity=clamp((c.familiarity||50)+1,0,100);for(const p of state.squad){if(p.inj>1&&c.medical>0&&hashHue(p.id+state.stepN)%5<c.medical)p.inj--;if(p.age<=21&&p.pot>p.ovr&&p.career?.apps>20&&p.mor>=75&&hashHue(p.id+state.stepN)%121===0)p.pot=Math.min(Math.max(96,p.pot),p.pot+1);}};
+function applyDiscipline(m){applyDisciplineBase177(m);const c=state.club;c.familiarity=clamp((c.familiarity||50)+1,0,100);for(const p of state.squad){if(p.inj>1&&((c.medical>0&&hashHue(p.id+state.stepN)%5<c.medical)||hashHue(p.id+":medic:"+state.stepN)%100<staffBonusRC5("medic")))p.inj--;if(p.age<=21&&p.pot>p.ovr&&p.career?.apps>20&&p.mor>=75&&hashHue(p.id+state.stepN)%121===0)p.pot=Math.min(Math.max(96,p.pot),p.pot+1);}};
 const oldRenew17=renew;renew=function(id,counter){const p=state.squad.find(x=>x.id===id);if(!p)return;const old=p.cy,wage=p.wage;oldRenew17(id,counter);if(p.cy>old){noteWages178('Prelungiri',wage,p.wage);p.cy=Math.min(5,p.cy);delete p.terms26;p.contract={signed:state.season,years:p.cy,relegation:.8};}};
 // E16: regional and world championships, national squads, supercup. Results are simulated, and persisted as a separate tournament ledger.
 function quickTie(a,b,sa,sb,seed){const r=visualRand(seed),po=l=>{let n=0,p=1,L=Math.exp(-l);do{n++;p*=r();}while(p>L);return n-1;};let ga=po(clamp(1.3*Math.exp((sa-sb)/20),.15,4.5)),gb=po(clamp(1.3*Math.exp((sb-sa)/20),.15,4.5));const win=ga===gb?(r()<clamp(.5+(sa-sb)/100,.25,.75)?a:b):ga>gb?a:b;return {a,b,ga,gb,win,pen:ga===gb};}
@@ -5321,7 +5331,7 @@ function recoverySaleMF31(){
  const depth=depth296(),starters=new Set(flatten24(bestXI(S.squad)).map(x=>x.p.id));
  return S.squad.filter(p=>staffSafeSale241(p)&&depth[p.pos].count>depth[p.pos].target&&!starters.has(p.id)&&p.wage*52>=f.rev*.005).sort((a,b)=>b.wage-a.wage||a.ovr-b.ovr||String(a.id).localeCompare(String(b.id)))[0]||null;
 }
-function staffSafeSale241(p){const d=delegation241(),S=state;return !!p&&sellable(p)&&!S.live&&S.squad.length>18&&S.squad.filter(x=>x.pos===p.pos).length>FORMATIONS[S.club.formation].need[p.pos]+1&&(!d.limits.protect||!flatten24(bestXI(S.squad)).some(x=>x.p.id===p.id));}
+function staffSafeSale241(p){const d=delegation241(),S=state;return !!p&&squadGuardRC5(p,staffFor241("sell").skill)&&sellable(p)&&!S.live&&S.squad.length>18&&S.squad.filter(x=>x.pos===p.pos).length>FORMATIONS[S.club.formation].need[p.pos]+1&&(!d.limits.protect||!flatten24(bestXI(S.squad)).some(x=>x.p.id===p.id));}
 function staffCandidate241(k){const S=state,c=S.club,d=delegation241(),l=effectiveMandate26(d),staff=staffFor241(k),skill=staff.skill,live=S.live?.mode23?S.live:null,minute=live?.minute23||0;const p=(args,text,cost=0,wage=0)=>({task:k,args,text,cost,wage,role:staff.role,skill,internal:staff.internal,step:S.stepN,minute:live?minute:null});if(S.fired)return null;if(S.live&&!live)return null;
  if(k==='lineup'&&!minute&&!S.seasonOver){
   const pool=eligible22();
@@ -5338,7 +5348,7 @@ function staffCandidate241(k){const S=state,c=S.club,d=delegation241(),l=effecti
  if(k==='talk'&&live&&minute===45&&!live.talked){const m=nextFixture(),diff=live.score[m.h===0?0:1]-live.score[m.h===0?1:0];return p({kind:diff<=0?'motivate':'calm'},diff<=0?'Motivează echipa la pauză':'Calmează echipa la pauză');}
  if(k==='fixed'&&!minute&&!S.seasonOver){const pool=flatten24(bestXI(S.squad)).map(x=>x.p).filter(x=>x.pos!=='P');if(!pool.length)return null;const best=(keys)=>pool.slice().sort((a,b)=>skill22(b,keys)-skill22(a,keys))[0].id;const args={corner:best(['PAS','TEH','CAL']),freekick23:best(['TEH','SUT','CAL']),penalty23:best(['FIN','CAL','DEC'])};if(Object.keys(args).every(x=>tc22()[x]===args[x]))return null;return p(args,'Alege executanții după atribute și titulari');}
  if(S.live)return null;
- if(k==='renew'){const crisis=crisisCandidate27();if(crisis)return p({id:crisis.p.id,ask:crisis.q.wage,kind:'crisis'},'Renegociere de criză: '+crisis.p.name+' · '+money(crisis.q.wage)+'/săpt.');const candidates=S.squad.filter(x=>!x.loanIn&&(x.cy<=1||(x.cy===2&&x.ovr>=DIVS[myDiv()].avg+3&&x.contract?.signed!==S.season))&&x.age<=34&&(x.negBlock||0)<=S.stepN).sort((a,b)=>{const priority=x=>100*(x.cy<=1)+x.ovr*1.3+Math.max(0,27-x.age)*.35+Math.max(0,x.pot-x.ovr)*.3;return priority(b)-priority(a);});for(const x of candidates){const q=staffRenewal27(x);if(q)return p({id:x.id,ask:q.wage,kind:q.kind},'Prelungește '+x.name+' · '+money(q.wage)+'/săpt.'+(q.kind==='recovery'?' · redresare':q.kind==='negotiated294'?' · negociere':''),0,Math.max(0,q.wage-x.wage));}}
+ if(k==='renew'){const crisis=crisisCandidate27();if(crisis)return p({id:crisis.p.id,ask:crisis.q.wage,kind:'crisis'},'Renegociere de criză: '+crisis.p.name+' · '+money(crisis.q.wage)+'/săpt.');const candidates=S.squad.filter(x=>!x.loanIn&&(x.cy<=1||(x.cy===2&&(x.ovr>=DIVS[myDiv()].avg+3||(staffModernRC5()&&skill>=3&&lw28Protected(x)))&&x.contract?.signed!==S.season))&&x.age<=34&&(x.negBlock||0)<=S.stepN).sort((a,b)=>{const priority=x=>100*(x.cy<=1)+x.ovr*1.3+(staffModernRC5()&&skill>=3&&lw28Protected(x)?30:0)+Math.max(0,27-x.age)*.35+Math.max(0,x.pot-x.ovr)*.3;return priority(b)-priority(a);});for(const x of candidates){const q=staffRenewal27(x);if(q)return p({id:x.id,ask:q.wage,kind:q.kind},'Prelungește '+x.name+' · '+money(q.wage)+'/săpt.'+(q.kind==='recovery'?' · redresare':q.kind==='negotiated294'?' · negociere':''),0,Math.max(0,q.wage-x.wage));}}
  if(k==='hire'){const h=staffProposal26();if(h)return p(h.args,h.text,h.cost,h.wage);}
  if(S.seasonOver)return null;
  if(k==='dressing'){const x=S.squad.filter(x=>x.mor<=Math.min(65,40+skill*4)&&S.stepN-(dressing26().lastTalk[x.id]??-99)>=6).sort((a,b)=>a.mor-b.mor)[0];if(x)return p({id:x.id},'Discuție individuală: '+x.name+' · moral '+x.mor+'%');}
@@ -5346,10 +5356,10 @@ function staffCandidate241(k){const S=state,c=S.club,d=delegation241(),l=effecti
  const weak=()=>weakestStarters(),space=u1AutoSpace(),market=()=>S.market.filter(x=>(isWindow()||x.kind==='liber')&&x.age>=l.minAge&&x.age<=l.maxAge&&x.wage<=l.wage&&staffSpend241(Math.round((x.price??x.value)*1.04),x.wage)&&canSign176(Math.round((x.price??x.value)*1.04),x.wage)&&autoPayroll292('buy',x.wage));
  const est=x=>x.scouted||!x.est?x.ovr:x.est.lo+(x.est.hi-x.est.lo)*(.22+skill*.11);
  if(k==='scout'&&(space||(l.capital&&isWindow()&&d.modes.buy==='auto'&&d.modes.sell==='auto'&&S.squad.length>=22))){const w=weak(),depth=depth296(),priority=x=>est(x)-w[x.pos]+depth[x.pos].gap*10;const x=market().filter(x=>!x.scouted&&x.est&&(x.pos!=='P'||depth.P.count<3)&&(est(x)>=w[x.pos]-1||(depth[x.pos].gap>0&&est(x)>=w[x.pos]-7))).sort((a,b)=>priority(b)-priority(a))[0];if(x&&staffSpend241(SCOUT_COST))return p({id:x.id},'Scouting: '+x.name,SCOUT_COST);}
- if(k==='buy'&&space){const e=S.market.filter(x=>essentialRecruitMF31('buy',x)).sort((a,b)=>a.wage-b.wage||b.ovr-a.ovr||String(a.id).localeCompare(String(b.id)))[0];if(e)return p({id:e.id,price:0,wage:e.wage},'Recrutare esențială: '+e.name,0,e.wage);const w=weak(),depth=depth296(),priority=x=>(est(x)-w[x.pos])+depth[x.pos].gap*12+(depth[x.pos].count<depth[x.pos].need?16:0)-(l.capital?Math.min(3,3*((x.price??x.value)+104*x.wage)/Math.max(1,l.fee+104*l.wage)):0);const x=market().filter(x=>(depth[x.pos].gap>0&&est(x)>=Math.max(35,w[x.pos]-7))||est(x)>=w[x.pos]+Math.max(1,4-skill)).filter(x=>x.pos!=='P'||depth.P.count<3).sort((a,b)=>priority(b)-priority(a)||(a.price??a.value)-(b.price??b.value))[0];if(x)return p({id:x.id,price:x.price??x.value,wage:x.wage},'Achiziție: '+x.name+' · '+money(x.price??x.value)+' · '+money(x.wage)+'/săpt.',Math.round((x.price??x.value)*1.04),x.wage);}
+ if(k==='buy'&&space){const e=S.market.filter(x=>essentialRecruitMF31('buy',x)).sort((a,b)=>a.wage-b.wage||b.ovr-a.ovr||String(a.id).localeCompare(String(b.id)))[0];if(e)return p({id:e.id,price:0,wage:e.wage},'Recrutare esențială: '+e.name,0,e.wage);const w=weak(),depth=depth296(),priority=x=>(est(x)-w[x.pos])+successionScoreRC5(x,skill)+depth[x.pos].gap*12+(depth[x.pos].count<depth[x.pos].need?16:0)-(l.capital?Math.min(3,3*((x.price??x.value)+104*x.wage)/Math.max(1,l.fee+104*l.wage)):0);const x=market().filter(x=>(depth[x.pos].gap>0&&est(x)>=Math.max(35,w[x.pos]-7))||est(x)>=w[x.pos]+Math.max(1,4-skill)).filter(x=>x.pos!=='P'||depth.P.count<3).sort((a,b)=>priority(b)-priority(a)||(a.price??a.value)-(b.price??b.value))[0];if(x)return p({id:x.id,price:x.price??x.value,wage:x.wage},'Achiziție: '+x.name+' · '+money(x.price??x.value)+' · '+money(x.wage)+'/săpt.',Math.round((x.price??x.value)*1.04),x.wage);}
  if(k==='sell'&&isWindow()){
   const recovery= recoverySaleMF31();if(recovery)return p({reserve:recovery.id},'Redresare preventivă: '+recovery.name+' · economie anuală '+money(recovery.wage*52));
-  const o=S.offers.find(o=>{const x=S.squad.find(y=>y.id===o.pid);return o.until>S.stepN&&staffSafeSale241(x)&&o.amount>=x.value*(1.12-skill*.035)&&(T(o.club).money||0)>=o.amount;});if(o)return p({id:o.id,amount:o.amount},'Acceptă oferta pentru '+S.squad.find(x=>x.id===o.pid).name+' · '+money(o.amount));
+  const o=S.offers.find(o=>{const x=S.squad.find(y=>y.id===o.pid);return o.until>S.stepN&&staffSafeSale241(x)&&o.amount>=x.value*(staffModernRC5()?1.04+skill*.025:1.12-skill*.035)&&(T(o.club).money||0)>=o.amount;});if(o)return p({id:o.id,amount:o.amount},'Acceptă oferta pentru '+S.squad.find(x=>x.id===o.pid).name+' · '+money(o.amount));
  if(lw28Mature()&&d.modes.sell==='auto'&&lw28WagePlan().annual>lw28WagePlan().limit*1.10){
   const f=lw28WagePlan(),old=S.squad.filter(x=>lw28Reserve(x)&&x.wage*52>=f.rec*.015).sort((a,b)=>b.wage-a.wage||a.ovr-b.ovr)[0];
   if(old)return p({reserve:old.id},'Reechilibrare LW28: '+old.name+' (rezerva costisitoare)');
@@ -5390,7 +5400,7 @@ function executeStaff241(proposal){const S=state,c=S.club,d=delegation241(),q=st
  case 'training':c.focus=a.focus;ok=true;break;
  case 'scout':{const x=S.market.find(x=>x.id===a.id);if(x&&!x.scouted){logFin('Raport de scouting',{upkeep:-SCOUT_COST});x.scouted=true;ok=true;}break;}
  case 'buy':{const n=S.squad.length;buy(a.id);ok=S.squad.length>n;break;}
- case 'sell':{const n=S.squad.length;if(a.reserve)sell(a.reserve);else resolveOffer(a.id,'accept');ok=S.squad.length<n;break;}
+ case 'sell':{const n=S.squad.length;const player=S.squad.find(x=>x.id===(a.reserve||S.offers.find(o=>o.id===a.id)?.pid));if(staffModernRC5()&&!squadGuardRC5(player,q.skill))break;if(a.reserve)sell(a.reserve);else resolveOffer(a.id,'accept');ok=S.squad.length<n;break;}
  case 'renew':{const x=S.squad.find(x=>x.id===a.id);ok=!!x&&executeRenewal27(x,a);break;}
  case 'youth':{ok=u1Promote(a.id);break;}
  case 'loan':{const n=S.loans.length;loanOut(a.id);ok=S.loans.length>n;break;}
@@ -6442,18 +6452,23 @@ function s1Plan(t){
  const avg=k=>{const g=groups[k];let n=0;for(const p of g){const val=(x,m)=>s1Effective(x)-(x.pos===k?0:8)-m/90*.85,sub=subs.find(s=>s.out===p);n+=sub?val(p,60)*2/3+val(sub.in,30)/3:val(p,90);}return (n+Math.max(0,need[k]-g.length)*30)/need[k];};
  const P=avg('P'),F=avg('F'),M=avg('M'),A=avg('A');return {att:.6*A+.4*M,def:.55*F+.3*P+.15*M,minutes,starters:starters.map(p=>p.id),substitutions:subs.length};
 }
-function s1Random(p,t,salt){let h=(parseInt(p.id.slice(1),36)>>>0)^Math.imul(state.season,2654435761)^Math.imul((t.s1Games||0)+salt,2246822519);h=Math.imul(h^(h>>>16),2246822507);h=Math.imul(h^(h>>>13),3266489909);return ((h^(h>>>16))>>>0)/4294967296;}
+function rc3RandomHash(h){h=Math.imul(h^(h>>>16),2246822507);h=Math.imul(h^(h>>>13),3266489909);return ((h^(h>>>16))>>>0)/4294967296;}
+function rc3RandomSalt(season,games,salt){return Math.imul(season,2654435761)^Math.imul(games+salt,2246822519);}
+function s1Random(p,t,salt){return rc3RandomHash((parseInt(p.id.slice(1),36)>>>0)^rc3RandomSalt(state.season,t.s1Games||0,salt));}
 function s1Commit(t,minutes,starters,substitutions,detailed=false,cards=[],result='d',energy=null){
  const z=s1Stats(),b=s1BStats(),selected=new Set(starters),nominal=new Set(aiStartingXI(t).map(p=>p.id)),played=Object.keys(minutes).filter(id=>minutes[id]>0),total=played.reduce((n,id)=>n+minutes[id],0);
  if(total>990||played.some(id=>minutes[id]>90||minutes[id]<0)||selected.size>11||substitutions>5)throw Error('S1B invalid minutes or lineup');
  z[detailed?'detailedSides':'fastSides']++;z.minutes+=total;z.possibleMinutes+=990;z.starts+=selected.size;z.missingStarts+=11-selected.size;z.rotated+=starters.filter(id=>!nominal.has(id)).length;z.substitutions+=substitutions;
  t.s1Games=(t.s1Games||0)+1;t.s1LastStep=state.stepN;if(detailed)b.aiUserSides++;
+ // RC3: identical deterministic seeds, hoisted per team/match instead of per event.
+ const salt17=rc3RandomSalt(state.season,t.s1Games,17),salt61=rc3RandomSalt(state.season,t.s1Games,61),salt97=rc3RandomSalt(state.season,t.s1Games,97),salt47=rc3RandomSalt(state.season,t.s1Games,47);
  const cardMap=new Map();for(const c of cards)if(!c.us){const x=cardMap.get(c.pid)||{yellow:0,red:false,injury:false};if(c.type==='yellow')x.yellow++;else x[c.type]=true;cardMap.set(c.pid,x);}
  for(const p of t.sq){const m=minutes[p.id]||0,avail=!p.inj&&!p.ban;if(m&&!avail)throw Error('S1B unavailable player selected');if(p.inj){p.inj--;z.missedInjuryMatches++;b.injuryDaysExcluded++;}if(p.ban>0){p.ban--;b.aiMissedBan++;}
   if(m){if(detailed){b.fitPre+=p.fit??100;b.fitPreN++;}p.fit=clamp(energy?.[p.id]??((p.fit??100)-s1BLoad(p,m)),15,100);
    const event=cardMap.get(p.id)||{yellow:0,red:false,injury:false};
-   if(!detailed){const risk=(.009+.00024*Math.max(0,80-p.fit))*(m/90)*(p.age>=31?1.18:1);event.injury=s1Random(p,t,17)<risk;event.yellow=s1Random(p,t,61)<.16*m/90?1:0;event.red=s1Random(p,t,97)<.004*m/90;if(event.yellow)b.fastYellows++;if(event.red)b.fastReds++;}
-   if(event.injury){p.inj=1+Math.floor(s1Random(p,t,47)*4);z.injuries++;}s1BDiscipline(p,event.yellow,event.red);
+   const randomId=(!detailed||event.injury)?parseInt(p.id.slice(1),36)>>>0:0;
+   if(!detailed){const risk=(.009+.00024*Math.max(0,80-p.fit))*(m/90)*(p.age>=31?1.18:1);event.injury=rc3RandomHash(randomId^salt17)<risk;event.yellow=rc3RandomHash(randomId^salt61)<.16*m/90?1:0;event.red=rc3RandomHash(randomId^salt97)<.004*m/90;if(event.yellow)b.fastYellows++;if(event.red)b.fastReds++;}
+   if(event.injury){p.inj=1+Math.floor(rc3RandomHash(randomId^salt47)*4);z.injuries++;}s1BDiscipline(p,event.yellow,event.red);
   }
   if(avail)b.availableMinutes+=90;s1BUsageUpdate(p,m,avail,s1BExpect(p,nominal.has(p.id)),result);
  }
@@ -6479,12 +6494,12 @@ function s1BSimAt(day,h,a,neutral){return s1BAt(day,()=>simMatch(h,a,neutral));}
 function s1BDay(t){return s1BContext??(state.seasonOver?seasonLen()*7+7:Math.max(0,state.week-1)*7+7);}
 function s1BStats(){return state.s1BStats??={days:0,recoveryCalls:0,backdated:0,sameDay:0,intervals:0,fitPre:0,fitPreN:0,userFitPre:0,userFitPreN:0,aiUserSides:0,userSides:0,userMinutes:0,aiYellows:0,aiReds:0,aiMissedBan:0,fastYellows:0,fastReds:0,injuryDaysExcluded:0,availableMinutes:0};}
 function s1BRecovery(p,days,training=3){return clamp((p.fit??100)+Math.max(0,days)*(4.3+.16*clamp(training||1,1,5)-(p.age>=31?.25:0)),15,100);}
-function s1BStamina(p){return clamp(1+(75-skill22(p,['REZ']))*.007+(p.age>=31?.1:0),.7,1.35);}
+function s1BStamina(p){return clamp(1+(75-exAttr(p,'REZ'))*.007+(p.age>=31?.1:0),.7,1.35);}
 function s1BLoad(p,minutes,load=0){return (18+Math.max(-.5,load)*5)/90*minutes*s1BStamina(p);}
 function s1BPrepare(t,day=s1BDay(t),user=false){
  if(t.s1Year!==state.season){t.s1Year=state.season;t.s1Games=0;delete t.s1BDay;delete t.s1LastStep;}
  const z=s1BStats(),old=t.s1BDay,days=old==null?0:Math.max(0,day-old),players=user?state.squad:t.sq,training=user?state.club.trainingLvl:t.training;
- if(old!=null&&day<old)z.backdated++;if(old!=null&&day===old)z.sameDay++;if(old==null||day>old){z.recoveryCalls++;z.days+=days;if(old!=null)z.intervals++;for(const p of players){p.fit=s1BRecovery(p,days,training);p.inj=Math.max(0,p.inj||0);p.mor=clamp(p.mor??70,20,100);}}
+ if(old!=null&&day<old)z.backdated++;if(old!=null&&day===old)z.sameDay++;if(old==null||day>old){z.recoveryCalls++;z.days+=days;if(old!=null)z.intervals++;for(const p of players){const before=p.fit??100;p.fit=s1BRecovery(p,days,training);if(user)p.fit=clamp(before+(p.fit-before)*(1+staffBonusRC5("fizic")/100),15,100);p.inj=Math.max(0,p.inj||0);p.mor=clamp(p.mor??70,20,100);}}
  t.s1BDay=Math.max(old??day,day);
 }
 function s1BPrepareUser(m){if(!m)return;const t=state.teams[0];s1BPrepare(t,s1BFixtureDay(m),true);}

@@ -1,3 +1,13 @@
+## MF 3.1 Seven Worlds RC5 · 7 decembrie 2026
+
+Build `3.1-seven-worlds-rc5`, aplicat peste RC2 (`74b015c`). [Jocul pe GitHub Pages](https://bkm2026-web.github.io/manager-football/).
+
+- Clasament mondial gratuit, cu filtre și comparații între cluburi. Indicele global al finalelor documentate este experimental și separat de coeficienții de calificare. [Regulile clasamentului](docs/rc4-global-rankings.md)
+- Fișele staffului arată efectul nivelului curent și diferența salarială pentru nivelul următor. Profilurile economice moderne protejează titularii și adaptează propunerile de transfer și reînnoire. [Regulile staffului](docs/rc5-smart-staff.md)
+- Include optimizările RC3 pentru simulare și păstrează corecțiile pentru Anglia D6 și navigarea cu tastatura. [Benchmarkul RC3](docs/rc3-high-speed.md)
+- Căutarea din clasamentul mondial găsește cluburile după numele afișat și după numele original.
+- Node 24 a trecut 297 de verificări statice și câte un sezon simulat în România, Anglia și Canada. Chromium a verificat clasamentul, fișele staffului și actualizarea PWA din RC2 cu șase cariere sintetice.
+
 ## MF 3.1 Seven Worlds RC2 · 6 decembrie 2026
 
 Build `3.1-seven-worlds-rc2`, aplicat peste RC1 (`8e2edcb`). [Jocul pe GitHub Pages](https://bkm2026-web.github.io/manager-football/).

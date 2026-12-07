@@ -124,6 +124,43 @@ async function createCanadianCareer(page, { slotNumber = 2, navigate = true } = 
   return clubName;
 }
 
+test('opens, filters and compares the global rankings and shows staff effects', { timeout: 90_000 }, async t => {
+  const { page, errors } = await isolatedPage(t, { width: 390, height: 844 });
+  const own = await createCanadianCareer(page);
+  await page.evaluate(() => {
+    route173('liga', 'world');
+    render();
+  });
+  const rankings = page.locator('.mf-global-rankings');
+  const disclosure = rankings.locator('.mf-rank-disclosure');
+  assert.equal(await disclosure.getAttribute('open'), null);
+  const before = await page.evaluate(() => JSON.stringify(state));
+  await disclosure.locator('summary').first().click();
+  const rows = rankings.locator('.mf-rank-row');
+  await rows.nth(9).waitFor();
+  assert.equal(await rows.count(), 10);
+  const placement = await rows.first().locator('.mf-rank-line > span').first().textContent();
+  const rival = await rows.first().locator('.mf-rank-name').textContent();
+  const rivalName = rival.slice(0, rival.lastIndexOf(' · '));
+  await rankings.getByPlaceholder('Caută clubul').fill(rivalName);
+  await rankings.getByRole('button', { name: 'Caută', exact: true }).click();
+  assert.ok((await rows.first().locator('.mf-rank-name').textContent()).includes(rivalName));
+  assert.equal(await rows.first().locator('.mf-rank-line > span').first().textContent(), placement);
+  await rows.first().locator('summary').click();
+  await rows.first().getByRole('button', { name: 'Compară cu clubul meu' }).click();
+  const comparison = rankings.locator('.mf-rank-compare');
+  assert.equal(await comparison.getByRole('heading').textContent(), own + ' vs ' + rivalName);
+  assert.equal(await page.evaluate(() => JSON.stringify(state)), before);
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+
+  await page.evaluate(() => { route173('club', 'staff'); render(); });
+  const effects = page.locator('#view .club297next');
+  await effects.first().waitFor({ state: 'attached' });
+  assert.match(await effects.first().textContent(), /Beneficii active/);
+  assert.ok((await effects.allTextContents()).some(value => /Nivel următor/.test(value)));
+  assert.deepEqual(errors, []);
+});
+
 test('filters and pages league history and searches the roster across layouts', { timeout: 90_000 }, async t => {
   const { page, errors } = await isolatedPage(t, { width: 390, height: 844 });
   await createCanadianCareer(page);
@@ -550,7 +587,7 @@ test('opens the game menu and display preferences before selecting a career on d
   assert.equal(await page.locator('#gameMenuTitle:focus').count(), 1);
   await page.getByRole('link', { name: /Despre joc/ }).click();
   const release = await page.locator('meta[name="mf-release"]').getAttribute('content');
-  assert.equal(release, '3.1-seven-worlds-rc2');
+  assert.equal(release, '3.1-seven-worlds-rc5');
   await page.getByText(release.replace(/-beta$/, ' beta'), { exact: true }).waitFor();
   await page.getByRole('heading', { name: 'Ajutor și diagnostic', exact: true }).waitFor();
   await page.getByRole('button', { name: 'Raportează o problemă' }).click();
