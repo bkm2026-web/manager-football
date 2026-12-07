@@ -1,3 +1,12 @@
+## MF 3.1 Seven Worlds RC6 · 7 decembrie 2026
+
+Build `3.1-seven-worlds-rc6`, aplicat peste RC5 (`68326d1`). [Jocul pe GitHub Pages](https://bkm2026-web.github.io/manager-football/)
+
+- Modul Turbo este activ implicit în **Joc → Instrumente PRO → Simulare** pentru 1, 5 sau 10 sezoane. Progresul se actualizează mai rar. Simularea se oprește în continuare la deciziile manuale și păstrează obiectivul când o reiei.
+- Motorul reutilizează calculele economice de bază ale ligilor. Regulile personalizate folosesc în continuare numărul curent de cluburi.
+- Au trecut 297 de verificări statice. Într-un sezon sintetic canadian, seed 2917, RC5 și RC6 au produs aceeași stare finală. Workerul a trimis 14 actualizări de progres în RC5 și 7 în RC6. Timpul pe telefoane rămâne de măsurat. [Detaliile patchului](docs/rc6-turbo.md)
+- Chromium a verificat oprirea și reluarea simulării PRO. Actualizarea PWA din RC5 a păstrat toate cele șase cariere sintetice.
+
 ## MF 3.1 Seven Worlds RC5 · 7 decembrie 2026
 
 Build `3.1-seven-worlds-rc5`, aplicat peste RC2 (`74b015c`). [Jocul pe GitHub Pages](https://bkm2026-web.github.io/manager-football/).

@@ -1125,12 +1125,16 @@ test('runs continuous PRO simulation, saves a manual stop and resumes to the sea
   const tools = page.getByRole('dialog', { name: 'PRO Simulation Command Centre' });
   assert.deepEqual(await tools.locator('[data-mf-long]').evaluateAll(buttons =>
     buttons.map(button => button.dataset.mfLong)), ['1', '5', '10']);
+  const turbo = tools.getByRole('checkbox', { name: /Mod Turbo/ });
+  assert.equal(await turbo.isChecked(), true);
   const overlay = page.locator('#sim176overlay');
   await tools.getByRole('button', { name: '10 sezoane', exact: true }).click();
   await overlay.getByRole('button', { name: 'Anulează', exact: true }).click();
   assert.equal(await page.evaluate(() => state.live.minute23), 0);
 
   await page.evaluate(() => mfOpenWorldStudio('tools'));
+  await turbo.uncheck();
+  assert.equal(await turbo.isChecked(), false);
   await tools.getByRole('button', { name: '1 sezon', exact: true }).click();
   await overlay.waitFor({ state: 'hidden', timeout: 40_000 });
   await page.evaluate(() => window.mfAwaitLocal2915());
