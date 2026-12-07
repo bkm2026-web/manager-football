@@ -68,3 +68,18 @@
 /* RC2 compact shared history and player presentation; theme tokens only. */
 .mf-smart-history{min-width:0;margin:.35rem 0}.mf-smart-history-filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:.45rem}.mf-smart-history-filters label,.mf-smart-player-search{display:grid;gap:.2rem;min-width:0;font-size:.8rem;color:var(--muted)}.mf-smart-history-filters input,.mf-smart-player-search input{width:100%;min-width:0;box-sizing:border-box;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:var(--hq-radius,8px);padding:.45rem;min-height:44px}.mf-smart-player-search{grid-column:1/-1}.mf-smart-season{margin:0;border-bottom:1px solid var(--line);padding:0;min-width:0}.mf-smart-season>summary{display:flex;align-items:center;gap:.45rem;min-height:44px;padding:.35rem .15rem;cursor:pointer;list-style:none;box-sizing:border-box}.mf-smart-season>summary::-webkit-details-marker{display:none}.mf-smart-season>summary:after{content:'+';color:var(--muted);margin-left:auto;font-size:1.15rem}.mf-smart-season[open]>summary:after{content:'−'}.mf-smart-season-number{font-variant-numeric:tabular-nums;color:var(--muted);min-width:3.1em;font-size:.82rem}.mf-smart-season strong{overflow-wrap:anywhere;line-height:1.2;font-size:.9rem}.mf-smart-season-body{padding:.3rem .4rem .65rem 2.8rem;overflow-wrap:anywhere}.mf-smart-offer summary{cursor:pointer;min-height:44px;padding:.3rem 0}.ux299compact .ux299rowdetail{border:0;background:transparent;padding:0;margin:0}.ux299compact .ux299rowdetail:not([open])>summary{min-height:44px;padding:.35rem 0;color:var(--muted);font-size:.77rem;display:flex;align-items:center;gap:.3rem}.ux299compact .ux299rowdetail:not([open])>summary:before{content:'›';font-size:1.1rem}.ux299compact .ux299playerrow .pmeta{overflow-wrap:anywhere}.ux299compact .ux299playerrow .pname{overflow-wrap:anywhere}.ux299compact .mf-smart-history .note{font-size:.75rem;margin:.25rem 0}
 @media(max-width:700px){.ux299compact .market-list>li,.ux299compact .plist>li.ux299playerrow{padding:.38rem 0;gap:.35rem!important}.ux299compact .mf-smart-season-body{padding-left:.3rem}.ux299compact .mf-smart-season>summary{font-size:.85rem}.ux299compact .ux299rowdetail:not([open]){margin:0;padding:0}.ux299compact .ux299rowdetail>summary{border:0}.ux299compact .pname .tag{font-size:.68rem}.ux299compact .mf-smart-history-filters{gap:.35rem}}
+
+/* R9: keep bottom navigation below the measured header even in landscape. */
+@media (max-width:1099px) {
+  #dock:not([hidden]) {
+    max-height:max(0px,calc(100dvh - var(--uiSidebarTop172,var(--uiTop172,0px))));
+    overflow-y:auto;
+    overscroll-behavior-y:contain;
+  }
+}
+@media (min-width:1100px) {
+  :root.hq-theme[data-mf-interface="mobile"] #dock:not([hidden]) {
+    max-height:min(42vh,max(0px,calc(100dvh - var(--uiSidebarTop172,var(--uiTop172,0px)))));
+    overscroll-behavior-y:contain;
+  }
+}

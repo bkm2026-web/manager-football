@@ -15,7 +15,7 @@
     "test:mon04": "node --test tests/mon04-challenges.test.mjs",
     "test:mon07": "node --test tests/mon07-complete.test.mjs tests/mon07-drive.test.mjs tests/mon07-license.test.mjs",
     "test:offline": "node --test tests/global-offline.test.mjs",
-    "test:master": "node --test tests/master-imp01.test.mjs tests/master-unified.test.mjs tests/master-completion.test.mjs tests/master-operating.test.mjs tests/master-r3.test.mjs tests/master-r4.test.mjs tests/master-r5.test.mjs"
+    "test:master": "node --test tests/master-imp01.test.mjs tests/master-unified.test.mjs tests/master-completion.test.mjs tests/master-operating.test.mjs tests/master-r3.test.mjs tests/master-r4.test.mjs tests/master-r5.test.mjs tests/master-r6.test.mjs tests/master-r7.test.mjs tests/master-r8.test.mjs"
   },
   "devDependencies": {
     "playwright-core": "1.65.2"

@@ -1,3 +1,49 @@
+## V 1.0 Beta · R10 QA3 · 7 decembrie 2026
+
+Build `3.1-seven-worlds-rc8-master-integration-r10-qa3`, integrat peste `6af8eec`. [Jocul în producție](https://managerfootballworld.com/)
+
+- În profilul Master, decontarea transferurilor AI include clauzele eligibile de revânzare. Cluburile AI recrutează antrenori și specialiști cu contracte, iar salariile lor intră în buget. Factorul TV se actualizează la expirarea contractelor de trei sezoane.
+- Rundele europene deja încheiate sunt protejate împotriva rejucării și acordării repetate a premiilor. Bara de navigare se adaptează spațiului rămas sub antet pe ecrane joase.
+- Au trecut 299 de verificări statice și 64 de teste Master în Node 24. Am reluat checkpointul sintetic din România, seed 2917, și am confirmat trecerea din sezonul 3 în sezonul 4 și validarea salvării. Echilibrul pe 10 sau 25 de sezoane rămâne de verificat.
+- Chromium a verificat activarea Master, salvarea după un meci, reîncărcarea offline și actualizarea din R5 cu trei cariere sintetice, inclusiv una cu Master activ.
+
+## R9 - Production compatibility
+
+- Header edge recalculated on mobile scroll and viewport resize; bottom navigation constrained to available height.
+- Added offline legal-page and cross-version asset isolation tests. No OAuth, save schema or sporting formula changes.
+
+## V 1.0 Beta - Master Engine R8 QA2 candidate - 7 decembrie 2026
+
+- TV snapshot reads the supplied career rather than global state; country reports reject stale/future seasons and negative observations. Seasonal report history cannot move backwards. Added 12-season synthetic TV contract regression and country snapshot tests.
+- Full gameplay multi-season, browser, offline and Drive pending. No deployment.
+
+## V 1.0 Beta - Master Engine R8 QA1 candidate - 7 decembrie 2026
+
+- Master European round replay protection checks saved fixtures/results; completed rounds are skipped, partial or duplicate rounds rejected. Stage reward replay uses recorded progression. Original profile unchanged.
+- R8 tests 5/5, including two new reward/round regression tests. Full season, full unit suite, browser, offline and Drive pending. No deployment.
+
+## V 1.0 Beta - Master Engine R8 candidate - 7 decembrie 2026
+
+- Three-season TV factor contracts in Master, renewed at season boundary; RC8 distribution and general economic factor retained. First contract starts next season.
+- Complete SPI rating cohorts and explicit freshness diagnostics. No fabricated country indices.
+- Pending: multiseason, live browser, offline, Drive, complete WLD acceptance.
+
+## V 1.0 Beta - Master Engine R7 QA2 candidate - 7 decembrie 2026
+
+Build `3.1-seven-worlds-rc8-master-integration-r7-qa2`, based on R7 QA1 / 6af8eec. No deployment.
+
+- AI coaches have explicit two-season terms, with replacement at expiry or retirement. Existing QA1 saves receive a term without retroactive departure.
+- Validate coach terms on save; retain compatibility with QA1 records without an explicit term. Recruited user staff use the existing RC8 term convention.
+- Unemployed staff age without employment experience. Annual coach processing is guarded against repeat execution.
+- Remaining: full specialist AI labor market, AI coach wage accounting, multi-season and production acceptance.
+
+## V 1.0 Beta - Master Engine R6 candidate - 7 decembrie 2026
+
+Build `3.1-seven-worlds-rc8-master-integration-r6`, base `6af8eec`. No deployment.
+
+- Master AI paid transfer stages third-party sell-on settlement and new wage/year terms before balance and roster updates. Legacy journal entries remain readable.
+- Unknown beneficiaries and buyer-as-beneficiary claims are rejected; user-initiated transactions and post-sale roster refill remain outside this scope.
+
 ## V 1.0 Beta · Navigare și activări demo · 7 decembrie 2026
 
 Build `3.1-seven-worlds-rc8-master-integration-r5-lock1`, aplicat peste `c1d7d2e`. [Jocul în producție](https://managerfootballworld.com/)
@@ -673,3 +719,22 @@ Build `2.9.17-preview1-repo1`, commit de producție `61af821`.
 - Funded domestic receipts attributed in cents; FEI updates with CNT 40/35/25 weights for complete observed country cohorts. RC8 AI credits domestic income as one capped aggregate, so its breakdown is explicitly proportional accounting attribution, not an independently measured contract or a new source of money. No additional economic multiplier.
 - Master only: preserve existing player injuries across season transitions, recover idle free agents on elapsed annual intervals, avoid an automatic year-end sale of a contracted managed-club player, and apply explicit relegation clauses rather than blanket wage reductions. Staff limits and recovery remain RC8-controlled.
 - Added `tests/master-operating.test.mjs` and `scripts/check-master-season.mjs`. Build identifier and PWA inventory refreshed. See packaged QA logs for results; real Drive, historical migration, phone PWA and complete v21 acceptance remain separate checks.
+
+## R7 preview - staff market (not accepted)
+
+Persistent staff identities, free coach pool and recruitment hooks. Syntax checked only; full acceptance pending. Do not deploy without tests.
+
+## R7 QA1 - staff lifecycle (candidate)
+
+- Free staff ages without accumulating employment experience; active coaches age and gain experience annually.
+- Prevent repeated coach market processing in the same season; use the managed club identity rather than array position.
+- Added four tests for free staff identity, retirement, duplicate identity, annual cycle and codec. Full global specialist AI market and multi-season acceptance remain outstanding. No deployment.
+
+## R7 QA3
+- Master AI payroll includes coach wages using the existing staff wage scale; active terms retain their wage. Original profile unchanged. Global specialist market and multi-season acceptance remain outstanding.
+
+## R7 QA4 - AI specialist market
+
+- Shared individual staff market extends to every existing RC8 role. AI clubs appoint at most one specialist per season, essential roles first, subject to payroll and reserves. Active contracts retain wages; expired staff return to the market. Master only.
+- Initial level 1, two-season expiry, 5% revenue specialist budget and 70% total payroll guard are provisional. No additional sporting effects.
+- Full season, browser, real Drive and offline acceptance remain outstanding.
