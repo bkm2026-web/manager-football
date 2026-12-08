@@ -1,3 +1,12 @@
+## V 1.0 Beta · R22 candidat de localizare · 8 decembrie 2026
+
+Build `3.1-seven-worlds-rc8-master-integration-r11-3-r22`, bazat pe arhiva completă R21. Fără publicare sau merge.
+
+- Extinde localizarea engleză pentru textele românești rămase în capturile Android: lot, antrenament, competiții, statistici, coeficienți, istoric, realizări, staff, finanțe, facilități, mandat și ferestre de ajutor.
+- Include etichete din selectoare, mesaje dinamice și valori numerice afișate; păstrează valorile selectoarelor, identitățile și datele carierei. Elimină nivelul repetat pentru personalul intern în recomandarea de dinaintea meciului.
+- Motorul, codec-ul, schema salvărilor și Drive nu sunt modificate. Inventarul PWA este regenerat pentru R22.
+- QA: 32/32 teste de localizare, 300/300 verificări statice; probă Chromium izolată în RO/EN la 390 px, 42 de ecrane/stări. Nu reprezintă certificare Android, Drive sau acoperirea tuturor stărilor multisezoniere. [Fișa R22](docs/r22-release.md).
+
 ## V 1.0 Beta · R21 beta publică · 8 decembrie 2026
 
 Build `3.1-seven-worlds-rc8-master-integration-r11-3-r21`, bazat pe R20-C.1. Doar interfață și localizare; motorul sportiv, economia, codec MF177, Drive și cheile de salvare nu sunt schimbate.

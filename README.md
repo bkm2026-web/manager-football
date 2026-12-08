@@ -1,6 +1,8 @@
-# MF – Football World | 3.1 Seven Worlds RC8 — R21 beta publică
+# MF – Football World | 3.1 Seven Worlds RC8 — R22 candidat de localizare
 
-**Beta publică**, live pe [managerfootballworld.com](https://managerfootballworld.com). Jocul este gratuit, rulează offline după prima încărcare și salvează carierele în browserul jucătorului; exportul sau Google Drive păstrează o copie. Raportările vin prin butonul „Raportează o problemă” din joc. [Fișa R21](docs/r21-release.md).
+**R22** este un candidat de localizare RO/EN bazat pe R21, fără publicare. [Fișa R22](docs/r22-release.md).
+
+**R21 beta publică** (conform documentației arhivei originale), live pe [managerfootballworld.com](https://managerfootballworld.com). Jocul este gratuit, rulează offline după prima încărcare și salvează carierele în browserul jucătorului; exportul sau Google Drive păstrează o copie. Raportările vin prin butonul „Raportează o problemă” din joc. [Fișa R21](docs/r21-release.md).
 
 R21 corectează ce ajungea la jucători după lansare: bara de limbă și monedă apare doar pe ecranul de start (în carieră, alegerile sunt în Meniul jocului → Afișare), texte rămase în română în modul englez, literele formei (W/D/L), lista de realizări de pe pagina Istoric și un câmp gol („undefined”) din ghidul rapid. Motorul sportiv, economia, formatul salvărilor și Drive nu sunt schimbate.
 
