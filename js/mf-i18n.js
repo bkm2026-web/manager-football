@@ -1657,17 +1657,21 @@
  let currentSelector=null;
  // A mutation must never reset a native select while the user is choosing.
  function syncSelector(force=false){const selector=doc.getElementById('mf-language');if(selector&&(force||selector!==currentSelector)){selector.value=lang;currentSelector=selector;}}
+ let pending=null;
  function update(node,attribute,translator=translate){
+  if(pending){let fields=pending.get(node);if(!fields){fields=new Map();pending.set(node,fields);}const key=attribute||null;const prior=fields.get(key);if(!prior||prior===translate||translator!==translate)fields.set(key,translator);return;}
   const value=attribute?node.getAttribute(attribute):node.nodeValue;
   if(!value)return;
   let fields=originals.get(node);if(!fields){fields=new Map();originals.set(node,fields);}
   const key=attribute||'text';let prev=fields.get(key);
   if(!prev||value!==prev.rendered)prev={source:value,rendered:value};
-  const raw=prev.source;const trimmed=raw.trim();const next=raw.replace(trimmed,translator(trimmed));
+  const raw=prev.source;const trimmed=raw.trim();const next=raw.replace(trimmed,()=>translator(trimmed));
   prev.rendered=next;fields.set(key,prev);
   if(next!==value){if(attribute)node.setAttribute(attribute,next);else node.nodeValue=next;}
  }
  function apply(){
+  pending=new Map();
+  try{
   if(doc.documentElement.lang!==lang)doc.documentElement.lang=lang;
   syncSelector();
   for(const scope of doc.querySelectorAll(scopes)){
@@ -1696,12 +1700,24 @@
   for(const heading of doc.querySelectorAll('.w171slot h3'))if(!heading.closest('.w171slot').querySelector('[data-action="slotplay"]'))for(const node of heading.childNodes)if(node.nodeType===3)update(node);
   // Review values are selectively translated by known field, not by arbitrary club/manager names.
   for(const item of doc.querySelectorAll('.w171review > div')){const label=item.querySelector('small');const val=item.querySelector('b');if(label&&val&&['Provocare','Challenge','Dificultate','Difficulty','Țară','Country','Proprietar','Owner','Control'].includes(label.textContent.trim()))for(const node of val.childNodes)if(node.nodeType===3)update(node);}
+  }finally{const queued=pending;pending=null;for(const [node,fields] of queued)for(const [attribute,translator] of fields)update(node,attribute,translator);}
  }
  function boot(){
   doc.addEventListener('change',e=>{if(e.target?.id!=='mf-language')return;const before=lang;setLanguage(e.target.value);syncSelector(true);try{if(before!==lang&&typeof root.render==='function'){if(typeof root.syncDraft171==='function')root.syncDraft171();root.render();}}finally{apply();}},true);
   syncSelector(true);
   apply();
-  const observer=new MutationObserver(records=>{if(records.some(r=>r.type==='childList'||r.type==='characterData'||r.type==='attributes'))apply();});
+  // A translation's own writes do not require another full DOM scan.
+  // Unknown targets and external changes still trigger the normal scan.
+  const observer=new MutationObserver(records=>{if(records.some(r=>{
+   if(r.type==='childList')return true;
+   if(r.type!=='characterData'&&r.type!=='attributes')return false;
+   if(!r.target)return true;
+   const attribute=r.type==='attributes'?r.attributeName:null;
+   const previous=originals.get(r.target)?.get(attribute||'text');
+   if(!previous)return true;
+   const value=attribute?r.target.getAttribute(attribute):r.target.nodeValue;
+   return value!==previous.rendered;
+  }))apply();});
   observer.observe(doc.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['placeholder','aria-label','title']});
  }
  if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',boot,{once:true});else boot();

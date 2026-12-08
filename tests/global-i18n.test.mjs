@@ -150,3 +150,29 @@ test('R15.4 reviewed form and accessibility literals have English translations',
   for(const m of text.matchAll(/data-mf-translate-(placeholder|aria-label|title)\s+\1="([^"<>${}]+)"/g)){assert.notEqual(a.translate(m[2],'en'),m[2],`${file}: ${m[2]}`);assert.equal(a.translate(m[2],'ro'),m[2]);count++;}
  }assert.ok(count>=55);
 });
+
+test('R15.7 overlapping static and message selectors write once and stabilize',()=>{
+ let writes=0, value='S5, Rambursare credit stadion', change, mutate;
+ const node={nodeType:3,get nodeValue(){return value;},set nodeValue(v){writes++;value=v;}};
+ const label={childNodes:[node],closest:()=>null,matches:()=>false};const selector={id:'mf-language',value:''};
+ const doc={readyState:'complete',documentElement:{lang:'ro'},body:{},getElementById:()=>selector,querySelectorAll:q=>q==='[data-mf-static]'||q==='[data-mf-message]'?[label]:[],addEventListener:(type,fn)=>{if(type==='change')change=fn;}};
+ const c=vm.createContext({document:doc,navigator:{language:'en'},localStorage:{getItem:()=>null,setItem(){}},MutationObserver:class{constructor(fn){mutate=fn;}observe(){}}});vm.runInContext(source,c);
+ assert.equal(value,'S5, Stadium loan repayment');assert.equal(writes,1);
+ for(let i=0;i<5;i++)mutate([{type:'characterData'}]);assert.equal(writes,1);
+ selector.value='ro';change({target:selector});assert.equal(value,'S5, Rambursare credit stadion');assert.equal(writes,2);
+ selector.value='en';change({target:selector});assert.equal(value,'S5, Stadium loan repayment');assert.equal(writes,3);
+});
+
+test('R15.8 observer skips stable translation records but scans external changes and new nodes',()=>{
+ let scans=0,mutate,change;const node={nodeType:3,nodeValue:'Datorie totală'};
+ const attrs=new Map([['title','Prețul biletului']]);const control={hasAttribute:k=>attrs.has(k),getAttribute:k=>attrs.get(k),setAttribute:(k,v)=>attrs.set(k,v)};
+ const label={childNodes:[node],closest:()=>null,matches:()=>false};const selector={id:'mf-language',value:''};
+ const doc={readyState:'complete',documentElement:{lang:'ro'},body:{},getElementById:()=>selector,querySelectorAll:q=>{scans++;return q==='[data-mf-static]'?[label]:q==='[data-mf-translate-title]'?[control]:[];},addEventListener:(type,fn)=>{if(type==='change')change=fn;}};
+ const c=vm.createContext({document:doc,navigator:{language:'en'},localStorage:{getItem:()=>null,setItem(){}},MutationObserver:class{constructor(fn){mutate=fn;}observe(){}}});vm.runInContext(source,c);
+ assert.equal(node.nodeValue,'Total debt');assert.equal(attrs.get('title'),'Ticket price');const initial=scans;
+ for(let i=0;i<100;i++)mutate([{type:'characterData',target:node},{type:'attributes',target:control,attributeName:'title'}]);assert.equal(scans,initial);
+ node.nodeValue='Investiții în curs';mutate([{type:'characterData',target:node}]);assert.equal(node.nodeValue,'Ongoing investments');assert.ok(scans>initial);
+ attrs.set('title','Următorul meci');mutate([{type:'attributes',target:control,attributeName:'title'}]);assert.equal(attrs.get('title'),'Next match');
+ const prior=scans;mutate([{type:'childList',target:doc.body}]);assert.ok(scans>prior);
+ selector.value='ro';change({target:selector});assert.equal(node.nodeValue,'Investiții în curs');assert.equal(attrs.get('title'),'Următorul meci');
+});

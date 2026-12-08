@@ -1,3 +1,12 @@
+## V 1.0 Beta · R15.9 · 8 decembrie 2026
+
+Build PWA `3.1-seven-worlds-rc8-master-integration-r11-3-r15-8`, integrat peste `9d01186`. [Jocul în producție](https://managerfootballworld.com/)
+
+- Interfața grupează traducerile care vizează același text și evită o nouă scanare completă când modificările vin din propria traducere. Textele și atributele schimbate de joc continuă să fie localizate.
+- Auditul de localizare include paginile de pornire și atributele de accesibilitate. Motorul, formatul salvărilor și configurația Google Drive sunt identice cu R15.5.
+- Au trecut 299 de verificări statice, 55 de teste țintite și 76 de teste Master în Node 24. Chromium a confirmat comutarea română–engleză, traducerea actualizărilor dinamice și păstrarea limbii la reîncărcare offline. Actualizarea PWA din R15.5 a păstrat trei cariere de test, inclusiv una Master.
+- Verificările folosesc cariere sintetice. Testarea pe un dispozitiv fizic și sincronizarea cu un cont Drive real rămân de făcut.
+
 ## V 1.0 Beta · R15.5 · 8 decembrie 2026
 
 Build PWA `3.1-seven-worlds-rc8-master-integration-r11-3-r15-4`, integrat peste `ebbb7b7`. [Jocul în producție](https://managerfootballworld.com/)
@@ -826,3 +835,11 @@ Persistent staff identities, free coach pool and recruitment hooks. Syntax check
 ## R15.4 - Bilingual interface coverage
 - Add 93 dictionary entries and explicit presentation markers for 84 attributes, 72 form labels and 13 other literal elements. Observe changes to marked attributes and preserve original values on language switch.
 - PWA suffix r15-4; regenerate inventory. Localization 20/20, interface/onboarding 16/16, static 299/299, offline/cloud 17/17. No live browser or full Master regression in this stage. Coverage remains targeted.
+
+## R15.7
+- Coalesce overlapping localization writes; prioritize specialized translators.
+- PWA release r15-7; localization 21/21 and static 299/299 passed. Browser verification outstanding.
+
+## R15.8 - Localization scan efficiency (candidate)
+
+- Skip full scans for stable translated mutation targets; preserve external updates and language switching. Extend literal audit to active HTML and accessibility/form attributes. Localization 22/22, static 299/299, offline/cloud 17/17; no browser timing or full translation guarantee. PWA r15-8.
