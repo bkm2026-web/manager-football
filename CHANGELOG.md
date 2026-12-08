@@ -1,6 +1,33 @@
-## V 1.0 Beta · R19.1 · 8 decembrie 2026
+## V 1.0 Beta · R20-C.1 candidat experimental · 8 decembrie 2026
 
-Build PWA `3.1-seven-worlds-rc8-master-integration-r11-3-r19-1`, integrat peste `59b3f62` (R18). Include optimizarea codec-ului din R19. [Jocul în producție](https://managerfootballworld.com/)
+Build `3.1-seven-worlds-rc8-master-integration-r11-3-r20-c1`, bazat pe R20-C Audit. Fără publicare sau merge.
+
+- Corecție inițializare Original/Master: 74 bugete locale rotunjite la zero devin pozitive (14.000–66.150 EUR); celelalte 2.516 sunt păstrate. Nu recapitalizează salvările vechi, nu schimbă contractele sau schema salvărilor.
+- 9 sezoane candidat și 5 bază, 559.934 simulări AI, zero erori/avertismente; 36.246 decontări reconciliate. 8/8 subprobe inițializare/codec, 2/2 migrări și paritate după prima etapă. 300/300 static, 63/63 regresie țintită. [Fișa R20-C.1](docs/r20c1-release.md). Gate 25 sezoane, teste integrale și dispozitive deschis; rezultatele economice sunt mixte.
+
+## R20-C · auditul sustenabilității financiare · 8 decembrie 2026
+
+Runtime/PWA identice R20-B. Observare contabilă QA, separarea creditelor stadion, deficitului, arieratelor, refinanțării, redresării și reducerilor de datorie. 14 sezoane de bază reconciliate și comparate cu R20-B; 3 sezoane experimentale distincte. Scanarea bugetelor detectează 74 valori zero din 2590; prototipul de precizie păstrează celelalte 2516, nu este activat în joc. [Rezultate R20-C](docs/r20c-release.md). Fără publicare sau merge.
+
+## V 1.0 Beta · R20-B candidat experimental · 8 decembrie 2026
+
+Build `3.1-seven-worlds-rc8-master-integration-r11-3-r20-b`, bazat pe R20-A exact (runtime R19.1). Fără publicare sau merge.
+
+- Master: contractele noi/reînnoite ale antrenorilor AI sunt plafonate în funcție de venitul domestic recurent estimat și nivelul antrenorului. Contractele active și grila implicită veche până la expirare sunt păstrate. Original, codec, Drive, salariile jucătorilor și formulele sportive nu sunt schimbate direct.
+- R20-B: 19 sezoane candidat (16 Master, 3 Original), 293 meciuri utilizator, 759.851 simulări AI, zero erori/avertismente în audit; 41.424 club-sezoane Master AI reconciliate. Comparație A/B pe 4 configurații, la S10 CAN seed2917: 96 → 62 cluburi peste 70% salarii/venituri, 256 → 214 îndatorate; efectele nu sunt universale. Paritate Original pe 3 sezoane, indicatorii comparați exact.
+- QA: 300/300 static, 7/7 teste ofertare/contracte, 4/4 comparator, 80/80 Master preexistent, 25/25 regresie țintită, compatibilitate codec bidirecțională și reînnoire izolată. Loguri și comparații în `docs/r20b-qa/`. [Fișă de verificare R20-B](docs/r20b-release.md). Gate-ul de lansare rămâne deschis (25 de sezoane, replicare suplimentară la 10, testele complete și dispozitive).
+
+## R20-A · audit economic și sportiv · 8 decembrie 2026
+
+Pachet QA bazat pe arhiva exactă R19.1. Runtime-ul și buildul PWA rămân identice cu R19.1; fără publicare, merge sau modificări ale formulelor.
+
+- Cohortă: 6 traiectorii, 28 sezoane complete (inclusiv 10 Original și 10 Master, Canada, seed 2917), 430 meciuri utilizator și 1.119.758 simulări AI, fără erori sau avertismente în auditul motorului. Două repetări de decontare nu sunt dublate în total.
+- Instrumente noi de comparare a cohortelor și observare a salariilor decontate, staffului, loturilor și rezultatelor sportive. Mecanism salarial confirmat în două probe Master S1: 34 și 29 cluburi AI trec pragul de 70% prin includerea antrenorului. Nicio formulă nouă activată.
+- QA: 300/300 static, 10/10 teste noi, 29/29 regresie țintită înaintea ultimelor două teste, 80/80 Master integral; 6/6 instantanee R16.1 reproduse exact și 2/2 paritate pentru instrumentare. Gate-ul de calibrare rămâne închis: 25 sezoane și replicarea la 10 pe alte configurații nefinalizate. [Raport R20](docs/r20-audit.md).
+
+## V 1.0 Beta · R19.1 candidat · 8 decembrie 2026
+
+Build PWA `3.1-seven-worlds-rc8-master-integration-r11-3-r19-1`, bazat pe arhiva exactă R19. Fără publicare sau merge.
 
 - Fluxul Ajutor și diagnostic: exportul, copierea și partajarea raportului tehnic nu mai necesită descriere. GitHub are link nativ și alternativă în aceeași fereastră, cu validări localizate; descrierea este necesară doar pentru raportul public. Nu se trimite JSON-ul tehnic către GitHub.
 - Corecție navigație documente juridice în subdirector și intrare EN direct în secțiunea engleză; mesaje și contoare diagnostic RO/EN.
@@ -14,14 +41,14 @@ Build PWA `3.1-seven-worlds-rc8-master-integration-r11-3-r19`, bazat pe arhiva e
 - Sursă separată pentru codec, bloc generat în motorul autonom, verificare statică și teste de sincronizare. Worker de salvare și suport packed18 păstrate.
 - QA: 300/300 static, 5/5 codec, 50/50 regresie țintită, 2/2 paritate și citire încrucișată R18/R19, worker Chromium real și round-trip validate în mediu izolat. Vezi [fișa R19](docs/r19-release.md) pentru măsurători, probe de paritate și limite. Formulele, cheile, Drive și UI nu sunt modificate. Node 24, suita integrală, migrările istorice și verificările pe dispozitive rămân deschise.
 
-## V 1.0 Beta · R18 · 8 decembrie 2026
+## V 1.0 Beta · R18 candidat · 8 decembrie 2026
 
-Build PWA `3.1-seven-worlds-rc8-master-integration-r11-3-r18`, integrat peste `a0ed41c` (R16.3). Include corecțiile responsive din R16.4. [Jocul în producție](https://managerfootballworld.com/)
+Build PWA `3.1-seven-worlds-rc8-master-integration-r11-3-r18`, bazat pe arhiva R16.4. Proprietarul a cerut R18 înaintea simulărilor multianuale; R17 este parțial validat de proprietar. Fără publicare sau merge.
 
 - Ecran de start compact: carierele ocupate sunt primele, sloturile păstrează numerele și controalele originale; grilă desktop, carduri mobile. Profilul și ajutorul rămân accesibile, catalogul devine secundar și menționează activările/plățile suspendate.
 - Configurare rapidă opțională: Carieră liberă + Accesibil, continuă direct la alegerea țării. Nu creează cariera înainte de confirmarea existentă. Asistentul complet și editarea tuturor pașilor rămân disponibile. Progres accesibil, numele pasului și focus pe titlu la trecerea între pași.
 - La primul meci: îndrumare opțională către primul 11, sponsor (dacă lipsește) și ghid. Nu blochează jocul sau simularea și dispare după prima etapă. Textele noi sunt RO/EN.
-- QA: 299/299 static, 54/54 teste Node țintite (4 noi), 286/286 probe responsive, 8/8 grupuri de verificări prin clickuri reale în Chromium izolat. Motorul, persistența și Drive sunt identice la nivel de fișier. Vezi [fișa R18](docs/r18-release.md). Fișa consemnează și verificările din checkoutul de producție.
+- QA: 299/299 static, 54/54 teste Node țintite (4 noi), 286/286 probe responsive, 8/8 grupuri de verificări prin clickuri reale în Chromium izolat. Motorul, persistența și Drive sunt identice la nivel de fișier. Vezi [fișa R18](docs/r18-release.md). Testele integrale și probele reale R17 rămân deschise.
 
 ## V 1.0 Beta · R16.4 candidat · 8 decembrie 2026
 
@@ -31,14 +58,13 @@ Build PWA `3.1-seven-worlds-rc8-master-integration-r11-3-r16-4`, bazat pe R16.3.
 - Traduce țara, divizia și sezonul din sloturile ocupate fără schimbarea datelor.
 - QA: 286/286 combinații responsive, 44/44 teste Node țintite, 299/299 static. Motorul și Drive sunt neschimbate. [Fișa R16.4](docs/r164-release.md).
 
-## V 1.0 Beta · R16.3 · 8 decembrie 2026
+## V 1.0 Beta · R16.3 candidat · 8 decembrie 2026
 
-Build PWA `3.1-seven-worlds-rc8-master-integration-r11-3-r16-3`, integrat peste `37737b7` (R16). [Jocul în producție](https://managerfootballworld.com/)
+Build PWA `3.1-seven-worlds-rc8-master-integration-r11-3-r16-3`, bazat pe arhiva R16.2. Fără publicare sau merge.
 
 - Localizare extinsă a manualului, tacticii, regulilor, meciului live, realizărilor și textelor dinamice.
 - Teste noi: acoperirea tuturor definițiilor manualului, tactică, reguli și păstrarea numelor.
-- Auditul economic măsoară asociațiile și diviziile din carieră. Primul sezon al unei cariere migrate marchează drept parțiale datele de transfer pentru piețele nou acoperite.
-- Verificările de lansare sunt consemnate în [fișa R16.3](docs/r163-release.md).
+- QA: 299/299 static, 29/29 localizare și 3/3 community, 89 scenarii Chromium izolat, 68/68 regresie înaintea ultimelor corecții. Master integral nefinalizat (timeout). [Fișa R16.3](docs/r163-release.md).
 
 ## V 1.0 Beta · R16.2 candidat · 8 decembrie 2026
 
@@ -57,16 +83,16 @@ Build PWA `3.1-seven-worlds-rc8-master-integration-r11-3-r16-1`, bazat pe arhiva
 - Politicile financiare și mecanica sportivă rămân neschimbate; noul runner sintetic `audit:economy` permite 1–25 sezoane pe profil și seed, cu rapoarte pe divizii și checkpointuri.
 - QA: 299/299 static, 6/6 teste noi, 40/40 regresie țintită, 80/80 Master; câte trei sezoane Canada Original/Master fără erori sau avertismente. Node 24, Git, browser/PWA, Android și Drive real rămân nevalidate în această etapă. [Fișa R16.1](docs/r161-release.md).
 
-## V 1.0 Beta · R16 · 8 decembrie 2026
+## V 1.0 Beta · R16 candidat · 8 decembrie 2026
 
-Build PWA `3.1-seven-worlds-rc8-master-integration-r11-3-r16`, integrat peste `36ec5b3` (R15.9). [Jocul în producție](https://managerfootballworld.com/)
+Build PWA `3.1-seven-worlds-rc8-master-integration-r11-3-r16`, bazat pe arhiva R15.9 (`36ec5b362a1d5d2064e09d77542da42021e4db07`, comentariul ZIP). Candidat local, fără commit remote, merge, tag sau publicare.
 
 - Master: specialiștii AI pot fi reînnoiți la expirare când bugetul permite, fără a consuma angajarea nouă anuală. Se păstrează identitatea, nivelul, experiența și salariul; contractele active, limitele salariale, rezerva și pensionarea rămân respectate. Nivelurile și bonusurile sportive nu sunt recalibrate.
 - Manual: corectate regulile De la zero și sloturile, localizate în engleză șapte lecții de început și salvare/ajutor, inclusiv căutarea în acestea. Restul manualului rămâne parțial localizat.
 - README: catalog, editor și restaurare demo suspendate, drepturile deja activate și exportul explicate distinct. Plata rămâne dezactivată.
 - QA: suitele de reziliență cloud și offline sunt integrate în verificarea normală. `test:archive` separă explicit cazul fără istoric Git, iar `test:migration` rămâne obligatoriu în `npm test`. Scriptul de migrare R15.9 → R16 verifică exact sursa din arhiva de bază. Proba MON04 pentru 20 de activări și sezonul U23 este separată în două teste; aserțiunile rămân obligatorii.
 - Identificator PWA distinct și inventar regenerat. Cheile și formatul salvărilor, versiunea 1.0, catalogul, Google Drive/OAuth și Cloudflare păstrate.
-- Rezultatele verificărilor sunt consemnate în [fișa R16](docs/r16-release.md).
+- Rezultate și limite: [fișa R16](docs/r16-release.md). Testele istorice, browserul real, dispozitivele fizice și Drive real trebuie închise înainte de publicare. Nu este o validare completă de producție.
 
 ## V 1.0 Beta · R15.9 · 8 decembrie 2026
 

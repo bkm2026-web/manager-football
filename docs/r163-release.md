@@ -1,19 +1,13 @@
-# R16.3 — localizare RO/EN extinsă
+# R16.3 candidat — localizare RO/EN extinsă
 
-Bază exactă: `Manager-Football-World-v1.0-Beta-R16.2-Candidat.zip`. SHA-256: `a0c3236ade58b6b32c10ade8c5329abd13949eb324793f687661d694f7b918d2`. Data: 8 decembrie 2026. Baza din Git este `37737b7` (R16). [Jocul în producție](https://managerfootballworld.com/) Build PWA `3.1-seven-worlds-rc8-master-integration-r11-3-r16-3`.
+Bază exactă: `Manager-Football-World-v1.0-Beta-R16.2-Candidat.zip`. SHA-256: `a0c3236ade58b6b32c10ade8c5329abd13949eb324793f687661d694f7b918d2`. Data: 8 decembrie 2026. Arhivă locală, fără commit, merge sau publicare. Build PWA `3.1-seven-worlds-rc8-master-integration-r11-3-r16-3`.
 
 ## Modificări
 - Dicționarul RO/EN extins, inclusiv 83 de definiții de lecții (398 câmpuri testate), 108 câmpuri tactice, roluri, faze, realizări, reguli de competiții, staff, obiective, mesaje și valori dinamice. Formularea în engleză urmărește textul sursă, nu o rescriere a regulilor jocului. Corecții la afișarea comentariului live și rezumatul de partajare.
 - Marcaje explicite pentru textul funcțional și câmpurile dinamice; numele, codurile, valorile salvate, definițiile sportive și formulele economice nu sunt rescrise. Româna rămâne sursa. Schimbarea limbii nu este migrare de salvare. Numele de club, jucători și sponsori nu sunt traduse în mod intenționat.
 - Teste de localizare integrate în `test:unit:archive` și `test:localization`. `scripts/check-localization-full.py` necesită Python Playwright și Chromium local; este o probă izolată, nu înlocuiește testul PWA oficial.
 
-## Verificări în checkoutul de producție
-
-- Node 24 a confirmat 299 de verificări statice, 29 de teste de localizare, șase teste de audit economic și 80 de teste Master.
-- Proba izolată a exercitat 89 de scenarii RO/EN în Chromium fără erori JavaScript observate. Proba cu site-ul complet a verificat căutarea din manual, salvarea locală și reîncărcarea offline.
-- Actualizarea PWA din R16 a păstrat trei cariere sintetice, inclusiv una Master. Rezultatele rămân separate de verificarea pe Android fizic și Drive real.
-
-## QA din arhiva candidatului
+## QA
 - Static: 299/299 pe pachetul final; PWA regenerat, aliasul și configurația Drive protejate.
 - Node 22.16.0: 29/29 localizare și 3/3 community pe pachetul final. 68/68 regresie țintită înaintea ultimelor marcaje și a corecției de afișare community (include aceleași teste de localizare, deci nu se adună).
 - Manual: 83 definiții, 398 câmpuri testate (grup, titlu, explicații și recomandări; inclusiv lecții condiționale). Tactică: 108 câmpuri testate; denumiri internaționale identice sunt exceptate.

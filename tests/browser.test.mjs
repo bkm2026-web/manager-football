@@ -847,19 +847,19 @@ test('previews PRO edits, retries a failed write and resets only the selected al
   await retry.click();
   await status.getByText('Salvat local: FC Port Hood Test.', { exact: true }).waitFor();
 
-  await selectStudioTab(editor, 'competition');
+  await editor.getByRole('button', { name: 'Competiții', exact: true }).click();
   await rename.fill('Liga Test');
   await review.click();
   await confirm.click();
   await status.getByText('Salvat local: Liga Test.', { exact: true }).waitFor();
-  await selectStudioTab(editor, 'club');
+  await editor.getByRole('button', { name: 'Cluburi', exact: true }).click();
   await reset.click();
   await editor.getByText('Propus · FC Port Hood', { exact: true }).waitFor();
   await confirm.click();
   await status.getByText('Salvat local: FC Port Hood.', { exact: true }).waitFor();
   assert.deepEqual(await page.evaluate(() => state.worldEditor2913.competitions), { 'Liga 1': 'Liga Test' });
 
-  await selectStudioTab(editor, 'player');
+  await editor.getByRole('button', { name: 'Jucători', exact: true }).click();
   const before = await page.evaluate(() => {
     const p = state.squad.find(p => p.ovr < 90 && !p.loanIn && !state.market.some(q => q.id === p.id));
     return { id: p.id, ovr: p.ovr, pot: p.pot, wage: p.wage, cy: p.cy };
@@ -1688,8 +1688,7 @@ test('MON-03 extra slot survives offline in FREE with tutorial, records and sepa
   await page.goto(`${origin}/?error=isolated-test`);
   await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
   assert.equal(await page.locator('[data-action="w171open"]').count(), 3);
-  await page.locator('.r18-catalog > summary').click();
-  await page.getByRole('button', { name: 'Deschide catalogul', exact: true }).click();
+  await page.getByRole('button', { name: 'Magazin MF · demo' }).click();
   const store = page.getByRole('dialog', { name: 'MF STORE' });
   await store.getByRole('button', { name: 'Testează PRO', exact: true }).click();
   await store.getByRole('button', { name: 'Închide magazinul' }).click();

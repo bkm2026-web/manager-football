@@ -4691,7 +4691,11 @@ function configureCountry(country){
 const RULES={accesibil:{growth:1.18,board:.65,reserve:.8},realist:{growth:.92,board:1,reserve:1},expert:{growth:.82,board:1.2,reserve:1.25}};
 function difficultyRules(){return RULES[state?.difficulty||chosenDifficulty]||RULES.realist;}
 const baseClubStart=clubStart;
-clubStart=function(div,str){const c=baseClubStart(div,str);if(activeCode()==='ROU')return c;const avg=DIVS[div].avg,fac=Math.exp((avg-RO_ECON[div].avg)*.155);return {...c,budget:Math.round((div===1?(Math.max(c.budget,2e6)*fac*.54):(900000*(1+Math.max(0,str-(DIVS[2].avg-6))*.17)*fac))/100000)*100000,fans:Math.round(clamp(7000+Math.max(0,str-55)*1100,7000,52000)),capacity:Math.round(clamp(12000+Math.max(0,str-55)*1450,12000,70000)/1000)*1000,ticketPrice:DIVS[div].ref,trainingLvl:str>=82?4:str>=74?3:2,academyLvl:str>=82?3:2,scoutLvl:str>=82?3:2};};
+clubStart=function(div,str){const c=baseClubStart(div,str);if(activeCode()==='ROU')return c;const avg=DIVS[div].avg,fac=Math.exp((avg-RO_ECON[div].avg)*.155);return {...c,budget:(function roundOpeningCash20C(raw){
+ if(!Number.isFinite(raw)||raw<=0)throw Error('Invalid opening budget');
+ const old=Math.round(raw/100000)*100000;
+ return old>0?old:Math.max(1000,Math.round(raw/1000)*1000);
+})((div===1?(Math.max(c.budget,2e6)*fac*.54):(900000*(1+Math.max(0,str-(DIVS[2].avg-6))*.17)*fac))),fans:Math.round(clamp(7000+Math.max(0,str-55)*1100,7000,52000)),capacity:Math.round(clamp(12000+Math.max(0,str-55)*1450,12000,70000)/1000)*1000,ticketPrice:DIVS[div].ref,trainingLvl:str>=82?4:str>=74?3:2,academyLvl:str>=82?3:2,scoutLvl:str>=82?3:2};};
 const baseSquadAt=squadAt;
 squadAt=function(level){const sq=baseSquadAt(level),a=aiXI(sq),diff=Math.round(level-(a.att+a.def)/2);sq.forEach(p=>{p.ovr=clamp(p.ovr+diff,40,94);p.pot=Math.max(p.ovr,p.pot+Math.max(0,diff));p.pot=Math.min(96,p.pot);delete p.wage;reprice(p);});return sq;};
 const baseMakePlayer=makePlayer;
@@ -7222,6 +7226,17 @@ function masterStaffTake21(S,x){const m=S.masterStaffMarket21,i=m?.free.indexOf(
 function masterStaffPrune21(S){const m=S.masterStaffMarket21;if(m)m.free=m.free.filter(x=>masterStaffAge21(x.person,S.season)<68);}
 // Use the existing staff wage scale; lock the wage for the contract term.
 function masterCoachWage21(t,p){const scale=clamp(domesticCap176(t.cc,t.div||1)/24000000,.04,6.5);return Math.max(50,Math.round(STAFF_WAGE[clamp(p.skill||1,1,5)]*scale*1.12/25)*25);}
+// R20-B candidate: new/renewed AI coach terms only. Keep the legacy quote
+// for implicit existing contracts; a saved positive wage stays locked.
+// Domestic recurring forecast excludes European guarantees and parachute cash.
+// Skill-specific budget shares are experimental, not a new licensing rule.
+function masterCoachNewWage20B(t,p){
+ const legacy=masterCoachWage21(t,p),skill=clamp(Math.trunc(p.skill)||1,1,5),revenue=q1Recurring(t);
+ if(!Number.isFinite(revenue)||revenue<=0)return legacy;
+ const share=[0,.02,.035,.05,.065,.08][skill];
+ const ceiling=Math.max(50,Math.floor(revenue*share/52/25)*25);
+ return Math.min(legacy,ceiling);
+}
 function masterCoachAnnualPay21(t){const p=t.manager;if(!p)return 0;return 52*(Number.isSafeInteger(p.masterWage21)&&p.masterWage21>0?p.masterWage21:masterCoachWage21(t,p));}
 function masterCoachRecord21(S,t){const p=managerFor(t);masterStaffIdentity21(S,p);if(!Number.isInteger(p.age))p.age=35+hashHue(p.name)%20;if(!Number.isInteger(p.experience))p.experience=4+p.skill*3;if(!Number.isInteger(p.ageSeason26))p.ageSeason26=S.season;if(!Number.isInteger(p.until26))p.until26=Math.max(S.season,p.since+2);if(!Number.isSafeInteger(p.masterWage21)||p.masterWage21<=0)p.masterWage21=masterCoachWage21(t,p);return p;}
 function masterCoachSeason21(S){
@@ -7229,11 +7244,11 @@ function masterCoachSeason21(S){
  masterStaffPrune21(S);
  for(const t of [...S.teams,...S.foreign]){if(!t.id)continue;aiInit(t);const old=masterCoachRecord21(S,t),years=Math.max(0,S.season-old.ageSeason26);old.age+=years;old.experience+=years;old.ageSeason26=S.season;const age=old.age;
   if(age<68&&S.season<old.until26)continue;
-  if(age<68&&!(rng()<clamp(.06+Math.max(0,(t.lastRank??.5)-(t.expectedRank??.5))*.55,.06,.42))){old.until26=S.season+2;old.masterWage21=masterCoachWage21(t,old);continue;}
+  if(age<68&&!(rng()<clamp(.06+Math.max(0,(t.lastRank??.5)-(t.expectedRank??.5))*.55,.06,.42))){old.until26=S.season+2;old.masterWage21=masterCoachNewWage20B(t,old);continue;}
   const key=teamKey176(t);masterStaffRelease21(S,old,'coach',key);
   const strategy=masterAIAssetStrategy21(t),target=clamp(old.skill+(['elite','aggressive'].includes(strategy)?1:0),1,5),candidate=masterStaffCandidate21(S,'coach',target,key);
-  if(candidate){t.manager=masterStaffTake21(S,candidate);t.manager.since=S.season;t.manager.until26=S.season+2;t.manager.masterWage21=masterCoachWage21(t,t.manager);}
-  else{delete t.manager;const m=managerFor(t);m.style=pick(AI_STYLES.filter(k=>k!==old.style));m.formation=AI_SHAPES[m.style];m.since=S.season;aiAlumnus27(t,m);masterCoachRecord21(S,t);}
+  if(candidate){t.manager=masterStaffTake21(S,candidate);t.manager.since=S.season;t.manager.until26=S.season+2;t.manager.masterWage21=masterCoachNewWage20B(t,t.manager);}
+  else{delete t.manager;const m=managerFor(t);m.style=pick(AI_STYLES.filter(k=>k!==old.style));m.formation=AI_SHAPES[m.style];m.since=S.season;aiAlumnus27(t,m);masterCoachRecord21(S,t);m.masterWage21=masterCoachNewWage20B(t,m);}
   const m=t.manager;if(t.sq)syncAISquad(t);if(t.id<100)inbox(`${t.name} a numit un nou antrenor: ${m.name}, stil ${TACTICS[m.style].label.toLowerCase()}.`,'press',{team:t.id});
  }
  market.coachSeason=S.season;

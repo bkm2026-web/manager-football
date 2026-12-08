@@ -1,6 +1,6 @@
 # R19.1 — Support and functional navigation hotfix
 
-**Data:** 8 decembrie 2026. Baza: arhiva completă R19 candidat. Build `3.1-seven-worlds-rc8-master-integration-r11-3-r19-1`. Intervenție înainte de R20, la cererea proprietarului, după capturile Android din Ajutor și diagnostic. Integrat peste `59b3f62` (R18). [Jocul în producție](https://managerfootballworld.com/)
+**Stadiu:** candidat local, 8 decembrie 2026. Baza: arhiva completă R19 candidat. Build `3.1-seven-worlds-rc8-master-integration-r11-3-r19-1`. Intervenție înainte de R20, la cererea proprietarului, după capturile Android din Ajutor și diagnostic. Nicio publicare, modificare remote sau trimitere de raport pe GitHub.
 
 ## Probleme confirmate și soluții
 
@@ -14,13 +14,7 @@
 
 În R19 butoanele aveau implementări, nu erau simple elemente decorative. Capturile nu confirmă cauza exactă pentru toate acțiunile pe Android. Repository-ul `bkm2026-web/manager-football` a fost verificat prin conectorul GitHub, există și este public, dar navigarea reală și formularul public în sesiunea Android nu au fost validate. Destinația publică este păstrată. Nicio dată de diagnostic nu este pusă în URL-ul GitHub: numai categoria, descrierea, așteptarea, versiunea și markerul tehnic minim al raportului. Utilizatorul trebuie să confirme publicarea pe GitHub. Exportul separat de carieră rămâne un flux privat distinct.
 
-## Verificări în checkoutul de producție
-
-- Node 24 a confirmat 300 de verificări statice și 59 de teste țintite pentru codec, suport, localizare și funcționare offline.
-- Proba R18 → R19.1 a confirmat paritatea și citirea în ambele direcții pentru două cariere sintetice din Canada, Original și Master, seed 2917. Workerul Chromium a produs aceleași date compacte ca ruta directă și a trecut restaurarea.
-- Actualizarea PWA a păstrat trei cariere de test. Chromium a verificat pe site-ul servit navigarea către documentele juridice, revenirea în joc, descărcarea JSON fără descriere și redeschiderea offline. Nu s-a trimis niciun raport public.
-
-## Verificări din arhiva candidatului
+## Verificări
 
 - 300/300 statice, inclusiv digest PWA, codec generat și fișiere protejate.
 - 60/60 teste Node 22: suport nou, feedback, PWA simulat/offline, localizare, responsive, onboarding, launch și codec.

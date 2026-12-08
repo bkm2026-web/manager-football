@@ -1,6 +1,6 @@
-# R18 — Onboarding & UX
+# R18 — Onboarding & UX · candidat
 
-**Bază:** arhiva exactă Manager-Football-World-v1.0-Beta-R16.4-Candidat.zip. Build `3.1-seven-worlds-rc8-master-integration-r11-3-r18`. Data: 8 decembrie 2026. R18 a fost devansat la cererea proprietarului; nu declarăm R16.5 și R17 închise. Integrat peste `a0ed41c` (R16.3). [Jocul în producție](https://managerfootballworld.com/)
+**Bază:** arhiva exactă Manager-Football-World-v1.0-Beta-R16.4-Candidat.zip. Build `3.1-seven-worlds-rc8-master-integration-r11-3-r18`. Data: 8 decembrie 2026. R18 a fost devansat la cererea proprietarului; nu declarăm R16.5 și R17 închise. Nicio publicare, commit remote sau aprobare de merge.
 
 ## Implementare
 
@@ -9,14 +9,7 @@
 - Primul meci: recomandări și legături către lot, sponsor (dacă lipsește) și tutorialul existent. Nu condiționează jocul de finalizarea ghidului. Se respectă ascunderea ghidului și stările live/worker; îndrumarea inițială dispare după primul meci. Nu sunt introduse efecte sportive.
 - Textele noi sunt incluse în dicționarul RO/EN. Fără traducerea numelor proprii. Cheile, codec-ul, motorul, Drive, OAuth, aliasurile istorice și logica de ștergere sunt neschimbate. `js/engine.js` SHA-256 `fecf00f8bb711361d452678dea4ecde389b57e8a32a0aa6daf24ac17c808af25`.
 
-## Verificări în checkoutul de producție
-
-- Node 24 a confirmat 299 de verificări statice, 54 de teste țintite și șase migrări istorice.
-- Chromium a trecut opt grupuri de verificări pentru onboarding și 286 de combinații responsive. Proba cu site-ul complet a confirmat configurarea rapidă, îndrumarea pentru primul meci și redeschiderea offline.
-- Actualizarea PWA din R16.3 a păstrat trei cariere de test, inclusiv una Master.
-- Testele Chromium pentru catalogul MON-03 și World Studio au trecut la reluare după actualizarea pașilor de navigare din teste.
-
-## QA executat pentru arhiva candidatului
+## QA executat
 
 | Verificare | Rezultat | Domeniu |
 | --- | --- | --- |

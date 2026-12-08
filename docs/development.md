@@ -83,3 +83,31 @@ Instalează Python 3, pachetul Python `playwright` și Chromium; execută `npm r
 ## Codec și profilare R19
 
 Editează `src/engine/save-codec.js`, nu blocul generat din `js/engine.js`. Rulează `npm run engine:generate`, `npm run pwa:generate`, `npm run check:static` și `npm run test:codec`. `npm run engine:check` detectează divergențele; verificarea intră și în static. Runtime-ul rămâne autonom, inclusiv pentru worker și harness-urile istorice. Benchmarkurile comparative necesită motorul exact R18 și sunt descrise în [fișa R19](r19-release.md). Nu echivala timpii Node sau Chromium izolat cu măsurătorile pe telefon.
+
+## R20 — auditul cohortelor (QA, fără efecte asupra runtime-ului)
+
+`npm run test:cohort` validează agregatorul de rapoarte; intră și în `test:unit:archive`. `audit:economy` folosește un univers sintetic, verifică motorul și scrie atomic JSON după fiecare sezon. Observațiile aditive `details20` și `settlement20` separă salariul anual contabilizat de suma contractelor la sfârșitul sezonului. Datele mai vechi fără aceste câmpuri rămân absente. Agregatorul acceptă rapoarte doar pentru același SHA-256 al motorului, refuză traiectoriile duplicate și compară aceleași seed-uri și același orizont în Original/Master. Rapoartele `RUNNING`, `BLOCKED` și `STOPPED` nu sunt PASS. `STOPPED` poate fi o demitere plauzibilă, nu o eroare.
+
+```sh
+npm run test:cohort
+npm run audit:economy -- --country CAN --profile original --seed 2917 --seasons 10 --report /tmp/can-o.json
+npm run audit:economy -- --country CAN --profile master --seed 2917 --seasons 10 --report /tmp/can-m.json
+npm run audit:cohort -- /tmp/cohort.json /tmp/can-o.json /tmp/can-m.json
+```
+
+Pentru analiză, pragul de 70% salarii/venituri este cel deja folosit de joc. Pragul de 25% dintre cluburile dintr-o divizie, minimum două cluburi și cel puțin două seed-uri pereche, este doar o regulă de triere QA, nu un obiectiv economic oficial sau o regulă FFP nouă. Raportul numără club-sezoane, nu cluburi unice în ani diferiți. Nu estima mediana globală a ratingurilor din mediane de divizie: `divisionMedianRating` și `divisionMedianAge` sunt mediane neponderate ale medianelor pe divizie; `details20.roster.meanRating` provine din eșantionul individual. Datoria nu echivalează cu insolvența. Raportul de transferuri nu măsoară inflația pură. Detalii și rezultate: [R20 audit](r20-audit.md).
+
+
+## R20-B — testarea calibrării antrenorilor AI Master (candidat experimental)
+
+`npm run test:coach-wages` verifică regula nouă, termenele, grilele pe întregul univers sintetic și integritatea comparației A/B. Testele intră și în verificarea unit:archive (suita Master și comparatorul). `npm run audit:coach-ab -- /tmp/coach-ab.json old.json new.json` compară numai rapoarte complete PASS cu aceeași configurație și univers, pe SHA-urile exacte ale R20-A și candidatului. Nu folosi agregatorul de cohorte pentru a amesteca motoarele. Pentru compatibilitatea contractelor, rulează `node scripts/check-r20b-contracts.mjs /cale/catre/R20-A/js/engine.js /tmp/contracts.json`. Este o probă a codec-ului și procesorului de contracte, nu migrarea istorică Git. Vezi [fișa R20-B](r20b-release.md) pentru rezultate, excepția salariului minim și gate-urile restante.
+
+
+## R20-C — auditul datoriilor (QA)
+
+`npm run test:debt`, `npm run audit:debt` și `npm run audit:debt:summary` permit verificarea tranzacțiilor și compararea cu prefixe R20-B. `npm run audit:opening-cash` scanează bugetele locale. Opțiunea explicită `--opening-cash finer` rulează un prototip doar în VM, cu SHA distinct; nu este un flag pentru joc și nu scrie motorul. [Reproducere, limite și rezultate](r20c-release.md).
+
+
+## R20-C.1 — corecție integrată a bugetelor
+
+`npm run test:opening-cash`, `npm run audit:opening-cash:careers`, `node scripts/check-r20c1-migration.mjs` și `npm run audit:opening-cash:compare` verifică formula activă și compatibilitatea. Auditul implicit folosește runtime-ul corectat; pentru vechea formulă folosește explicit `--opening-cash legacy`, iar pentru compararea candidatului activ `--integrated`. Pentru replay-ul rezultatelor R20-C/R20-B folosește `--legacy-opening-cash` la sumarizator/comparator sau arhiva originală. [Fișa R20-C.1](r20c1-release.md).

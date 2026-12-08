@@ -1,20 +1,9 @@
 # R16 — candidat de stabilizare
 
-**Data:** 8 decembrie 2026
-
-**Bază:** arhiva `Manager-Football-World-v1.0-Beta-R15.9.zip` (comentariu ZIP: `36ec5b362a1d5d2064e09d77542da42021e4db07`). Nu este un checkout Git complet și nu s-a verificat ramura remote.
-
-**Build PWA:** `3.1-seven-worlds-rc8-master-integration-r11-3-r16`
-
-**Destinație:** ramura de producție `main`. [Jocul în producție](https://managerfootballworld.com/)
-
-## Verificări în checkoutul de producție
-
-R16 a fost integrat peste commitul `36ec5b3`, verificat pe ramura remote `main`. Rezultatele din secțiunea QA de mai jos provin din candidatul ZIP. Manifestul din acea secțiune descrie fișierele candidatului, înainte de completarea documentației de lansare.
-
-- Node 24 a confirmat 299 de verificări statice, 41 de teste țintite, 80 de teste Master și șase migrări istorice din Git.
-- Migrarea exactă din R15.9 a păstrat progresul pentru o carieră Original și una Master. Simularea Master din Canada, seed 2917, a trecut în sezonul al doilea și a validat salvarea.
-- Chromium a verificat căutarea în manual în română și engleză, pe dimensiuni desktop și mobil, păstrarea limbii și reluarea offline. Actualizarea PWA din R15.9 a păstrat toate cele trei cariere din test, inclusiv una Master.
+**Data:** 8 decembrie 2026  
+**Bază:** arhiva `Manager-Football-World-v1.0-Beta-R15.9.zip` (comentariu ZIP: `36ec5b362a1d5d2064e09d77542da42021e4db07`). Nu este un checkout Git complet și nu s-a verificat ramura remote.  
+**Build PWA:** `3.1-seven-worlds-rc8-master-integration-r11-3-r16`  
+**Stare:** candidat local; nepublicat, fără tag sau merge.
 
 ## Ce s-a schimbat
 
@@ -26,10 +15,8 @@ R16 a fost integrat peste commitul `36ec5b3`, verificat pe ramura remote `main`.
 
 ## Verificări
 
-SHA-256 arhivă bază: `5d4d5e57c0f9f3142918eca51f6230544fcb87e52ba55f8cd02db8aa3925fe86`.
-
-SHA-256 motor R15.9: `6f2836fff5a2cfedf1eb1c0328a4625c08c2b47e3176965e2bb3d96913c9dfd5`.
-
+SHA-256 arhivă bază: `5d4d5e57c0f9f3142918eca51f6230544fcb87e52ba55f8cd02db8aa3925fe86`.  
+SHA-256 motor R15.9: `6f2836fff5a2cfedf1eb1c0328a4625c08c2b47e3176965e2bb3d96913c9dfd5`.  
 SHA-256 motor R16: `e04fef9d36eef3c50b0cdfe7cc63af1f836e57e76697ba0fd431b9922c6898dd`.
 
 Rezultatele detaliate sunt în secțiunea QA de mai jos. Toate datele utilizate sunt sintetice.

@@ -1,10 +1,14 @@
-# MF – Football World | 3.1 Seven Worlds RC8 — R19.1
+# MF – Football World | 3.1 Seven Worlds RC8 — R20-C.1 candidat
 
-R19.1 este versiunea de producție din ramura `main`. Administrezi un club fictiv, îți poți fonda propria echipă și joci offline după prima încărcare completă. Carierele noi au 79 de asociații, 174 de ligi și 2.590 de cluburi. Interfața este disponibilă în română și engleză, cu manualul și interfața extinse în engleză; scenariile rare necesită verificări suplimentare.
+R20-C.1 integrează corecția punctuală a celor 74 de bugete inițiale locale rotunjite la zero, în Original și Master. Carierele existente nu sunt recapitalizate; 2.516 bugete pozitive de catalog sunt identice. Candidat experimental, nu este aprobat pentru producție. [Fișa R20-C.1](docs/r20c1-release.md). R20-C a fost un pachet QA fără modificarea runtime-ului; [fișa istorică](docs/r20c-release.md).
+
+R20-B este un candidat experimental de calibrare bazat pe arhiva exactă R20-A (runtime R19.1). Introduce o limită salarială pentru contractele noi/reînnoite ale antrenorilor AI din Master. Contractele active, profilul Original și formatul salvărilor sunt păstrate. Candidatul nu este aprobat pentru publicare în main. [Fișa de verificare R20-B](docs/r20b-release.md). Versiunea publică poate fi diferită. Administrezi un club fictiv, îți poți fonda propria echipă și joci offline după prima încărcare completă. Carierele noi au 79 de asociații, 174 de ligi și 2.590 de cluburi. Interfața este disponibilă în română și engleză, cu manualul și interfața extinse în engleză; scenariile rare necesită verificări suplimentare.
 
 [Joacă pe GitHub Pages](https://bkm2026-web.github.io/manager-football/) · [Changelog](CHANGELOG.md) · [Dezvoltare și lansare](docs/development.md) · [Roadmap](docs/roadmap.md) · [Planul Google Play](docs/play-store.md)
 
 Pentru dezvoltare, folosește Node.js 24. Rulează `npm ci`, apoi `python3 -m http.server 8080` pentru a porni jocul local. Într-un checkout complet, rulează `npm test` din rădăcina repository-ului. Pentru o arhivă fără Git, `npm run test:archive` verifică static, testele unitare fără migrarea istorică și motorul; nu înlocuiește testele de migrare sau browser.
+
+R20 audit extinde simulările multianuale și compararea cohortelor, cu instrumente de diagnostic pentru salarii, loturi, staff și rezultate sportive. [Raport și reproducere](docs/r20-audit.md). Nu schimbă economia sau gameplay-ul.
 
 R19.1 corectează fluxul de raportare, navigarea juridică și localizarea diagnosticului. [Fișa de verificare](docs/r191-release.md).
 
