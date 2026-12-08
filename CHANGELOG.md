@@ -1,3 +1,20 @@
+## V 1.0 Beta · R18 · 8 decembrie 2026
+
+Build PWA `3.1-seven-worlds-rc8-master-integration-r11-3-r18`, integrat peste `a0ed41c` (R16.3). Include corecțiile responsive din R16.4. [Jocul în producție](https://managerfootballworld.com/)
+
+- Ecran de start compact: carierele ocupate sunt primele, sloturile păstrează numerele și controalele originale; grilă desktop, carduri mobile. Profilul și ajutorul rămân accesibile, catalogul devine secundar și menționează activările/plățile suspendate.
+- Configurare rapidă opțională: Carieră liberă + Accesibil, continuă direct la alegerea țării. Nu creează cariera înainte de confirmarea existentă. Asistentul complet și editarea tuturor pașilor rămân disponibile. Progres accesibil, numele pasului și focus pe titlu la trecerea între pași.
+- La primul meci: îndrumare opțională către primul 11, sponsor (dacă lipsește) și ghid. Nu blochează jocul sau simularea și dispare după prima etapă. Textele noi sunt RO/EN.
+- QA: 299/299 static, 54/54 teste Node țintite (4 noi), 286/286 probe responsive, 8/8 grupuri de verificări prin clickuri reale în Chromium izolat. Motorul, persistența și Drive sunt identice la nivel de fișier. Vezi [fișa R18](docs/r18-release.md). Fișa consemnează și verificările din checkoutul de producție.
+
+## V 1.0 Beta · R16.4 candidat · 8 decembrie 2026
+
+Build PWA `3.1-seven-worlds-rc8-master-integration-r11-3-r16-4`, bazat pe R16.3. Fără publicare sau merge.
+
+- Repară cardurile de carieră, suprapunerea textului din bara de meci și linkurile cu lățime completă pe mobil și desktop. Continuă este acțiunea vizuală principală; ștergerea păstrează confirmarea.
+- Traduce țara, divizia și sezonul din sloturile ocupate fără schimbarea datelor.
+- QA: 286/286 combinații responsive, 44/44 teste Node țintite, 299/299 static. Motorul și Drive sunt neschimbate. [Fișa R16.4](docs/r164-release.md).
+
 ## V 1.0 Beta · R16.3 · 8 decembrie 2026
 
 Build PWA `3.1-seven-worlds-rc8-master-integration-r11-3-r16-3`, integrat peste `37737b7` (R16). [Jocul în producție](https://managerfootballworld.com/)

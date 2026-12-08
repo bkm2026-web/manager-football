@@ -2,6 +2,21 @@
 (function(root){
  'use strict';
  const EN=Object.freeze({
+  "Carierele tale": "Your careers",
+  "Continuă o carieră sau începe una nouă.": "Continue a career or start a new one.",
+  "Profil, salvări și ajutor": "Profile, saves and help",
+  "Magazin și ediții": "Store and editions",
+  "Catalog informativ. Activările noi și plățile sunt suspendate.": "Informational catalog. New activations and payments are suspended.",
+  "Ediții demonstrative. Fără plăți reale.": "Demo editions. No real payments.",
+  "Carierele deja salvate rămân accesibile.": "Existing saved careers remain accessible.",
+  "Deschide catalogul": "Open catalog",
+  "Configurare rapidă": "Quick setup",
+  "Carieră liberă · Accesibil. Alegi țara, clubul și managerul, apoi confirmi.": "Free career · Accessible. Choose the country, club and manager, then confirm.",
+  "Folosește configurarea rapidă": "Use quick setup",
+  "Sau personalizează fiecare pas mai jos.": "Or customise every step below.",
+  "Pregătește primul meci": "Prepare for your first match",
+  "Verifică titularii și sponsorul, apoi joacă sau simulează. Nu trebuie să termini tutorialul.": "Check your starting XI and sponsor, then play or simulate. You do not need to finish the tutorial.",
+  "Ghid opțional": "Optional guide",
   "Ex.: Am schimbat formația la pauză, apoi...": "E.g. I changed the formation at half-time, then...",
   "Rezultat așteptat, pași de reproducere...": "Expected result, steps to reproduce...",
   "Previzualizarea raportului tehnic": "Technical report preview",
@@ -2791,8 +2806,9 @@
   while(rest){const m=rest.match(pattern);if(!m){parts.push(t(rest));break;}parts.push(t(m[0]));rest=rest.slice(m[0].length).trimStart();}
   return parts.join(' ');
  }
+ function slotSummary(value,locale=lang){if(locale!=='en'||typeof value!=='string')return value;return value.replace(/^(.+?) · Liga (\d+) · Sezon (\d+)$/u,(_,country,div,season)=>translate(country,locale)+' · Division '+div+' · Season '+season);}
  function setLanguage(value){if(value!=='en'&&value!=='ro')return lang;lang=value;try{root.localStorage.setItem(KEY,lang);}catch(_){}return lang;}
- const api=Object.freeze({translate,commentary,message,leagueText,setLanguage,getLanguage:()=>lang,initial,normalize,key:KEY});
+ const api=Object.freeze({translate,commentary,message,leagueText,slotSummary,setLanguage,getLanguage:()=>lang,initial,normalize,key:KEY});
  root.MFI18n=api;
  if(typeof module!=='undefined'&&module.exports)module.exports=api;
  if(!root.document)return;
@@ -2850,6 +2866,8 @@
   for(const attr of ['placeholder','aria-label','title'])for(const el of doc.querySelectorAll('[data-mf-translate-'+attr+']'))if(el.hasAttribute(attr))update(el,attr);
   // Saved club names are never interpreted as dictionary keys. Only empty slot placeholders.
   for(const heading of doc.querySelectorAll('.w171slot h3'))if(!heading.closest('.w171slot').querySelector('[data-action="slotplay"]'))for(const node of heading.childNodes)if(node.nodeType===3)update(node);
+  // R16.4: slot summaries are generated presentation, not club names or save data.
+  for(const el of doc.querySelectorAll('.w171slot:has([data-action="slotplay"]) .w171top small'))for(const node of el.childNodes)if(node.nodeType===3)update(node,null,slotSummary);
   // Review values are selectively translated by known field, not by arbitrary club/manager names.
   for(const item of doc.querySelectorAll('.w171review > div')){const label=item.querySelector('small');const val=item.querySelector('b');if(label&&val&&['Provocare','Challenge','Dificultate','Difficulty','Țară','Country','Proprietar','Owner','Control'].includes(label.textContent.trim()))for(const node of val.childNodes)if(node.nodeType===3)update(node);}
   }finally{const queued=pending;pending=null;for(const [node,fields] of queued)for(const [attribute,translator] of fields)update(node,attribute,translator);}

@@ -922,3 +922,34 @@ body:has(.st-stadium .st-primary:not(:disabled)) #playbar .pb small { color:inhe
 .mf-language-bar select{width:auto;min-width:7rem;max-width:45vw;padding:.3rem .5rem;font:inherit;}
 
 .mf-language-bar{flex-wrap:wrap;}
+
+/* R16.4 responsive controls: slot actions must not inherit the full-width
+   start button's flex basis. Keep both controls reachable at every card width. */
+.w171home .w171slot {min-width:0;max-width:100%;}
+.w171slot .w171nav {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:.5rem;}
+.w171slot .w171nav > .btn {width:100%;min-width:0;max-width:100%;min-height:48px;white-space:normal;overflow-wrap:anywhere;line-height:1.2;padding:.65rem .5rem;}
+.w171slot .w171nav > .btn:only-child {grid-column:1/-1;}
+.w171slot .w171nav > [data-action="slotplay"] {background:var(--hq-accent,var(--good));color:var(--hq-accent-ink,var(--pitch-ink));border-color:transparent;}
+.w171slot .w171top small {overflow-wrap:anywhere;}
+/* The opponent and the match action have separate shrinkable text areas.
+   Never mask a layout defect by clipping the whole page. */
+#playbar .pb {min-width:0;max-width:100%;}
+#playbar .pbt,#playbar .pbo {min-width:0;}
+#playbar .pbt small,#playbar .pbt b {white-space:normal;overflow-wrap:anywhere;}
+#playbar .pbo > span {white-space:normal;overflow-wrap:anywhere;min-width:0;}
+#playbar .pbo .crest {flex-shrink:0;}
+@media (max-width:1099px) {
+ #playbar .pb {display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:.45rem;}
+ #playbar .pb > .pbt:only-child {grid-column:1/-1;}
+ #playbar .pbo {max-width:100%;}
+}
+@media (min-width:1100px) {
+ :root.hq-theme[data-mf-interface="mobile"] #playbar .pb {display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:.45rem;}
+ :root.hq-theme[data-mf-interface="mobile"] #playbar .pbo {width:auto;max-width:100%;border:0;padding:0;align-items:flex-end;text-align:right;}
+ :root.hq-theme[data-mf-interface="mobile"] #playbar .pb > .pbt:only-child {grid-column:1/-1;}
+}
+
+/* Info links replace buttons. Details may establish content-box sizing; a
+   full-width link must include its padding in that width. */
+a[data-info-route].btn {box-sizing:border-box;min-width:0;max-width:100%;overflow-wrap:anywhere;}
+a[data-info-route].btn.big {white-space:normal;}

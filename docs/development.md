@@ -69,3 +69,12 @@ Când modifici o resursă a jocului, folosește un identificator nou pentru vers
 Worker-ul verifică toate resursele înainte să ofere actualizarea. Jocul așteaptă confirmarea salvărilor locale înainte de activarea din interfață și păstrează o copie offline completă a versiunii anterioare. Dacă descărcarea eșuează, folosește **Joc → Salvări și sloturi → Verifică actualizările** după reconectare.
 
 Fonturile Big Shoulders și Barlow sunt resurse offline. La înlocuirea unui fișier din `fonts/`, păstrează licența OFL și regenerează inventarul PWA. Service worker-ul verifică fiecare versiune salvată folosind inventarul ei, inclusiv cache-urile vechi care preced includerea fonturilor. Testele PWA verifică încărcarea ambelor familii offline și revenirea la versiunea precedentă când lipsește un font din cache-ul activ.
+
+## Audit responsiv R16.4 (opțional, izolat)
+
+Instalează Python 3, pachetul Python `playwright` și Chromium; execută `npm run test:responsive` (sau `MF_CHROMIUM=/cale/catre/chromium python scripts/check-responsive.py . /tmp/mf-responsive.json --assert`). Verifică lățimile și conținutul controlului, ieșirea din card/viewport, suprapunerea textului din bara de meci, sloturile normale și confirmarea ștergerii, limbile RO/EN, mai multe dimensiuni desktop/mobil, rutele și câteva stări Master/live. Folosește CSS-ul și fonturile din proiect cu date sintetice și rețeaua blocată; CSS este injectat local pentru a evita politica browserului de test. Testul nu verifică PWA, Drive sau navigarea HTTP de producție. Zonele cu scroll orizontal intenționat și conținutul colapsat sunt excluse; există o probă dedicată detaliilor naționalei deschise. Verificarea nu înlocuiește `npm test`.
+
+
+## Onboarding R18 (opțional, izolat)
+
+`npm run test:onboarding` verifică selecția explicită a draftului, condițiile de afișare ale ghidului și traducerile. Cele 4 teste R18 intră și în `test:unit:archive`. `npm run test:onboarding:browser` execută parcursul prin clickuri în Chromium izolat (Python Playwright + Chromium, `MF_CHROMIUM` opțional); folosește date sintetice și stocare simulată. `npm run test:responsive` păstrează matricea R16.4. Vezi [fișa R18](r18-release.md) pentru rezultate și limite.

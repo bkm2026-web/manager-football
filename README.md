@@ -1,10 +1,14 @@
-# MF – Football World | 3.1 Seven Worlds RC8 — R16.3
+# MF – Football World | 3.1 Seven Worlds RC8 — R18
 
-R16.3 este versiunea de producție din ramura `main`. Administrezi un club fictiv, îți poți fonda propria echipă și joci offline după prima încărcare completă. Carierele noi au 79 de asociații, 174 de ligi și 2.590 de cluburi. Interfața este disponibilă în română și engleză, cu manualul și interfața extinse în engleză; scenariile rare necesită verificări suplimentare.
+R18 este versiunea de producție din ramura `main`. Administrezi un club fictiv, îți poți fonda propria echipă și joci offline după prima încărcare completă. Carierele noi au 79 de asociații, 174 de ligi și 2.590 de cluburi. Interfața este disponibilă în română și engleză, cu manualul și interfața extinse în engleză; scenariile rare necesită verificări suplimentare.
 
 [Joacă pe GitHub Pages](https://bkm2026-web.github.io/manager-football/) · [Changelog](CHANGELOG.md) · [Dezvoltare și lansare](docs/development.md) · [Roadmap](docs/roadmap.md) · [Planul Google Play](docs/play-store.md)
 
 Pentru dezvoltare, folosește Node.js 24. Rulează `npm ci`, apoi `python3 -m http.server 8080` pentru a porni jocul local. Într-un checkout complet, rulează `npm test` din rădăcina repository-ului. Pentru o arhivă fără Git, `npm run test:archive` verifică static, testele unitare fără migrarea istorică și motorul; nu înlocuiește testele de migrare sau browser.
+
+R18 prioritizează continuarea carierelor, adaugă configurarea rapidă opțională și îndrumarea către primul meci. [Fișa de verificare](docs/r18-release.md).
+
+R16.4 repară cardurile de carieră, bara de meci și linkurile de navigare pe mobil și desktop. [Fișa de verificare](docs/r164-release.md).
 
 R16.3 extinde localizarea la toate definițiile manualului, tactică, meci live, palmares, reguli și alte submeniuri. [Fișa de verificare](docs/r163-release.md).
 
@@ -16,7 +20,7 @@ MF-009 actualizează recrutarea cluburilor AI. Motivele tranzacțiilor sunt vizi
 
 [Fișa de lansare R16 și verificările de acceptare](docs/r16-release.md)
 
-## Disponibilitate în buildul R16
+## Disponibilitate în buildul R18
 
 | Funcție | Stare |
 | --- | --- |
@@ -38,6 +42,7 @@ MF-009 actualizează recrutarea cluburilor AI. Motivele tranzacțiilor sunt vizi
 | Consultă clubul, stadionul și palmaresul | **Meci** include modulele configurabile ale biroului. **Club → Patrimoniu** afișează datele din carieră. |
 | Caută jucători și sezoane | Caută după nume în lot, contracte și piață. În istoricul competițiilor poți filtra după sezon și club. |
 | Compară cluburi și efectele staffului | **Ligi → Fotbal mondial → Clasament mondial al cluburilor**. În **Club → Staff**, fișa fiecărui post arată efectul nivelului și costul următorului nivel. |
+| Începe rapid | **Carieră nouă → Configurare rapidă** preselectează Carieră liberă și Accesibil; alegi țara, clubul, managerul și confirmi. Poți reveni la orice pas. |
 | Fondează un club | Într-un slot liber, alege **Carieră nouă → Carieră liberă**. După dificultate și țară, apasă **Fondează** la pasul **Alege clubul**. |
 | Schimbă cariera sau mută salvarea | **Joc → Salvări și sloturi**. Aici găsești schimbarea slotului, importul și exportul. |
 | Deschide contul sau editorul | **Joc → Contul meu** pentru Google Drive. **World Studio Full Control** este suspendat în modul catalog, inclusiv pentru activări anterioare. |

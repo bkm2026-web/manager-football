@@ -1,5 +1,18 @@
 # Roadmap Manager Fotbal
 
+## Stadiu curent — R18 candidat (8 decembrie 2026)
+
+R16–R16.4: implementate ca versiuni candidate, vezi changelog. R18 (onboarding și UX) a fost devansat la cererea proprietarului; implementarea și probele izolate sunt descrise în [fișa R18](r18-release.md). R17: instalarea PWA pe mobil, funcționarea pe mobil și sincronizarea Drive au fost confirmate de proprietar; actualizarea, offline, restaurarea și conflictul între dispozitive rămân deschise. Nu trata aceste confirmări drept aprobarea integrală a lansării.
+
+| Următoarea etapă | Obiectiv |
+| --- | --- |
+| R16.5 (restant) | Simulări economice 10/25 sezoane, mai multe seed-uri și ambele profiluri. Fără modificarea formulelor înainte de rezultate. |
+| R17 (restant) | Probe reale de actualizare, offline, restore, conflict Drive și salvare. |
+| R18 (validare) | Observații cu 8–12 testeri: țintă 80% ajung la primul meci în maximum 5 minute fără ajutor. Nu a fost măsurată încă. |
+| R19 | Profilare performanță și modularizare incrementală, cu paritate. |
+| R20 | Calibrare economică și sportivă bazată pe cohortele multianuale. |
+
+
 ## După Complete Edition
 
 Referință web `2.9.5-complete`. MON-04–MON-07 livrează cele 20 de provocări, World Builder pentru ligi regulate eligibile, profilul global local și șase sloturi Drive pentru edițiile demo eligibile. Activările sunt demonstrative. [Funcții și limite MON-04–MON-07](mon05-07-complete.md)

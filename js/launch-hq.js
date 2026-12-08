@@ -12,7 +12,14 @@
  ];
  function normalize(v){return {done:Array.isArray(v?.done)?[...new Set(v.done.filter(k=>lessons.some(x=>x[0]===k)))]:[],hidden:v?.hidden===true};}
  function metrics(s){const j=s?.journal171||{},n=j.count||{},b=j.best||{},value=v=>Number.isFinite(v)?v:s?.journal171&&!j.legacy?0:null;return {seasons:value(n.seasons),matches:value(n.matches),wins:value(n.wins),promotions:value(n.promotions),cash:value(b.cash),streak:value(b.winStreak),legacy:j.legacy===true};}
- globalThis.MFLaunchHQ=Object.freeze({normalize,lessons:()=>lessons.map(x=>x.slice()),metrics});
+ // R18: shortcut edits only the existing, uncommitted wizard draft. No game starts here.
+ function quickDraft(d){
+  if(!d||d.step!==0)return false;
+  if(d.path!=='normal'){d.kind='existing';d.division=2;d.club='';}
+  d.path='normal';d.difficulty='accesibil';d.step=2;return true;
+ }
+ function firstMatch(s){return !!(s&&s.season===1&&s.stepN===0&&!s.live&&!s.seasonOver&&!s.fired&&!s.last?.mine);}
+ globalThis.MFLaunchHQ=Object.freeze({normalize,lessons:()=>lessons.map(x=>x.slice()),metrics,quickDraft,firstMatch});
  if(typeof document==='undefined'||typeof render==='undefined')return;
  let guide=normalize(null);try{guide=normalize(JSON.parse(localStorage.getItem(key)));}catch(_){}
  function persist(){try{localStorage.setItem(key,JSON.stringify(guide));}catch(_){}}
@@ -38,14 +45,45 @@
  const guideBefore=viewGuide;viewGuide=function(){return current173('ghid')==='primii-pasi'?page173('ghid','primii-pasi',guidePage()):guideBefore();};
  const gameBefore=viewGame173;viewGame173=function(){const html=gameBefore(),section=current173('joc');const content=section==='despre'?html.replace(/<section class="panel"><h2>Manager Fotbal<\/h2>[\s\S]*?<\/section>/,supportPanel()):html;return content;};
  function guideNavigate(){if(!state||state.live||seasonWorker176||diagWorker29)return;const route=infoRoute('ghid','primii-pasi');if(route){selectInfoRoute(route);render();window.scrollTo(0,0);}}
+ let lastDraft=null,lastStep=-1;
  const renderBefore=render;render=function(...args){const result=renderBefore.apply(this,args);const v=document.getElementById('view');if(!v)return result;
   // Every render starts with the existing game content. Add only owned panels.
   v.querySelectorAll('.launch-extra').forEach(x=>x.remove());
   const add=(html,at='append')=>{const e=document.createElement('div');e.className='launch-extra';e.innerHTML=html;const nav=at==='prepend'?v.querySelector(':scope > .ux173crumb, :scope > .ux173heading'):null;if(nav)nav.after(e);else v[at](e);return e;};
   if(!state&&!setup171&&tab!=='joc'){
-   const start=v.querySelector('.w171home');if(start){const hero=start.querySelector('.hero-mark');if(hero){hero.innerHTML=`<img src="./icon-192.png?v=${esc(release())}" alt="MF – Football World" width="84" height="84">`;hero.classList.add('launch-logo');}
-    const e=document.createElement('section');e.className='panel launch-extra launch-start-actions';e.innerHTML=`<span class="eyebrow">MF · FOOTBALL WORLD</span><p>${MFStudio.hasAdvanced()?'6 sloturi locale și cloud · PRO/ULTIMATE/COMPLETE demo':'3 sloturi gratuite · 3 sloturi locale și cloud suplimentare în PRO/ULTIMATE/COMPLETE'}. Carierele deja salvate rămân accesibile.</p><div class="launch-actions"><button type="button" class="btn hq-primary" data-mf-store-open data-mf-static>Magazin MF · demo</button><button type="button" class="btn ghost" data-launch-action="start-support" data-mf-static>Ajutor și backup</button><button type="button" class="btn ghost" data-profile06="open" data-mf-static>Profil global</button></div><small><span>${GAME_DISPLAY_VERSION}</span> · <span data-mf-static>Fără plăți reale</span></small>${legalLinks}`;start.querySelector('.w171slot')?.before(e);}
+   const start=v.querySelector('.w171home');if(start){
+    start.classList.add('r18-start');
+    const hero=start.querySelector('.hero-mark');
+    const eyebrow=start.querySelector(':scope > .eyebrow'),title=start.querySelector(':scope > h2'),tagline=start.querySelector(':scope > .w171muted');
+    if(hero&&eyebrow&&title&&tagline){
+     const intro=document.createElement('header');intro.className='r18-intro';hero.before(intro);
+     const copy=document.createElement('div');copy.className='r18-intro-copy';copy.append(eyebrow,title,tagline);
+     hero.innerHTML='<span aria-hidden="true">MF</span>';hero.classList.add('r18-logo');
+     const image=document.createElement('img');image.alt='';image.width=56;image.height=56;image.hidden=true;
+     image.addEventListener('load',()=>{image.hidden=false;},{once:true});
+     image.src='./icon-192.png?v='+release();hero.append(image);intro.append(hero,copy);
+    }
+    // Keep actual slot controls and their existing guards. Occupied slots come first;
+    // unavailable/deleting slots are never mistaken for a new career.
+    const cards=[...start.querySelectorAll(':scope > .w171slot')];
+    const group=document.createElement('section');group.className='r18-careers';group.setAttribute('aria-labelledby','r18-careers-title');
+    group.innerHTML='<h2 id="r18-careers-title" data-mf-static>Carierele tale</h2><p class="w171muted" data-mf-static>Continuă o carieră sau începe una nouă.</p><div class="r18-slot-grid"></div>';
+    if(cards.length){cards[0].before(group);const grid=group.querySelector('.r18-slot-grid');for(const card of [...cards.filter(c=>c.querySelector('[data-action="slotplay"]')),...cards.filter(c=>!c.querySelector('[data-action="slotplay"]'))])grid.append(card);}else start.append(group);
+    // Support and profile remain visible, the non-transactional catalog is secondary.
+    const e=document.createElement('section');e.className='panel launch-extra launch-start-actions r18-services';
+    e.innerHTML=`<h3 data-mf-static>Profil, salvări și ajutor</h3><div class="launch-actions"><button type="button" class="btn ghost" data-launch-action="start-support" data-mf-static>Ajutor și backup</button><button type="button" class="btn ghost" data-profile06="open" data-mf-static>Profil global</button></div><details class="r18-catalog"><summary data-mf-static>Magazin și ediții</summary><p class="note" data-mf-text>${MFStudio.catalogOnly?'Catalog informativ. Activările noi și plățile sunt suspendate.':'Ediții demonstrative. Fără plăți reale.'}</p><p class="note" data-mf-static>Carierele deja salvate rămân accesibile.</p><button type="button" class="btn ghost" data-mf-store-open data-mf-static>Deschide catalogul</button></details><small><span>${GAME_DISPLAY_VERSION}</span> · <span data-mf-static>Fără plăți reale</span></small>${legalLinks}`;
+    group.after(e);
+   }
   }
+  if(!state&&setup171){
+   const wizard=v.querySelector('.wizard171');
+   if(wizard){const d=setup171,heading=wizard.querySelector('.w171section > h2'),progress=wizard.querySelector('.w171steps');
+    if(heading){heading.tabIndex=-1;heading.id='r18-step-title';wizard.setAttribute('aria-labelledby',heading.id);}
+    if(progress){progress.setAttribute('role','progressbar');progress.setAttribute('aria-valuemin','0');progress.setAttribute('aria-valuemax','6');progress.setAttribute('aria-valuenow',String(d.step+1));const current=document.createElement('p');current.className='r18-step-name';current.dataset.mfStatic='';current.textContent=WSTEPS171[d.step];progress.after(current);}
+    if(d.step===0){const box=document.createElement('div');box.className='r18-quick';box.innerHTML=`<b data-mf-static>Configurare rapidă</b><p data-mf-static>Carieră liberă · Accesibil. Alegi țara, clubul și managerul, apoi confirmi.</p>${btn('quick-start','Folosește configurarea rapidă','btn hq-primary')}<small data-mf-static>Sau personalizează fiecare pas mai jos.</small>`;wizard.querySelector('.w171choices')?.before(box);}
+    if(lastDraft!==d||lastStep!==d.step){lastDraft=d;lastStep=d.step;heading?.focus({preventScroll:true});window.scrollTo(0,0);}
+   }
+  }else{lastDraft=null;lastStep=-1;}
   if(!state)return result;
   if(state.live||seasonWorker176||diagWorker29)return result;
   const section=current173(tab);
@@ -57,6 +95,9 @@
    }
   }
   if(tab==='meci'&&section==='home'&&!guide.hidden){
+   // First-match guidance is optional and never replaces or blocks the real match controls.
+   const match=v.querySelector('.hq-match .st-command-actions');
+   if(match&&firstMatch(state)){const prep=document.createElement('div');prep.className='launch-extra r18-first-match';prep.innerHTML=`<b data-mf-static>Pregătește primul meci</b><p data-mf-static>Verifică titularii și sponsorul, apoi joacă sau simulează. Nu trebuie să termini tutorialul.</p><div class="r18-prep-links">${link('lot','jucatori','Verifică primul 11')}${!state.club.sponsor?link('club','sponsor','Alege sponsorul'):''}${btn('guide-open','Ghid opțional')}</div>`;match.after(prep);}
    const hub=v.querySelector('.hq-compact-grid .hq-hub');
    if(hub){const line=document.createElement('div');line.className='launch-extra launch-guide-compact';line.innerHTML=`<span><b data-mf-static>Primii pași</b><small>${guide.done.length}/${lessons.length} capitole</small></span>${btn('guide-open',guide.done.length===lessons.length?'Reia ghidul':'Deschide ghidul','btn ghost small')}${btn('guide-hide','Ascunde','btn ghost small')}`;hub.append(line);}
    else add(guidePanel(),'prepend');
@@ -69,7 +110,8 @@
   return result;
  };
  document.addEventListener('click',e=>{const b=e.target.closest?.('[data-launch-action]');if(!b)return;e.preventDefault();const a=b.dataset.launchAction;if(window.mfCanPlay2915&&!window.mfCanPlay2915())return;
-  if(a==='guide-open'){guide.hidden=false;persist();guideNavigate();}
+  if(a==='quick-start'){if(!state&&setup171&&quickDraft(setup171))render();}
+  else if(a==='guide-open'){guide.hidden=false;persist();guideNavigate();}
   else if(a==='guide-hide'){guide.hidden=true;persist();render();}
   else if(a==='guide-reset'){guide=normalize(null);persist();render();}
   else if(a.startsWith('complete:')){const id=a.slice(9);if(!lessons.some(x=>x[0]===id))return;guide.done=guide.done.includes(id)?guide.done.filter(k=>k!==id):[...guide.done,id];persist();render();}
