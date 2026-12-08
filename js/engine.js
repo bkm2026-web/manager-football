@@ -3232,8 +3232,10 @@ function checkHTML(){
 // =========================================================
 const $ = s => document.querySelector(s);
 const FC = {w:['V','var(--good)'], d:['E','#6B7A70'], l:['Î','var(--bad)']};
+// R21: literele formei urmează limba interfeței (V/E/Î în română, W/D/L în engleză).
+const formLetter21 = r => { const en = typeof MFI18n !== 'undefined' && MFI18n.getLanguage?.() === 'en'; return r === 'w' ? (en ? 'W' : 'V') : r === 'd' ? (en ? 'D' : 'E') : (en ? 'L' : 'Î'); };
 function formChips(list){
-  return list.length ? `<div class="form">${list.map(r => `<span style="background:${FC[r][1]}">${FC[r][0]}</span>`).join('')}</div>` : '<span class="muted" data-mf-static>fără meciuri</span>';
+  return list.length ? `<div class="form">${list.map(r => `<span style="background:${FC[r][1]}">${formLetter21(r)}</span>`).join('')}</div>` : '<span class="muted" data-mf-static>fără meciuri</span>';
 }
 function statRow(l, r, lab, f){
   const tot = (l + r) || 1;
@@ -3989,8 +3991,11 @@ function viewHistory(){
     <h3 data-mf-static>Cele mai multe meciuri</h3>
     ${caps.length ? `<div class="lead">${caps.map(x => `<span>${esc(x.name)}</span><b>${x.apps}</b>`).join('')}</div>` : '<p class="muted" data-mf-static>Apar după primele meciuri.</p>'}
     <h3 data-mf-text>Realizări (${Object.keys(S.ach || {}).length} din ${ACH.length})</h3>
-    ${ACH.map(([id, n, d]) => { const got = (S.ach || {})[id];
-      return `<div class="row" style="padding:.25rem 0;${got ? '' : 'opacity:.5'}"><span>${got ? '🏅' : '🔒'} <b data-mf-text>${n}</b><div class="pmeta" data-mf-text>${d}</div></span><span class="muted" data-mf-text>${got ? 'sezonul ' + got : ''}</span></div>`; }).join('')}
+    ${(() => { const row = ([id, n, d]) => { const got = (S.ach || {})[id];
+      return `<div class="row" style="padding:.25rem 0;${got ? '' : 'opacity:.5'}"><span>${got ? '🏅' : '🔒'} <b data-mf-text>${n}</b><div class="pmeta" data-mf-text>${d}</div></span><span class="muted" data-mf-text>${got ? 'sezonul ' + got : ''}</span></div>`; };
+      // R21: realizările obținute rămân vizibile; cele blocate stau într-o listă pliată, ca pagina să nu aibă 100 de rânduri pe telefon.
+      const done = ACH.filter(([id]) => (S.ach || {})[id]), locked = ACH.filter(([id]) => !(S.ach || {})[id]);
+      return done.map(row).join('') + (locked.length ? `<details class="e17details"><summary data-mf-text>Realizări blocate (${locked.length})</summary>${locked.map(row).join('')}</details>` : ''); })()}
     <details class="e17details"><summary data-mf-static>Sezon cu sezon</summary>${hist || '<p class="muted" data-mf-static>Primul sezon e în desfășurare.</p>'}</details>
 `;
 }
@@ -6461,7 +6466,7 @@ function handle176(a,t){if(a==='retrySave176'){retrySave176(slot);return true;}i
 
 // Contextual help: a native dialog keeps the view, scroll, and replay intact.
 function helpLessons177(t,v){const exact=manual175.filter(a=>a[2]===t&&a[3]===v);if(exact.length)return exact;const related=manual175.filter(a=>a[2]===t);return related.length?related:manual175.slice(0,2);}
-function openHelp177(t,v){const existing=document.getElementById('help177dialog');if(existing)existing.remove();const lessons=helpLessons177(t,v),d=document.createElement('dialog');d.id='help177dialog';d.className='help177dialog';d.setAttribute('aria-labelledby','help177title');d.innerHTML=`<div class="help177head"><div><div class="eyebrow" data-mf-static>GHID RAPID</div><h2 id="help177title">${esc(title173(t,v)||'Ajutor')}</h2></div><button class="btn ghost help177" data-action="helpclose177" data-mf-translate-aria-label aria-label="Închide ghidul">×</button></div><div class="help177body">${lessons.map((a,i)=>`<details class="manual175lesson" ${i===0?'open':''}><summary data-mf-text>${esc(a[1])}</summary><p data-mf-text>${esc(a[4])}</p><h4 data-mf-static>Cum funcționează</h4><p data-mf-text>${esc(a[5])}</p><h4 data-mf-static>Decizie practică</h4><p data-mf-text>${esc(a[6])}</p></details>`).join('')}</div><div class="help177foot"><button class="btn ghost big" data-action="helpmanual177" data-mf-static>Manual complet</button></div>`;document.body.append(d);d.addEventListener('close',()=>d.remove(),{once:true});d.showModal();}
+function openHelp177(t,v){const existing=document.getElementById('help177dialog');if(existing)existing.remove();const lessons=helpLessons177(t,v),d=document.createElement('dialog');d.id='help177dialog';d.className='help177dialog';d.setAttribute('aria-labelledby','help177title');d.innerHTML=`<div class="help177head"><div><div class="eyebrow" data-mf-static>GHID RAPID</div><h2 id="help177title">${esc(title173(t,v)||'Ajutor')}</h2></div><button class="btn ghost help177" data-action="helpclose177" data-mf-translate-aria-label aria-label="Închide ghidul">×</button></div><div class="help177body">${lessons.map((a,i)=>`<details class="manual175lesson" ${i===0?'open':''}><summary data-mf-text>${esc(a[1])}</summary><p data-mf-text>${esc(a[4])}</p>${a[5]?`<h4 data-mf-static>Cum funcționează</h4><p data-mf-text>${esc(a[5])}</p>`:''}${a[6]?`<h4 data-mf-static>Decizie practică</h4><p data-mf-text>${esc(a[6])}</p>`:''}</details>`).join('')}</div><div class="help177foot"><button class="btn ghost big" data-action="helpmanual177" data-mf-static>Manual complet</button></div>`;document.body.append(d);d.addEventListener('close',()=>d.remove(),{once:true});d.showModal();}
 function advice177(){const S=state,c=S.club,arr=[];const add=(level,title,reason,t,v)=>arr.push({level,title,reason,t,v});if(S.fired)add(0,'Caută un nou club','Conducerea te-a demis. Cariera managerului poate continua.','club','cariera');if(!S.seasonOver&&!c.sponsor)add(0,'Semnează sponsorul','Alege partenerul clubului pentru acest sezon.','club','sponsor');if(!S.seasonOver){const xi=Object.values(bestXI(S.squad)).flat(),out=xi.filter(x=>x.off||x.p.inj||x.p.ban).length,low=xi.filter(x=>x.p.fit<70).length;if(xi.length<11||out)add(0,'Verifică primul 11',`${xi.length}/11 titulari, ${out} în afara postului sau indisponibili.`, 'lot','jucatori');else if(low>=2)add(1,'Rotește echipa',`${low} titulari au condiția fizică sub 70%.`, 'lot','jucatori');}const due=S.squad.filter(p=>!p.loanIn&&p.cy<=1).length;if(due)add(1,'Contracte care expiră',`${due} jucători pot pleca liberi la finalul sezonului.`, 'lot','contracte');if(S.offers.length||S.press)add(1,'Decizii în așteptare',`${S.offers.length} oferte${S.press?' și o întrebare a presei':''}.`, 'mesaje','actiuni');if(!S.seasonOver&&S.youth.some(p=>p.age>=17) )add(2,'Verifică academia','Ai juniori eligibili pentru promovare; compară potențialul și nevoile lotului.','lot','academie');if(!arr.length)add(2,'Ești la zi','Urmărește forma adversarului și adaptează tacticile dacă este necesar.','meci',S.seasonOver?'rezultate':'adversar');return arr.sort((a,b)=>a.level-b.level).slice(0,3);}
 function assistantHTML177(){const a=advice177();return `<details class="panel advice177"><summary><span><b data-mf-static>Asistentul managerului</b><small>${esc(a[0].title)} · ${a.length} ${a.length===1?'sugestie':'sugestii'}</small></span><span class="advice177dot ${a[0].level===0?'urgent':''}"></span></summary>${a.map(x=>`<div class="advice177row"><b>${esc(x.title)}</b><p>${esc(x.reason)}</p>${label173(x.t,x.v,'Deschide')}</div>`).join('')}</details>`;}
 
@@ -6545,7 +6550,7 @@ const inbox28=viewInbox;viewInbox=function(){const v=current173('mesaje');return
 function metrics28(){
  const S=state,c=S.club,rank=sortedTable(myDiv()),i=rank.findIndex(x=>x.id===0),r=rank[i],form=S.form||[];
  const metric=(t,v,label,value,detail)=>`<button class="im28metric infoMetric" ${menuTarget173(t,v)}><small>${label}</small>${value}<span>${detail}</span></button>`;
- const recent=form.length?form.map(x=>`<span class="v-${x}" title="${x==='w'?'Victorie':x==='d'?'Egal':'Înfrângere'}">${x==='w'?'V':x==='d'?'E':'Î'}</span>`).join(''):'<span class="v-d">–</span>';
+ const recent=form.length?form.map(x=>`<span class="v-${x}" title="${x==='w'?'Victorie':x==='d'?'Egal':'Înfrângere'}">${formLetter21(x)}</span>`).join(''):'<span class="v-d">–</span>';
  return `<div class="im28desktopmetrics">
   ${metric('liga',String(myDiv()),'Clasament',`<b>${i>=0?i+1:'–'} / ${rank.length}</b>`,`${r?.pts||0} puncte · ${esc(DIVS[myDiv()].name)}`)}
   ${metric('club','conducere','Conducere',`<b>${Math.round(S.board.conf)}%</b>`,esc(S.board.obj?.label||'Obiectivul sezonului'))}
@@ -6576,7 +6581,7 @@ function commandCentreSt() {
  const own = teamAttDef(0), opponent = teamAttDef(m.opp);
  const nextTitle = m.type === 'dom' ? 'Joacă etapa ' + (S.week + 1) : 'Joacă meciul';
  const form = rows => rows.slice(-5).map(result => {
-  const marker = result === 'w' ? 'V' : result === 'd' ? 'E' : 'Î';
+  const marker = formLetter21(result);
   const label = result === 'w' ? 'Victorie' : result === 'd' ? 'Egal' : 'Înfrângere';
   return `<span aria-label="${label}" class="st-form-${result}">${marker}</span>`;
  }).join('') || '<span data-mf-translate-aria-label aria-label="Fără rezultate">–</span>';
