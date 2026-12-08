@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' https://accounts.google.com https://static.cloudflareinsights.com 'sha256-sLO5+QSUAVbihh9V8z1zN2bekl3TUIKtNfH0J9DHbWg='; script-src-attr 'none'; object-src 'none'; base-uri 'none'; frame-src https://accounts.google.com; worker-src 'self' blob:; form-action 'self' https://accounts.google.com">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MF – Football World</title>
+<meta name="mf-store-mode" content="catalog">
+<meta name="mf-release" content="3.1-seven-worlds-rc8-master-integration-r11-3-r20-c1">
+<link rel="stylesheet" href="./css/game.css?v=3.1-seven-worlds-rc8-master-integration-r11-3-r20-c1">
+<link rel="stylesheet" href="./css/club-hq.css?v=3.1-seven-worlds-rc8-master-integration-r11-3-r20-c1">
+<link rel="stylesheet" href="./css/mf-store.css?v=3.1-seven-worlds-rc8-master-integration-r11-3-r20-c1">
+<link rel="manifest" href="./manifest.webmanifest?v=3.1-seven-worlds-rc8-master-integration-r11-3-r20-c1">
+<meta name="theme-color" content="#14211b">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=3.1-seven-worlds-rc8-master-integration-r11-3-r20-c1">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png?v=3.1-seven-worlds-rc8-master-integration-r11-3-r20-c1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MF – Football World">
+<link rel="stylesheet" href="./css/launch-hq.css?v=3.1-seven-worlds-rc8-master-integration-r11-3-r20-c1">
+<link rel="stylesheet" href="./css/mf-interface.css?v=3.1-seven-worlds-rc8-master-integration-r11-3-r20-c1">
+<script src="./js/mf-interface.js?v=3.1-seven-worlds-rc8-master-integration-r11-3-r20-c1"></script>
+<link rel="stylesheet" href="./css/mf-office.css?v=3.1-seven-worlds-rc8-master-integration-r11-3-r20-c1">
+<link rel="stylesheet" href="./css/mf-match-centre.css?v=3.1-seven-worlds-rc8-master-integration-r11-3-r20-c1">
+<link rel="stylesheet" href="./css/mf-living-club.css?v=3.1-seven-worlds-rc8-master-integration-r11-3-r20-c1">
+<link rel="stylesheet" href="./css/mf-legacy.css?v=3.1-seven-worlds-rc8-master-integration-r11-3-r20-c1">
+<link rel="stylesheet" href="./css/mf-global-rankings.css?v=3.1-seven-worlds-rc8-master-integration-r11-3-r20-c1">
+</head>
+<body>
+<a class="skipGameContent" href="#view" data-mf-static>Mergi la conținutul jocului</a>
+<div class="mf-language-bar" data-mf-language><div class="mf-header-choice"><label for="mf-language" data-mf-static>Limbă</label><select id="mf-language" data-mf-translate-aria-label aria-label="Limbă"><option value="en">English</option><option value="ro" data-mf-static>Română</option></select></div><div class="mf-header-choice"><label for="mf-currency" data-mf-static>Monedă</label><select id="mf-currency" data-mf-translate-aria-label aria-label="Monedă"><option>EUR</option><option>GBP</option><option>USD</option><option>BRL</option><option>JPY</option><option>RON</option></select></div></div>
+<header class="top" id="top" hidden>
+  <div><div style="min-width:0"><h1 id="clubName" style="display:flex;align-items:center;gap:.5rem"></h1><small id="subline"></small></div></div>
+  <div><a class="money budgetLink" id="budget" href="#mf/club/finante" data-info-route></a><small class="save176status" aria-live="polite" data-mf-static>Salvare locală</small></div>
+  <nav class="st-head-nav" data-mf-translate-aria-label aria-label="Mesaje și ajutor">
+    <button type="button" class="st-head-link" data-action="ux173go" data-target="mesaje" data-v="home" data-mf-translate-aria-label aria-label="Mesaje"><span class="ic" aria-hidden="true"></span><span class="dot" data-st-unread hidden></span></button>
+    <button type="button" class="st-head-link" data-action="ux173go" data-target="ghid" data-v="home" data-mf-translate-aria-label aria-label="Ghid"><span class="ic" aria-hidden="true"></span></button>
+  </nav>
+  <button type="button" class="gameMenuTrigger" data-action="ux173go" data-target="joc" data-v="home" data-mf-static>Joc</button>
+</header>
+<div id="gameMenuHome" hidden><button class="btn ghost small" type="button" data-action="ux173go" data-target="joc" data-v="home" data-mf-static>Meniu joc</button></div>
+<main id="view" tabindex="-1"></main>
+<div class="dock" id="dock" hidden>
+  <div class="playbar" id="playbar"></div>
+  <nav class="tabs" data-mf-translate-aria-label aria-label="Secțiuni">
+    <button data-tab="meci"><span class="ic" aria-hidden="true">⚽</span>Meci</button>
+    <button data-tab="lot"><span class="ic" aria-hidden="true">👥</span>Echipă</button>
+    <button data-tab="piata"><span class="ic" aria-hidden="true">🔁</span>Piață</button>
+    <button data-tab="liga"><span class="ic" aria-hidden="true">🏆</span>Competiții</button>
+    <button data-tab="club"><span class="ic" aria-hidden="true">🏟️</span>Club</button>
+    <button data-tab="mesaje" id="tabMsg"><span class="ic" aria-hidden="true">📨</span><span id="msgLbl" data-mf-static>Mesaje</span></button>
+    <button data-tab="ghid"><span class="ic" aria-hidden="true">📖</span>Ghid</button>
+  </nav>
+</div>
+
+<dialog id="report221dialog" aria-labelledby="report221title">
+ <div class="report221head"><h2 id="report221title" data-mf-static>Raportează o problemă</h2><button class="btn ghost small" type="button" data-report-close data-mf-translate-aria-label aria-label="Închide raportul">✕</button></div>
+ <p class="note" data-mf-static>Ai întâmpinat o problemă? Descrie ce s-a întâmplat.</p>
+ <label for="report221kind" data-mf-static>Tipul raportului</label><select id="report221kind"><option value="bug" data-mf-static>Eroare / funcție blocată</option><option value="balance" data-mf-static>Echilibru / realism</option><option value="tactics" data-mf-static>Meci / tactică</option><option value="save" data-mf-static>Salvare / încărcare</option><option value="ui" data-mf-static>Interfață / navigare</option><option value="suggestion" data-mf-static>Sugestie / altceva</option></select>
+ <label for="report221desc" data-mf-static>Ce s-a întâmplat? (obligatoriu pentru GitHub)</label><textarea id="report221desc" aria-describedby="report221error" rows="3" maxlength="3000" data-mf-translate-placeholder placeholder="Ex.: Am schimbat formația la pauză, apoi..."></textarea><p class="note report221error" id="report221error" role="alert"></p>
+ <label for="report221expected" data-mf-static>Ce trebuia să se întâmple? (opțional)</label><textarea id="report221expected" rows="2" maxlength="1500" data-mf-translate-placeholder placeholder="Rezultat așteptat, pași de reproducere..."></textarea>
+ <label class="report221check"><input type="checkbox" id="report221include" checked> <span data-mf-static>Include detalii tehnice (ultimele 60 de acțiuni, erori, carieră și browser)</span></label>
+ <p class="note" id="report221count"></p><p class="note" data-mf-static>Raportul nu include salvarea completă sau câmpurile din joc. Verifică datele înainte de partajare. Descărcarea, copierea și partajarea folosesc raportul din previzualizare.</p>
+ <details id="report221details"><summary data-mf-static>Vezi raportul tehnic (JSON)</summary><textarea id="report221preview" readonly rows="8" data-mf-translate-aria-label aria-label="Previzualizarea raportului tehnic"></textarea><button class="btn ghost small" type="button" data-report-clear data-mf-static>Șterge istoricul de diagnostic</button></details>
+ <p class="note" data-mf-static>Pe GitHub se deschide un formular public, cu descrierea și versiunea, fără detalii tehnice. Ai nevoie de internet și de un cont GitHub. Confirmi publicarea acolo. Nu include date personale.</p>
+ <div class="report221actions"><a class="btn" data-report-mode="github" href="https://github.com/bkm2026-web/manager-football/issues/new" target="_blank" rel="noopener noreferrer" data-mf-static>Deschide raport public pe GitHub</a><button type="button" class="btn ghost" data-report-mode="repair" hidden data-mf-static>Reîncearcă salvarea locală</button></div>
+ <a class="btn ghost report221fallback" href="https://github.com/bkm2026-web/manager-football/issues/new" data-report-fallback hidden data-mf-static>Deschide GitHub în aceeași fereastră</a>
+ <p class="note" data-mf-static>Poți exporta raportul tehnic și fără descriere. Descrierea este obligatorie doar pentru GitHub.</p><p class="note" id="report221share-note" hidden data-mf-static>Partajarea nu este disponibilă aici. Descarcă sau copiază raportul.</p>
+ <div class="report221actions"><button class="btn" id="report221share" type="button" data-report-mode="share" data-mf-static>Partajează</button><button class="btn" type="button" data-report-mode="download" data-mf-static>Descarcă raportul</button><button class="btn ghost" type="button" data-report-mode="copy" data-mf-static>Copiază</button></div><p class="note" id="report221status" role="status" aria-live="polite"></p>
+ </dialog>
+<script src="./js/mf-money.js?v=3.1-seven-worlds-rc8-master-integration-r11-3-r20-c1"></script>
+<script src="./js/mf-i18n.js?v=3.1-seven-worlds-rc8-master-integration-r11-3-r20-c1"></script>
+<script src="./js/mf-challenges.js?v=3.1-seven-worlds-rc8-master-integration-r11-3-r20-c1"></script>
+<script id="mf-engine" src="./js/engine.js?v=3.1-seven-worlds-rc8-master-integration-r11-3-r20-c1"></script>
+<script src="./js/ui.js?v=3.1-seven-worlds-rc8-master-integration-r11-3-r20-c1"></script>
+<script src="./js/club-hq.js?v=3.1-seven-worlds-rc8-master-integration-r11-3-r20-c1"></script>
+<script src="./js/mf-store.js?v=3.1-seven-worlds-rc8-master-integration-r11-3-r20-c1"></script>
+<script src="./js/world-editor.js?v=3.1-seven-worlds-rc8-master-integration-r11-3-r20-c1"></script>
+<script src="./js/mf-profile.js?v=3.1-seven-worlds-rc8-master-integration-r11-3-r20-c1"></script>
+<script src="./js/mf-community.js?v=3.1-seven-worlds-rc8-master-integration-r11-3-r20-c1"></script>
+<script src="./js/launch-hq.js?v=3.1-seven-worlds-rc8-master-integration-r11-3-r20-c1"></script>
+<script src="./js/drive-config.js?v=3.1-seven-worlds-rc8-master-integration-r11-3-r20-c1"></script>
+<script src="./js/stability.js?v=3.1-seven-worlds-rc8-master-integration-r11-3-r20-c1"></script>
+<script src="./js/cloud-save.js?v=3.1-seven-worlds-rc8-master-integration-r11-3-r20-c1"></script>
+<script src="./js/mf-office.js?v=3.1-seven-worlds-rc8-master-integration-r11-3-r20-c1"></script>
+<script src="./js/mf-match-centre.js?v=3.1-seven-worlds-rc8-master-integration-r11-3-r20-c1"></script>
+<script src="./js/mf-living-club.js?v=3.1-seven-worlds-rc8-master-integration-r11-3-r20-c1"></script>
+<script src="./js/mf-legacy.js?v=3.1-seven-worlds-rc8-master-integration-r11-3-r20-c1"></script>
+<script src="./js/mf-global-rankings.js?v=3.1-seven-worlds-rc8-master-integration-r11-3-r20-c1"></script>
+<!-- Cloudflare Web Analytics -->
+<script>
+// Do not send an OAuth callback URL to the analytics provider.
+if (!new URLSearchParams(location.search).has('code') && !new URLSearchParams(location.search).has('error') && !location.hash.includes('access_token=')) {
+  const beacon=document.createElement('script');beacon.type='module';beacon.async=true;beacon.src='https://static.cloudflareinsights.com/beacon.min.js';beacon.setAttribute('data-cf-beacon','{"token": "49df57bb4d2841c2b829dc3998ea52b5"}');document.body.append(beacon);
+}
+</script>
+<!-- End Cloudflare Web Analytics -->
+</body>
+</html>
