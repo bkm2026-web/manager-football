@@ -14,6 +14,7 @@
 - Node 24 a confirmat 299 de verificări statice, 54 de teste țintite și șase migrări istorice.
 - Chromium a trecut opt grupuri de verificări pentru onboarding și 286 de combinații responsive. Proba cu site-ul complet a confirmat configurarea rapidă, îndrumarea pentru primul meci și redeschiderea offline.
 - Actualizarea PWA din R16.3 a păstrat trei cariere de test, inclusiv una Master.
+- Testele Chromium pentru catalogul MON-03 și World Studio au trecut la reluare după actualizarea pașilor de navigare din teste.
 
 ## QA executat pentru arhiva candidatului
 
