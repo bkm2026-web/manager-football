@@ -78,3 +78,8 @@ Instalează Python 3, pachetul Python `playwright` și Chromium; execută `npm r
 ## Onboarding R18 (opțional, izolat)
 
 `npm run test:onboarding` verifică selecția explicită a draftului, condițiile de afișare ale ghidului și traducerile. Cele 4 teste R18 intră și în `test:unit:archive`. `npm run test:onboarding:browser` execută parcursul prin clickuri în Chromium izolat (Python Playwright + Chromium, `MF_CHROMIUM` opțional); folosește date sintetice și stocare simulată. `npm run test:responsive` păstrează matricea R16.4. Vezi [fișa R18](r18-release.md) pentru rezultate și limite.
+
+
+## Codec și profilare R19
+
+Editează `src/engine/save-codec.js`, nu blocul generat din `js/engine.js`. Rulează `npm run engine:generate`, `npm run pwa:generate`, `npm run check:static` și `npm run test:codec`. `npm run engine:check` detectează divergențele; verificarea intră și în static. Runtime-ul rămâne autonom, inclusiv pentru worker și harness-urile istorice. Benchmarkurile comparative necesită motorul exact R18 și sunt descrise în [fișa R19](r19-release.md). Nu echivala timpii Node sau Chromium izolat cu măsurătorile pe telefon.

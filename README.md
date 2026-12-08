@@ -1,10 +1,14 @@
-# MF – Football World | 3.1 Seven Worlds RC8 — R18
+# MF – Football World | 3.1 Seven Worlds RC8 — R19.1
 
-R18 este versiunea de producție din ramura `main`. Administrezi un club fictiv, îți poți fonda propria echipă și joci offline după prima încărcare completă. Carierele noi au 79 de asociații, 174 de ligi și 2.590 de cluburi. Interfața este disponibilă în română și engleză, cu manualul și interfața extinse în engleză; scenariile rare necesită verificări suplimentare.
+R19.1 este versiunea de producție din ramura `main`. Administrezi un club fictiv, îți poți fonda propria echipă și joci offline după prima încărcare completă. Carierele noi au 79 de asociații, 174 de ligi și 2.590 de cluburi. Interfața este disponibilă în română și engleză, cu manualul și interfața extinse în engleză; scenariile rare necesită verificări suplimentare.
 
 [Joacă pe GitHub Pages](https://bkm2026-web.github.io/manager-football/) · [Changelog](CHANGELOG.md) · [Dezvoltare și lansare](docs/development.md) · [Roadmap](docs/roadmap.md) · [Planul Google Play](docs/play-store.md)
 
 Pentru dezvoltare, folosește Node.js 24. Rulează `npm ci`, apoi `python3 -m http.server 8080` pentru a porni jocul local. Într-un checkout complet, rulează `npm test` din rădăcina repository-ului. Pentru o arhivă fără Git, `npm run test:archive` verifică static, testele unitare fără migrarea istorică și motorul; nu înlocuiește testele de migrare sau browser.
+
+R19.1 corectează fluxul de raportare, navigarea juridică și localizarea diagnosticului. [Fișa de verificare](docs/r191-release.md).
+
+R19 optimizează codificarea/decodificarea MF177, separă sursa codec-ului și păstrează formatul salvărilor. [Fișa de verificare și benchmarkurile](docs/r19-release.md).
 
 R18 prioritizează continuarea carierelor, adaugă configurarea rapidă opțională și îndrumarea către primul meci. [Fișa de verificare](docs/r18-release.md).
 
@@ -20,7 +24,7 @@ MF-009 actualizează recrutarea cluburilor AI. Motivele tranzacțiilor sunt vizi
 
 [Fișa de lansare R16 și verificările de acceptare](docs/r16-release.md)
 
-## Disponibilitate în buildul R18
+## Disponibilitate în buildul R19.1
 
 | Funcție | Stare |
 | --- | --- |

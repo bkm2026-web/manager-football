@@ -1,3 +1,19 @@
+## V 1.0 Beta · R19.1 · 8 decembrie 2026
+
+Build PWA `3.1-seven-worlds-rc8-master-integration-r11-3-r19-1`, integrat peste `59b3f62` (R18). Include optimizarea codec-ului din R19. [Jocul în producție](https://managerfootballworld.com/)
+
+- Fluxul Ajutor și diagnostic: exportul, copierea și partajarea raportului tehnic nu mai necesită descriere. GitHub are link nativ și alternativă în aceeași fereastră, cu validări localizate; descrierea este necesară doar pentru raportul public. Nu se trimite JSON-ul tehnic către GitHub.
+- Corecție navigație documente juridice în subdirector și intrare EN direct în secțiunea engleză; mesaje și contoare diagnostic RO/EN.
+- QA: 300/300 static, 60/60 Node țintite, 21/21 grupuri de probe Chromium izolat, inclusiv descărcarea nativă verificată; zero erori JavaScript în rularea finală. Share și clipboard simulate, navigare externă capturată, fără publicare. Motor, codec și Drive identice cu R19. [Fișă de verificare R19.1](docs/r191-release.md).
+
+## V 1.0 Beta · R19 candidat · 8 decembrie 2026
+
+Build PWA `3.1-seven-worlds-rc8-master-integration-r11-3-r19`, bazat pe arhiva exactă R18. Fără publicare sau merge.
+
+- Codec MF177 optimizat fără schimbarea formatului, a măștilor sau a datelor. Hash-ul celor 12 atribute implicite reutilizează prefixul ID-ului; benchmark comparativ Original/Master și probe de încărcare 1/3/6 sloturi. Timpii sunt Node VM, nu rezultate pe telefon.
+- Sursă separată pentru codec, bloc generat în motorul autonom, verificare statică și teste de sincronizare. Worker de salvare și suport packed18 păstrate.
+- QA: 300/300 static, 5/5 codec, 50/50 regresie țintită, 2/2 paritate și citire încrucișată R18/R19, worker Chromium real și round-trip validate în mediu izolat. Vezi [fișa R19](docs/r19-release.md) pentru măsurători, probe de paritate și limite. Formulele, cheile, Drive și UI nu sunt modificate. Node 24, suita integrală, migrările istorice și verificările pe dispozitive rămân deschise.
+
 ## V 1.0 Beta · R18 · 8 decembrie 2026
 
 Build PWA `3.1-seven-worlds-rc8-master-integration-r11-3-r18`, integrat peste `a0ed41c` (R16.3). Include corecțiile responsive din R16.4. [Jocul în producție](https://managerfootballworld.com/)

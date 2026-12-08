@@ -93,7 +93,7 @@ test('opens the current game through the legacy preview alias on mobile', { time
   await start.getByText('V 1.0 Beta', { exact: true }).waitFor();
   assert.ok(!(await start.textContent()).includes(readPwaRelease(projectRoot)));
   await start.getByRole('link', { name: 'Terms of Service', exact: true }).click();
-  await page.waitForURL(`${origin}/terms.html`);
+  await page.waitForURL(`${origin}/terms.html#en`);
   await page.getByRole('link', { name: 'Privacy', exact: true }).click();
   await page.waitForURL(`${origin}/privacy.html`);
   await page.getByRole('heading', { name: /Privacy Policy/ }).waitFor();
@@ -682,10 +682,10 @@ test('opens the game menu and display preferences before selecting a career on d
   await page.getByRole('button', { name: 'Raportează o problemă' }).click();
   const report = page.getByRole('dialog', { name: 'Raportează o problemă' });
   await report.waitFor();
-  await page.evaluate(() => { window.open = url => { window.feedbackTargetForTest = url; return null; }; });
+  await page.evaluate(() => { document.addEventListener('click', event => { const link = event.target.closest('[data-report-mode="github"]'); if (link) { window.feedbackTargetForTest = link.href; event.preventDefault(); } }); });
   await report.getByLabel('Tipul raportului').selectOption('suggestion');
-  await report.getByLabel('Ce s-a întâmplat? (obligatoriu)').fill('Probă de sugestie\n@exemplu');
-  await report.getByRole('button', { name: 'Deschide raport public pe GitHub' }).click();
+  await report.getByLabel('Ce s-a întâmplat? (obligatoriu pentru GitHub)').fill('Probă de sugestie\n@exemplu');
+  await report.getByRole('link', { name: 'Deschide raport public pe GitHub' }).click();
   const target = new URL(await page.evaluate(() => window.feedbackTargetForTest));
   assert.equal(target.origin + target.pathname, 'https://github.com/bkm2026-web/manager-football/issues/new');
   assert.ok(target.searchParams.get('body').includes(':suggestion:' + release + ' -->'));

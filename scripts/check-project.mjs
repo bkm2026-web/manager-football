@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
+import { checkCodec } from './engine-codec.mjs';
 import { buildPwaWorkerBlock, pwaAssets, readPwaRelease } from './pwa-release.mjs';
 const root = path.resolve(process.argv[2] || '.');
 let failures = 0, checks = 0;
@@ -59,6 +60,7 @@ try {
     const r = spawnSync(process.execPath,['--check',path.join(root,f)],{encoding:'utf8'});
     check(r.status === 0, `JavaScript syntax: ${f}`); if(r.status !== 0) console.error(r.stderr || r.error);
   }
+  check(checkCodec(root), 'Generated MF177 codec matches authored source');
   // Baseline preservation, deliberately explicit. Change expected hashes only with owner approval.
   for (const [file, hash] of Object.entries({'index1.0.html':'7e8d418cb7c0428c98e22aeb7aa1085811cb0c7f8e8cf1fb7d8cef7efaa66521','js/drive-config.js':'70c6c806f00fce626162215e3d5f8ed788aac8de5e4b12225574dacf1bb43684'})) {
     check(createHash('sha256').update(fs.readFileSync(path.join(root,file))).digest('hex') === hash, `Protected baseline: ${file}`);
