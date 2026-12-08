@@ -1,3 +1,29 @@
+## V 1.0 Beta · R16.3 · 8 decembrie 2026
+
+Build PWA `3.1-seven-worlds-rc8-master-integration-r11-3-r16-3`, integrat peste `37737b7` (R16). [Jocul în producție](https://managerfootballworld.com/)
+
+- Localizare extinsă a manualului, tacticii, regulilor, meciului live, realizărilor și textelor dinamice.
+- Teste noi: acoperirea tuturor definițiilor manualului, tactică, reguli și păstrarea numelor.
+- Auditul economic măsoară asociațiile și diviziile din carieră. Primul sezon al unei cariere migrate marchează drept parțiale datele de transfer pentru piețele nou acoperite.
+- Verificările de lansare sunt consemnate în [fișa R16.3](docs/r163-release.md).
+
+## V 1.0 Beta · R16.2 candidat · 8 decembrie 2026
+
+Build PWA `3.1-seven-worlds-rc8-master-integration-r11-3-r16-2`, bazat pe arhiva R16.1. Fără publicare sau merge.
+
+- RO/EN: corectate textele din capturile Android ale utilizatorului, inclusiv antet, sume, stare salvare, competiții, ferestre transferuri, înscriere lot, centrul de comandă și meniul Club. Extinse etichetele și regulile dinamice în submeniuri, staff, finanțe, facilități, realizări și ghid.
+- Prezentare: traducerea se aplică nodurilor de interfață identificate; datele și numele proprii nu trebuie înlocuite prin traducerea globală a carierei. Afișarea EUR în engleză utilizează k/m/bn; moneda contabilă și cursurile fixe ale jocului rămân neschimbate.
+- QA: teste de regresie pentru textele capturilor și formatarea sumelor; probă Chromium izolată cu schimbări RO/EN și inventar de rute. Rezultate și limite în [fișa R16.2](docs/r162-release.md). Nu constituie certificarea traducerii integrale a jocului sau testarea PWA/Drive pe telefon.
+
+## V 1.0 Beta · R16.1 candidat · 8 decembrie 2026
+
+Build PWA `3.1-seven-worlds-rc8-master-integration-r11-3-r16-1`, bazat pe arhiva exactă R16, fără merge, tag sau publicare.
+
+- Audit economic global: asociațiile și diviziile efective ale carierei (79/174 în universul extins), monitorizare permanentă a transferurilor după cumpărător, salarii, datorii, numerar, vârstă și U21. Filtrul diagnostic acceptă toate diviziile disponibile, inclusiv 5/6. Nu se activează dashboardul developer în distribuția publică.
+- Migrare: observațiile parțiale pentru piețele nou acoperite nu intră în indicii tranzacțiilor; datele vechi rămân nemodificate. Marker aditiv, același codec și aceleași chei de salvare.
+- Politicile financiare și mecanica sportivă rămân neschimbate; noul runner sintetic `audit:economy` permite 1–25 sezoane pe profil și seed, cu rapoarte pe divizii și checkpointuri.
+- QA: 299/299 static, 6/6 teste noi, 40/40 regresie țintită, 80/80 Master; câte trei sezoane Canada Original/Master fără erori sau avertismente. Node 24, Git, browser/PWA, Android și Drive real rămân nevalidate în această etapă. [Fișa R16.1](docs/r161-release.md).
+
 ## V 1.0 Beta · R16 · 8 decembrie 2026
 
 Build PWA `3.1-seven-worlds-rc8-master-integration-r11-3-r16`, integrat peste `36ec5b3` (R15.9). [Jocul în producție](https://managerfootballworld.com/)

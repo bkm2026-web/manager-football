@@ -18,8 +18,8 @@
  function persist(){try{localStorage.setItem(key,JSON.stringify(guide));}catch(_){}}
  const release=()=>document.querySelector('meta[name="mf-release"]')?.content||GAME_VERSION;
  const legalLinks = `<nav class="launch-actions" data-mf-translate-aria-label aria-label="Informații legale"><a class="btn ghost small" href="./privacy.html" data-mf-static>Politica de confidențialitate</a><a class="btn ghost small" href="./terms.html" data-mf-static>Termeni și condiții</a></nav>`;
- const link=(t,v,label,cls='btn ghost small')=>{const r=infoRoute(t,v);return r?`<a class="${cls}" href="${esc(infoHref(r))}" data-info-route>${esc(label)}</a>`:'';};
- const btn=(act,text,cls='btn ghost small')=>`<button type="button" class="${cls}" data-launch-action="${esc(act)}">${esc(text)}</button>`;
+ const link=(t,v,label,cls='btn ghost small')=>{const r=infoRoute(t,v);return r?`<a class="${cls}" href="${esc(infoHref(r))}" data-info-route data-mf-text>${esc(label)}</a>`:'';};
+ const btn=(act,text,cls='btn ghost small')=>`<button type="button" class="${cls}" data-mf-text data-launch-action="${esc(act)}">${esc(text)}</button>`;
  const info=(title,body,more='')=>`<section class="panel launch-panel"><h2>${esc(title)}</h2>${body}${more}</section>`;
  function guidePanel(){const n=guide.done.length;return `<section class="panel launch-guide"><div class="launch-head"><div><span class="eyebrow">PRIMII PAȘI · ${n}/${lessons.length}</span><h2>${n===lessons.length?'Ești pregătit de carieră':'Învață jocul în ritmul tău'}</h2></div>${btn('guide-open',n===lessons.length?'Reia ghidul':'Deschide ghidul','btn hq-primary small')}</div><progress max="${lessons.length}" value="${n}" data-mf-translate-aria-label aria-label="Progres ghid"></progress><p class="note">${n===lessons.length?'Ai parcurs toate cele șase capitole.':'Șase pași practici, direct în ecranele jocului.'}</p>${btn('guide-hide','Ascunde din centru')}</section>`;}
  function contextValue(id){if(!state)return '';const s=state;

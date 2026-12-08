@@ -6,7 +6,7 @@
  function snapshot(s){if(!s?.teams?.[0])return null;const t=s.teams[0],j=s.journal171||{};return {format:'MF-PUBLIC-CAREER-1',club:clean(t.name),country:clean(s.country),division:num(t.div),season:num(s.season),matches:num(j.count?.matches),wins:num(j.count?.wins),promotions:num(j.count?.promotions)};}
  function build(s){const r=snapshot(s);if(!r)return null;r.trophies=Array.isArray(s.managerCareer?.honours)?s.managerCareer.honours.length:0;r.sandbox=!!s.worldEditor2913?.simulation;r.partial=!!jLegacy(s);return r;}
  function jLegacy(s){return !s.journal171||s.journal171.legacy;}
- function text(r,en){return ['MF – Football World',`${r.club} | ${r.country}`,`${en?'Season':'Sezon'} ${r.season} · D${r.division}`,`${en?'Matches / wins / promotions / trophies':'Meciuri / victorii / promovări / trofee'}: ${r.matches} / ${r.wins} / ${r.promotions} / ${r.trophies}`,r.sandbox?'Sandbox':(en?'Career':'Carieră'),...(r.partial?[en?'Partial history':'Istoric parțial']:[]),en?'Self-reported · Not verified':'Date declarate · Neverificate'].join('\n');}
+ function text(r,en){return ['MF – Football World',`${r.club} | ${en?(root.MFI18n?.translate(r.country,'en')??r.country):r.country}`,`${en?'Season':'Sezon'} ${r.season} · D${r.division}`,`${en?'Matches / wins / promotions / trophies':'Meciuri / victorii / promovări / trofee'}: ${r.matches} / ${r.wins} / ${r.promotions} / ${r.trophies}`,r.sandbox?'Sandbox':(en?'Career':'Carieră'),...(r.partial?[en?'Partial history':'Istoric parțial']:[]),en?'Self-reported · Not verified':'Date declarate · Neverificate'].join('\n');}
  root.MFCommunity7=Object.freeze({build,text});
  if(typeof careerHTML!=='function'||typeof document==='undefined')return;
  const old=careerHTML;const en=()=>root.MFI18n?.getLanguage?.()==='en';

@@ -1,10 +1,16 @@
-# MF – Football World | 3.1 Seven Worlds RC8 — R16 candidat
+# MF – Football World | 3.1 Seven Worlds RC8 — R16.3
 
-R16 este un candidat local bazat pe R15.9; nu este o publicare confirmată. Versiunea publică poate fi diferită. Administrezi un club fictiv, îți poți fonda propria echipă și joci offline după prima încărcare completă. Carierele noi au 79 de asociații, 174 de ligi și 2.590 de cluburi. Interfața este disponibilă în română și engleză, cu părți din manual și unele mesaje încă în română.
+R16.3 este versiunea de producție din ramura `main`. Administrezi un club fictiv, îți poți fonda propria echipă și joci offline după prima încărcare completă. Carierele noi au 79 de asociații, 174 de ligi și 2.590 de cluburi. Interfața este disponibilă în română și engleză, cu manualul și interfața extinse în engleză; scenariile rare necesită verificări suplimentare.
 
 [Joacă pe GitHub Pages](https://bkm2026-web.github.io/manager-football/) · [Changelog](CHANGELOG.md) · [Dezvoltare și lansare](docs/development.md) · [Roadmap](docs/roadmap.md) · [Planul Google Play](docs/play-store.md)
 
 Pentru dezvoltare, folosește Node.js 24. Rulează `npm ci`, apoi `python3 -m http.server 8080` pentru a porni jocul local. Într-un checkout complet, rulează `npm test` din rădăcina repository-ului. Pentru o arhivă fără Git, `npm run test:archive` verifică static, testele unitare fără migrarea istorică și motorul; nu înlocuiește testele de migrare sau browser.
+
+R16.3 extinde localizarea la toate definițiile manualului, tactică, meci live, palmares, reguli și alte submeniuri. [Fișa de verificare](docs/r163-release.md).
+
+R16.2 corectează localizarea RO/EN a ecranelor principale și a numeroase submeniuri, inclusiv textele dinamice și sumele afișate. [Fișa de verificare](docs/r162-release.md).
+
+R16.1 extinde monitorizarea pieței și a economiei la toate asociațiile și diviziile carierei. Politicile financiare rămân neschimbate. [Audit și rezultate](docs/r161-release.md).
 
 MF-009 actualizează recrutarea cluburilor AI. Motivele tranzacțiilor sunt vizibile în **Piață → Transferuri AI**. [Detaliile patch-ului](docs/mf-009.md)
 

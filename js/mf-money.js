@@ -6,7 +6,8 @@
  const valid=c=>Object.prototype.hasOwnProperty.call(rates,c)?c:'EUR';
  let code='EUR';try{code=valid(root.localStorage.getItem(key));}catch(_){}
  function setCurrency(c){code=valid(c);try{root.localStorage.setItem(key,code);}catch(_){}return code;}
- function display(n,base,c=code){c=valid(c);if(c==='EUR'||!Number.isFinite(n))return base;const locale=root.MFI18n?.getLanguage()==='en'?'en-GB':'ro-RO';return base+' (~'+new Intl.NumberFormat(locale,{maximumFractionDigits:2,notation:'compact'}).format(n*rates[c])+' '+c+')';}
+ function englishEUR(n){const a=Math.abs(n),sign=n<0?'−':'',fmt=(v,d)=>new Intl.NumberFormat('en-GB',{maximumFractionDigits:d}).format(v);return sign+'€'+(a>=1e9?fmt(a/1e9,3)+'bn':a>=1e6?fmt(a/1e6,2)+'m':a>=1e3?fmt(Math.round(a/1e3),0)+'k':fmt(Math.round(a),0));}
+ function display(n,base,c=code){c=valid(c);if(!Number.isFinite(n))return base;const locale=root.MFI18n?.getLanguage()==='en'?'en-GB':'ro-RO';if(locale==='en-GB'&&typeof base==='string'&&/^[−-]?[\d.,]+(?: (?:mii|mil\.|mld\.))? €$/u.test(base))base=englishEUR(n);if(c==='EUR')return base;return base+' (~'+new Intl.NumberFormat(locale,{maximumFractionDigits:2,notation:'compact'}).format(n*rates[c])+' '+c+')';}
  root.MFMoney=Object.freeze({rates,key,display,setCurrency,getCurrency:()=>code});
  if(typeof module!=='undefined'&&module.exports)module.exports=root.MFMoney;
  if(!root.document)return;

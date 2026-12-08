@@ -32,6 +32,10 @@ Pentru extinderea auditului de motor poți genera un raport JSON separat de repo
 node scripts/check-engine.mjs --countries all --seasons 1 --seed 2917 --report /tmp/mf-audit.json
 ```
 
+## Audit economic global (R16.1)
+
+`npm run test:economy` verifică acoperirea, filtrarea transferurilor, perioadele parțiale, eșantioanele și filtrele de diagnostic. `npm run audit:economy -- --country CAN --profile master --seasons 3 --seed 2917 --report /tmp/mf-economy.json` rulează o carieră sintetică, cu checkpoint JSON după fiecare sezon. Pentru 10/25 sezoane și parametri, vezi [R16.1](r161-release.md). Nu înlocuiește testarea reală și nu reglează automat economia.
+
 ## PR și publicare
 
 1. Pornește de la `main` și deschide un PR separat pentru issue. Notează SHA-ul de bază, impactul asupra salvărilor și verificările executate.
