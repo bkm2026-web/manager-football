@@ -1,3 +1,14 @@
+## V 1.0 Beta · R16 · 8 decembrie 2026
+
+Build PWA `3.1-seven-worlds-rc8-master-integration-r11-3-r16`, integrat peste `36ec5b3` (R15.9). [Jocul în producție](https://managerfootballworld.com/)
+
+- Master: specialiștii AI pot fi reînnoiți la expirare când bugetul permite, fără a consuma angajarea nouă anuală. Se păstrează identitatea, nivelul, experiența și salariul; contractele active, limitele salariale, rezerva și pensionarea rămân respectate. Nivelurile și bonusurile sportive nu sunt recalibrate.
+- Manual: corectate regulile De la zero și sloturile, localizate în engleză șapte lecții de început și salvare/ajutor, inclusiv căutarea în acestea. Restul manualului rămâne parțial localizat.
+- README: catalog, editor și restaurare demo suspendate, drepturile deja activate și exportul explicate distinct. Plata rămâne dezactivată.
+- QA: suitele de reziliență cloud și offline sunt integrate în verificarea normală. `test:archive` separă explicit cazul fără istoric Git, iar `test:migration` rămâne obligatoriu în `npm test`. Scriptul de migrare R15.9 → R16 verifică exact sursa din arhiva de bază. Proba MON04 pentru 20 de activări și sezonul U23 este separată în două teste; aserțiunile rămân obligatorii.
+- Identificator PWA distinct și inventar regenerat. Cheile și formatul salvărilor, versiunea 1.0, catalogul, Google Drive/OAuth și Cloudflare păstrate.
+- Rezultatele verificărilor sunt consemnate în [fișa R16](docs/r16-release.md).
+
 ## V 1.0 Beta · R15.9 · 8 decembrie 2026
 
 Build PWA `3.1-seven-worlds-rc8-master-integration-r11-3-r15-8`, integrat peste `9d01186`. [Jocul în producție](https://managerfootballworld.com/)

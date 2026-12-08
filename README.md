@@ -1,19 +1,32 @@
-# MF – Football World | 3.1 Seven Worlds RC8
+# MF – Football World | 3.1 Seven Worlds RC8 — R16 candidat
 
-Beta disponibilă pe GitHub Pages. Administrezi un club fictiv, îți poți fonda propria echipă și joci offline după prima încărcare completă. Carierele noi au 79 de asociații, 174 de ligi și 2.590 de cluburi. Interfața este disponibilă în română și engleză, cu unele mesaje încă în română.
+R16 este un candidat local bazat pe R15.9; nu este o publicare confirmată. Versiunea publică poate fi diferită. Administrezi un club fictiv, îți poți fonda propria echipă și joci offline după prima încărcare completă. Carierele noi au 79 de asociații, 174 de ligi și 2.590 de cluburi. Interfața este disponibilă în română și engleză, cu părți din manual și unele mesaje încă în română.
 
 [Joacă pe GitHub Pages](https://bkm2026-web.github.io/manager-football/) · [Changelog](CHANGELOG.md) · [Dezvoltare și lansare](docs/development.md) · [Roadmap](docs/roadmap.md) · [Planul Google Play](docs/play-store.md)
 
-Pentru dezvoltare, folosește Node.js 24. Rulează `npm ci`, apoi `python3 -m http.server 8080` pentru a porni jocul local. Rulează `npm test` din rădăcina repository-ului. Testele pentru salvări istorice folosesc istoricul Git.
+Pentru dezvoltare, folosește Node.js 24. Rulează `npm ci`, apoi `python3 -m http.server 8080` pentru a porni jocul local. Într-un checkout complet, rulează `npm test` din rădăcina repository-ului. Pentru o arhivă fără Git, `npm run test:archive` verifică static, testele unitare fără migrarea istorică și motorul; nu înlocuiește testele de migrare sau browser.
 
 MF-009 actualizează recrutarea cluburilor AI. Motivele tranzacțiilor sunt vizibile în **Piață → Transferuri AI**. [Detaliile patch-ului](docs/mf-009.md)
+
+[Fișa de lansare R16 și verificările de acceptare](docs/r16-release.md)
+
+## Disponibilitate în buildul R16
+
+| Funcție | Stare |
+| --- | --- |
+| Carieră normală, 79 de asociații, Original/Master, salvare locală, export/import, joc offline | Disponibilă, fără activare demo. |
+| Drive | Disponibil pentru conectare; necesită internet, autorizare Google și verificare pe cont real. |
+| Ediții PRO/ULTIMATE/COMPLETE, instrumente avansate și produse deja deținute | Drepturile existente sunt citite local; accesul depinde de funcție. Instrumentele avansate păstrează accesul pentru edițiile eligibile deja activate. |
+| Activări noi și restaurare drepturi demo | Suspendate; magazinul este doar catalog. Exportul drepturilor rămâne disponibil. |
+| World Studio Full Control și activări noi de capital Sandbox | Suspendate în modul catalog, inclusiv pentru ediții activate anterior. |
+| Achiziții reale, licențe comerciale | Nelansate. Niciun checkout sau procesator de plată. |
 
 ## În joc
 
 | Ce vrei să faci | Unde găsești opțiunea |
 | --- | --- |
 | Schimbă tema interfeței | Alege una dintre cele șapte teme gratuite din selectorul **Temă interfață**, din meniul Club HQ sau din **Joc → Afișare**. |
-| Salvează activările demo | Ediția și produsele demo permanente se păstrează pe dispozitiv. În **Magazin MF**, folosește **Export demo** și **Restaurare demo** pentru a le muta. |
+| Salvează activările demo | Drepturile demo existente se păstrează local. În **Magazin MF**, **Export demo** este disponibil; **Restaurare demo** este suspendat în acest build. |
 | Alege politica economică | **Club → Responsabilități → Mandat**. Profilul și rezerva se salvează automat când le modifici. Se aplică cheltuielilor delegate. |
 | Urmărește progresul clubului | **Club → Responsabilități → Progresul clubului**. Aici vezi posturile vacante, investițiile prioritare și evoluția sezonieră. |
 | Consultă clubul, stadionul și palmaresul | **Meci** include modulele configurabile ale biroului. **Club → Patrimoniu** afișează datele din carieră. |
@@ -21,8 +34,8 @@ MF-009 actualizează recrutarea cluburilor AI. Motivele tranzacțiilor sunt vizi
 | Compară cluburi și efectele staffului | **Ligi → Fotbal mondial → Clasament mondial al cluburilor**. În **Club → Staff**, fișa fiecărui post arată efectul nivelului și costul următorului nivel. |
 | Fondează un club | Într-un slot liber, alege **Carieră nouă → Carieră liberă**. După dificultate și țară, apasă **Fondează** la pasul **Alege clubul**. |
 | Schimbă cariera sau mută salvarea | **Joc → Salvări și sloturi**. Aici găsești schimbarea slotului, importul și exportul. |
-| Deschide contul sau editorul | **Joc → Contul meu** pentru Google Drive. Pentru editor, activează **Full Control** ori **COMPLETE demo** din Magazinul MF, apoi deschide **Joc → World Studio Full Control**. |
-| Simulează un meci sau mai multe sezoane | **Simulează** pe cardul meciului pentru o etapă. Pentru 1, 5 sau 10 sezoane, activează o ediție PRO eligibilă în demo și deschide **Joc → Instrumente PRO → Simulare**. |
+| Deschide contul sau editorul | **Joc → Contul meu** pentru Google Drive. **World Studio Full Control** este suspendat în modul catalog, inclusiv pentru activări anterioare. |
+| Simulează un meci sau mai multe sezoane | **Simulează** pe cardul meciului pentru o etapă. Pentru 1, 5 sau 10 sezoane, **Joc → Instrumente PRO → Simulare** este disponibil numai dacă există deja o ediție eligibilă activată. Activările noi sunt suspendate. |
 | Consultă profilul global | **Club → Profil global**. Exportul JSON al profilului este separat de backupurile carierelor. |
 | Verifică versiunea și actualizările | Versiunea apare în **Joc → Despre joc**. Comanda **Verifică actualizările** este în **Joc → Salvări și sloturi**. În aplicația instalată, apasă **Actualizează** când apare notificarea. |
 | Raportează o problemă | **Joc → Despre joc → Raportează o problemă** sau **Ghid → Ajutor și feedback**. Poți partaja, copia sau descărca raportul ca să îl trimiți dezvoltatorului. |
@@ -54,9 +67,11 @@ MF-012 adaugă previzualizarea modificărilor și revenirea la denumirea implici
 - SUA, Mexic și Australia au ligi fără promovare automată între niveluri. Gibraltar, San Marino, Canada, Insulele Solomon și Papua Noua Guinee au un nivel în joc. [Regulamentele și diferențele pe asociații](docs/league-rules.md)
 - Cele 62 de cluburi românești din carierele noi au nume fictive bazate pe localități precum Viscri, Ciocănești, Șirnea și Gărâna. [Registrul catalogului](catalog/README.md)
 - Carierele existente păstrează universul și progresul cu care au fost create. O carieră din universul vechi poate afișa 63 de țări în **Ligi → Străine**.
-- Editor PRO demo, versiunea 1.0, Cloudflare, modul offline si configuratia Drive existente sunt pastrate. Niciun serviciu cu plata nu este adaugat.
+- Codul editorului demo este păstrat, dar accesul este suspendat în modul catalog. Versiunea 1.0, Cloudflare, modul offline și configurația Drive sunt păstrate. Niciun serviciu cu plată nu este adăugat.
 
-## Modificări din Preview 1 inițial
+## Arhivă istorică — Preview 1 (nu descrie buildul curent)
+
+### Modificări din Preview 1 inițial
 
 - Fluxul ResizeObserver din R3 pastrat; dialogul Contul meu are antet, continut derulabil si zona de stare separate.
 - Activarea cloud pentru un slot local inactiv fara schimbarea carierei curente; sincronizarea manuala proceseaza sloturile deja asociate. Se verifica slotul si revizia inaintea scrierii. Limita cloud de 4 MiB ramane.
@@ -64,7 +79,7 @@ MF-012 adaugă previzualizarea modificărilor și revenirea la denumirea implici
 - Validari pentru varste, contracte, potential, dubluri de imprumut si statistici; se accepta punctaj negativ din motive de sanctiuni. Nu este o certificare de securitate.
 - Adaptari ale programului, cupei, imprumuturilor si clasamentelor la o singura liga si la ligi cu dimensiuni diferite.
 
-## Stadiul Preview 1
+### Stadiul istoric Preview 1
 
 Catalogul extins este în lucru. Din cele 2.362 de denumiri, 1.604 sunt provizorii și fictive. Celelalte 758 provin din catalogul anterior și din liste curate manual, cu verificarea surselor și a posibilelor conflicte de nume încă în curs.
 

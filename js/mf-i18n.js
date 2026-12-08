@@ -1515,6 +1515,39 @@
   "Ipoteze și istoric": "Assumptions and history",
   "Cupe fictive pe confederații, simulate la finalul sezonului.": "Fictional confederation cups, simulated at the end of the season."
 });
+ // R16: essential onboarding and save/help manual lessons.
+ const MANUAL_EN=Object.freeze({
+  "Primii pași": "Getting started",
+  "Salvări și ajutor": "Saving and help",
+  "Cariera și dificultatea": "Career and difficulty",
+  "Alege întâi provocarea, apoi dificultatea, țara, clubul și numele. Confirmă rezumatul.": "Choose the challenge, then the difficulty, country, club and name. Confirm the summary.",
+  "Accesibil favorizează progresul și toleranța conducerii; Realist este echilibrat; Expert reduce progresul și cere rezerve financiare mai mari. Cariera liberă permite preluarea sau fondarea unui club în orice divizie jucabilă din țara aleasă. Clubul nou ocupă locul ultimei echipe din divizie; lotul și resursele sunt adaptate nivelului. De la zero începe cu un club fondat în ultima divizie disponibilă din țara aleasă; Salvarea clubului adaugă datorii; Generația de aur favorizează academia; Cariera mondială urmărește succesul internațional.": "Accessible favours progress and board tolerance; Realistic is balanced; Expert slows progress and requires larger financial reserves. In a free career you can take over or found a club in any playable division in your chosen country. A new club replaces the last team in that division; the squad and resources are adapted to its level. From Scratch starts with a new club in the lowest available division of your chosen country; Club Rescue adds debt; Golden Generation favours the academy; World Career aims for international success.",
+  "Alege Realist pentru prima carieră. Nu confunda dificultatea cu provocarea: sunt alegeri independente.": "Choose Realistic for your first career. Difficulty and challenge are separate choices.",
+  "Prima etapă": "First matchday",
+  "Pregătește echipa înainte să apeși butonul verde de jos.": "Prepare your team before pressing the green button at the bottom.",
+  "Verifică sponsorul, lotul, formația, condiția fizică și adversarul. Mesaje conține deciziile urgente. Butonul verde avansează calendarul, nu doar campionatul: poate urma o cupă sau o nouă repriză.": "Check the sponsor, squad, formation, fitness and opponent. Messages contains urgent decisions. The green button advances the calendar, not just the league: a cup match or the next half may follow.",
+  "Nu cheltui tot bugetul la început. Păstrează bani pentru salarii și contracte.": "Do not spend the entire budget at the start. Keep money for wages and contracts.",
+  "Salvare, import și export": "Save, import and export",
+  "Există trei sloturi locale gratuite de carieră; edițiile eligibile activate anterior pot avea șase. Jocul solo funcționează offline.": "There are three free local career slots; previously activated eligible editions may have six. Solo play works offline.",
+  "Salvarea folosește stocarea browserului, preferând IndexedDB unde este disponibil. Exportul comprimat .json.gz este copia portabilă; fișierele JSON vechi și codurile vechi se pot importa. Alt browser, altă adresă sau ștergerea datelor pot separa ori elimina salvările locale.": "Saving uses browser storage, preferably IndexedDB where available. A compressed .json.gz export is the portable backup; older JSON files and legacy codes can be imported. A different browser or address, or clearing site data, can separate or remove local saves.",
+  "Exportă înainte de actualizare, schimbarea telefonului sau ștergerea datelor. Nu considera salvarea locală un backup permanent.": "Export before updating, changing phones or clearing data. Do not treat local saving as a permanent backup.",
+  "Diagnostic și limite": "Diagnostics and limits",
+  "Diagnosticul simulează trei sezoane pe o copie.": "Diagnostics simulates three seasons on a copy.",
+  "Verifică integritatea bugetului, loturilor, competițiilor și ofertelor fără a avansa cariera reală. Nu demonstrează singur echilibrul economic sau realismul. Această ediție este solo; multiplayerul E19 este separat.": "It checks the integrity of finances, squads, competitions and offers without advancing your actual career. It does not by itself prove economic balance or realism. This edition is solo; E19 multiplayer is separate.",
+  "Dacă apare o eroare, exportă salvarea și notează sezonul, etapa și acțiunea care a produs-o.": "If an error occurs, export the save and note the season, matchday and action that caused it.",
+  "Salvarea carierei": "Saving your career",
+  "Așteaptă confirmarea „Salvat” și păstrează periodic o copie.": "Wait for the “Saved” confirmation and keep a periodic backup.",
+  "Poți exporta și importa cariere între dispozitive. Pentru edițiile PRO eligibile deja activate, simularea sezonului se poate anula înainte de finalizare.": "You can export and import careers between devices. With a previously activated eligible PRO edition, season simulation can be cancelled before it finishes.",
+  "Exportă o copie înainte de actualizare sau de schimbarea telefonului.": "Export a backup before updating or changing phones.",
+  "Asistentul și ajutorul contextual": "Assistant and contextual help",
+  "În centrul de comandă apar maximum trei priorități, în funcție de cariera ta.": "The command centre displays up to three priorities based on your career.",
+  "Asistentul verifică sponsorul, rezervele, fair-play-ul, titularii, oboseala, contractele și deciziile restante. Sugestiile sunt calculate din datele jocului, nu sunt comenzi automate. Butonul ? din subsecțiuni deschide explicații relevante fără să pierzi poziția pe ecran.": "The assistant checks the sponsor, reserves, financial fair play, starting eleven, fatigue, contracts and pending decisions. Suggestions are calculated from game data, not automatic commands. The ? button in subsections opens relevant explanations without losing your position on screen.",
+  "Rezolvă întâi problemele cu risc financiar sau sportiv. Nu schimba tactica doar pentru că ai pierdut un meci.": "Address financial or sporting risks first. Do not change tactics just because you lost a match.",
+  "Raportarea unei probleme": "Reporting a problem",
+  "Apasă Raportează o problemă în Joc → Despre joc sau în Ghid. Alege tipul și descrie situația.": "Select Report a problem in Game → About or in the Guide. Choose the type and describe the situation.",
+  "Poți include informații despre problemă și verifica raportul înainte de trimitere. Nimic nu se trimite automat.": "You can include information about the problem and review the report before sending it. Nothing is sent automatically.",
+  "Descrie problema și rezultatul așteptat, apoi trimite raportul dezvoltatorului.": "Describe the problem and expected result, then send the report to the developer."
+});
  const KEY='mf.global.language.v1';
  const normalize=value=>value==='en'?'en':'ro';
  const initial=(stored,browser)=>stored==='en'||stored==='ro'?stored:(String(browser||'').toLowerCase().startsWith('ro')?'ro':'en');
@@ -1522,6 +1555,7 @@
  try{lang=initial(root.localStorage.getItem(KEY),root.navigator?.language);}catch(_){lang=initial(null,root.navigator?.language);}
  function translate(value,locale=lang){
   if(locale!=='en'||typeof value!=='string')return value;
+  if(Object.prototype.hasOwnProperty.call(MANUAL_EN,value))return MANUAL_EN[value];
   if(Object.prototype.hasOwnProperty.call(EN,value))return EN[value];
   const patterns=[[/^(\d+) asociații$/, '$1 associations'],[/^(\d+) asociații · alege orice regiune$/, '$1 associations · choose any region'],[/^(\d+) divizii jucabile · (.+)$/,(_,n,r)=>n+' playable divisions · '+translate(r,locale)],[/^CARIERĂ (\d+) · PAS (\d+)\/6$/, 'CAREER $1 · STEP $2/6'],[/^CARIERA (\d+)$/, 'CAREER $1'],[/^Cariera (\d+)$/, 'Career $1'],[/^Pas (\d+) din 6$/, 'Step $1 of 6'],[/^Liga (\d+)$/, 'Division $1'],[/^Editează (.+)$/,(_,label)=>'Edit '+translate(label,locale)],[/^(\d+)\/100 · nivel inițial al clubului$/, '$1/100 · initial club rating']];
   patterns.push([/^(.+) · (\d+\/\d+|S\d+|\d+)$/,(_,label,suffix)=>translate(label,locale)+' · '+suffix]);

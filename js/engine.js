@@ -7211,18 +7211,43 @@ function masterSpecialistHire21(S,t,role,level,budget){
  const p=x?masterStaffTake21(S,x):masterStaffIdentity21(S,{name:FIRST[seed%FIRST.length]+' '+LAST[(seed>>>8)%LAST.length],age:32+seed%26,ageSeason26:S.season,experience:4+level*4,level});
  p.masterWage21=wage;p.until26=S.season+2;p.contract=3;(t.masterSpecialists21??={})[role]=p;return true;
 }
+// R16: renew affordable specialists without consuming the one new appointment per season.
+// Keep the existing 5% staff, 70% payroll and six-month reserve limits.
+function masterSpecialistBudget21(t){
+ const revenue=t.revenue;
+ if(!Number.isFinite(revenue)||revenue<=0||!Number.isFinite(t.money)||t.money<=0||recoveryDebt27(t)>0||t.c1Credit?.arrears>0)return 0;
+ return Math.max(0,Math.min(revenue*.05-masterSpecialistAnnualPay21(t),revenue*.70-aiPayroll178(t),2*Math.max(0,t.money-masterAIReserve21(t,revenue))));
+}
 function masterSpecialistSeason21(S){
  const m=masterStaffMarket21(S);if(m.specialistSeason===S.season)return;
  masterStaffPrune21(S);const essential=[...governEssential7,'fizio'];
  const clubs=[...S.teams,...S.foreign].filter(t=>t.id);
- // Release all expired contracts first, so later recruitment can use the shared pool.
- for(const t of clubs){for(const [role,p] of Object.entries(t.masterSpecialists21||{})){const years=Math.max(0,S.season-p.ageSeason26);p.age+=years;p.experience+=years;p.ageSeason26=S.season;if(p.age>=68||p.until26<=S.season){masterStaffRelease21(S,p,role,teamKey176(t));delete t.masterSpecialists21[role];}}}
- for(const t of clubs){const revenue=t.revenue;if(!Number.isFinite(revenue)||revenue<=0||!Number.isFinite(t.money)||t.money<=0||recoveryDebt27(t)>0||t.c1Credit?.arrears>0)continue;
- const current=t.masterSpecialists21||{},missing=essential.filter(k=>Object.hasOwn(STAFF,k)&&!current[k]);const roles=missing.length?missing:Object.keys(STAFF).filter(k=>!current[k]);
- roles.sort((a,b)=>masterStaffPriority21(b,masterAIAssetStrategy21(t))-masterStaffPriority21(a,masterAIAssetStrategy21(t)));
- // One appointment per season; no fictional revenue or direct match bonuses.
- const budget=Math.min(revenue*.05-masterSpecialistAnnualPay21(t),revenue*.70-aiPayroll178(t),2*Math.max(0,t.money-masterAIReserve21(t,revenue)));
- for(const role of roles)if(masterSpecialistHire21(S,t,role,1,budget))break;
+ const priority=(t,role)=>masterStaffPriority21(role,masterAIAssetStrategy21(t));
+ // Age existing personnel once. Retire at 68 and temporarily remove expiring terms
+ // from payroll, so renewals compete only for genuinely available capacity.
+ for(const t of clubs){
+  const expiring=[];
+  for(const [role,p] of Object.entries(t.masterSpecialists21||{})){
+   const years=Math.max(0,S.season-p.ageSeason26);p.age+=years;p.experience+=years;p.ageSeason26=S.season;
+   if(p.age>=68){delete t.masterSpecialists21[role];continue;}
+   if(p.until26<=S.season){expiring.push([role,p]);delete t.masterSpecialists21[role];}
+  }
+  // Retain identities, experience, level and wage when renewing. Essential roles first.
+  expiring.sort(([a],[b])=>Number(essential.includes(b))-Number(essential.includes(a))||priority(t,b)-priority(t,a));
+  for(const [role,p] of expiring){
+   if(52*p.masterWage21<=masterSpecialistBudget21(t)){
+    p.until26=S.season+2;p.contract=3;t.masterSpecialists21[role]=p;
+   }else masterStaffRelease21(S,p,role,teamKey176(t));
+  }
+ }
+ // Release/renew every club before recruiting from the shared market.
+ for(const t of clubs){
+  const budget=masterSpecialistBudget21(t);if(!(budget>0))continue;
+  const current=t.masterSpecialists21||{},missing=essential.filter(k=>Object.hasOwn(STAFF,k)&&!current[k]);const roles=missing.length?missing:Object.keys(STAFF).filter(k=>!current[k]);
+  roles.sort((a,b)=>priority(t,b)-priority(t,a));
+  // Preserve the established hiring pace and level; sporting effects and level
+  // progression require multiseason calibration, not an unmeasured R16 bonus.
+  for(const role of roles)if(masterSpecialistHire21(S,t,role,1,budget))break;
  }
  m.specialistSeason=S.season;
 }
