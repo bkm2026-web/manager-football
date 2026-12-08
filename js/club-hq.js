@@ -67,7 +67,7 @@
   function navButton() {
     if (!document.getElementById('hq-menu-open')) {
       const button=document.createElement('button');button.type='button';button.id='hq-menu-open';button.className='hq-menu-open';button.setAttribute('aria-label','Meniu complet Club HQ');button.setAttribute('aria-haspopup','dialog');
-      button.innerHTML=icon('menu')+'<span>Meniu</span>';button.addEventListener('click',()=>openMenu(button));
+      button.innerHTML=icon('menu')+'<span data-mf-static>Meniu</span>';button.addEventListener('click',()=>openMenu(button));
       document.getElementById('top').append(button);
     }
   }
@@ -121,7 +121,7 @@
         const edit=document.createElement('button');edit.type='button';edit.className='btn hq-primary hq-edit';edit.textContent='Personalizează navigarea';edit.addEventListener('click',()=>{editing=true;draw();});body.append(edit);
         for(const group of groups){const section=document.createElement('section');section.className='hq-menu-group';section.innerHTML=`<h3>${esc(group)}</h3><div class="hq-menu-grid"></div>`;for(const item of items.filter(x=>x[5]===group&&validItem(x))){const a=makeLink(item);a.addEventListener('click',e=>{if(!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey)dialog.close();});section.lastElementChild.append(a);}body.append(section);}
       } else {
-        body.innerHTML=`<p class="note">Alege între 1 și ${MAX} destinații. Ordinea se aplică pe telefon și desktop. Meniul complet rămâne disponibil.</p><div class="hq-favorite-order" aria-label="Ordinea scurtăturilor"></div><p class="hq-selected-count" aria-live="polite">${draft.length}/${MAX} selectate</p><div class="hq-choice-grid"></div><div class="hq-dialog-actions"><button type="button" class="btn ghost" data-hq-reset>Standard</button><button type="button" class="btn ghost" data-hq-cancel data-mf-static>Anulează</button><button type="button" class="btn hq-primary" data-hq-save data-mf-static>Salvează</button></div><p class="note" data-hq-note role="status"></p>`;
+        body.innerHTML=`<p class="note">Alege între 1 și ${MAX} destinații. Ordinea se aplică pe telefon și desktop. Meniul complet rămâne disponibil.</p><div class="hq-favorite-order" data-mf-translate-aria-label aria-label="Ordinea scurtăturilor"></div><p class="hq-selected-count" aria-live="polite">${draft.length}/${MAX} selectate</p><div class="hq-choice-grid"></div><div class="hq-dialog-actions"><button type="button" class="btn ghost" data-hq-reset>Standard</button><button type="button" class="btn ghost" data-hq-cancel data-mf-static>Anulează</button><button type="button" class="btn hq-primary" data-hq-save data-mf-static>Salvează</button></div><p class="note" data-hq-note role="status"></p>`;
         const order=body.querySelector('.hq-favorite-order');
         draft.forEach((key,i)=>{const item=lookup.get(key),row=document.createElement('div');row.className='hq-order-row';row.innerHTML=`<span><b>${i+1}.</b> ${esc(item[1])}</span><button type="button" class="btn ghost small" data-hq-move="${esc(key)}" data-hq-delta="-1" aria-label="Mută ${esc(item[1])} mai sus" ${i===0?'disabled':''}>↑</button><button type="button" class="btn ghost small" data-hq-move="${esc(key)}" data-hq-delta="1" aria-label="Mută ${esc(item[1])} mai jos" ${i===draft.length-1?'disabled':''}>↓</button>`;order.append(row);});
         for(const item of items.filter(validItem)){const label=document.createElement('label');label.className='hq-choice';const selected=draft.includes(item[0]);label.innerHTML=`<input type="checkbox" data-hq-choice="${esc(item[0])}" ${selected?'checked':''} ${selected&&draft.length===1||!selected&&draft.length>=MAX?'disabled':''}><span>${esc(item[1])}</span>`;body.querySelector('.hq-choice-grid').append(label);}
@@ -189,7 +189,7 @@
     const menu=view.querySelector('.st-command-menu');
     const entries=[['adversar','Adversar'],['calendar','Calendar'],['analiza','Analiză tactică'],['rezultate','Rezultate'],['schimbari','Schimbări live'],['simulare','Simulare rapidă']];
     const last=S.last?.mine;
-    const result=last?`<a class="hq-last-result" href="${esc(infoHref(infoRoute('meci','raport')))}" data-info-route><span><small>Ultimul meci</small><b>${esc(teamName(last.h))} ${esc(last.gh)}–${esc(last.ga)} ${esc(teamName(last.a))}</b></span><span aria-hidden="true">›</span></a>`:link('meci','raport','Meci live și raport','hq-shortcut');
+    const result=last?`<a class="hq-last-result" href="${esc(infoHref(infoRoute('meci','raport')))}" data-info-route><span><small data-mf-static>Ultimul meci</small><b>${esc(teamName(last.h))} ${esc(last.gh)}–${esc(last.ga)} ${esc(teamName(last.a))}</b></span><span aria-hidden="true">›</span></a>`:link('meci','raport','Meci live și raport','hq-shortcut');
     const body=`${result}<div class="hq-shortcut-grid">${entries.slice(0,2).map(([v,n])=>link('meci',v,n,'hq-shortcut')).join('')}</div><details class="hq-more-routes"><summary data-mf-static>Mai multe secțiuni</summary><div class="hq-shortcut-grid">${entries.slice(2).map(([v,n])=>link('meci',v,n,'hq-shortcut')).join('')}${link('mesaje','presa','Gazeta ligii','hq-shortcut')}${link('club','cariera','Profil manager','hq-shortcut')}</div></details>`;
     const el=tile('Centrul meciului',body,'','hq-hub');
     // All eight original match routes are reachable: tactics on the main card,

@@ -1,3 +1,35 @@
+## V 1.0 Beta · R15.5 · 8 decembrie 2026
+
+Build PWA `3.1-seven-worlds-rc8-master-integration-r11-3-r15-4`, integrat peste `ebbb7b7`. [Jocul în producție](https://managerfootballworld.com/)
+
+- Selecția română sau engleză se păstrează la reîncărcare. Schimbarea limbii redă interfața fără să reseteze datele introduse în formularul de carieră.
+- Traducerile acoperă mai multe controale, mesaje de meci, zone financiare și ecrane de salvare. Mesajele dinamice rămase se verifică separat.
+- Pachetul optimizează validarea și comprimarea salvărilor și refolosește formatul de salvare anterior.
+- În Node 24 au trecut 299 de verificări statice și 45 de teste țintite pentru localizare, interfață, offline și simularea Google Drive. Au trecut toate cele 76 de teste Master. În Chromium, limba s-a păstrat la reîncărcare online și offline, iar actualizarea PWA din R11 a păstrat cele trei cariere sintetice testate, inclusiv una Master. Sincronizarea cu un cont Drive real și instalarea pe un dispozitiv fizic rămân de verificat.
+
+## R15.1 - Romanian / English localization hotfix (candidate)
+
+- Persist explicit language selection independently of career state; stop mutation-driven resets of the native selector. Refresh rendered presentation on a language change, retaining wizard draft inputs.
+- Add 342 exact-label translations across two passes and mark additional source-owned static text, with targeted match controls and header patterns. Dynamic messages and other unrecognized text may still require localization.
+- Use distinct PWA release ID ending in r15-1; no changes to save schema or sporting formulas.
+- Validation: localization/interface tests, Master regression, static checks and simulated offline/cloud tests; real Chromium navigation blocked by environment policy.
+
+## R14.2 - PWA release identity (candidate)
+
+- Assign a distinct PWA release ID after R13 asset changes to prevent rejection of an update over the previous cache. Regenerate verified inventory; keep save schema, keys and engine unchanged. Browser and device validation remain outstanding.
+
+## R13.3 - Snapshot allocation optimization (candidate)
+
+- Release the raw JSON reference before packing and reuse the compact Blob for gzip. Preserve size limits and save format. Three snapshot samples per version: median 1330 to 1243 ms; process peak RSS 824508 to 493592 KiB. Identical compact and gzip hashes, fallback and Unicode roundtrip passed. Master 76/76; static 299/299. No browser or deployment validation.
+
+## R13.2c - Main save validation optimization (candidate)
+
+- Cache value type and filter forbidden keys by exact length. Ten differential fixtures match baseline; six paired validator measurements show median 683.39 to 663.98 ms. No schema change or deployment.
+
+## R13.2b - Validation traversal optimization (candidate)
+
+- Reduce temporary entry allocations and filter identifier key lengths before regex. Preserve validation rules and save format. Mixed single-sample benchmarks; Master run interrupted, R7/R8 17/17 and static 299/299 passed. No production deployment.
+
 ## V 1.0 Beta · R11 · 7 decembrie 2026
 
 Build `3.1-seven-worlds-rc8-master-integration-r11-3`, integrat peste `22e2fcf`. [Jocul în producție](https://managerfootballworld.com/)
@@ -6,6 +38,15 @@ Build `3.1-seven-worlds-rc8-master-integration-r11-3`, integrat peste `22e2fcf`.
 - Motorul verifică bugetul și comisioanele înainte de transfer. Dacă operațiunea eșuează, reface în memorie starea carierei. Jurnalele financiare verifică decontările la cent.
 - Au trecut 299 de verificări statice și 76 de teste Master. În Chromium, actualizarea din R10 QA3 a păstrat trei cariere sintetice, inclusiv una Master, iar o carieră Master a fost redeschisă offline după un meci.
 - Simularea Master din Canada a încheiat primul sezon și a trecut în sezonul al doilea. O salvare sintetică R10 QA3 din România a trecut din sezonul 3 în sezonul 4 sub R11. Sincronizarea prin Google Drive și simulările de 10 sau 25 de sezoane rămân de verificat.
+
+## V 1.0 Beta · R10 QA3 · 7 decembrie 2026
+
+Build `3.1-seven-worlds-rc8-master-integration-r10-qa3`, integrat peste `6af8eec`. [Jocul în producție](https://managerfootballworld.com/)
+
+- În profilul Master, decontarea transferurilor AI include clauzele eligibile de revânzare. Cluburile AI recrutează antrenori și specialiști cu contracte, iar salariile lor intră în buget. Factorul TV se actualizează la expirarea contractelor de trei sezoane.
+- Rundele europene deja încheiate sunt protejate împotriva rejucării și acordării repetate a premiilor. Bara de navigare se adaptează spațiului rămas sub antet pe ecrane joase.
+- Au trecut 299 de verificări statice și 64 de teste Master în Node 24. Am reluat checkpointul sintetic din România, seed 2917, și am confirmat trecerea din sezonul 3 în sezonul 4 și validarea salvării. Echilibrul pe 10 sau 25 de sezoane rămâne de verificat.
+- Chromium a verificat activarea Master, salvarea după un meci, reîncărcarea offline și actualizarea din R5 cu trei cariere sintetice, inclusiv una cu Master activ.
 
 ## R11.3 - Financial journal reconciliation (candidate)
 
@@ -39,15 +80,6 @@ Build `3.1-seven-worlds-rc8-master-integration-r11-3`, integrat peste `22e2fcf`.
 
 - Master AI paid transfer: allow buyer as sell-on beneficiary, with gross affordability retained and exact net cents in the journal and audit. Existing third-party events remain compatible.
 - New test covers netting, journal tampering and replay. User-initiated transfer atomicity and real browser/Drive acceptance remain open. Prior multiseason checkpoints apply only to the earlier engine hash; rerun required for final acceptance. No deployment.
-
-## V 1.0 Beta · R10 QA3 · 7 decembrie 2026
-
-Build `3.1-seven-worlds-rc8-master-integration-r10-qa3`, integrat peste `6af8eec`. [Jocul în producție](https://managerfootballworld.com/)
-
-- În profilul Master, decontarea transferurilor AI include clauzele eligibile de revânzare. Cluburile AI recrutează antrenori și specialiști cu contracte, iar salariile lor intră în buget. Factorul TV se actualizează la expirarea contractelor de trei sezoane.
-- Rundele europene deja încheiate sunt protejate împotriva rejucării și acordării repetate a premiilor. Bara de navigare se adaptează spațiului rămas sub antet pe ecrane joase.
-- Au trecut 299 de verificări statice și 64 de teste Master în Node 24. Am reluat checkpointul sintetic din România, seed 2917, și am confirmat trecerea din sezonul 3 în sezonul 4 și validarea salvării. Echilibrul pe 10 sau 25 de sezoane rămâne de verificat.
-- Chromium a verificat activarea Master, salvarea după un meci, reîncărcarea offline și actualizarea din R5 cu trei cariere sintetice, inclusiv una cu Master activ.
 
 ## R9 - Production compatibility
 
@@ -780,3 +812,17 @@ Persistent staff identities, free coach pool and recruitment hooks. Syntax check
 - Shared individual staff market extends to every existing RC8 role. AI clubs appoint at most one specialist per season, essential roles first, subject to payroll and reserves. Active contracts retain wages; expired staff return to the market. Master only.
 - Initial level 1, two-season expiry, 5% revenue specialist budget and 70% total payroll guard are provisional. No additional sporting effects.
 - Full season, browser, real Drive and offline acceptance remain outstanding.
+
+## R15.2 - localization audit candidate
+
+- Extended cloud, empty lists and editor history presentation localization; 39 new dictionary entries, six dynamic patterns. Release suffix r15-2.
+- QA: localization 15/15, Master 76/76, static 299/299, offline/cloud 17/17. Real browser and full dynamic localization remain unverified.
+
+## R15.3 - Dynamic localization
+
+- Localize inbox and finance ledger at display time; support current goal and set-piece commentary. PWA suffix r15-3.
+- Tests: localization 18/18, static 299/299, offline/cloud 17/17; browser and full Master regression not run.
+
+## R15.4 - Bilingual interface coverage
+- Add 93 dictionary entries and explicit presentation markers for 84 attributes, 72 form labels and 13 other literal elements. Observe changes to marked attributes and preserve original values on language switch.
+- PWA suffix r15-4; regenerate inventory. Localization 20/20, interface/onboarding 16/16, static 299/299, offline/cloud 17/17. No live browser or full Master regression in this stage. Coverage remains targeted.

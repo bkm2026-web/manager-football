@@ -1,12 +1,12 @@
-import {readFileSync} from 'node:fs';
+import {readFileSync,readdirSync} from 'node:fs';
 import vm from 'node:vm';
 const ctx=vm.createContext({});
 vm.runInContext(readFileSync(new URL('../js/mf-i18n.js',import.meta.url),'utf8'),ctx);
-const files=['engine.js','ui.js','club-hq.js','mf-store.js','world-editor.js','launch-hq.js'];
+const files=readdirSync(new URL('../js/',import.meta.url)).filter(f=>f.endsWith('.js')&&f!=='mf-i18n.js');
 const missing=new Map();let marked=0;
 for(const file of files){
  const source=readFileSync(new URL('../js/'+file,import.meta.url),'utf8');
- const pattern=/<(h[234]|th|summary|dt|button|p|label)\b([^<>]*?)>([^<>{}$]+)<\/\1>/g;
+ const pattern=/<(h[1-6]|th|summary|dt|button|p|label|span|small|b|strong|option|td|div|li|a|legend|caption)\b([^<>]*?)>([^<>{}$]+)<\/\1>/g;
  for(const m of source.matchAll(pattern)){
   const text=m[3].trim();if(m[2].includes('data-mf-static'))marked++;
   if(!/[ăâîșțĂÂÎȘȚ]/u.test(text))continue;
