@@ -1,12 +1,12 @@
 /* Manager Fotbal — cache of verified, complete PWA releases. */
 // BEGIN GENERATED PWA RELEASE
-const RELEASE = "3.1-seven-worlds-rc8-master-integration-r11-3-r20-c1";
-const SIGNATURE = "7b36102de2174364143f8a5fa6c2e4494b93a5347cdb6add7d78b67550becf0c";
+const RELEASE = "3.1-seven-worlds-rc8-master-integration-r11-3-r21";
+const SIGNATURE = "896c3bd33130459d09873073960bb38d158ff7832fbc0a70e510612ae68b4a4a";
 const ASSET_HASHES = {
   "privacy.html": "f9b60e405a124b9e8b8fadf87d06b2feb59b5308443c5b4d32eafbb959b6c602",
   "terms.html": "470e1e89820404051be72067171b6b3958a1af2a1ec9ca2e14d13f0e81fba5cf",
-  "index.html": "7fe67ab5c48621954ca0fc3255ea76f33fe32e54a81465854cf766ed375e137f",
-  "start.html": "7fe67ab5c48621954ca0fc3255ea76f33fe32e54a81465854cf766ed375e137f",
+  "index.html": "f492f273266de97f9d2b7e69743f5727baac631f9cee489366705581effa03b0",
+  "start.html": "f492f273266de97f9d2b7e69743f5727baac631f9cee489366705581effa03b0",
   "js/mf-global-rankings.js": "8165d4ec9452e8be081122dbf00e167f527aa0b3d3342c26baea2d0a50911b81",
   "css/mf-global-rankings.css": "e535e6a22ff63b31ddf376d4890d40569f1746d190d200e166241a7fa0584b7b",
   "js/mf-legacy.js": "59649bb5f945d70c422039f4c1f424bf432b42c974638cc599eaf420f50c9973",
@@ -18,18 +18,18 @@ const ASSET_HASHES = {
   "js/mf-office.js": "f61c8c58f993ee35d7b2aac94fd3e29beeee32baa756a99bd03623d0e1197654",
   "css/mf-office.css": "fb4ee1a754a0355c3d8f69eb1ce79c9f44725409db9787c410596aa2603c95b9",
   "css/game.css": "1dcc1ee21537a793dd8e4d5670e742927448f7acb846b84aee205d5ecc327af3",
-  "css/mf-interface.css": "a77cdede240bcb3cdc8316fd554474f7978a71cd7f9d0e261ba6849fa5152e5b",
-  "js/mf-interface.js": "d8dcb477aee4d1becc0da5646a749a9c73dcf16caedf43b36b1c6a9ffbe45ad3",
-  "js/mf-i18n.js": "0874c472c9f140e037c985694cb0c0d4bb5d29f3681618cf5b52349443b6ec88",
+  "css/mf-interface.css": "462b48be7e286892b05b4647baafdcd0fa0657cdf4ef885f0c58c3b223f775a4",
+  "js/mf-interface.js": "30777a1fae7129f8414bd3111e1c7f92e373ec3c60dabfbbd06895eb1ef3733f",
+  "js/mf-i18n.js": "028b73b23225189e9df2920a9a366fa5c9e5e1f99463ee9686fcebdf2e946fcf",
   "js/mf-money.js": "15554bb45cd146bf5ba3af8de01677a643a9f8731a879cd2fd781955194ab5f3",
   "js/mf-challenges.js": "d8a9db5e1ab30da0c34ed6b4f7966db6bcf2649bc367489a9e91e16568b2d49c",
-  "js/engine.js": "7f024f32b330b956db2f01e13ab869bdcc8d4a9f4112c85970af16366c5c700c",
-  "js/ui.js": "964634c09f06422975177c6068b4b98e9976d2a6cc29ac980073fa6a8b15279d",
+  "js/engine.js": "53cd9d639a3bde28c4b920513f4f8a90aa06ef6cd5542ee761fae585b87c658b",
+  "js/ui.js": "7d86c7b92504463b1e0db32fe668c755851b0f549c62ddc0eaf91f83ae29a064",
   "js/world-editor.js": "7685d85e7d2952ae6b12c3ae1e5bc3bba9d076fd7464fbe9d1d33231a1561d75",
   "js/drive-config.js": "70c6c806f00fce626162215e3d5f8ed788aac8de5e4b12225574dacf1bb43684",
   "js/stability.js": "e83f126f6f7ec705e1803987fdf0656d6688e2077a59ed9c7da985a9983e341a",
   "js/cloud-save.js": "c41d85e14da35c4e501457d6667df2de0880c796f0441dcfd76d3d1795b971a7",
-  "manifest.webmanifest": "c3511d71fa65b65b1c107d70d9f70c5bdfbd12ca719cdb2407fa80d19e8a056b",
+  "manifest.webmanifest": "af5452cd6e630a1619d94dc2940e975b2139e53738463cca257b05ac9b1c7fbf",
   "icon-192.png": "c0bda29287eb6557cdb1263edae92837f0f6944dc1ba7027b04e7b15cb603706",
   "icon-512.png": "1d26ce93e994da8a0fc277ea7e3efa0432ac97117c92002d27994d590e7967ac",
   "icon-maskable-512.png": "87b358d8ccc076bab9ae3aa34d5f4e7806c8d291effcd2170fc7b60e40954bb3",
@@ -44,7 +44,7 @@ const ASSET_HASHES = {
   "css/mf-store.css": "f1c422281a44d346b36814c2cde31556db2716073bbcb29e3b65d5ddf1732dbb",
   "js/mf-store.js": "fff49d0d6fd1b0d7617f4f8a63cfde1f6b076684e2ba4647421c2392b65bd4f7",
   "css/launch-hq.css": "6534b9c25fed2299c9f266f1d29aba3c3255d54867e26147c2cfb4512f927af1",
-  "js/launch-hq.js": "eeadeadceafc99408b2a1c946aae07d0d5f7b63f21129499b08bc972f28d89ec",
+  "js/launch-hq.js": "a2c869d7dc8f6945b7e886b9b6cd2a9dce70917b623d5624279ffb22af7e0dc9",
   "js/mf-profile.js": "94c52e2da3deff2b5ceb849d03179276d0ffbd41f93a857937e22d3e8c56e27d",
   "js/mf-community.js": "ff61d9b6935a9a51e5b62e90163e29cd1b78f5402354b01da5b7f22e0325a3e3"
 };

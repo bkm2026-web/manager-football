@@ -1,3 +1,14 @@
+## V 1.0 Beta · R21 beta publică · 8 decembrie 2026
+
+Build `3.1-seven-worlds-rc8-master-integration-r11-3-r21`, bazat pe R20-C.1. Doar interfață și localizare; motorul sportiv, economia, codec MF177, Drive și cheile de salvare nu sunt schimbate.
+
+- Bara de limbă, monedă și temă apare doar pe ecranul de start. În carieră, limba și moneda se schimbă din **Meniul jocului → Afișare**, lângă tema interfeței; controalele noi transmit valoarea selectoarelor existente.
+- Modul englez: 131 de texte și 45 de tipare care rămâneau în română (facilități, realizări, presă, analiza meciului, oferte, lot, profil), aplicate doar când tabelele existente nu traduc textul. Literele formei urmează limba: V/E/Î în română, W/D/L în engleză.
+- Club → Istoric: realizările blocate sunt pliate într-o listă (pagina scade de la ~6.800 px la ~1.800 px pe telefon).
+- Ecranul de start explică unde se salvează carierele și cum se păstrează o copie.
+- Ghidul rapid și manualul nu mai afișează „undefined” pentru lecțiile fără „Cum funcționează” sau „Decizie practică”.
+- QA: 300/300 static, 209/209 teste unitare (profil arhivă), motor ROU/ENG/CAN PASS, 53–56 de pagini (după țară) la 390 px în RO și EN și la 1.366 px, fără erori sau depășiri, 600 de click-uri aleatorii fără erori, salvare și reîncărcare identice, pornire offline. [Fișa R21](docs/r21-release.md).
+
 ## V 1.0 Beta · R20-C.1 candidat experimental · 8 decembrie 2026
 
 Build `3.1-seven-worlds-rc8-master-integration-r11-3-r20-c1`, bazat pe R20-C Audit. Fără publicare sau merge.

@@ -1,6 +1,6 @@
 # HANDOVER — Manager Football World
 
-**Stadiu:** R20-C.1 candidat experimental, 8 decembrie 2026, pe baza arhivei R20-C Audit (runtime R20-B), build PWA `3.1-seven-worlds-rc8-master-integration-r11-3-r20-c1`. SHA motor `7f024f32b330b956db2f01e13ab869bdcc8d4a9f4112c85970af16366c5c700c`, exact prototipul R20-C. R20-B moștenit rămâne experimental. Nu publica/merge fără aprobarea proprietarului. Chatul folosește pragul orientativ de 85%, nu un contor exact; acesta este checkpoint preventiv.
+**Stadiu:** R21 beta publică, 8 decembrie 2026, live pe managerfootballworld.com, build PWA `3.1-seven-worlds-rc8-master-integration-r11-3-r21`, pe baza R20-C.1. Schimbări doar de interfață și localizare, vezi `docs/r21-release.md`; motorul sportiv, economia, codec MF177, Drive/OAuth și cheile de salvare sunt neschimbate. Fișa istorică R20-C.1: R20-C.1 candidat experimental, 8 decembrie 2026, pe baza arhivei R20-C Audit (runtime R20-B), build PWA `3.1-seven-worlds-rc8-master-integration-r11-3-r20-c1`. SHA motor `7f024f32b330b956db2f01e13ab869bdcc8d4a9f4112c85970af16366c5c700c`, exact prototipul R20-C. R20-B moștenit rămâne experimental. Nu publica/merge fără aprobarea proprietarului. Chatul folosește pragul orientativ de 85%, nu un contor exact; acesta este checkpoint preventiv.
 
 ## Decizii de păstrat
 

@@ -1,4 +1,8 @@
-# MF – Football World | 3.1 Seven Worlds RC8 — R20-C.1 candidat
+# MF – Football World | 3.1 Seven Worlds RC8 — R21 beta publică
+
+**Beta publică**, live pe [managerfootballworld.com](https://managerfootballworld.com). Jocul este gratuit, rulează offline după prima încărcare și salvează carierele în browserul jucătorului; exportul sau Google Drive păstrează o copie. Raportările vin prin butonul „Raportează o problemă” din joc. [Fișa R21](docs/r21-release.md).
+
+R21 corectează ce ajungea la jucători după lansare: bara de limbă și monedă apare doar pe ecranul de start (în carieră, alegerile sunt în Meniul jocului → Afișare), texte rămase în română în modul englez, literele formei (W/D/L), lista de realizări de pe pagina Istoric și un câmp gol („undefined”) din ghidul rapid. Motorul sportiv, economia, formatul salvărilor și Drive nu sunt schimbate.
 
 R20-C.1 integrează corecția punctuală a celor 74 de bugete inițiale locale rotunjite la zero, în Original și Master. Carierele existente nu sunt recapitalizate; 2.516 bugete pozitive de catalog sunt identice. Candidat experimental, nu este aprobat pentru producție. [Fișa R20-C.1](docs/r20c1-release.md). R20-C a fost un pachet QA fără modificarea runtime-ului; [fișa istorică](docs/r20c-release.md).
 
