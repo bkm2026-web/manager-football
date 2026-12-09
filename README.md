@@ -1,0 +1,406 @@
+# Manager Football World — R23.6 / 1.0 Beta (candidat de staging)
+
+**Start small. Dream big. Conquer the football world.** Noul motor este primul pe pagina principală, cu trei cariere locale independente; modul clasic R22 rămâne accesibil prin scurtătură. Servește proiectul prin HTTP local (`python -m http.server 8080`), apoi `index.html`. Exportă periodic fiecare carieră; nu șterge datele browserului. Nu există migrare automată și R23 nu are încă sincronizare Drive. Înainte de downgrade, exportă toate sloturile; R23.5.1 afișează numai slotul 1. Candidat nepublicat, verificări reale de staging obligatorii. Vezi `docs/r236-release.md` și `HANDOVER.md`.
+
+---
+
+# Manager Football World — R23.5.1 (candidat)
+
+**Start small. Dream big. Conquer the football world.** Trei trepte europene, Supercupă, cinci cupe continentale și turneu mondial după titlul continental principal. Servește proiectul prin HTTP local (`python -m http.server 8080`), apoi `index.html` → card R23.5.1. R22 rămâne accesibil separat. Exportă backup compatibil înainte de test/downgrade: formatul mf-r23.5.1 nu este citit de versiunile anterioare; cupa R23.5 deja începută poate continua. Fără Drive pentru noul motor, fără publicare. Vezi `docs/r2351-release.md` și `HANDOVER.md`.
+
+---
+
+# Manager Football World — R23.5 (candidat)
+
+**Start small. Dream big. Conquer the football world.** Câștigă prima divizie pentru a intra în Cupa Mondială a Campionilor, turneu fictiv cu opt echipe și trei tururi. Servește proiectul prin HTTP local (`python -m http.server 8080`), apoi deschide `index.html` → card R23.5. Carierele R22 rămân accesibile separat. Exportă backup compatibil înainte de test/downgrade: formatul mf-r23.5 nu este citit de versiunile anterioare. Fără Drive pentru noul motor, fără publicare. Vezi `docs/r235-release.md` și `HANDOVER.md`.
+
+---
+
+# Manager Football World — R23.4 (candidat)
+
+**Start small. Dream big.** Piață simplă de jucători din primul sezon, două ferestre, un buget sportiv, comparații pe post, istoric de lot și progres vizibil. Servește proiectul prin HTTP local (`python -m http.server 8080`), apoi deschide `index.html` și cardul R23.4 → Piață. Exportă backup înainte de test/downgrade. R22 rămâne separat și accesibil; formatul R23.4 nu este citit de versiunile R23 anterioare. Fără Drive pentru noul motor, fără publicare. Vezi `docs/r234-release.md` și `HANDOVER.md`.
+
+---
+
+# Manager Football World — R23.3 (candidat)
+
+**Start small. Dream big.** Nucleu fotbalistic integrat în jocul existent, cu carieră pe sezoane, promovare/retrogradare, lot, recrutare simplă și meci cu intervenții la fiecare 15 minute sau joc rapid. Servește arhiva prin HTTP local (`python -m http.server 8080`), apoi deschide `index.html` și cardul R23.3. Carierele R22 sunt separate și rămân accesibile. Exportă cariera înainte de test; fără Drive pentru noul motor, fără publicare. Vezi `docs/r233-release.md` și `HANDOVER.md`.
+
+---
+
+# Manager Football World — R23.2 (candidat)
+
+Start small. Dream big. Reconstrucția pune fotbalul și cariera managerului înaintea administrației. Servește proiectul prin HTTP local (`python -m http.server 8080`), apoi deschide `index.html` și cardul R23.2. Poți continua pe sezoane, promova/retrograda, dezvolta lotul, recruta înainte de S2+ și restaura un export R23 într-un slot liber. R22 rămâne accesibil separat; nu șterge salvările. Candidat nepublicat, fără Drive nou și fără migrare R22. Vezi `docs/r232-release.md` și `HANDOVER.md`.
+
+---
+
+# R23.1 — candidat de reconstrucție
+
+**Start small. Dream big.** Managerul este protagonistul. Deschide proiectul prin server HTTP local și folosește cardul „Carieră managerială R23.1” din pagina carierelor. Este o probă integrată cu salvare locală separată, un sezon local, primul 11, tactică, pauză și raport. Nu înlocuiește sau convertește carierele R22. Vezi [fișa R23.1](docs/r231-release.md) și [carta de design](docs/r23-principii-de-design.md). Nu publica arhiva.
+
+---
+
+> **R23.0 — reconstrucție:** roadmap nou, centrat pe fotbal și simplitate. Vezi [inventarul și deciziile](docs/r23-reconstructie.md). Runtime R22 neschimbat; aceasta este o etapă de proiectare, nu o versiune nouă de joc.
+
+# MF – Football World | 3.1 Seven Worlds RC8 — R22 candidat de localizare
+
+**R22** este un candidat de localizare RO/EN bazat pe R21, fără publicare. [Fișa R22](docs/r22-release.md).
+
+**R21 beta publică** (conform documentației arhivei originale), live pe [managerfootballworld.com](https://managerfootballworld.com). Jocul este gratuit, rulează offline după prima încărcare și salvează carierele în browserul jucătorului; exportul sau Google Drive păstrează o copie. Raportările vin prin butonul „Raportează o problemă” din joc. [Fișa R21](docs/r21-release.md).
+
+R21 corectează ce ajungea la jucători după lansare: bara de limbă și monedă apare doar pe ecranul de start (în carieră, alegerile sunt în Meniul jocului → Afișare), texte rămase în română în modul englez, literele formei (W/D/L), lista de realizări de pe pagina Istoric și un câmp gol („undefined”) din ghidul rapid. Motorul sportiv, economia, formatul salvărilor și Drive nu sunt schimbate.
+
+R20-C.1 integrează corecția punctuală a celor 74 de bugete inițiale locale rotunjite la zero, în Original și Master. Carierele existente nu sunt recapitalizate; 2.516 bugete pozitive de catalog sunt identice. Candidat experimental, nu este aprobat pentru producție. [Fișa R20-C.1](docs/r20c1-release.md). R20-C a fost un pachet QA fără modificarea runtime-ului; [fișa istorică](docs/r20c-release.md).
+
+R20-B este un candidat experimental de calibrare bazat pe arhiva exactă R20-A (runtime R19.1). Introduce o limită salarială pentru contractele noi/reînnoite ale antrenorilor AI din Master. Contractele active, profilul Original și formatul salvărilor sunt păstrate. Candidatul nu este aprobat pentru publicare în main. [Fișa de verificare R20-B](docs/r20b-release.md). Versiunea publică poate fi diferită. Administrezi un club fictiv, îți poți fonda propria echipă și joci offline după prima încărcare completă. Carierele noi au 79 de asociații, 174 de ligi și 2.590 de cluburi. Interfața este disponibilă în română și engleză, cu manualul și interfața extinse în engleză; scenariile rare necesită verificări suplimentare.
+
+[Joacă pe GitHub Pages](https://bkm2026-web.github.io/manager-football/) · [Changelog](CHANGELOG.md) · [Dezvoltare și lansare](docs/development.md) · [Roadmap](docs/roadmap.md) · [Planul Google Play](docs/play-store.md)
+
+Pentru dezvoltare, folosește Node.js 24. Rulează `npm ci`, apoi `python3 -m http.server 8080` pentru a porni jocul local. Într-un checkout complet, rulează `npm test` din rădăcina repository-ului. Pentru o arhivă fără Git, `npm run test:archive` verifică static, testele unitare fără migrarea istorică și motorul; nu înlocuiește testele de migrare sau browser.
+
+R20 audit extinde simulările multianuale și compararea cohortelor, cu instrumente de diagnostic pentru salarii, loturi, staff și rezultate sportive. [Raport și reproducere](docs/r20-audit.md). Nu schimbă economia sau gameplay-ul.
+
+R19.1 corectează fluxul de raportare, navigarea juridică și localizarea diagnosticului. [Fișa de verificare](docs/r191-release.md).
+
+R19 optimizează codificarea/decodificarea MF177, separă sursa codec-ului și păstrează formatul salvărilor. [Fișa de verificare și benchmarkurile](docs/r19-release.md).
+
+R18 prioritizează continuarea carierelor, adaugă configurarea rapidă opțională și îndrumarea către primul meci. [Fișa de verificare](docs/r18-release.md).
+
+R16.4 repară cardurile de carieră, bara de meci și linkurile de navigare pe mobil și desktop. [Fișa de verificare](docs/r164-release.md).
+
+R16.3 extinde localizarea la toate definițiile manualului, tactică, meci live, palmares, reguli și alte submeniuri. [Fișa de verificare](docs/r163-release.md).
+
+R16.2 corectează localizarea RO/EN a ecranelor principale și a numeroase submeniuri, inclusiv textele dinamice și sumele afișate. [Fișa de verificare](docs/r162-release.md).
+
+R16.1 extinde monitorizarea pieței și a economiei la toate asociațiile și diviziile carierei. Politicile financiare rămân neschimbate. [Audit și rezultate](docs/r161-release.md).
+
+MF-009 actualizează recrutarea cluburilor AI. Motivele tranzacțiilor sunt vizibile în **Piață → Transferuri AI**. [Detaliile patch-ului](docs/mf-009.md)
+
+[Fișa de lansare R16 și verificările de acceptare](docs/r16-release.md)
+
+## Disponibilitate în buildul R19.1
+
+| Funcție | Stare |
+| --- | --- |
+| Carieră normală, 79 de asociații, Original/Master, salvare locală, export/import, joc offline | Disponibilă, fără activare demo. |
+| Drive | Disponibil pentru conectare; necesită internet, autorizare Google și verificare pe cont real. |
+| Ediții PRO/ULTIMATE/COMPLETE, instrumente avansate și produse deja deținute | Drepturile existente sunt citite local; accesul depinde de funcție. Instrumentele avansate păstrează accesul pentru edițiile eligibile deja activate. |
+| Activări noi și restaurare drepturi demo | Suspendate; magazinul este doar catalog. Exportul drepturilor rămâne disponibil. |
+| World Studio Full Control și activări noi de capital Sandbox | Suspendate în modul catalog, inclusiv pentru ediții activate anterior. |
+| Achiziții reale, licențe comerciale | Nelansate. Niciun checkout sau procesator de plată. |
+
+## În joc
+
+| Ce vrei să faci | Unde găsești opțiunea |
+| --- | --- |
+| Schimbă tema interfeței | Alege una dintre cele șapte teme gratuite din selectorul **Temă interfață**, din meniul Club HQ sau din **Joc → Afișare**. |
+| Salvează activările demo | Drepturile demo existente se păstrează local. În **Magazin MF**, **Export demo** este disponibil; **Restaurare demo** este suspendat în acest build. |
+| Alege politica economică | **Club → Responsabilități → Mandat**. Profilul și rezerva se salvează automat când le modifici. Se aplică cheltuielilor delegate. |
+| Urmărește progresul clubului | **Club → Responsabilități → Progresul clubului**. Aici vezi posturile vacante, investițiile prioritare și evoluția sezonieră. |
+| Consultă clubul, stadionul și palmaresul | **Meci** include modulele configurabile ale biroului. **Club → Patrimoniu** afișează datele din carieră. |
+| Caută jucători și sezoane | Caută după nume în lot, contracte și piață. În istoricul competițiilor poți filtra după sezon și club. |
+| Compară cluburi și efectele staffului | **Ligi → Fotbal mondial → Clasament mondial al cluburilor**. În **Club → Staff**, fișa fiecărui post arată efectul nivelului și costul următorului nivel. |
+| Începe rapid | **Carieră nouă → Configurare rapidă** preselectează Carieră liberă și Accesibil; alegi țara, clubul, managerul și confirmi. Poți reveni la orice pas. |
+| Fondează un club | Într-un slot liber, alege **Carieră nouă → Carieră liberă**. După dificultate și țară, apasă **Fondează** la pasul **Alege clubul**. |
+| Schimbă cariera sau mută salvarea | **Joc → Salvări și sloturi**. Aici găsești schimbarea slotului, importul și exportul. |
+| Deschide contul sau editorul | **Joc → Contul meu** pentru Google Drive. **World Studio Full Control** este suspendat în modul catalog, inclusiv pentru activări anterioare. |
+| Simulează un meci sau mai multe sezoane | **Simulează** pe cardul meciului pentru o etapă. Pentru 1, 5 sau 10 sezoane, **Joc → Instrumente PRO → Simulare** este disponibil numai dacă există deja o ediție eligibilă activată. Activările noi sunt suspendate. |
+| Consultă profilul global | **Club → Profil global**. Exportul JSON al profilului este separat de backupurile carierelor. |
+| Verifică versiunea și actualizările | Versiunea apare în **Joc → Despre joc**. Comanda **Verifică actualizările** este în **Joc → Salvări și sloturi**. În aplicația instalată, apasă **Actualizează** când apare notificarea. |
+| Raportează o problemă | **Joc → Despre joc → Raportează o problemă** sau **Ghid → Ajutor și feedback**. Poți partaja, copia sau descărca raportul ca să îl trimiți dezvoltatorului. |
+
+MF-015 adaugă deschiderea rapoartelor publice pe GitHub și reîncercarea salvării locale direct din formular. [Detaliile patch-ului](docs/mf-015.md)
+
+MF-010/011 adaugă progresul jucătorilor la **Lot → Antrenament** și aliniază navigarea pe mobil și desktop. [Detaliile patch-ului](docs/mf-010-011.md)
+
+MF-012 adaugă previzualizarea modificărilor și revenirea la denumirea implicită pentru elementul selectat în **Joc → Editor carieră → PRO demo**. [Detaliile patch-ului](docs/mf-012.md)
+
+În timpul carierei, deschide **Joc** din bara de sus sau din meniul complet Club HQ pe mobil. Din ecranul cu sloturi este disponibil **Meniu joc**. În **Club** găsești administrarea echipei, finanțele, facilitățile și identitatea clubului.
+
+## Patch-uri publicate
+
+- **MF-007 și MF-008** recalibrează economia și organizează cupele pe confederații în carierele noi. [Reguli, audit și limite](docs/mf-007-008.md)
+- **MF-006** introduce play-off și play-out în Liga 1 și Liga 2 pentru carierele noi, cu baraje tur-retur. [Regulamente și teste](docs/mf-006.md)
+- **MF-002, MF-003 și MF-005** aduc stări Google Drive pe slot, citirea mai rapidă a salvărilor și denumiri de club bazate pe localități GeoNames în carierele noi. Proprietarul a verificat salvarea Google Drive și transferul între două dispozitive reale. [Raport](docs/mf-002-003-005.md) · [Catalog și surse](catalog/README.md)
+- **MF-004** verifică toate cele 14 resurse înainte de actualizarea PWA, păstrează o copie offline anterioară și confirmă salvările locale înainte de activare.
+- **Meniul Joc** grupează contul, editorul, salvările, afișarea și versiunea.
+- **MF-001** confirmă salvarea după recitire, păstrează o copie IndexedDB anterioară și oferă reîncercare la eroare.
+- **MF-013** a introdus testele automate, verificarea PR-urilor și instrucțiunile de dezvoltare și lansare.
+
+[Vezi commiturile, publicările și testele fiecărui patch](CHANGELOG.md)
+
+## Catalog și compatibilitate
+
+- Carierele noi au 79 de asociații jucabile, 174 de ligi și 2.590 de cluburi. În România sunt 62 de cluburi în patru divizii (16/22/12/12). În **Ligi → Străine** apar 78 de țări, deoarece țara în care joci are propria secțiune.
+- 54 asociatii UEFA cu campionate proprii + 25 selectate pe celelalte continente. Liechtenstein nu primeste o liga nationala fictiva; FC Triesenberg apare in sistemul elvetian in universul fictiv.
+- SUA, Mexic și Australia au ligi fără promovare automată între niveluri. Gibraltar, San Marino, Canada, Insulele Solomon și Papua Noua Guinee au un nivel în joc. [Regulamentele și diferențele pe asociații](docs/league-rules.md)
+- Cele 62 de cluburi românești din carierele noi au nume fictive bazate pe localități precum Viscri, Ciocănești, Șirnea și Gărâna. [Registrul catalogului](catalog/README.md)
+- Carierele existente păstrează universul și progresul cu care au fost create. O carieră din universul vechi poate afișa 63 de țări în **Ligi → Străine**.
+- Codul editorului demo este păstrat, dar accesul este suspendat în modul catalog. Versiunea 1.0, Cloudflare, modul offline și configurația Drive sunt păstrate. Niciun serviciu cu plată nu este adăugat.
+
+## Arhivă istorică — Preview 1 (nu descrie buildul curent)
+
+### Modificări din Preview 1 inițial
+
+- Fluxul ResizeObserver din R3 pastrat; dialogul Contul meu are antet, continut derulabil si zona de stare separate.
+- Activarea cloud pentru un slot local inactiv fara schimbarea carierei curente; sincronizarea manuala proceseaza sloturile deja asociate. Se verifica slotul si revizia inaintea scrierii. Limita cloud de 4 MiB ramane.
+- In carierele extinse, progresul antrenamentului pana la 29 ani scade cu varsta; regulile vechi raman pentru carierele vechi.
+- Validari pentru varste, contracte, potential, dubluri de imprumut si statistici; se accepta punctaj negativ din motive de sanctiuni. Nu este o certificare de securitate.
+- Adaptari ale programului, cupei, imprumuturilor si clasamentelor la o singura liga si la ligi cu dimensiuni diferite.
+
+### Stadiul istoric Preview 1
+
+Catalogul extins este în lucru. Din cele 2.362 de denumiri, 1.604 sunt provizorii și fictive. Celelalte 758 provin din catalogul anterior și din liste curate manual, cu verificarea surselor și a posibilelor conflicte de nume încă în curs.
+
+Testele Chromium acoperă IndexedDB, instalarea service worker-ului, actualizarea și funcționarea offline. Validările rămase includ Android fizic, compatibilitatea cu 2.9.16 R3, catalogul final, calibrarea economiei, competițiile internaționale și simulările de 100–500 de sezoane. Pentru o carieră importantă, păstrează un export al salvării. [Teste și limite](docs/development.md) · [Rezultate istorice](docs/tests.md)
+
+---
+
+## Documentatia istorica R2/R3 (nu reprezinta instructiunile de instalare ale preview-ului)
+
+# Manager Fotbal 2.9.16 - Rural Football World (R2)
+
+Patch cumulativ complet (18 fisiere la radacina), bazat pe 2.9.15 Stability & Security S1. Motorul sportiv este identic cu cel din 2.9.15, cu exceptia numarului versiunii. Google Drive, Cloudflare, salvarea locala, PRO demo, versiunea 1.0 si interfata fara sunete sunt pastrate.
+
+
+## R2 - Corectie World Editor PRO
+
+- Ratingul actual si potentialul sunt afisate separat. Modificarea potentialului nu mareste instant ratingul, iar dezvoltarea depinde si de varsta. Regulile de antrenament nu sunt schimbate.
+- Dupa aplicare, editorul asteapta finalizarea scrierii locale si verifica valorile din copia confirmata a slotului; afiseaza valorile vechi/noi, o eroare explicita sau mesaj de lipsa a modificarilor. La esec exista buton de reincercare. Confirmarea este LOCALA, nu confirma incarcarea Google Drive.
+- Pe mobil, editorul ocupa ecranul; antetul si inchiderea raman vizibile, iar continutul deruleaza separat. Confirmarea ramane vizibila jos. Resetarea numelor nu apare in fila Jucatori.
+- Motorul sportiv, catalogul rural, formatul salvarilor, Google Drive, Cloudflare, PRO demo si 1.0 sunt pastrate. Numarul motorului ramane 2.9.16; identificatorul cache-ului si al paginii este R2.
+- Actualizare: incarca cele 18 fisiere, verifica deploymentul, deschide `start2916r2.html` si testeaza editorul. Dupa confirmare elimina `worldeditor2916r1.js`, `stability2916r1.js`, `style2913silent1.css`, `start2916.html`. Nu sterge datele site-ului; exporta inainte carierele importante.
+- Testare: Chromium izolat cu localStorage simulat, inclusiv recitire, eroare de scriere si retry; service worker si Drive simulate. IndexedDB real, telefonul fizic si Google Drive real nu sunt validate in R2.
+
+## Catalogul rural
+
+446 de cluburi standard din cele 17 tari jucabile primesc denumiri de sate, comune, catune si localitati rurale echivalente. Lista este explicita, in `worldeditor2916r2.js`, nu generata aleatoriu. Numele de localitati sunt reale, cu transliterari latine acolo unde este cazul; cluburile, loturile, siglele si rezultatele simulate sunt fictive si nu reprezinta cluburi reale sau afilierea acestora. Nu a fost realizata o verificare juridica exhaustiva a denumirilor rezultate; unele pot coincide cu cluburi reale. Inainte de publicarea comerciala, verifica denumirile si eventualele marci.
+
+| Tara | Cluburi | Format | Exemplu |
+|---|---:|---|---|
+| Romania | 62 | FC + localitate | FC Biertan |
+| Anglia | 40 | localitate + FC | Bibury FC |
+| Spania | 40 | localitate + CF | Patones CF |
+| Italia | 40 | AC + localitate | AC Castelmezzano |
+| Germania | 36 | FC + localitate | FC Ramsau bei Berchtesgaden |
+| Franta | 36 | FC + localitate | FC Gordes |
+| Brazilia | 24 | localitate + FC | Amarantina FC |
+| Argentina | 24 | CA + localitate | CA Villa Traful |
+| Mexic | 16 | localitate + CF | Real de Catorce CF |
+| SUA | 16 | localitate + SC | Peacham SC |
+| Japonia | 16 | FC + localitate | FC Shirakawa |
+| Coreea de Sud | 16 | localitate + FC | Hahoe FC |
+| Maroc | 16 | AS + localitate | AS Imlil |
+| Egipt | 16 | localitate + SC | Tunis SC |
+| Africa de Sud | 16 | localitate + FC | Nieu-Bethesda FC |
+| Australia | 16 | localitate + FC | Gundaroo FC |
+| Noua Zeelanda | 16 | localitate + AFC | Ōkārito AFC |
+
+- Denumirile sunt etichete de prezentare. Identificatorii interni, calendarele, loturile, ratingurile, bugetele si regulile competitiilor nu se modifica. Optiunile de alegere a clubului pastreaza valorile interne.
+- Carierele noi si cele existente cu catalogul rural activ folosesc noul catalog. Numele personalizate prin PRO au prioritate. Cluburile fondate de utilizator isi pastreaza numele; carierele vechi cu catalogul rural dezactivat nu sunt redenumite fortat.
+- Celelalte 604 cluburi standard din tarile nejucabile isi pastreaza schema fictiva, cu prefixul neutru FC in loc de MF. Nu fac parte din catalogul de localitati reale.
+- Abrevierile sunt conventii de denumire alese pentru joc, nu reguli nationale obligatorii.
+
+### Surse geografice consultate pentru selectie
+
+Selectia este manuala si include liste geografice, administrative si turistice. Nu a fost importata o baza oficiala unica de date; clasificarea administrativa actuala a fiecarei localitati si coincidentele de nume cu cluburi reale nu sunt verificate exhaustiv.
+
+- Romania: https://neamulromanesc.ro/sate/sibiu/ ; https://neamulromanesc.ro/sate/maramures/ ; https://sate-comune.ro/ghid-sate/tulcea/
+- Anglia: https://www.cotswolds.org/townsandvillages/ ; https://visitcotswolds.org/villages/
+- Spania: https://en.wikipedia.org/wiki/List_of_municipalities_in_Soria
+- Italia: https://borghi.cultura.gov.it/elenco-borghi/
+- Germania: https://de.wikipedia.org/wiki/Liste_der_Orte_im_Landkreis_Berchtesgadener_Land
+- Franta: https://www.les-plus-beaux-villages-de-france.org/fr/nos-villages/
+- Brazilia: https://www.ouropreto.mg.gov.br/transparencia/diario-publicacoes/3515 ; https://serro.mg.gov.br/portal/turismo/0/9/746/nossos-distritos
+- Argentina: https://buenosaires.tur.ar/pueblos-turisticos/ ; https://www.argentina.gob.ar/pueblos-autenticos
+- Mexic: https://merida.gob.mx/comisarias/
+- SUA: https://en.wikipedia.org/wiki/Caledonia_County,_Vermont
+- Japonia: https://en.wikipedia.org/wiki/List_of_villages_in_Japan
+- Coreea de Sud: https://en.wikipedia.org/wiki/List_of_townships_in_South_Korea
+- Maroc: https://en.wikipedia.org/wiki/List_of_municipalities,_communes,_and_arrondissements_of_Morocco
+- Egipt: https://townsvillages.com/egypt/faiyum-governorate/
+- Africa de Sud: https://en.wikipedia.org/wiki/Cederberg_Local_Municipality
+- Australia: https://www.yassvalley.com.au/explore/ ; https://www.snowymonaro.nsw.gov.au/Community/Welcome-to-the-Snowy-Monaro-Region/Local-History
+- Noua Zeelanda: https://teara.govt.nz/en/west-coast-places/print ; https://www.doc.govt.nz/parks-and-recreation/places-to-go/west-coast/places/okarito-area/
+
+## Instalare
+
+1. Exporta carierele importante. Inchide celelalte file si PWA. Nu sterge datele site-ului.
+2. Incarca toate cele 18 fisiere in radacina ramurii main si asteapta publicarea GitHub Pages.
+3. Deschide https://bkm2026-web.github.io/manager-football/start2916.html in acelasi browser. Confirma versiunea 2.9.16 si verifica o cariera existenta.
+4. Daca apare actualizarea, inchide celelalte ferestre, opreste simularea si foloseste butonul Actualizeaza. Dupa confirmare revino la adresa principala.
+5. Doar dupa confirmarea functionarii, elimina cele patru fisiere vechi: engine2915s1.js, worldeditor2914drive1.js, stability2915s1.js, start2915.html. Nu elimina drive2915s1.js, interface2915s1.js, drive-config2914g1.js, style2913silent1.css sau index1.0.html. Daca exista numai fisierele din 2.9.15 si noul patch, vor ramane 18 fisiere.
+
+## Teste ale reviziei R1
+
+- 446/446 optiuni de club randate si validate in asistentul de cariera, pentru toate diviziile din 17 tari; valori interne corecte, nicio eticheta standard lipsa.
+- Catalog de 1050 etichete standard, 446 din lista reala, fara duplicate si fara coliziuni ale cheilor interne; numele PRO au prioritate.
+- Migrare efectiva din 2.9.15: 1050 cluburi, identificatori, nume interne, divizii, lotul propriu, bugetul, sezonul si etapa identice; personalizarea PRO pastrata.
+- Redenumire in editorul PRO si afisare in antet verificate; joc, salvare, recitire, import, stergere slot si 8 cazuri de validare invalida verificate.
+- 104 randari ale meniurilor, mobil si desktop; workerul de simulare a avansat cariera; zero erori JavaScript observate in testele Chromium izolat.
+- Service worker simulat: 14/14 resurse, refuz al publicarii incomplete, fallback offline, separarea versiunilor, activare explicita. Testele simulate de conflict si salvare Google Drive au trecut.
+- Limite: IndexedDB, Web Locks, CSP si OAuth reale, actualizarea PWA si salvarea cloud pe GitHub Pages nu au fost retestate independent. Testele Chromium au folosit stocare si lock simulate. Nu a fost repetat auditul de 100 de sezoane; motorul este neschimbat, cu exceptia constantei de versiune. PRO ramane demonstrativ.
+
+## Istoric (documentatie anterioara, nu instructiuni pentru versiunea curenta)
+
+# Manager Fotbal 2.9.15 - Stability & Security (S1)
+
+Patch cumulativ complet pentru 2.9.14 Google Drive Beta 1. Include 18 fișiere la rădăcină. Versiunea 1.0, editorul PRO demonstrativ, configurația OAuth publică și Cloudflare au fost păstrate. Fără sunete și fără Supabase.
+
+## Instalare sigură pe GitHub Pages
+
+1. Exportă carierele importante și păstrează o copie a repo-ului anterior. Nu șterge datele site-ului.
+2. Închide toate celelalte file/ferestre Manager Fotbal, inclusiv aplicația PWA instalată.
+3. Extrage arhiva și încarcă toate cele 18 fișiere în rădăcina ramurii main, ideal într-un singur commit. Așteaptă confirmarea Pages în Actions.
+4. Prima dată deschide `https://bkm2026-web.github.io/manager-football/start2915.html` în același browser în care ai carierele. Această adresă nouă evită intrarea veche păstrată în cache de workerul 2.9.14. Confirmă că în Club > Setări și salvări apare Versiunea 2.9.15.
+5. Dacă apare butonul Actualizează, închide celelalte ferestre, oprește simularea și apasă-l. Jocul așteaptă finalizarea salvării locale înainte de a activa workerul pregătit. Apoi folosește adresa obișnuită a jocului.
+6. Verifică o carieră existentă și testează Google cu o carieră de probă. Nu șterge fișierele vechi până după această verificare.
+7. După confirmare, poți elimina engine2914drive1.js, interface2913clean1.js, drive2914g1.js și paginile temporare start2914.html, reparare-mf2914.html (dacă există). Nu elimina worldeditor2914drive1.js, drive-config2914g1.js sau style2913silent1.css: încă sunt dependențe. Păstrează start2915.html, necesar cache-ului actual.
+
+## Remedieri și limite
+
+- Service worker: intrarea HTML verificată online înainte de fallback offline; o versiune diferită nu se amestecă cu fișierele versiunii curente. Activarea este explicită, după salvare. Cache-ul actual conține 14 resurse. Se păstrează temporar și cache-ul precedent. Nu este necesară ștergerea IndexedDB sau localStorage.
+- Protecție la scriere: Web Locks în browserele compatibile; o singură filă 2.9.15 poate deschide și modifica carierele. Fallback cu lease local consultativ în browsere vechi, nu echivalent cu blocarea atomică. Versiunile anterioare nu respectă lock-ul; închide-le înainte de pornire. Ștergerea unui slot în curs de procesare blochează reutilizarea acestuia.
+- Salvări: așteptare până la golirea cozii; autosave folosește aceeași rutină de persistență ca importul. O copie autoritativă necitibilă este marcată indisponibilă, nu înlocuită automat cu o copie veche. Validarea limitează ratinguri/potențial, salarii, identificatori, dubluri în loturi și versiuni din viitor. Atributele HTML dinamice vizate sunt escapate; CSP limitează executarea scripturilor și handlerelor inline. Nu este audit de securitate exhaustiv.
+- Google Drive: se verifică revizia remote și când copia locală nu s-a modificat; se așteaptă salvarea locală înainte de upload; mesajele nu confirmă o copie nevalidată. Conflictele păstrează progresul local și copiile cloud. Recuperarea unei copii diferite necesită încă un slot local liber. Limita cloud este încă 4 MiB; limita decomprimată locală rămâne 64 MiB. Nu sunt introduse funcții cu plată sau modificări în Google Cloud.
+- Google OAuth real a fost confirmat de utilizator pe 2.9.14, nu retestat pe 2.9.15. Testează autentificarea, upload-ul și recuperarea reală după publicare. CSP, IndexedDB, Web Locks și Service Worker trebuie validate pe originea HTTPS reală; mediul de testare a blocat navigarea la server. Chromium izolat și simulările Node au folosit stocare, API și lock simulate. Nu promitem absența tuturor bugurilor. PRO rămâne demo.
+
+## Audit multisezon
+
+Anglia, dificultate Accesibil: 100 de sezoane finalizate, 3.909 meciuri ale clubului, zero erori structurale și zero avertismente la pragurile urmărite de laborator în această rulare. Testul s-a executat în Chromium izolat, fără modificarea salvărilor. Nu reprezintă o validare statistică a tuturor țărilor sau a 200 de sezoane.
+
+## Istoric (documentație anterioară, păstrată pentru referință)
+
+# Manager Fotbal 2.9.14 - Google Drive Cloud Save Beta 1
+
+Patch complet (16 fisiere). Inlocuieste propunerea Supabase; nu necesita SQL, server propriu, cheie secreta, Firebase, SMTP sau facturare. PRO ramane demo. Nu este inca un build comercial Android.
+
+## Configurare Google (proiectul manager-football-516520)
+
+- Google Drive API activat; Google Auth Platform External, Testing, contul de test adaugat la Audience.
+- Data Access: `https://www.googleapis.com/auth/drive.appdata` (singura permisiune ceruta de joc).
+- Client OAuth de tip Web application, Authorized JavaScript origins: `https://bkm2026-web.github.io` (fara calea repository-ului). Redirect URIs necompletate pentru fluxul Google Identity Services token/popup.
+- Client ID public este deja configurat in `drive-config2914g1.js`. Nu publica Client Secret si nu activa facturarea. Jocul nu modifica setarile proiectului Google Cloud.
+- Pentru testare, pastreaza modul Testing si adauga conturile de test dorite. Nu publica comercial pana la validarea serviciului si a cerintelor Google aplicabile.
+
+## Instalare
+
+1. Exporta carierele existente si pastreaza backup-ul repo-ului.
+2. Incarca toate cele 16 fisiere din pachet, preferabil intr-un singur commit. Daca actualizezi din Clean UI R1, elimina DUPA upload `engine2913clean1.js` si `worldeditor2913clean1.js`. Daca ai instalat anterior beta Supabase, elimina `engine2914cloud1.js`, `worldeditor2914cloud1.js`, `cloud-config2914.js`, `cloud2914.js`. Nu elimina resursele noi.
+3. Verifica Actions, inchide toate filele / aplicatia PWA si redeschide cu internet la adresa `https://bkm2026-web.github.io/manager-football/`. Nu sterge datele site-ului. Cache nou: `2.9.14-drive-beta1-analytics1`, 12 resurse locale.
+4. Testeaza cu o cariera noua inainte de a asocia o cariera importanta. Din ecranul principal sau Club -> Setari, deschide Contul meu, apasa Continua cu Google si aproba accesul. Foloseste un browser normal, nu un webview incorporat. Daca popup-ul este blocat, permite-l pentru site-ul jocului.
+5. In cariera: Contul meu -> Activeaza cloud. Asteapta confirmarea. Dupa modificari, foloseste Sincronizeaza acum si asteapta confirmarea inainte de a schimba dispozitivul.
+6. Pe al doilea dispozitiv, acelasi cont Google -> Continua pe acest dispozitiv, intr-un slot local liber. Nu se suprascrie un slot ocupat. Testeaza ca lotul, bugetul, sezonul si etapa sunt pastrate.
+
+## Comportament si protectii
+
+- Contul este optional. Jocul salveaza local in continuare; conexiunea sau scriptul Google nu sunt necesare pentru pornirea jocului. API-ul este incarcat la deschiderea contului, cu internet. Permisiunea drive.appdata nu permite accesul la fisierele personale obisnuite din Drive.
+- Tokenul OAuth sta numai in memorie si expira; la reincarcare, dupa inchidere sau expirare, utilizatorul trebuie sa se reconecteze cu Google. Nu exista refresh token sau parola stocata de joc. ID-ul Drive al contului este folosit pentru asocierea locala a slotului; schimbarea contului nu transfera automat cariera veche.
+- Trei sloturi locale si trei sloturi cloud; asocierea fiecarei cariere este explicita. Copiile sunt incarcate periodic dupa o salvare locala finalizata (incercare automata cel mult o data la doua minute, cand jocul este in prim-plan, plus reconectare/actiune manuala). Nu se garanteaza sincronizarea cand pagina este inchisa/suspendata. Recuperarea se face din meniu, nu automat peste o cariera locala.
+- Fiecare upload creeaza o revizie distincta cu parinte si SHA-256. Nu se actualizeaza in loc fisierul existent. Preflight verifica ultima revizie; daca doua dispozitive au continuat separat, se pastreaza ramurile, se afiseaza copiile distincte si sincronizarea se opreste. Nu se combina doua cariere. Daca vezi conflict, pastreaza local si recupereaza copia dorita separat. O copie anterioara recuperata este independenta si nu poate suprascrie direct cea curenta.
+- Se pastreaza ultimele 3 revizii confirmate pe un istoric liniar; versiunile vechi sunt eliminate numai daca sunt stramosi identificati, niciodata capetele unei ramificatii. Daca stergerea esueaza sau exista conflict, copiile raman. La 50 revizii pe slot uploadul este oprit pentru siguranta. Meniul permite recuperarea copiilor anterioare si stergerea tuturor copiilor online ale unui slot doar la confirmare; inchide celelalte dispozitive inainte. Nu se sterge salvarea locala. Export/import manual ramane disponibil.
+- Limita beta: 4 MiB de payload pe copie (aprox. 3 MiB GZIP dupa codarea base64), ca upload multipart sa ramana sub 5 MB. Carierele foarte mari raman locale si exportabile. Spatiul este al contului Drive al jucatorului; cotele Google si politicile sale pot evolua. Nu am activat billing sau configurat contul online.
+- Pe dispozitive partajate, deconectarea nu sterge sau ascunde salvarile locale; opreste doar accesul la Drive.
+
+## Validare si limite
+
+Vezi docs/tests.md. Testele au folosit Chromium izolat, stocare si Google OAuth/Drive REST simulate; service worker simulat in Node. Nu s-au efectuat autentificare Google reala, uploaduri reale in Drive, teste Android fizic, IndexedDB real, publicare GitHub sau verificare a facturarii. Trebuie pilotat cu doua dispozitive si doua conturi independente. Inainte de Play Store: autentificare nativa/browser compatibil, revocare si stergere date, politica de confidentialitate, validarea permisiunilor si OAuth, audit XSS/CSP, licenta PRO reala, teste de sincronizare si cariere mari. Nu este o certificare de securitate.
+
+Documentatie oficiala:
+- https://developers.google.com/identity/oauth2/web/guides/use-token-model
+- https://developers.google.com/workspace/drive/api/guides/appdata
+- https://developers.google.com/workspace/drive/api/guides/manage-uploads
+
+---
+
+## Istoric (instructiunile de instalare de mai jos nu se aplica reviziei curente)
+
+# Manager Fotbal 2.9.13 - Clean UI R1 (fara sunet)
+
+Pachet cumulativ complet, 14 fisiere, pornind de la Silent R1. Versiunea interna si formatul carierei raman 2.9.13. Nu este o versiune comerciala finala: PRO este in continuare demo gratuit, fara achizitii.
+
+## Instalare curenta
+
+- Exporta carierele si pastreaza un backup al repository-ului.
+- Publica toate cele 14 fisiere impreuna. Dupa instalare, elimina fisierele vechi inlocuite: `engine2913silent1.js`, `interface2913silent1.js`, `worldeditor2913a1.js`. Daca actualizezi direct din World Editor Analytics (inainte de Silent R1), elimina si resursele vechi `audio2912.js`, `engine2913a1.js`, `interface2913.js`, `style2913.css`. Nu elimina `style2913silent1.css` sau noile scripturi clean1.
+- Cache-ul este `2.9.13-clean1-analytics1` cu 10 resurse. Inchide toate filele / aplicatia PWA si redeschide cu internet dupa deployment. Nu sterge datele site-ului.
+- Versiunea pentru jucatori afiseaza setari grafice Standard / Performanta, salvare si acces offline, ajutor si feedback. Instrumentele de laborator si indicatorii de audit economic sunt ascunsi din interfata normala. Calculele si datele raman disponibile.
+- Pentru dezvoltare, deschide `?dev=1` la aceeasi adresa si acceseaza Ghid -> Laborator. Indicatorii economici reapar in Club -> Finante si Ligi -> Fotbal mondial. Acesta este un mod de afisare, nu o autentificare sau protectie comerciala.
+- Meniul Club -> Editor FREE / PRO ramane functional. Fara sunet, cu comentariu text si faze vizuale. Cloudflare si versiunea istorica 1.0 sunt pastrate.
+
+## Documentatie anterioara (istoric, nu instructiuni de instalare curenta)
+
+**Pachet cumulativ de test, pornind de la 2.9.12 R1. Nu publica aceasta revizie in Google Play: activarea PRO este un comutator demonstrativ, nu o achizitie reala.**
+
+## Instalare de test
+
+1. Exporta fiecare cariera existenta inainte de actualizare. Pastreaza arhiva R1.
+2. Recomandat: testeaza intai la o adresa separata. Incarca toate fisierele din pachet intr-un singur commit. Pentru actualizarea carierelor existente, mentine aceeasi origine/adresa si importa un backup daca este necesar. Nu sterge datele site-ului.
+3. Inchide toate filele vechi si redeschide jocul. Cache-ul se identifica prin 2.9.13-silent1-analytics1 si include 10 resurse active.
+4. Pe ecranul initial: FREE / PRO - Editor. In cariera: Club (hub principal) -> World Editor. Activeaza PRO demo pentru sesiunea curenta. Butonul FREE revine la modul gratuit; la reincarcare PRO este dezactivat.
+
+## Continut
+
+- FREE: aceleasi mecanici, 17 tari jucabile, 3 sloturi, import/export si sezoane nelimitate. Pentru cariere noi, cluburile standard primesc etichete de catune/sate imaginare, in stil local. Cele 17 cataloage jucabile au 446 de cluburi cu aliasuri distincte per tara; cluburile standard din restul universului au si ele aliasuri rurale. Nu este o baza verificata de sate/comune reale. Clubul fondat de utilizator isi pastreaza numele ales, conform mecanicii gratuite existente.
+- PRO demo: redenumirea cluburilor existente din cariera (inclusiv din strainatate), a etichetelor comune Liga 1–4, Cupa nationala, Supercupa si a celor trei cupe europene. Filtrare dupa tara sau nume. Nu se schimba regulile competitiilor. Denumirile diviziilor sunt momentan comune tuturor tarilor, nu separate pe fiecare tara.
+- Editarea numelui, ratingului si potentialului jucatorilor din lotul propriu, academie si loturile AI. Rating propriu 20–99; AI 40–94 (limitele motorului AI), potential intre rating si 99. Recalcularea valorii conform motorului; salariul si contractul nu se modifica. Jucatorii din operatiuni de transfer/imprumut sau decizii staff sunt blocati temporar. Editarea este blocata in meci si in simulare.
+- Identitatile interne de club si cheile competitiilor raman neschimbate; se folosesc aliasuri de prezentare. Initialele siglelor se adapteaza. Numele istorice ale jucatorilor raman instantanee, iar unele etichete prescurtate, tooltipuri si mesaje istorice pot pastra forma initiala. Editorul modifica o cariera, nu intreaga baza globala pentru cariere viitoare.
+- Salvarea contine metadate versionate `worldEditor2913`. Carierele R1 existente nu primesc retroactiv aliasuri rurale. Dupa modificari, cariera este marcata personalizata (identitate sau simulare), inclusiv in FREE; marcajul nu se sterge la resetarea aliasurilor. Realizarile standard ale jocului nu au inca un clasament separat. Resetarea numelor de cluburi/competitii nu anuleaza modificarile jucatorilor sau istoricul.
+- Nu exista Google Play Billing, server de licente, magazin, pret real, cont Google sau verificare comerciala. PRO demo este strict un control UI in memorie si poate fi ocolit de cineva care modifica JavaScript/salvarile. Nu este o protectie de plata. Urmatoarea etapa: integrare Android si entitlement verificat, restaurarea cumparaturii, validare offline si separarea editorului de test de buildul de productie.
+
+## Compatibilitate si prudenta
+
+Versiunea scrie release 2.9.13. Un export din aceasta versiune poate fi refuzat de importatorul 2.9.12, care respinge versiuni mai noi. Nu reveni la R1 folosind o cariera editata fara backup. Versiunile intermediare au fost eliminate din acest pachet; numai resursele active sunt incarcate de index. Nicio schimbare intentionata a algoritmilor de joc/economie; editarea ratingurilor afecteaza evident simularea acelei cariere.
+
+Vezi docs/tests.md pentru testele preview-ului si limitele lor. Istoricul intermediar ramane in istoricul Git si in exportul original al repository-ului.
+
+## Istoric: revizie Analytics 1 (inainte de Silent R1)
+
+- Beacon-ul Cloudflare Web Analytics furnizat de proprietar este inclus o singura data in `index.html`, ca modul asincron; nu intra in cele 11 resurse locale obligatorii ale service workerului.
+- Cache-ul are o versiune noua; fisierele engine2913a1.js si worldeditor2913a1.js au URL-uri noi, scripturile intermediare nefolosite fiind eliminate ulterior la curatenia repository-ului. Singurele schimbari in aceste doua scripturi sunt referintele cache/resurse si pornirea pregatirii cache-ului la DOMContentLoaded, independent de incarcarea beacon-ului. Formatul salvarilor si versiunea jocului raman 2.9.13.
+- Publica toate fisierele in acelasi commit pe GitHub Pages. Inchide toate filele jocului pentru activarea noului service worker; redeschide cu internet. Nu sterge datele site-ului.
+- Statisticile se vad in dashboard-ul Cloudflare, Web Analytics. Accesarile offline, cele blocate de extensii/browser si cele anterioare integrarii nu sunt contabilizate. Nu se introduc evenimente custom, urmarirea carierelor sau trimiterea salvarilor. Informeaza utilizatorii despre serviciul extern in politica de confidentialitate.
+- PRO ramane o demonstratie. Nu este o versiune publicabila comercial.
+
+## Istoric: repository curat — 2 decembrie 2026 (inainte de Silent R1)
+
+- `index.html`: versiunea activa 2.9.13 World Editor + Analytics 1, neschimbata impreuna cu toate cele 11 resurse din cache (inclusiv index.html) si `sw.js`. `audio2912.js` si `interface2913.js` sunt dependente active, chiar daca numele lor nu contin a1.
+- `index1.0.html`: prima versiune, prototipul original, pastrata la calea existenta. Singura modificare: cele trei chei de baza localStorage au prefixul `manager-fotbal-archive-1.0-` pentru a evita citirea, rescrierea sau stergerea salvarilor jocului actual. Vechile salvari 1.0 nu se importa automat in acest spatiu separat. Prototipul foloseste fonturi Google externe; nu face parte din cache-ul PWA actual.
+- `README.md` si `docs/tests.md`: documentatia versiunii active.
+- Publica modificarile si stergerile intr-un singur commit. Pastreaza repository-ul, branch-ul si calea de publicare. Exporta carierele inainte, inchide filele vechi si deschide din nou jocul online. Nu sterge datele site-ului. Linkurile directe catre versiunile intermediare eliminate nu vor mai functiona.
+- Curatenia nu schimba formatul salvarilor actuale, cache-ul existent sau tokenul Cloudflare. PRO este in continuare demo, nu o achizitie comerciala.
+
+
+## 2.9.16 R3 - Desktop Resize Fix
+
+- Hotfix de interfata peste R2: masurarea antetului si dock-ului este programata prin requestAnimationFrame, cu scriere CSS numai cand valorile se schimba.
+- Avertismentele specifice ResizeObserver raman in diagnosticul local o data pe pagina, fara banner rosu. Alte erori nu sunt filtrate.
+- Motorul sportiv si formatul salvarilor nu sunt modificate. Catalogul, editorul PRO, Google Drive si Analytics sunt pastrate.
+- Chromium izolat: comparatie R2/R3 la 16 configurari de viewport si 112 randari de meniu per versiune, cu modificari repetate de inaltime a antetului: 40 avertismente ResizeObserver in R2, 0 in R3; valori CSS corecte, datele carierei pastrate. Test explicit de avertismente: fara banner, o inregistrare de diagnostic; o eroare obisnuita ramane vizibila. Meci si salvare: trecute.
+- Limite: stocare simulata, nu retestare pe dispozitiv fizic sau deploy HTTPS; acest hotfix nu remediaza separat derularea dialogului cloud sau validarea extinsa a importului.
+- Instalare: toate fisierele din ZIP, apoi start2916r3.html. Dupa verificare, se pot elimina engine2916r1.js, interface2915s1.js, stability2916r2.js si start2916r2.html. Nu sterge datele browserului.
+
+
+## Conventie de denumire (repo1)
+
+- `js/`: module JavaScript cu nume permanente, in engleza.
+- `css/game.css`: stiluri; `docs/tests.md`: istoric de testare.
+- `index.html`: intrarea principala; `start.html`: intrare alternativa.
+- `start2917p1.html`: redirect pentru linkurile vechi; `index1.0.html`: versiunea originala.
+- Manifestul, iconitele si `sw.js` raman la radacina.
+- Fisierele folosesc lowercase/kebab-case, fara versiune in nume.
+- La fiecare release, actualizeaza `mf-release` si `?v=` din ambele pagini, `RELEASE` / `CACHE_SUFFIX` din `js/stability.js` si identificatorul/verificarea din `sw.js`. Daca apar resurse noi, actualizeaza ambele liste offline.
+- Nu modifica ID-urile de salvare, cheile IndexedDB/localStorage sau configuratia OAuth pentru o simpla redenumire.
+- Instructiunile istorice de mai sus pot contine cai vechi; nu sunt instructiuni pentru repo1.
+
+### Global Alpha 3
+From Scratch is available in all associations, starting in the lowest playable division. See CHANGELOG.md for tests and limitations.
+
+### Alpha 4C: expansion preview
+`catalog/global-expansion-preview.json` lists 19 proposed lower divisions (12 fictional placeholder clubs each), with stable prospective keys and initial ratings. The same inventory is generated by `globalExpansionInventory()` in the engine. This is development data, not playable content; existing careers and catalog remain unchanged. The provisional names do not represent verified localities.
+
+### Alpha 6 — From Village to World Champion
+In the From Scratch challenge, open Club > Career to see the founding-club journey. Milestones are recorded from the start of tracking and remain after relegation. No financial rewards. Unknown legacy origins are not reconstructed.
+
+### Alpha 7: Global Community
+Club / Career offers a public summary, native share or clipboard, and JSON export. Review club names before sharing. Reports are self-reported, not certified. No server, no shared challenge seeds or club import in this build.

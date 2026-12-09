@@ -1,0 +1,149 @@
+# HANDOVER — R23.6 / 1.0 Beta (prioritate actuală; restul documentului este istoric)
+
+**Start small. Dream big. Conquer the football world.** Fotbalul și managerul înaintea administrației. Aproximativ 10 jucători live: păstrează toate carierele, nu publica sau merge fără acord. Bază: arhiva completă R23.5.1 SHA-256 `405136a7db862e45c9d0bcf31f7bd20c92427103aa66c94c369acb3bb83dac9a`.
+
+R23.6 integrează pagina principală și 3 sloturi R23 independente (`mf.r23.1.preview.career`, `.2`, `.3`), cu cariera ocupată înaintea sloturilor libere, adversar/minut, scurtătură clasic, export/restore numai individual și ștergere confirmată. Nicio migrare automată și nicio schimbare de format. Recitirea scrierii, conflictele, blocarea update/writer, erorile de cotă și starea deteriorată sunt gestionate explicit. R22 engine SHA `53cd9d639a3bde28c4b920513f4f8a90aa06ef6cd5542ee761fae585b87c658b`, R23 match/career, codec, catalog, Drive/OAuth identice. R23 nu are Drive; exportă toate sloturile înainte de downgrade (R23.5.1 vede doar slotul 1). Nu șterge datele browserului.
+
+Probe Node 22.16.0: 347/347 static, 82/82 R23 (10 noi), 25/25 regresii R22 țintite, 8/8 offline VM, 8/8 upgrade VM pe resursele exacte R23.5.1/R23.6 (49/50 asset-uri), 53/53 Chromium izolat (16 noi + 37 regresii), zero erori de pagină. HTTP `ERR_BLOCKED_BY_ADMINISTRATOR`. Simularea cache-ului și a stocării NU validează PWA/browser/telefon/Drive reale. Node24, checkout Git, migrări și npm test integral, dispozitive, OAuth/Drive real, feedback rămân restante. Fișa `docs/r236-release.md`, dovezi `docs/r236-qa/`.
+
+**Pas concret R23.6.1:** îngheț funcțional; candidat de staging pe origine separată, checkout Git/CI integral, acceptanță reală pe telefon/desktop, păstrarea carierelor R22 și R23 la actualizare/offline/restart/rollback, cont Drive clasic autorizat; confirmare explicită privind backup-ul manual R23 sau integrare separată. Feedback voluntar cu date de test. Corectează problemele constatate, nu extinde economia. Publicare numai după poarta de lansare și aprobarea proprietarului. Citește `AGENTS.md`, `docs/r236-release.md` și carta de design.
+
+---
+
+# HANDOVER — R23.5.1 (prioritate actuală; restul documentului este istoric)
+
+**Start small. Dream big. Conquer the football world.** 1.0 Beta, fotbalul și managerul înaintea administrației. Aproximativ 10 jucători live: păstrează toate carierele, nu publica sau merge fără acord. Bază exactă: arhiva completă R23.5.
+
+R23.5.1 adaugă Liga de Elită (loc 1), Cupa Federațiilor (loc 2), Cupa Orizont (loc 3), Supercupa Europei (opțională după trofeu Elite/Federații), cinci cupe continentale pentru campioni naționali și Mondialul după trofeul continental principal. Meci unic, post-sezon, 8/4/2 echipe; adversari din ligile externe simulate, șase campioane continentale și două finaliste la Mondial. Calificări externe consultabile. Fără coeficienți sau administrație nouă. Format mf-r23.5.1 doar la intrarea într-un turneu nou; cupa veche directă R23.5 poate continua, apoi noile reguli. Cheia R23 păstrată, exportă backup compatibil înainte de downgrade. R22 engine SHA `53cd9d639a3bde28c4b920513f4f8a90aa06ef6cd5542ee761fae585b87c658b`, match R23, codec, Drive/OAuth, catalog identice.
+
+Probe Node22.16.0: static 339/339, 72/72 R23 (10 noi), 12/12 regresii R22 țintite, 37/37 Chromium izolat (14 noi + 23 regresii); 24 sezoane CAN/GIB/AND seed2026, 2.086 meciuri ligă (422 manager), 47 semnări, 1.900 instantanee domestice paritate R23.5, 12 turnee/72 meciuri (16 manager), 19 calificări externe, 112 roundtrip/replay. CAN trofeu continental S8 și semifinală mondială; GIB participări Orizont S4, Federații S6, finală Elite S8; AND promovare S5, Orizont S6, Elite S7. Trofeele europene/Supercupa verificate în fixture controlat, nu natural. HTTP BLOCKED (administrator); Node24/Git/migrări/npm test integral/PWA actualizare-rollback/offline/dispozitive/Drive și feedback real restante. Fișa `docs/r2351-release.md`, dovezi `docs/r2351-qa/`. Testele istorice R23.5 folosesc snapshot legacy pentru intrare, apoi motorul actual; scripturile vechi de parcurs/browser se rulează pe arhiva veche.
+
+**Pas concret R23.6:** candidat 1.0 Beta; închide extinderea funcțională, integrează și simplifică accesul, protejează carierele R22, gestionează sloturi R23 și export/restore, verifică PWA update/offline/rollback, mobil și Drive. Staging separat, backup cu acord, feedback voluntar de la jucători, plan rollback. Nu activa public fără aprobarea proprietarului. Citește AGENTS.md și carta de design.
+
+---
+
+# HANDOVER — R23.5 (prioritate actuală)
+
+**Start small. Dream big. Conquer the football world.** Proprietarul dorește 1.0 Beta, nu complexitate economică. Aproximativ 10 jucători live: păstrează carierele, nu publica sau merge fără acord. Bază exactă: arhiva R23.4.
+
+R23.5 adaugă Cupa Mondială a Campionilor fictivă, opțională după titlu în prima divizie, 8 campioane/6 regiuni, simulare externă rating-based, trei tururi, penalty-uri, meciuri cu același nucleu sportiv și comenzi `cup-*`. Cupa după campionat, stare/RNG/statistici separate, istoric persistent, fără efect domestic sau economic. Format mf-r23.5 numai după intrare, cheia veche neschimbată, exportă backup înainte de downgrade. R22 engine SHA `53cd9d639a3bde28c4b920513f4f8a90aa06ef6cd5542ee761fae585b87c658b`, match R23, codec, Drive/OAuth, catalog identice.
+
+Probe Node22.16.0: 339/339 static, 62/62 R23 (9 noi), 12/12 R22 țintit, 32/32 Chromium izolat (9 cupă + 23 regresii fără cupă), 20 sezoane naturale CAN/GIB/AND seed2026 cu 1.780 meciuri ligă, 356 user, 41 semnări, 845 instantanee identice R23.4 înainte de cupă; 3 turnee/21 meciuri, 3 user, 7 departajări, 21 roundtrip-uri. Titluri CAN S5, GIB S8, AND S7 după promovare S5; toate eliminate în sferturi final-runtime. Proba CAN finală preliminară a fost înlocuită după corecția seed-urilor internaționale; nu dubla. Victorie mondială doar fixture controlat. HTTP BLOCKED; Node24/Git/migrări/npm test integral/PWA actualizare-rollback/offline/dispozitive/Drive real și nou restante. Nicio validare a retenției. Fișa `docs/r235-release.md`, dovezi `docs/r235-qa/`.
+
+**Pas concret R23.6:** candidat 1.0 Beta, integrare și simplificarea accesului, protecția carierelor R22, sloturi R23 și export/restore, compatibilitate reală pe telefon, PWA update/rollback și Drive. Nu adăuga sisteme economice. Păstrează R22 accesibil și datele intacte, nu efectua migrare automată. Pregătește staging, checklist release, feedback voluntar de la jucători, plan rollback. Nu activa public fără aprobarea proprietarului. Citește AGENTS.md și carta de design.
+
+---
+
+# HANDOVER — R23.4 (prioritate actuală)
+
+**Start small. Dream big.** Obiectiv confirmat: 1.0 Beta, managerul ca protagonist, profunzime sportivă, simplitate administrativă și revenire voluntară. Aproximativ 10 jucători live: păstrează carierele, nu publica sau merge fără acord. Bază exactă: arhiva completă R23.3 a proprietarului.
+
+R23.4 adaugă Piață și recrutare din S1, ferestre în primele trei etape și trei la mijloc, opt candidați fictivi per fereastră, un buget EUR de sezon, filtru și comparație, înlocuire pe același post (18 jucători), jurnal și statistici ale plecărilor. Vizitarea nu modifică salvarea/RNG. Prag minim 20.000 pentru alocările noi, alocările legacy strict la valoarea rămasă. Fără contabilitate, vânzări, negocieri, staff sau efecte sportive noi. `market-sign` activează formatul mf-r23.4 și dezactivează vechile oferte/buget, nu îl creează la citire. Cheia R23 păstrată, formatul nou nu este citit de R23.3; exportă backup compatibil înainte de test. R22 engine SHA `53cd9d639a3bde28c4b920513f4f8a90aa06ef6cd5542ee761fae585b87c658b`, R23 match, codec, Drive/OAuth, cloud și catalog identice.
+
+Probe Node22.16.0: static 339/339, 53/53 R23 (11 noi), 12/12 R22 țintite, 23/23 Chromium izolat (12 piață + 11 touchline), 237 fondări (79 × 3 seed-uri), 1.896 oferte, minim 6 accesibile în eșantion; 366 stări/6 sezoane paritate fără semnări față de R23.3; 9 sezoane cu recrutare, 168 meciuri manager, 900 meciuri ligă, 17 recrutări (8 la mijloc), 857 roundtrip-uri, goluri/minute și buget reconciliate. HTTP BLOCKED (administrator). Node24, Git, npm test integral, PWA upgrade/rollback, dispozitive, Drive real/nou și migrare istorică restante. Nicio validare reală a retenției. Fișa `docs/r234-release.md` și dovezi `docs/r234-qa/`.
+
+**Pas concret R23.5:** competiții internaționale simple, calificare câștigată prin rezultate, calendar și parcurs credibil spre gloria internațională. Nu relua audituri economice sofisticate; păstrează formulele și salvările sportului, explică regulile simplificate și verifică conflictele de calendar. Apoi beta gate: mod clasic accesibil, RO/EN, offline, export/restore și testare reală update/rollback/PWA/Drive pe telefon, feedback voluntar al jucătorilor. Fără publicare. Citește AGENTS.md și carta de design.
+
+---
+
+# HANDOVER — R23.3 (prioritate actuală)
+
+**Start small. Dream big.** Obiectiv confirmat: 1.0 Beta cu utilizatorul ca manager de fotbal, revenire voluntară și simplitate. Aproximativ 10 jucători live: păstrează carierele lor, nu publica sau merge fără acord.
+
+R23.3 adaugă meci în intervale de 15 minute și intervenții la 15/30/45/60/75, avans rapid opțional, planul activ distinct de planul pre-meci, 5 schimbări totale, feedback înainte/după din jurnal (nu cauzalitate), contribuții și context de revenire. Formulele sportive și parcursul rapid sunt identice cu R23.2. Meciurile AI fără reacție tactică nouă. `js/r23-match.js`, `js/r23-career.js`, `js/r23-manager-ui.js`, `css/r23-manager.css`. R22 engine SHA `53cd9d639a3bde28c4b920513f4f8a90aa06ef6cd5542ee761fae585b87c658b`, Drive/codec neschimbate. Cheia R23 păstrată; format mf-r23.3 doar după comanda explicită de meci segmentat, nu la citire; exportă backup înainte de downgrade. Nu importa R22 în slotul R23. Nu declara compatibilitate cu versiunea R23.2 în sens invers pentru formatul 3.
+
+Probe Node22.16.0: static 339/339, R23 42/42 (12 noi), R22 țintit 12/12, 11/11 Chromium nou +14/14 anterior, 366 instantanee rapide identice cu arhiva R23.2, șase sezoane segmentate AND2026/ROU42/CAN2917 (112 user, 600 meciuri ligă, 336 intervenții, 560 roundtrip-uri). Capturi și rapoarte `docs/r233-qa/`, fișa `docs/r233-release.md`. Nu sunt probe ale retenției sau calibrării. HTTP/PWA real, dispozitive, Drive nou/real, Node24, migrări istorice și npm test integral restante. Nicio publicare.
+
+**Pas concret R23.4:** recrutare simplă și buget din S1, o decizie clară pentru lot; posibilități minimale de îmbunătățire a lotului în sezon fără administrare de contracte individuale complexe. Păstrează jucătorii și identitatea, verifică ce înțelege managerul, nu adăuga sistem economic sofisticat. Apoi competiții internaționale minimale și candidat beta cu mod clasic accesibil, RO/EN, offline, export/restore și verificare reală update/rollback. Nu extinde automat simularea economică, nu publica, declară numai probe executate. Citește AGENTS.md și carta de design.
+
+---
+
+# HANDOVER — R23.2 (prioritate actuală)
+
+Decizia proprietarului: continuăm spre 1.0 Beta, jocul actual este live cu aproximativ 10 jucători. Nu reseta, nu suprascrie și nu publica fără acord. **Start small. Dream big.** Cariera managerului și dorința voluntară de a continua sunt prioritare, nu economia perfectă.
+
+R23.2 adaugă continuitate pe sezoane, piramidă națională (reguli uniforme top/bottom 2), dezvoltare/îmbătrânire, istoric, recrutare opțională din S2 cu un buget simplu și import în slotul R23 liber. Nucleul de meci R23.1 și motorul R22/Drive sunt identice. Cheia R23.1 păstrată; extensia mf-r23.2 apare la sezon nou, fără migrare automată. R22 accesibil separat, fără conversie sau pierdere. Vezi `docs/r232-release.md` și `docs/r232-qa/`.
+
+Probe executate: static 339/339, R23 30/30, regresii R22 12/12, 14/14 Chromium izolat cu stocare simulată, 15 sezoane complete (1.518 meciuri în liga activă) și 79 tranziții controlate de asociație. AND promovare naturală S4 în politica automată de test. Node22.16.0. Nu sunt probe ale retenției, PWA/Drive fizic, Node24 sau migrări istorice. Nicio publicare.
+
+**Pas concret R23.3:** experiența meciului și feedback-ul deciziilor managerului; ecran de revenire cu obiective, parcurs și jucători, fără birocrație. Apoi recrutare/finanțe simple din primul sezon și competiții internaționale minimale. Prioritizăm beta jucabilă, protejarea celor zece cariere existente, test pe telefon și rollback. Nu extinde automat simularea economică. Nu schimba main fără aprobare. Citește AGENTS.md și carta de design.
+
+---
+
+# HANDOVER — R23.1 (prioritate actuală)
+
+9 decembrie 2026. Proprietarul a confirmat că Manager Football World este despre **utilizatorul ca manager de fotbal**, nu patron/contabil. „Start small. Dream big.” Fondarea clubului oferă identitatea și începutul unei cariere; managerul decide primul 11, tactica, schimbările, dezvoltarea lotului și recrutarea. Jocul ajută prin recomandări opționale și clare. Succesul se câștigă, revenirea este voluntară. Vezi `docs/r23-principii-de-design.md`.
+
+**R23.1 candidat integrat**: deschide `index.html` prin server HTTP local, cardul „Carieră managerială R23.1”. Nucleu nou `js/r23-match.js`, `js/r23-career.js`, `js/r23-catalog.js`, interfață `js/r23-manager-ui.js` + CSS. 79 asociații din catalog, o ligă locală tur-retur, club nou la nivelul minim, 18 fotbaliști, 4–3–3, tactici, două reprize, schimbări la pauză, clasament și progres. Schimbările din meci nu suprascriu planul pre-meci. Salvare locală izolată `mf.r23.1.preview.career`, export JSON, fără import sau Drive pentru noul slot. Nicio migrare. R22 rămâne accesibil, SHA motor `53cd9d639a3bde28c4b920513f4f8a90aa06ef6cd5542ee761fae585b87c658b`. Fișa `docs/r231-release.md`.
+
+Verificări Node22.16.0: static 339/339, 19/19 R23.1, 19/19 regresii R22 țintite, catalog 79/174/2590 verificat, două sezoane locale ROU/AND complete. Chromium HTTP BLOCKED `ERR_BLOCKED_BY_ADMINISTRATOR`, fallback DOM cu stocare simulată 10/10, zero page errors, capturi și export nativ. Nu declara PWA/Drive/Android, Node24 sau migrări validate. Probă experimentală, nu motor complet. Niciun efect financiar nou, nu există progresie permanentă a jucătorilor/promovare/sezon2 sau univers simultan complet.
+
+**Pas concret R23.2:** validează întâi parcursul de manager (proprietarul și utilizatori reali), apoi îmbunătățește motorul de meci: ritmul, opțiunile tactice cu compromis, intervențiile și feedback-ul. Nu crea o simulare economică sofisticată, nu reintroduce funcțiile eliminate doar pentru că existau. R23.3 dezvoltare lot și continuitate sezoane/promovare. Protejează R22 și datele, RO/EN, offline, acces gratuit. Fără publicare sau merge fără aprobarea proprietarului.
+
+Prompt: „Continuă din R23.1, citește AGENTS.md, HANDOVER.md, docs/r231-release.md și docs/r23-principii-de-design.md. R23.2: managerul pe banca tehnică, decizii sportive, claritate și revenire voluntară. Lucrează în același joc, nu alt prototip autonom. Nu modifica carierele R22 și nu publica. Declară doar probele executate.”
+
+---
+
+# HANDOVER — R23.0 (prioritate actuală)
+
+Decizie explicită a proprietarului: reset de motor pornind din R22, simplificare radicală chiar prin eliminarea funcționalităților, pentru experiența fotbalistică și revenirea voluntară la joc. Nu continua automat R21-D.2.1, economiile experimentale sau F1 ca produs separat.
+
+Bază: `MF-Football-World-R22-complet.zip`, 583 fișiere. SHA-256 motor efectiv `53cd9d639a3bde28c4b920513f4f8a90aa06ef6cd5542ee761fae585b87c658b`. Nu presupune identitate cu amprentele R20 din istoricul de mai jos. R23.0 este numai inventar și proiectare, nu motor modificat. `docs/r23-reconstructie.md` conține inventarul (23 sisteme), propunerile de eliminare/simplificare, arhitectura și criteriile de experiență. Node v22.16.0, `npm run check:static` 300/300 pe R22; nu s-au rulat simulări noi sau probe browser/Drive. Nicio publicare.
+
+**Pas concret R23.1:** construiește în același proiect prima secțiune verticală: club din catalogul R22 și lotul său de joc, titulari/tactică, meci cu intervenții, raport, clasament și salvare/continuare. Nucleu nou modular, nu refolosire a întregului motor economic și nu joc HTML autonom. Candidat cu salvare de test izolată; nu suprascrie, nu migra automat și nu șterge salvări, chei, datorii, contracte sau identități existente. Păstrează R22 accesibil până la conversie sigură, RO/EN, offline, Drive și acces gratuit. Citește AGENTS.md. Nu schimba main și nu publica fără acord. Declară doar probele efectuate.
+
+**Prompt de continuare:** „Continuă Manager Football World din R23.0, cu arhiva R22 și `docs/r23-reconstructie.md`. Începe R23.1 în proiectul existent: nucleul sportiv și bucla unui meci care contează, simplificare reală, nu doar UI, fără economie complexă sau staff AI individual. Protejează salvările și nu publica. Nu readăuga funcții fără valoare demonstrată.”
+
+---
+
+## Istoric R22 (instrucțiuni de roadmap vechi, înlocuite de prioritatea R23 de mai sus; constrângerile de siguranță rămân)
+
+# HANDOVER — Manager Football World
+
+**Stadiu candidat:** R22 localizare RO/EN, build `3.1-seven-worlds-rc8-master-integration-r11-3-r22`, fără publicare sau merge. Vezi `docs/r22-release.md`.
+
+**Stadiu anterior (documentația R21):** R21 beta publică, 8 decembrie 2026, live pe managerfootballworld.com, build PWA `3.1-seven-worlds-rc8-master-integration-r11-3-r21`, pe baza R20-C.1. Schimbări doar de interfață și localizare, vezi `docs/r21-release.md`; motorul sportiv, economia, codec MF177, Drive/OAuth și cheile de salvare sunt neschimbate. Fișa istorică R20-C.1: R20-C.1 candidat experimental, 8 decembrie 2026, pe baza arhivei R20-C Audit (runtime R20-B), build PWA `3.1-seven-worlds-rc8-master-integration-r11-3-r20-c1`. SHA motor `7f024f32b330b956db2f01e13ab869bdcc8d4a9f4112c85970af16366c5c700c`, exact prototipul R20-C. R20-B moștenit rămâne experimental. Nu publica/merge fără aprobarea proprietarului. Chatul folosește pragul orientativ de 85%, nu un contor exact; acesta este checkpoint preventiv.
+
+## Decizii de păstrat
+
+- Nu schimba cheile de salvare, codec MF177, identitățile, Drive/OAuth, aliasurile istorice sau accesul gratuit la competiții. Nu activa plăți/demo. Păstrează RO/EN și offline. Citește `AGENTS.md`.
+- R16: verificări omise integrate, corecția reînnoirilor staff AI Master, documentație și 7 lecții RO/EN; nu schimba nivelurile/efectele sportive ale staffului fără audit.
+- R16.1: auditul acoperă 79 asociații/174 divizii/2.590 cluburi ale universului standard. Formulele și cele 17 profiluri economice sunt intacte; nu recalibra pe baza unei singure cariere. Markerul parțial protejează trendurile după migrare. Nu inventa istoric economic.
+- R16.1 a trecut 299/299 static, 6/6 teste noi, 40/40 regresie, 80/80 Master; două cariere Canada, De la zero, Accesibil, seed 2917, câte 3 sezoane, zero erori/avertismente în audit. Migrarea exactă R16 → R16.1 a trecut în Original și Master, inclusiv păstrarea istoricului economic și paritatea de gameplay la prima etapă. Toate rezultatele din `docs/r161-qa/`. Nu confunda probele Node VM cu testare browser/telefon/Drive.
+
+- R16.2: intervenție urgentă la cererea utilizatorului după cinci capturi Android cu texte RO în modul EN. Corecția privește afișarea, nu formulele. Vezi `docs/r162-release.md` și logurile din `docs/r162-qa/`. Manualul și unele subfluxuri dinamice rămân parțial localizate.
+
+- R16.3: audit extins RO/EN, 83 lecții, 398 câmpuri, 108 câmpuri tactice, 89 scenarii browser izolat; 299/299 static, 29/29 localizare, 3/3 community, 68/68 regresie înaintea ultimelor marcaje, Master integral timeout. Vezi `docs/r163-release.md` și `docs/r163-qa/`. Nu certifica toate stările jocului.
+
+- R16.4: corecție responsivă carduri de carieră (Șterge/Continuă), bara de meci, linkuri de navigare cu lățime completă; localizarea metadatelor de slot. Motorul și Drive sunt identice la nivel de fișier cu R16.3. 286/286 combinații de layout, 44/44 teste Node țintite, 299/299 static. Vezi `docs/r164-release.md`.
+- R17: utilizatorul a confirmat personal instalarea PWA pe mobil, funcționarea pe mobil și sincronizarea Google Drive. Nu confunda aceste confirmări cu probe de restaurare, offline, actualizare și conflict pe două dispozitive.
+
+- R18: carierele ocupate primele, catalog secundar, configurare rapidă explicită în draft și ghid opțional pentru primul meci. 299/299 static, 54/54 regresie țintită, 286/286 layout, 8/8 grupuri de probe prin clickuri. Motor, salvări, Drive identice cu R16.4 la nivel de fișier. Vezi `docs/r18-release.md`, `docs/r18-qa/`. Ținta de onboarding cu utilizatori reali nu a fost măsurată.
+
+- R19: prima extracție de sursă (`src/engine/save-codec.js`, bloc generat în motor), optimizare hash implicit pentru extra. 300/300 static, 5/5 codec, 50/50 regresie, 2/2 paritate după o etapă și citire încrucișată R18/R19, worker Chromium real trecut în harness izolat. Benchmark 5 probe/profil: pack -18,7% Original/-18,3% Master, unpack -11,0%/-20,6%; date compactate și expandate identice la nivel SHA-256. Încărcare simulată 1/3/6 sloturi: o probă/caz; nu sunt măsurători pe telefon. Nu s-au schimbat formulele, cheile, formatul, Drive sau UI. Vezi `docs/r19-release.md` și `docs/r19-qa/`. Profilarea RAM și dispozitivele rămân deschise.
+
+- R19.1: hotfix înainte de R20, raport tehnic fără descriere, link GitHub real și fallback, documente juridice cu revenire relativă, RO/EN diagnostic. 300/300 static, 60/60 Node, 21/21 grupuri Chromium, download nativ cu bytes verificați, zero erori finale. Clipboard/share simulate; navigarea HTTP a fost blocată. Repository public confirmat prin conector, nicio publicare sau raport real. Motor și Drive identice cu R19. Vezi `docs/r191-release.md`.
+
+- R20-A: 6 traiectorii, 28 sezoane complete, 430 meciuri ale utilizatorului, 1.119.758 simulări AI, fără erori/avertismente ale motorului. CAN seed 2917: 10/10 Original și 10/10 Master; seed 42: 3/3 fiecare; AND Realist seed 2026: 1/1 fiecare. La S10: 21/96 cluburi peste 70% salarii/venituri, 246/256 îndatorate, zero numerar negativ, JSON compact 28,20/32,37 MB (Original/Master). Două probe S1 Master reconciliate integral (2589 cluburi AI fiecare): toate cele 34 (AND) și 29 (CAN) depășiri apar după includerea antrenorului, fără specialiști în S1. Nu dovedesc aceeași cauză în toate sezoanele. `masterCoachWage21` folosește plafonul `domesticCap176` ca bază de scalare, care poate depăși mult venitul recurent realizat. Recomandare: A/B pentru salarii noi/reînnoiri, cu venit recurent estimat prudent, fără reducerea retroactivă a contractelor active. Nicio formulă modificată. 300/300 static, 10/10 teste noi, 29/29 regresie țintită înaintea ultimelor două teste, 80/80 Master integral. Detalii și dovezi: `docs/r20-audit.md`, `docs/r20-qa/`. R20-A nu necesită actualizare PWA.
+
+- R20-B: `masterCoachNewWage20B` limitează doar noile contracte/reînnoiri ale antrenorilor AI Master la minimul dintre grila veche și cotele 2/3,5/5/6,5/8% din venitul domestic recurent estimat de `q1Recurring`; minim 50 EUR/săptămână, rotunjire în jos la 25 EUR, fallback vechi dacă estimarea nu este validă. Salariile explicite active și grila implicită veche până la expirare sunt păstrate. Nu schimba salariile jucătorilor, specialiștilor sau contractele utilizatorului în acest patch. Nu schimba Original, codec, Drive, OVR sau formulele sportive. 19 sezoane candidat: CAN Master seed2917 10/10, seed42 3/3, AND Realist seed2026 3/3, CAN Original seed42 3/3; 293 meciuri utilizator, 759.851 simulări AI, 41.424 club-sezoane AI Master reconciliate, zero erori/avertismente. S3 Master A→B: CAN2917 41→7, CAN42 43→9, AND2026 47→8 peste 70%; S10 CAN2917 96→62 și datorii 256→214. La S3 CAN42 datoriile 187→193; rezultatele sportive Master pot diverge. La S10, 38 dintre 62 depășesc doar din salariile jucătorilor. Primele 2 sezoane Master și toate 3 Original au paritate exactă a rândurilor economice, indicatorilor utilizatorului, numărului meciurilor și acoperirii, nu hash global al fiecărei etape. A/B detaliat Andorra: salariile antrenorilor global 242.751.600→227.965.400 EUR; top 5 prime ligi neschimbate în probă. Static 300/300, ofertare/contracte 7/7 (12.945 oferte evaluate), comparator 4/4, Master preexistent 80/80, regresie 25/25, codec în ambele direcții PASS; corecție a RNG în testul izolat, nu în motor. Detalii `docs/r20b-release.md`, `docs/r20b-qa/`. Calibrarea este experimentală, devansată față de gate-ul multianual complet. Nu publica încă în main ca versiune stabilă. SHA motor `58cc43007fdde03af6d90921bb9b45fb0e0adef9079ccef50a25c5f863e69dae`.
+
+- R20-C: runtime identic R20-B, 14 sezoane instrumentate, 36.246 decontări AI reconciliate, 559.896 simulări AI, 218 meciuri utilizator, paritate exactă 14/14 prefixe R20-B. 99,86% din principalul celor patru instantanee finale (orizonturi 3/5 diferite) este credit stadion; 175.988.073 EUR rate scadente achitate integral; zero arierate finale/reduceri în aceste cariere. AND Realist: 6 cluburi cu deficit repetat, 2 cu datorie și pierdere 3 sezoane consecutive. Două probe de stres sintetice reconciliate. `clubStart` rotunjește la 100.000 EUR și generează 74 bugete zero din 2590 intrări locale (WAL/GIB/AND/SMR/SOL/PNG). Prototip QA rotunjește mai fin doar valorile zero, 2516 pozitive identice; AND Master seed2026 3/3 sezoane experimentale, 0→21.000 EUR buget utilizator, S3 alte datorii bancare 8→5, pierderi operaționale 77→61, deficite noi 2→4, datorie totală +8,03 mil. EUR. **Nu este activat în runtime.** Vezi `docs/r20c-release.md`, `docs/r20c-qa/debt-summary.json`, `opening-cash-scan.json`, `opening-cash-comparison.json`. Nu considera rezultatele dovadă a echilibrului universal și nu dubla prefixele R20-B.
+
+- R20-C.1: integrează formula de precizie exclusiv când rotunjirea legacy produce zero. Catalog: 74/2590 corectate (14.000–66.150 EUR), 2516 identice. Probe: 9 sezoane candidat, 5 de bază în acest turn, zero erori/avertismente; perechea AND Master reproduce exact prototipul istoric. 6 preluări în piețe afectate și 2 fondări AND, 8/8 citiri codec încrucișate, 2/2 migrări sintetice fără recapitalizare cu paritate după prima etapă. 300/300 static, 63/63 regresie țintită (4 teste noi), replay istoric R20-C 14/14 și comparator R20-B 1/1. Rezultatele financiare sunt mixte; nu modifica soldurile vechi. [Fișa R20-C.1](docs/r20c1-release.md), `docs/r20c1-qa/`.
+
+## Priorități restante
+
+1. Gate de stabilitate: Node 24, checkout Git complet și `npm test`, inclusiv 6 migrări istorice; Chromium/PWA update, offline și restore; Android fizic și Drive real pe două dispozitive, conturi și conflicte. Exportă carierele înainte de update; nu șterge datele browserului. Nu publica dacă apare risc de pierdere a progresului.
+2. R20-A continuare: CAN seed 2917 10/10 în ambele profiluri este complet; CAN seed 42 la 10, AND seed 2026 la 10, o pereche la 25 și configurații takeover/alte dificultăți rămân deschise. Folosește `npm run audit:economy` cu `--report` și `npm run audit:cohort -- /tmp/cohort.json ...`. Vezi `docs/r20-audit.md`. Nu combina rapoarte din motoare diferite și nu număra de două ori prefixele.
+3. R19 continuare: măsurători RAM și performanță pe Android/desktop, extracții după profilare, cu paritate. În paralel, localizare în scenarii rare, validare R18 cu utilizatori reali (8–12 testeri, țintă 80% în maximum 5 minute fără ajutor) și măsurători pe mobil. Testează performanța pe dispozitive; costul JSON compact nu este consum RAM și nu este gzip.
+4. R20-B: candidatul experimental este implementat și comparat la 3/10 sezoane; înainte de acceptare, completează perechi 10/25 și scenarii takeover, verifică dacă beneficiul persistă și că efectele sportive/financiare sunt acceptabile. R20-C: diagnostichează datoriile și sustenabilitatea separat — datorie nominală, venituri recurente, arierate, serviciul datoriei, restructurare și rezultat operațional. Nu reduce datoriile automat și nu modifica mai multe sisteme în același patch. Urmează R20-D transferuri/dezvoltarea jucătorilor, R20-E competitivitate AI, R20-F validare finală. Păstrează Original și contractele active; nu modifica istoricul.
+5. Nu extinde numărul de ligi, nu rescrie motorul și nu activa monetizarea până la închiderea riscurilor urgente.
+
+## Prioritate imediată după R20-C.1
+
+R20-D: investighează salariile jucătorilor și costurile recurente, recrutarea, reînnoirile, rotația loturilor, dezvoltarea și îmbătrânirea. Separă aceste mecanisme de împrumuturile de stadion și nu reduce retroactiv contractele. R20-E competitivitate AI, R20-F cohortă 25 și gate complet rămân deschise. Nu confunda o calibrare experimentală cu stabilitatea aprobată.
+
+## Prompt de continuare
+
+„Continuă Manager Football World de la arhiva R20-C.1. Citește AGENTS.md, HANDOVER.md, docs/r20c1-release.md și docs/r20b-release.md. Corecția bugetelor inițiale zero este integrată, păstrează 2516 valori pozitive, nu injectează bani în salvări. R20-B plafonează experimental salariile antrenorilor AI Master, iar în S10 38 dintre 62 depășiri de prag apar deja din salariile jucătorilor. Continuă R20-D cu audit înaintea oricărei calibrări, pe ambele profiluri și mai multe seed-uri. Nu schimba retroactiv contractele, nu șterge datorii, păstrează codec-ul, Drive, offline, RO/EN și accesul gratuit. Nu publica/merge fără aprobarea proprietarului. Actualizează HANDOVER și raportează doar verificările executate.”
