@@ -1,3 +1,1391 @@
+## STAB-02 · 22.12.2026
+
+Fără funcții noi și fără schimbări de runtime: release ID neschimbat. Pe HEAD fc174923 (FREE-04.22) CI-ul pica la `npm test` (MF checks și Test – Advanced development). Cauza: testele nu fuseseră actualizate pentru dependențele noi din FREE-03.2C–04.22. Niciun bug de joc găsit.
+
+**Node (`npm test`):** FR04A acceptă handler-ul propriu al dialogului de meciuri directe (`direct-close`, `direct-local`, FREE-04.21), verificând că fiecare acțiune are `a==='…'`; DESIGN-04 primește `C.matchCrowd` și `crowdText` (tribune FREE-04.22); MATCHART-02 folosește `C.clubVenueName` real (FREE-04.19), deci regulile numelor de stadion sunt verificate pe funcția reală; MGMT23 primește modulul de piață `T`; free-04 și free-04-2 primesc helperii de spectatori și meciuri directe.
+
+**Browser (job-ul „Club growth practical UI”):** vânzarea „reduce” e permisă peste lotul minim de 13 (FREE-03.2a); palmaresul are patru tab-uri, inclusiv Parcurs; numărul de runde e un grup radio 3/5/10; rezultatul simulării e lista „Rezultate simulare”; formația live se editează din tab-ul Plan, iar rezumatul deciziilor live e o listă de modificări anulabile, cu numărul egal cu cel din camera meciului.
+
+**Rulat local pe acest commit:** `npm test` complet; regresiile r246/mf-living-club, AX15, FR02 portable, `pwa:generate` fără diferențe în `sw.js`, staging; 16 din 17 verificări de browser din workflow (Chrome headless). Tranziția R22 nu a fost rulată local: are nevoie de copia de producție pregătită în CI. `.gitignore` exclude acum `__pycache__/`, generat de scripturile Python de browser.
+
+Test only. Producția HOLD.
+
+
+## FREE-04.22 · 22.12.2026
+
+Tribune 2D proporționale cu ocuparea, estimare înainte de meci și prezență la final. Cererea crește la derby (+20%), rivalitate (+10% în lipsa derby-ului), finală (+30%) și în ultimele trei etape dacă titlul, promovarea sau menținerea sunt în joc (+15%). Plafon cumulat 40%. Pentru toate carierele, inclusiv cele existente, meciurile viitoare contabilizate acasă pot aduce venituri suplimentare din bilete, servicii și bonus de prezență. Evenimentele vechi rămân neschimbate. La gazdele AI cifrele sunt estimări fără venit suplimentar. Test dedicat în tests/free-04-22.cjs.
+
+## FREE-04.21 · 22.12.2026
+
+Meciuri directe în pregătire și în Mandat. Rival local opțional pentru clubul fondat, grupuri locale selectate în România și Anglia pentru AI. Rivalitate sportivă la minimum trei meciuri, cel puțin două treimi strânse și diferență de cel mult o victorie în ultimele șase întâlniri disponibile. Fără efect asupra simulării. Se păstrează scorurile ligii active de la următoarea trecere de sezon, inclusiv în cariere existente. Istoricul vechi folosește doar scorurile disponibile. Test dedicat în tests/free-04-21.cjs.
+
+## FREE-04.20 · 22.12.2026
+
+Doar carierele noi create din interfață primesc worldEvolution.clubAppealVersion 1. Prestigiul (60%) și suporterii (40%, plafon 50.000) adaugă maximum 0,5 la scorul ofertelor AI eligibile și maximum 3% la sponsorizările periodice naționale și ale cluburilor străine cu registru financiar. Fișa ofertei și Club și finanțe arată bonusul. Carierele existente păstrează regulile anterioare. Test dedicat în tests/free-04-20.cjs.
+
+## FREE-04.19 · 22.12.2026
+
+Ofertele și pagina Club și finanțe afișează stadionul, locurile, suporterii și prestigiul. Capacitatea depinde de identitatea inițială. Clasările din ultimele trei sezoane încheiate influențează prestigiul și suporterii. Date informative, fără modificarea salvărilor, economiei sau simulării. Test local dedicat în tests/free-04-19.cjs. Suita integrală rămâne pentru CI conform acordului proprietarului.
+
+# STAB-01 — Stabilizare: teste verzi, versiune scurtă, CI pe push · 21 decembrie 2026
+
+Fără funcții noi. O corecție de joc, restul aliniază testele la regulile FREE-02/03 deja livrate.
+
+**Corecție de joc (r24-calendar.js):** cu toată gestiunea delegată, trecerea în sezonul 2 arunca `registration` și cariera se bloca. Lista de înscriere era refăcută la rollover cu juniorii promovați, apoi promovarea automată îi adăuga din nou ca „sosiri”, rezultând duplicate. `syncRegistration` elimină acum duplicatele la combinare; fără duplicate, rezultatul e identic octet cu octet. Reprodus și verificat pe calendarele 4 și 5 până la finalul S3.
+
+**Teste aliniate la regulile FREE (comportament intenționat, nu regresii):** fără prag de revânzare 900 minute (FREE-02.2b), fără plafon 24 pentru manager — staff-ul delegat păstrează 24 (FREE-03.1), lot minim 13 și fără cote pe posturi la înscriere (FREE-03.2a), orice senior poate apăra în tactica avansată (FREE-03.2b), fără plafon sezonier de scouting (FREE-02.1), selector de transferuri compact (FREE-03.2c6), semnarea managerului din panoul ofertei (FREE-04.18). Fișiere: academy, econ08, econ09, mgmt12, mgmt23, precision, scouting, tactics, trx-01/03/05, free-04.
+
+**Harness-uri de test actualizate** (UI-ul a primit dependențe noi): flow02 (vizualizare live a simulării), fr01-actions (rutare prin prefix `office-`/`job-live-`, helperi de desen 2D), global-market (`transferRisk`), matchart-01 (verificare limitată la blocul propriu), free03-2c31.
+
+**Hash-uri re-fixate după verificare:** PERF-01 și GSCM-06B (rezultate deterministe la rulări repetate, identice cu și fără corecția STAB-01; schimbarea vine din regulile FREE, care nu sunt condiționate de un marcaj în salvare, deci afectează și carierele vechi). Global governance: singura diferență față de fixture este marcajul `flexKeeperVersion:1`.
+
+**Release și cache:** `mf-release` = `r25.10.36-stab1` în loc de un șir de 2.274 de caractere repetat de 69 de ori; `index.html` 171 KB → 13 KB. Iconițele din manifest aveau versiunea veche; cache-ul service worker regenerat. Static 4/4. Testele entryart-01, entryart-hoverfix, routecx-01 și worldlive-02 căutau tag-uri de patch în versiune; verifică acum că release-ul paginii coincide cu cel din service worker.
+
+**Proces:** `npm test` include acum testele FREE (`test:free`); `mf-checks.yml` rulează și la push pe `Test` (înainte doar pe pull request, deci nu rula pe commit-urile directe). `AGENTS.md` rescris scurt (reguli); versiunea veche în `docs/history/`. Script opțional `tools/stab01-curata-dovezi-qa.sh` pentru 100 de foldere QA nefolosite (~207 MB).
+
+Test only. Producția HOLD.
+
+---
+
+# MGMT-19 — Pregătirea seniorilor AI · 18 decembrie 2026
+
+Seniorii AI din competițiile interne simulate individual păstrează ritmul și încărcarea între meciuri. Validarea sezonului permite și anii cu șase sau șapte trofee confirmate. Motorul de meci și OVR rămân neschimbate.
+
+---
+
+# ROUTECX-02 — 15 decembrie 2026
+
+Meniuri laterale desktop cu etichete întregi și aliniere comună în Club. Competițiile nu mai au un fundal suplimentar în interiorul butonului selectat; secțiunea și categoria au marcaje distincte. Meniurile extinse din pregătire, profilul jucătorului și Finanțe au spațiu pentru cuvinte complete. Auditul verifică textul efectiv, meniurile principale și interioare și navigarea din Home. PWA actualizat; Match și regulile carierei păstrate. Test only. [Dovezi și handover](docs/advanced-evolution-ii/HANDOVER-ROUTECX-02-LEFT-NAVIGATION.md).
+
+---
+
+# CX-NEWS-02 — 14 decembrie 2026
+
+Știri din finalele internaționale arhivate și campionatele externe, record de puncte pe meci din sezoane încheiate, acces contextual la ediția și tranzacția reală. Maximum șapte informări în cele trei grupuri Inbox, fără date inventate sau motor nou. Test only.
+
+---
+
+# CX-DESKTOP-01 — 14 decembrie 2026
+
+Optimizare desktop: list-first Market cu secțiuni integrate în bara existentă și categorie activă, profil jucător secundar la aproximativ 20%, toate cele nouă rute păstrate. Audit separat pentru listă și listă+profil, inclusiv regresie mobilă. Test only.
+
+---
+
+# CX-AUDIT-FINAL — 14 decembrie 2026
+Audit documentar al runtime responsive1: CI #96 și Pages PASS, 24/24 măsurători mobile în zona de lucru, backlog desktop/știri/acceptare. Fără modificări runtime, versiune PWA sau producție.
+---
+
+# CX-RESPONSIVE-01 — 14 decembrie 2026
+
+Interfață mobilă cu mai mult spațiu pentru lot, piață și Inbox; comenzi Inbox pe o singură bară, meniu contextual integrat în toolbar pentru listele de transferuri, profil desktop secundar dimensionat la spațiul disponibil, margini PWA safe-area. Audit de suprafață 70/30 și redimensionare fără modificări ale carierelor. Test only.
+
+---
+
+# CX-IMMERSION-01 — 14 decembrie 2026
+
+Știri de fotbal bazate pe rezultate salvate din campionat și cupe, golgheterul lotului, schimburi AI confirmate și repere ale clubului. Buletin opțional în Inbox, fără o destinație principală suplimentară și fără modificări ale carierelor. Test only.
+
+---
+
+# CX-NAV-01 — 14 decembrie 2026
+
+Meniu de carieră landscape cu trei grupuri și 11 destinații directe, navigare contextuală Home către Campus și piața de jucători. Păstrează comenzile existente și salvările. Test only.
+
+---
+
+# CX-VISUAL-01 — 14 decembrie 2026
+
+Identitate MFW coerentă în carieră: antet și navigare tematice, simboluri stadion/academie/staff, detalii grafice sportive și stări financiare reale. Grila Home landscape corectată pentru cardul central, fără relaxarea testelor. Test only.
+
+---
+
+# CX-HOME-03 / CX-ENTRY-01 — 14 decembrie 2026
+
+Dashboard ierarhizat: meci central, clasament și Inbox cu date concrete, transferuri confirmate și carduri compacte. Ecran de intrare cu identitate MFW și cariere evidențiate. RO/EN, salvări, Google și navigare existente. Test only.
+
+---
+
+# CX-HOME-01 — Club Overview · 14 decembrie 2026
+
+Home: nou dashboard compact, 9 zone cu date reale din sport, business și dezvoltarea clubului. Acces direct prin apăsarea cardului; acțiunile prioritare nu mai ocupă spațiu când sunt absente. Fără modificări de motor sau salvări. Test only.
+
+---
+
+# CX-MATCH-01 — Schimbare intuitivă a titularilor · 14 decembrie 2026
+
+Selectează titularul, apoi apasă un înlocuitor marcat ⇄. Contur auriu, diferențe de OVR, energie și formă, feedback după salvarea efectivă. Păstrează regula 70/30 și selecția existentă pentru campionat/cupe. Test only; motorul și schema salvărilor neschimbate.
+
+---
+
+# CX-MATCH-01 — Match Studio · 14 decembrie 2026
+
+Design sportiv rafinat: teren vectorial complet, marcaje pe posturi, indicatori de energie, statut vizual, diferențe OVR la comparație, tactică și analiză adversar compactate vizual. Păstrează cele trei file și criteriul 70/30. Corectat locatorul vechi din testul Opponent. Test only; motorul și salvările neschimbate.
+
+---
+# CX-MATCH-01 — Regula 70/30 · 14 decembrie 2026
+
+O singură bandă pentru navigare și comenzi. Terenul și tabelul primesc minimum 70% din zona utilă, conform criteriului geometric adăugat în testele browser. Butoane tactile 44px. Motorul și salvările neschimbate. Test only.
+
+---
+
+# CX-MATCH-01 — Teren compact landscape · 14 decembrie 2026
+
+Teren pe orizontală cu patru coloane, marcaje compacte fără suprapuneri, OVR pe un singur rând, energia în tabel și detalii la apăsarea indicatorului XI. Bară unică de 44px pentru formație, recomandare și pregătire. Motorul și salvările neschimbate. Test only.
+
+---
+
+# CX-MATCH-01 layout hotfix — 14 December 2026
+
+Fix stretched Match Day tabs and collapsed roster by isolating layout and assigning the tab band a fixed 44px height. Remaining content is independently bounded and scrollable. No game engine or save changes. Test only.
+
+---
+
+# CX-MATCH-01 — Ziua meciului și lotul de selecție · 14 decembrie 2026
+
+Pregătirea meciului: trei file directe (Echipă, Tactică, Adversar), teren și lista completă a jucătorilor alăturate, comparație pe postul selectat cu OVR adaptat, acțiuni de joc accesibile din antet. Refolosește selecția și regulile existente, fără schimbări de motor/salvări. Contextul secundar rămâne opțional. Test only; producția HOLD.
+
+---
+
+# UAT — Google Drive landscape · 13 decembrie 2026
+
+Zona Google Drive folosește întreaga lățime pentru sloturi, două acțiuni de backup alăturate și un singur scroll vertical sub antetul fix. Contul și acțiunile de conectare sunt compacte. Fără modificări la salvări, autorizare sau motor. Test only; producția HOLD.
+
+---
+
+# UAT — Importul copiilor R22 comprimate · 13 decembrie 2026
+
+Formularul de restaurare permite selectarea copiilor JSON/gzip și recunoaște exporturile R22. Afișează ruta „Importă cariera R22”, cu explicația compatibilității; cariera continuă în versiunea istorică. Recuperarea R22 are buton direct de import, previzualizare și alegerea slotului înainte de salvare. Testele acoperă recunoașterea, importul comprimat și protejarea celorlalte cariere. Detalii și limite în [HANDOVER](HANDOVER.md). Test only; producția HOLD.
+
+---
+
+# UAT01 — Android landscape owner feedback · 13 decembrie 2026
+
+Selector competiții 2 coloane și acțiuni alăturate; U20 clasament compact cu numele clubului și header fix; My Club și Campus densitate redusă fără acțiuni eliminate. Google: captură cont conectat, backup/restore real încă neconfirmate. [HANDOVER-UAT01](docs/advanced-evolution-ii/HANDOVER-UAT01.md). CI și retest fizic pending; producția HOLD.
+
+---
+# FR04G — Production Readiness · 13 decembrie 2026
+
+Audit FR04 A–G parcurs; Test separat de Prod R22, comparație 83 fișiere runtime (29 identice/19 schimbate/35 noi înainte de corecția politicilor). Corectate descrierile RO/EN ale Google Drive: cariera curentă are backup/restore manual, fără auto-sync/pruning/delete; modul istoric separat. HOLD: CI final, acceptare Android/Google real, tranziția R22→candidat și acord explicit proprietar. [HANDOVER-FR04G](docs/advanced-evolution-ii/HANDOVER-FR04G.md) conține gate U01–U09, pachet și rollback. Fără modificări de engine sau producție.
+
+---
+
+# FR04F — Security & Save Integrity · 13 decembrie 2026
+
+Recuperarea locală confirmă clubul, ziua și revizia copiei anterioare; plan unic verifică exact ambele copii în tranzacție. Cazul schimbării copiei anterioare cu aceeași copie curentă este respins. Test izolat PASS; CI FR04D–E verde, CI nou și dispozitive reale de confirmat. [HANDOVER-FR04F](docs/advanced-evolution-ii/HANDOVER-FR04F.md). Producția HOLD.
+
+---
+
+# FR04D–E — Engine audit & Performance/PWA · 13 decembrie 2026
+
+FR04D: documentat auditul anterior (85 sezoane istorice + 2 noi pereche AND; 11→20 puncte, loc 8→5, zero restanțe; fără schimbarea formulelor). FR04E: CI FR04C integral verde (361+19 teste), 79 resurse PWA, 83 fișiere staging/5.588.082 B, offline/update și benchmark Chromium 25 sezoane PASS; 50 sezoane fixture 9.281.699 B standard/2.480.980 B compact. Raportul existent va afișa și metricile profilurilor în logurile CI, fără test nou. Google real și dispozitiv fizic rămân de validat. [FR04D](docs/advanced-evolution-ii/HANDOVER-FR04D.md) · [FR04E](docs/advanced-evolution-ii/HANDOVER-FR04E.md). Fără modificări runtime; producția HOLD.
+
+---
+
+# FR04C — Google Drive continuity · 13 decembrie 2026
+
+Izolate copiile cu metadate nevalide, fără blocarea copiilor valide și fără ștergeri; avertisment RO/EN și identificare prin slot/data-ora UTC. Protecțiile de integritate și reconciliere manuală păstrate. FR03C.1 și FR04A CI verde; noul test mock a trecut, CI nou și Google real rămân de confirmat. [HANDOVER-FR04C](docs/advanced-evolution-ii/HANDOVER-FR04C.md). Producția HOLD.
+
+---
+
+# FR04B — List density and position · 13 decembrie 2026
+
+Lot/Transferuri: eliminat spațiul redundant dintre rânduri și separat scroll-ul pe filtre/ordonări, inclusiv orizontal; îmbunătățit auditul CX existent pentru măsurători reale. Testul funcției de scroll a trecut pe sursa exactă; CI și verificarea vizuală rămân de confirmat. Detalii: [HANDOVER-FR04B](docs/advanced-evolution-ii/HANDOVER-FR04B.md). Producția HOLD.
+
+---
+
+# FR04A — Functional audit, pass 1 · 13 decembrie 2026
+
+Audit static pe baza ae8ac16: 77 comenzi carieră (inclusiv 7 expresii dinamice) și 17 comenzi Competition Center cu ramuri de dispatch identificate. Consolidat testul FR01B existent; fără schimbări runtime. CI 4b8483b verde; CI FR03C.1 și noul commit rămân de confirmat. Detalii și limite: [HANDOVER-FR04A](docs/advanced-evolution-ii/HANDOVER-FR04A.md). Producția HOLD.
+
+---
+
+# Campus2 — hartă interactivă ancorată de clădiri
+
+Facilități ancorate pe imaginea completă, niveluri și proiecte reale, acces la personal și revenire corectă în dialoguri. Runtime `39aaed2`: Campus2 8/8 profiluri, audit comun CX5 16/16, Node selectat 83/83, static 4/4 și PWA 78 resurse — toate PASS. [CI complet verde](https://github.com/bkm2026-web/manager-football-test/actions/runs/49112924327). Documentația finală nu modifică runtime-ul testat. Detalii, capturi și limite: [HANDOVER-CAMPUS2](docs/advanced-evolution-ii/HANDOVER-CAMPUS2.md). Producția rămâne HOLD.
+
+---
+
+# R25.10.36 · Pass 3 — Meniuri Secțiuni
+
+Meniurile din Club, Finanțe și Transferuri folosesc spații mai mici și accentul temei pentru selecție. Dialogurile Secțiuni și Filtre păstrează grila și comenzile existente, cu ținte tactile de minimum 44 × 44 px pentru opțiuni. Patch-ul este inclus în actualizarea offline a site-ului de test.
+
+---
+
+# R25.10.36 · Pass 2 — Competiții
+
+Filele și selectorul de competiție ocupă mai puțin spațiu, cu zone tactile de 44 × 44 px. Rândurile informative din lista de meciuri și clasament au minimum 23 px în landscape scund. Clasamentul păstrează cele zece coloane și poate fi derulat și cu tastatura. Echipa proprie este marcată cu accentul temei. Navigarea carierei și acțiunea principală din antet folosesc un marcaj mai compact.
+
+---
+
+# R25.10.36 — Interfață adaptivă pentru carieră
+
+Candidat local peste f24f93c din bkm2026-web/manager-football-test, ramura Test. Interfața folosește navigare jos în portret, rail compact pe două coloane în landscape scund și afișează patru meciuri complete la 732 × 292. Actualizarea nativă .35 → .36 și recuperarea au trecut în Chromium local.
+
+Advanced OPEN · release HOLD. Pentru acceptarea completă sunt necesare arhiva exactă .34, testarea pe Android/HTTPS și aprobarea proprietarului. Păstrează exporturile JSON și datele browserului. Raport, matrice, capturi și loguri în docs/r25-10-36-release.md și docs/r25-10-36-qa/.
+
+---
+
+# R25.10.35 — Native Storage Acceptance & Release Gate
+
+Candidat cumulativ, baza exactă .34 (4.546 fișiere, CRC PASS). Motor unic .25, carieră .33, codec, schema IndexedDB și economie neschimbate. Remediere pornire fail-closed după notificări repetate și anulare upgrade IDB întârziat. Panou compact de recuperare, retry și exporturi brute vechi per slot, avertisment explicit, RO/EN, 8 teme. Regresie 297/297, static 4/4, teste dedicate noi 3/3 (0/3 înainte de remediere), Chromium model IDB 18/18 noi + 18/18 regresie, 11/11 worker VM, 68/74 resurse cache identice SHA-256. S10/S25/S50 deschise și navigate fără mutații, benchmark CPU local. Gate nativ .33→.34→.35 pregătit, dar blocat la prima navigare `ERR_BLOCKED_BY_ADMINISTRATOR`, 0 probe native; fără Android, HTTPS/PWA instalată sau cotă reală validată. Raport `docs/r25-10-35-release.md`, dovezi `docs/r25-10-35-qa/`, procedură `docs/r25-10-35-release-gate.md`. HOLD până la acceptare nativă și acord explicit. Backup JSON înainte/după; nu șterge datele site-ului. NEXT: test efectiv Codex pe mediu autorizat + feedback telefon, remedieri doar pe dovezi. ZIP cumulativ, raport MD și HANDOVER.docx separat și în repo. Fără publicare sau merge.
+
+---
+
+# R25.10.34 — Storage Resilience & Device Acceptance
+
+Candidat cumulativ, baza exactă .33 (4.518 fișiere, CRC PASS). Motor unic .25, carieră .33, codec și sesiune identice SHA-256 (13/13 core). IndexedDB `mfw-current-careers` cu trei sloturi, copie anterioară per slot, migrare reluabilă marker pending/final + indicatori locali, CAS atomic și readback, publicare UI numai după commit; export JSON portabil, recuperare confirmată, delete elimină ambele copii. RO/EN, tema compactă retestată, opt teme păstrate. 294/294 regresie, 4/4 static, 8/8 dedicate model IDB, 3/3 fixture-uri S10/S25/S50, 18/18 Chromium DOM model IDB, 11/11 worker VM. Native HTTP blocat `ERR_BLOCKED_BY_ADMINISTRATOR`; Android fizic, PWA reală, quota/RAM/performanță nevalidate. Migrarea automată schimbă locul stocării, nu formatul sportiv; .33 nu citește indicatorii. Export JSON înainte și după, nu șterge datele site-ului, rollback prin export pe profil separat. Raport `docs/r25-10-34-release.md`, dovezi `docs/r25-10-34-qa/`, checklist `docs/r25-10-34-device-checklist.md`. GO/NO-GO HOLD până la acceptare nativă și aprobare owner. NEXT .35 Native Storage Acceptance & Release Gate. ZIP cumulativ, raport MD și HANDOVER.docx separat și în repo. Fără publicare sau merge.
+
+---
+
+# R25.10.33 — Competition Calendar & Long-Career Scalability
+
+Candidat cumulativ nepublicat, baza exactă .32. Motor unic .25 identic SHA-256. Calendar global RO/EN, capi de serie continentali/intercontinentali, patru urne Mondial; 21 ferestre comune cu minimum 3 zile în anii mondiali. Marker `calendarGovernanceFromSeason` la rollover, format `mf-r25.10.33`, istoric păstrat. Codec comun DEFLATE fără pierderi pentru .33, citire LZ1, pako local cu licențe, limită portabilă 16 MiB. AND continuat natural S6–S50, CAN 4 sezoane cu lot QA întărit, 49 sezoane noi; trei checkpoint-uri 10/25/50, compresie totală 4,28 MB vs 7,16 MB LZ1. Cotă 5 Mi unități sintetice 3/3, UTF-16 5 MiB 2/3. 286/286 regresie, 4/4 static, 5/5 dedicate, 161 stări identice .32, 322 restaurări, 4 continuări, 4 adoptări, 5 live–rapid, 6/6 storage, 18/18 Chromium, 8 teme, 11/11 worker VM. Android/PWA fizic nevalidate; calendar AI încă în loturi după ligă; fără recuperare fiziologică nouă. Raport `docs/r25-10-33-release.md`, dovezi `docs/r25-10-33-qa/`. NEXT .34 Storage Resilience & Device Acceptance. Backup JSON; ZIP cumulativ, raport MD și HANDOVER.docx separat și în repo. Fără publicare sau merge.
+
+---
+
+# R25.10.32 — Global Club Competitions
+
+Candidat cumulativ nepublicat, baza exactă .31. Motor unic .25 și codec identice SHA-256. Intercontinentală anuală (6 campioane continentale, 5 meciuri); Mondialul Cluburilor la patru ediții continentale (32 cluburi, cote 12/6/4/4/4/2, 8 grupe de 4, 63 meciuri). Clasament multianual canonic, fără gazdă automată, fără rezultate fictive. Vechiul mondial rămâne istoric. Calendar comun, adoptare automată la rollover după guvernanța continentală; marker `globalGovernanceFromSeason`, format `mf-r25.10.32`. RO/EN, 8 teme, Competition Center. 10 sezoane CAN/AND, 156 meciuri globale noi, reproducere S5 exactă; 281/281 regresie, 4/4 static, 5/5 dedicate, 167 stări identice .31, 334 restaurări, 3 continuări live, 4 adoptări, 32 verificări Chromium, 18 geometrii, 11/11 worker VM. Android/PWA fizic și scalabilitate pe 50+ sezoane deschise. Raport `docs/r25-10-32-release.md`, dovezi `docs/r25-10-32-qa/`. NEXT .33 Competition Calendar & Long-Career Scalability. Backup JSON; ZIP cumulativ, raport MD, HANDOVER.docx separat și în repo. Fără publicare/merge.
+
+---
+
+# R25.10.31 — Continental Competition Governance
+
+Candidat cumulativ nepublicat, baza exactă .30. Motor unic .25 și codec identice. Calificări continentale din sezonul precedent, toate cotele (321 cluburi, 79 asociații), tablouri cu preliminare și acces direct fără scor fictiv. Opt turnee continentale și Supercupa Europei arhivate canonic, inclusiv AI–AI; turneul mondial existent reutilizează aceste surse. Adoptare automată la rollover după guvernanța domestică; format `mf-r25.10.31`. Calendar comun după ligă; fazele de ligă, competițiile mondiale noi și acceptarea fizică rămân deschise. Raport `docs/r25-10-31-release.md`, dovezi `docs/r25-10-31-qa/`. NEXT .32 Global Club Competitions. Fără publicare sau merge.
+
+---
+
+# R25.10.30 — Domestic Competition Governance
+
+Candidat cumulativ nepublicat, baza exactă .29. Motor unic .25 și codec identice SHA-256. Cupa Națională păstrează 8 cluburi; loc european în Cupa Federațiilor pentru câștigătoare dacă nu e deja eligibilă pentru Liga de Elită, fără cote suplimentare și fără rang D1 inventat. Supercupa Națională `national-super` separată de `super` (Europa): campioana D1 vs câștigătoarea cupei din sezonul precedent, vicecampioana la dublă; ziua 1, teren neutru, penalty-uri, manager prin fluxul de cupă, AI–AI arhivat automat. Campionatul începe ziua 6 în sezoanele ulterioare adoptării. Marker `domesticGovernanceFromSeason` numai la prima Cupă Națională deschisă sub noua regulă; format `mf-r25.10.30`, fără rescriere retroactivă, backup înainte de update. D1 inactiv propriu: clasament statistic determinist comun calificării și arhivei. RO/EN, Competition Center, 8 teme. 272/272 regresie, 4/4 static, 5/5 dedicate, 170 stări identice .29, 340 restaurări, 166 comenzi, 4 continuări exacte, 2 adoptări și refuzuri citire veche, 28 grupe Chromium, 19 geometrii, 11/11 worker VM la retestare (prima probă de reparare a eșuat, cauză nestabilită). Patru sezoane AND/ROU și deschideri, 450 seniori + 450 U20 și 46 partide de cupă arhivate; AND întărit exclusiv QA. Asociația proprie, cupa 8, turneele continentale rămân în sezonul curent; .31 va consolida calificările și calendarul continental, .32 mondial. Android/PWA fizic nevalidate; publicare HOLD. Raport `docs/r25-10-30-release.md`, dovezi `docs/r25-10-30-qa/`. Nu publica/merge fără aprobare. ZIP complet, raport MD și HANDOVER.docx separat și în repo; păstrează HANDOVER.md.
+
+---
+
+# R25.10.29 — MFW Competition Center
+
+Candidat cumulativ nepublicat, baza exactă .28. Motor unic .25, codec și format `mf-r25.10.25` neschimbate. Competiții: Naționale/Continentale/Mondiale/Calendar/Lume; Clasament sau Tablou/Meciuri/Calificări/Mai multe (Prezentare, Statistici, Istoric, Regulament). Selector compact RO/EN, 8 teme; rezultate persistate sau proiecții statistice externe din același algoritm, replay istoric numai dacă tabelul complet coincide. Fără scoruri inventate, fără nou motor sau calendar. Supercupa Națională, Intercontinentală anuală și Mondialul Cluburilor 32 sunt explicit propuneri neactive; păstrează Cupa Mondială a Campionilor 8. 267/267 funcțional, 4/4 static, 174 divizii, 19 replay-uri externe arhivate, 75 stări identice .28, 73 comenzi și 150 restaurări, 34 grupe Chromium și 19 geometrii, 11/11 worker VM. Android/PWA fizic nevalidate; publicare HOLD. Raport `docs/r25-10-29-release.md`, arhitectură `docs/r25-10-29-competition-architecture.md`, dovezi `docs/r25-10-29-qa/`. NEXT .30: Domestic Competition Governance & Super Cup, apoi calificări continentale și mondiale. Nu publica/merge fără aprobare. Export backup JSON; ZIP cumulativ, raport MD și HANDOVER.docx separat și în repo; păstrează HANDOVER.md.
+
+---
+
+# R25.10.28 — Mobile UX Polish & Device Readiness
+
+Candidat cumulativ nepublicat, baza exactă .27; motor unic .25, codec și format `mf-r25.10.25` neschimbate. Layout scurt landscape (≤1100×450 CSS px): shortcut sticky Secțiuni în Piață/Club/Finanțe, grilă cu destinații și expand/collapse, filtre+sortare grupate Lot/Piață, indicator activ, focus restore, ținte min-height 44 px pentru comenzile modificate/rânduri. Păstrează rail-ul și controlul direct pe desktop; .26 pre-match intact. 263/263 funcțional, 4/4 static, 14/14 grupe acțiuni și 16/16 grupe matrice, 72 geometrii, 12/12 grupe acceptare .27 + 32 navigări, 11/11 worker VM, 69/76 resurse identice, staging 76 fișiere/4.959.231 bytes. Prima omisiune selector Piață și locator ambiguu de test remediate, loguri păstrate. HTTP local blocat; Android fizic/PWA reală/performanță reală nevalidate. Raport `docs/r25-10-28-release.md`, dovezi `docs/r25-10-28-qa/`, checklist `docs/r25-10-28-device-checklist.md`. NEXT: test pe dispozitiv fizic și staging HTTPS aprobat, apoi GO/NO-GO. Fără publicare sau merge; export backup JSON înainte de update. ZIP cumulativ, raport MD și HANDOVER.docx separat și în repo; păstrează HANDOVER.md.
+
+---
+
+# R25.10.27 — Final Acceptance & Staging Readiness
+
+Candidat cumulativ nepublicat, baza exactă .26. Motor unic .25, format mf-r25.10.25 și UI compact .26 nemodificate; 75/79 fișiere runtime/deploy identice SHA-256, doar index/start/manifest/SW cu release .27. 263/263 funcțional, 4/4 static, 104 restaurări istorice, 16 continuări exacte, 22 migrări, 70 refuzuri comenzi motor retrase; 7 sezoane noi (AND 3, ROU 2, istorice 20→21 și 50→51), 672 seniori campionat + 672 U20, 8 cupe manager, 581 comenzi, 14 restaurări de sezon, 7 comparații live-full. Stocare simulată 9/9 cu trei cariere (51/21/2 sezoane) compacte, 12/12 grupe Chromium cu export/import real de fișier și 32 navigări, update UI simulat 9/9 și 24 geometrii, 11/11 worker VM. Generator staging local: 76 fișiere, 4.949.740 bytes, exclude CNAME/QA/docs; static 4/4 și worker VM 11/11. HTTP real blocat de administrator; Android fizic, HTTPS, PWA reală, quota/Web Locks reale și aprobarea proprietarului rămân deschise. Local PASS; publicare HOLD. Dovezi docs/r25-10-27-qa/, raport docs/r25-10-27-release.md, gate-uri docs/r25-10-27-staging-checklist.md. NEXT: acceptare pe dispozitive fizice și staging HTTPS aprobat, apoi GO/NO-GO explicit. Nu publica/merge fără aprobare. Export backup JSON. Livrează ZIP complet, raport MD și HANDOVER.docx separat și în repo; păstrează HANDOVER.md.
+
+---
+
+# R25.10.26 — Compact Match Command Center
+
+Candidat cumulativ nepublicat, baza exactă .25. Patru comenzi înainte de meci: Meci 2D, Simulare, Pregătire, Asistent + info; landscape ≤350 px grilă 2×2. Dialoguri existente, fără comenzi sportive sau format nou; motor unic .25 neschimbat, selectori experimentali în continuare retrași. 38 fișiere JS nemodificate SHA-256 (exclus UI), 263/263 funcțional, 4/4 static, 23+2 grupe Chromium, 48+16 geometrii (8 teme, RO/EN, 667×280–1920×1080), 11 comparații UI/commandCurrent exacte, 11/11 worker VM. 3 sloturi neschimbate la navigare. Prima rulare browser a atins limita execuției după matrice; acțiunile rămase reluate din checkpoint. Android/PWA fizic nevalidate; live/pauză/final și restul paginilor neschimbate. Dovezi `docs/r25-10-26-qa/`, raport `docs/r25-10-26-release.md`. NEXT: Final Acceptance & Staging. Nu publica/merge fără aprobare. Export backup JSON. Livrează ZIP complet, raport MD și HANDOVER.docx separat și în repo; păstrează HANDOVER.md.
+
+---
+
+# R25.10.25 — Unified Match Engine & Consolidated Acceptance
+
+Candidat cumulativ nepublicat, baza exactă .24. Decizie obligatorie: un singur motor pentru toate meciurile noi complet simulate (seniori, AI, cupe neutre, U20), profil .16+.18+.22+.23+.24 fix, `unifiedMatchVersion:1`, format `mf-r25.10.25`. Nu mai există selectori de motor sau activări experimentale în cariera curentă. Manual/Semiautomat/Automat sunt control tactic, nu motoare. Intrări autoritare `createCurrent`, `prepareCurrent`, `commandCurrent`, `executeCurrent`, `forCurrentSlot`; adoptare automată la limită sigură, meciuri/runde istorice exacte, Manage/Export fără migrare. Salvările pre-Basic unificate sunt arhive consultabile/exportabile, cu finalizarea meciului început, fără meciuri noi până la restart/carieră curentă. API/marker istoric doar pentru compatibilitate și QA; Attack-lane și variantele respinse rămân în laborator. Export JSON înainte de adoptare. 1296 meciuri selecție (432×3) + 3552 seniori campionat + 220 cupe = 5068 seniori; 3552 U20; 20 sezoane comparative, 1776/1776 scoruri seniori identice .24 integral vs .25. U20 marje ≥3 cresc 8,22% → 18,47%; cupele au mai puține reveniri, eșantion mic. 263/263 regresie, 4/4 static, 7/7 dedicate, 48/48 Auto–AI, 48/48 live-full, 8/8 semi-auto, 104 restaurări istorice, 16 continuări exacte, 22 adoptări, 70 refuzuri, 40 restaurări sezon, 7/7 Chromium și 16 geometrii, 11/11 worker VM. HTTP real blocat de administrator în Chromium; Android/PWA fizic nevalidate. Dovezi `docs/r25-10-25-qa/`, raport `docs/r25-10-25-release.md`. NEXT: Final Acceptance & Staging, fără motoare selectabile noi. Nu publica/merge fără aprobare. Livrează ZIP complet, raport MD și HANDOVER.docx separat și în repo; păstrează HANDOVER.md.
+
+---
+
+# R25.10.24 — Final Third Solutions & Goalkeeper Micro-Integration
+
+Candidat cumulativ nepublicat, baza exactă .23. Keeper-micro integrat opțional după .23, implicit off; marker `keeperSupportVersion:1`, format `mf-r25.10.24`, adoptare la start/kickoff/bye de campionat seniori, fără cupă deschisă. Sprijin DEF apropiat la distribuția GK, alternativă scurtă/medie doar când riscul estimat este semnificativ mai mic; fără retururi GK, fără schimbarea execuției, .18 independentă. Attack-lane HOLD: reușită pase zonă ofensivă −2,29 pp off, marje ≥3 goluri +5,72 pp on. Keeper-micro PASS pe holdout și validare persistentă separată: off, reușită pase GK 59,14% → 64,83%, egaluri 23,41% → 22,08%, 0–0 8,57% → 6,43%, G/m 3,187 → 3,177. 12.120 execuții seniori, 45 sezoane (9 reproducere), 8.520 U20, 204 cupe manager; 1.704/1.704 rânduri lab/runtime identice. 256/256 funcțional, 4/4 static, 4/4 dedicate, 48 restaurări istorice, 4 continuări exacte, 2 adoptări, 90 restaurări sezon, 7 verificări browser/16 geometrii, 11/11 worker VM. Dovezi `docs/r25-10-24-qa/`, raport `docs/r25-10-24-release.md`. NEXT: R25.10.25 Final-Third Refinement & Consolidated Acceptance. Android/PWA fizic nevalidate; nu publica/merge fără aprobare. Export backup JSON. Livrează ZIP complet, raport MD și HANDOVER.docx separat și în repo; păstrează HANDOVER.md.
+
+---
+
+# R25.10.23 - Targeted Goalkeeper Support & Team Shape
+
+Candidat cumulativ nepublicat, baza exactă .22. Compactitatea defensivă integrată opțional în runtime, dezactivată implicit, cu .22 activă; marker `teamShapeVersion:1`, format `mf-r25.10.23`, activare explicită la start/kickoff/bye numai în campionat seniori. GK sprijin, distribuție scurtă/medie și retururi selective rămân în laborator: criteriile revenirilor și egalurilor nu au trecut. 540 pilot + 1.728 holdout + 3.408 seniori în 18 sezoane persistente = 5.676 execuții seniori, 3.408 U20, 67 cupe manager. În persistent off, DEF–MID 209,54 → 191,31, MID–ATT 263,92 → 245,68, goluri/meci 3,18 → 3,16, egaluri 22,30% → 22,16%, 0-0 7,98% → 7,68%, tranziții cu șut 22,60% → 22,96%, culoare ocupate 50,64% → 54,71%. 252/252 funcțional, 4/4 static, 4/4 dedicate, 48 restaurări istorice, 4 continuări exacte, 2 adoptări, 36 restaurări de sezon, 7 verificări browser/16 geometrii, 11/11 worker VM. Dovezi `docs/r25-10-23-qa/`, raport `docs/r25-10-23-release.md`. NEXT: R25.10.24 Final Third Solutions & Goalkeeper Micro-Integration, apoi acceptare fizică/staging. Android/PWA fizic nevalidate; nu publica/merge fără aprobare. Export backup JSON. Livrează ZIP complet, raport MD și HANDOVER.docx separat și în repo; păstrează HANDOVER.md.
+
+---
+
+# R25.10.22 - Incremental Match Engine Integration & Attacking Progression
+
+Candidat cumulativ nepublicat; baza exactă .21. Selecție contextuală a paselor GK/DEF/MID/ATT integrată opțional în runtime, dezactivată implicit; marker `progressionVersion:1`, format `mf-r25.10.22`, adoptare explicită la start/kickoff/bye de campionat, fără cupă deschisă. Cupele/U20 și meciurile vechi neschimbate; .18 independentă. 1.008 pilot, 2.592 holdout, 3.408 seniori în 18 sezoane persistente, 1.704 seniori reproduși în 9 sezoane runtime; 8.712 execuții seniori, 5.112 U20, 118 cupe manager. În persistent off, MID 7,34% → 11,32%, pase MID–ATT 11,99 → 19,25/meci, culoare ocupate 56,60% → 52,29%, goluri/meci 3,216 → 3,213, egaluri 25,41% → 25,04%, 0-0 7,39% → 5,83%. GK medii 0,99% → 9,07%, pase scurte aproape absente; retururile/poziționarea GK și pressingul colectiv rămân QA. 248/248 funcțional, 4/4 static, 4/4 dedicate, 48 restaurări istorice, 4 continuări exacte, 2 adoptări, 54 restaurări de sezon, 7 grupe browser/16 geometrii, 11/11 worker VM. Regresia inițială cu 14 ancore conflictuale rezolvată prin separare textuală fără schimbare sportivă. Dovezi `docs/r25-10-22-qa/`, raport `docs/r25-10-22-release.md`. NEXT: R25.10.23 Targeted Goalkeeper Support & Team Shape, apoi acceptare fizică/staging. Android/PWA fizic nevalidate; nu publica/merge fără aprobare. Export backup JSON. Livrează ZIP complet, raport MD și HANDOVER.docx separat și în repo; păstrează HANDOVER.md.
+
+---
+
+# R25.10.21 - Selective Goalkeeper Distribution & Transition Efficiency
+
+Candidat cumulativ de audit HOLD, nepublicat; baza exactă .20, runtime/UI/PWA/codec nemodificate. 14 variante pilot, izolare poziționare/relansare GK și distribuție, profil GK clasic/sweeper derivat din plan, 3 benzi de pase, retur sub presiune prin comparație de risc, rest defense și tranziții. Candidat `selective-risk-context` blocat înainte de holdout. 2.016 pilot + 1.944 holdout + 3.408 seniori în 18 sezoane persistente (14 QA prim eșalon, 4 naturale), total 7.368 seniori, 3.408 U20 și 83 cupe manager. Holdout off: retururi GK .20 20,53 -> .21 8,19/meci; reușită pase GK baseline 53,88% -> 76,98%; tranziții cu șut .20 18,15% -> .21 21,72%; DEF-MID baseline 211,99 -> 184,91. HOLD: egaluri holdout +2,78/+3,70 pp, peste prag +2,5 pp; în cariere off ROU I 22,50% -> 29,58%, ROU IV goluri 1,90 -> 1,60, progresie treimea finală sub baseline. 244/244 funcțional, 4/4 static, 6/6 dedicate, 32/32 Auto-AI, 32/32 live-full, 8/8 Semi-Auto, 36 restaurări finale + 10 inițiale QA, 11/11 worker VM, 84/84 runtime identice. Dovezi `docs/r25-10-21-qa/`, raport `docs/r25-10-21-release.md`. NEXT: R25.10.22 Incremental Match Engine Integration & Attacking Progression; numai componente izolate validate, marker și migrare sigură. Android/PWA fizic nevalidate; nu publica/merge fără aprobare. Livrează ZIP complet, raport MD și HANDOVER.docx separat și în repo; păstrează HANDOVER.md.
+
+---
+
+# R25.10.20 - Full Team Coordination & Goalkeeper Organization
+
+Candidat cumulativ de audit, nepublicat; baza exactă .19, runtime/UI/PWA/codec nemodificate. Extindere GK + DEF + MID + ATT, pressing cu presor/ecran, compactare longitudinală, tranziții din jurnal, contrapressing condiționat, portarul ca sprijin, reluare din locul paradei. 1.458 pilot + 2.160 holdout + 2.952 seniori în 14 sezoane persistente (2.952 U20, 79 cupe), total 6.570 seniori. Holdout context off DEF-MID 211,69 -> 168,75, MID-ATT 264,55 -> 225,50, pase MID 11,00% -> 26,04%, pase GK 23,97 -> 45,64/meci, retururi GK 0 -> 20,80/meci. În cariere context off egaluri 21,05% -> 24,51%, 0-0 4,09% -> 7,02%, șuturi după recuperare 24,41% -> 18,20%, acoperire locală DEF 1,02 -> 0,88. Team-GK refined rămâne QA, nu se activează; izolarea componentelor este necesară. 238/238 funcțional, 4/4 static, 6/6 dedicate, 32/32 Auto-AI, 32/32 live-full, 8/8 Semi-Auto, 28 restaurări de final sezon și 10 inițiale QA, 11/11 worker VM, 84/84 fișiere runtime identice. Dovezi `docs/r25-10-20-qa/`, raport `docs/r25-10-20-release.md`. NEXT: R25.10.21 Selective Goalkeeper Distribution & Transition Efficiency, apoi acceptare fizică/staging. Nu publica/merge fără aprobare. Livrează ZIP complet, raport MD și HANDOVER.docx separat și în repo; păstrează HANDOVER.md.
+
+---
+
+# R25.10.19 — Full Team Organization & Chance Creation
+
+Candidat cumulativ de audit, nepublicat; baza exactă .18, runtime/UI/PWA/codec nemodificate. Extindere Defense + Midfield + Attack. Șase variante QA, Connected moderat blocat înainte de holdout. 1.296 pilot + 2.160 holdout + 7.512 seniori în 40 sezoane persistente (32 în primul eșalon), total 10.968 meciuri seniori; 7.512 U20. În carierele de nivel superior, context dezactivat, MID pase 7,19% → 27,99%, culoare ocupate 56,64% → 43,62%, 0–0 5,24% → 6,57%; context activat, egaluri 21,05% → 22,69%. Gibraltar, marjele mari și acoperirea longitudinală rămân riscuri. Connected rămâne laborator, fără activare în aplicație. 232/232 funcțional, 4/4 static, 5/5 dedicate, 32/32 Auto–AI, 32/32 pas cu pas–full, 8/8 Semi–Auto, 80 restaurări de sezon și 10 inițiale, 11/11 worker VM, 84/84 fișiere runtime identice. Dovezi `docs/r25-10-19-qa/`, raport `docs/r25-10-19-release.md`. NEXT: R25.10.20 Coordinated Pressing, Transitions & Attacking Balance, apoi acceptare fizică/staging. Nu publica/merge fără aprobare. Livrează ZIP complet, raport MD și HANDOVER.docx separat și în repo; păstrează HANDOVER.md.
+
+---
+
+# R25.10.18 — Contextual Chance Quality & League Diversity
+
+Candidat cumulativ nepublicat. Calibrare contextuală B implementată opțional, experimental, dezactivată implicit. 4 piloturi × 650 meciuri; holdout 40 sezoane, 5.152 meciuri seniori: egaluri 32,34% → 29,11%, 0–0 14,21% → 10,13%, goluri/meci 2,29 → 2,52. GIB 3,69 → 3,81; motiv pentru neactivarea implicită. 500 scenarii pereche eșalon superior (1.000 jurnale); integrare exactă 2.576 rânduri sportive / 20 sezoane. Marker `chanceQualityVersion:1`, format `mf-r25.10.18` numai la opt-in sigur, seniori liga activă. Fără bonus național, cupele și U20 păstrează regulile, meciuri vechi neschimbate. 227/227 funcțional, 4/4 static, 4/4 dedicate, 48 restaurări, 4 continuări exacte, 2 adoptări, 7 grupe browser / 16 geometrii, 11/11 worker VM. Dovezi `docs/r25-10-18-qa/`, raport `docs/r25-10-18-release.md`. NEXT: R25.10.19 Chance Creation & Defensive Organization Audit, apoi acceptare fizică/staging. Exportă backup JSON înainte de adoptare. Fără publicare/merge fără aprobare. Livrează ZIP complet, raport MD și HANDOVER.docx separat și în repo; păstrează HANDOVER.md.
+
+---
+
+# R25.10.17 — League Realism & Statistical Calibration
+
+Pachet cumulativ de audit, nepublicat; runtime, UI, PWA și format de salvare identice cu R25.10.16. 100 sezoane persistente (20 cariere × 5), AND/ROU/ENG/GER/GIB; 12.850 meciuri seniori + 12.850 U20, 133 meciuri cupă manager, 480 promovări/480 retrogradări domestice, 200 restaurări standard/compact, 5 hash-uri identice fără/cu observer. 30,54% egaluri, 2,38 goluri/meci, 13,43% 0–0; diferențe mari pe eșaloane (ROU IV 1,88 goluri, GIB I 3,90). Repere reale 2024/25 și două piloturi separate (650 meciuri fiecare): modificarea uniformă xG reduce egalurile, dar amplifică golurile GIB; nu se adoptă. 223/223 funcțional, 4/4 static, 71/71 fișiere runtime identice. Dovezi `docs/r25-10-17-qa/`, raport `docs/r25-10-17-release.md`. NEXT: R25.10.18 Contextual Chance Quality & League Diversity, apoi acceptare fizică/staging. Nu publica/merge fără aprobare. Livrează ZIP complet, raport MD și HANDOVER.docx separat și în repo; păstrează HANDOVER.md.
+
+---
+
+# R25.10.16 — Match Realism & Tactical Diversity
+
+Candidat cumulativ nepublicat, baza exacta R25.10.15. Politica reactiva comuna AI/Auto/Semi: patru profiluri derivate din tactica initiala, reactii diferentiate la scor si energie, avantaj de teren prin pase (+/-0,018), cupe neutre. Marker `matchRealismVersion:1`, format `mf-r25.10.16`, adoptare explicita la start sigur; meciuri vechi neschimbate, U20 ramane pe regulile vechi. Audit pereche 10.000: egaluri 34,84% -> 25,56%, loturi MFW 39,27% -> 29,10%; holdout 2.000: 33,15% -> 25,65%. 223/223 functional, 4/4 static, 5/5 dedicate incluse, 48 restaurari, 4 continuari exacte, 4 adoptari, 11 grupe browser / 16 geometrii, 11/11 worker VM. 0-0 creste 7,66% -> 8,39%; favoritii puternici si avantajul de teren necesita calibrare externa. Dovezi `docs/r25-10-16-qa/`, raport `docs/r25-10-16-release.md`. Exporta backup JSON inainte de adoptare. Urmeaza audit de campionate persistente si calibrare independenta, acceptare fizica/staging. Fara publicare/merge fara aprobarea proprietarului. Livreaza ZIP complet, raport MD si HANDOVER.docx separat si inclus in repo; pastreaza HANDOVER.md.
+
+---
+
+# R25.10.15 — Tactical Assistant & Fair Play Balance
+
+Candidat cumulativ nepublicat pe baza exactă R25.10.14; extensie aprobată după Advanced Gameplay Evolution 6/6. Asistent tactic Manual / Semiautomat / Automat la start de campionat și cupă, politica deterministă AI comună fără bonusuri. Automat implicit în UI; semiautomat aprobă explicit propunerile la 15/30/45/60/75′, schimbări la 45/60/75′. Mod fix pe meci, intervenții manuale posibile; redarea auto este distinctă. `assistantVersion:1`, `match.assistantMode`, format `mf-r25.10.15` numai după prima adoptare, citire .14 neschimbată, meciuri în curs păstrate. 218/218 funcționale, 4/4 statice, 6/6 dedicate incluse, 384/384 comparații .14 nemodificate, 256/256 Auto identice sportiv cu ambele AI pe aceleași seed-uri, 48/48 restaurări, 4 continuări exacte, 4 adoptări, 11 grupe browser / 16 geometrii, 11/11 worker VM. Vezi `docs/r25-10-15-release.md` și `docs/r25-10-15-qa/`. Exportă backup JSON înainte de adoptare. Android/PWA real, playtest extins și echilibrul universal necertificate. NEXT: Final Acceptance & Staging, fără publicare/merge fără aprobarea proprietarului. Livrează ZIP complet, raport MD și HANDOVER.docx separat și în repo; păstrează HANDOVER.md.
+
+---
+
+# R25.10.14 — Integration & Balancing
+
+Candidat cumulativ nepublicat, baza exactă R25.10.13, etapa 6/6 din Advanced Gameplay Evolution. Politică AI de investiții în academii datată: rezervă 6 perioade, excedentul scadenței ×48 sau capital cu rezervă extinsă; costuri, întreținere și istoricul existent păstrate. Marker `worldEvolution.balanceFromDay`, format `mf-r25.10.14`, migrare la limită sigură, meciurile/cupa în curs păstrate. 212/212 funcționale, 4/4 statice, 4/4 dedicate incluse, 124 restaurări (3 arhive exacte + 2 fixture-uri), 24 migrări/36 amânări, 12 continuări live identice. 14 sezoane noi AND/ROU, 1.344 meciuri U20 și 256 absolvenți AI; două cariere mature continuate după 20/50 sezoane. 49 grupe browser, 128 geometrii, 11/11 worker VM. Economia externă rămâne proiecție; testul sportiv relevă avantaj față de managerul pasiv, fără recalibrare a motorului. Vezi `docs/r25-10-14-release.md` și `docs/r25-10-14-qa/`. Exportă backup JSON înainte de migrare. Android/PWA real și echilibrul universal necertificate. Urmează acceptare pe dispozitive/staging și aprobarea proprietarului; fără publicare/merge. Livrează ZIP complet, raport MD și HANDOVER.docx separat și inclus în repo; păstrează HANDOVER.md.
+
+---
+
+# R25.10.13 — World, Economy & Staff Evolution
+
+Candidat cumulativ nepublicat, bază R25.10.12, etapa 5/6 din Advanced Gameplay Evolution. Clasamente externe intermediare deterministe sincronizate cu cariera; investiții reale AI în academii domestice, cu nivel 1–5, cost, întreținere și efect U20; sponsor AI ajustat după clasarea anterioară; trei candidați de staff specializați, un contract/sezon, taxă și salariu prin registrul comun. Marker `worldEvolution.version:1`, format `mf-r25.10.13`, migrare la limită sigură. 208/208 funcționale, 4/4 statice, 4/4 dedicate incluse, 24 restaurări din sursa exactă .12, 6 migrări/6 amânate, 6 grupe UI staff și 16 geometrii, 11/11 worker VM. Exteriorul rămâne proiecție, investițiile AI acoperă doar academia; fără staff AI, certificare Android/PWA reală sau dovadă de echilibru universal. Vezi `docs/r25-10-13-release.md` și `docs/r25-10-13-qa/`. Exportă backup JSON înainte de migrare. Nu publica/merge fără aprobare. Livrează ZIP complet, raport MD și HANDOVER.docx separat și inclus în repo; păstrează HANDOVER.md. Urmează R25.10.14 — Integration & Balancing, etapa 6/6.
+
+---
+
+# R25.10.12 — Transfer Market & Scouting Evolution
+
+Candidat cumulativ nepublicat pe R25.10.11, etapa 4/6 din Advanced Gameplay Evolution. Birou de negocieri persistent (max. 8 propuneri), concesii deterministe în mai multe runde, confirmare atomică prin registrul comercial existent; până la 3 cumpărători AI eligibili pentru vânzările managerului. Scouting cu intervale OVR 10/6/3, filtre U23 și absolvenți, potențial păstrat pentru viitorii absolvenți AI. Marker `marketEvolution.version:1`, format `mf-r25.10.12`, migrare la limită sigură, fără rescriere la citire. 204/204 funcționale, 4/4 statice, 7/7 dedicate incluse, 24 restaurări din 12 stări ale sursei exacte .11, 6 migrări și 6 amânate, 8 grupe browser / 16 geometrii, 11/11 worker VM. Nu sunt licitații autonome, scouting global persistent sau certificare Android/PWA real. Vezi `docs/r25-10-12-release.md` și `docs/r25-10-12-qa/`. Exportă backup JSON înainte de migrare. Nu publica/merge fără aprobare. Livrează ZIP complet, raport MD și HANDOVER.docx separat și inclus în repo; păstrează HANDOVER.md. Urmează R25.10.13 — World, Economy & Staff Evolution, apoi R25.10.14 integrare și echilibrare.
+
+---
+
+# R25.10.11 — Academy & Youth Football Evolution
+
+Candidat cumulativ nepublicat pe R25.10.10. Academii domestice persistente cu 18 juniori, campionat U20 automat 11 contra 11 în eșalonul activ pe motorul spațial comun, RNG separat, selecție performanță/rotație, cinci planuri individuale, XP și progres limitat de potențial, statistici și istoric. Promovare manager cu identitate și pregătire păstrate, juniori AI integrați în seniori și contracte reale la retragerea seniorilor. Marker `academyEvolution.version:1`, format `mf-r25.10.11`, migrare la limită sigură de campionat, fără rescrierea rezultatelor. 197/197 funcționale, 4/4 statice, 56/56 restaurări din 14 arhive, 3 migrări, 528 meciuri U20 în 5 sezoane și 113 promovări AI, 8 grupe browser, 48 geometrii, 11 worker VM. Cost de simulare și stocare suplimentar măsurat; numai eșalonul activ dispută U20, fără redare live juniori sau ligi externe persistente. Android/PWA real nevalidate. Vezi `docs/r25-10-11-release.md` și `docs/r25-10-11-qa/`. Exportă backup înainte de migrare. Nu publica/merge fără aprobare. Livrează întotdeauna ZIP complet, raport MD și HANDOVER.docx separat și inclus în repo (păstrează HANDOVER.md). Următoarea etapă R25.10.12 — Transfer Market & Scouting Evolution.
+
+---
+
+# R25.10.10 — Player Development, Training & Dynamics Evolution
+
+Candidat cumulativ nepublicat pe R25.10.9. Program săptămânal repetitiv (șase sesiuni), tehnică/decizii/calm persistente, ritm/încărcare/minute recente, discuții cu cooldown 14 zile, dezvoltare pe vârstă și potențial, pregătire aplicată în motorul spațial și risc de accidentare. Marker `squad.trainingEvolution.version:1`, format `mf-r25.10.10`, migrare automată sigură, meciuri vechi păstrate. 192/192 funcționale, 4/4 statice, 52/52 restaurări, 512 simulări, 32 comparații full/live identice, 6 probe browser, 16 geometrii, 11 worker VM. AI are proiecție de pregătire, nu planificare autonomă persistentă; Android/PWA real nevalidate. Vezi `docs/r25-10-10-release.md` și `docs/r25-10-10-qa/`. Exportă backup înainte de migrare. Nu publica/merge fără aprobare. Livrează întotdeauna ZIP complet, raport MD și HANDOVER.docx separat și inclus în repo (păstrează HANDOVER.md). Următoarea etapă R25.10.11 — Academy & Youth Football Evolution.
+
+---
+
+# R25.10.9 — Match Engine & Tactics Evolution (Spatial 2D)
+
+Candidat cumulativ nepublicat pe R25.10.8. Meci 2D cu poziții calculate, posesie între intervale, 90 de intervale sportive, unul pe minut, până la 3–5 acțiuni/interval în funcție de tempo, pase/dribling/șut dependente de spațiu și atribute; vizualizare Canvas din jurnalul motorului. Live 5′, highlights, pauză, 1/2/4×, focus, Auto voluntar cu oprire la pauză/suspendare/decizie, simulare completă campionat/cupă pe același motor. Formații modificabile în meci, patru sarcini individuale, AI reacționează la 15/30/45/60/75 și schimbă jucători la 45/60/75. Marker `matchEvolution:1`, `mf-r25.10.9`: activare automată la limite sigure, jocuri vechi în curs păstrate, vechiul reader refuză noul format; backup înaintea continuării. 186/186 funcționale, 4/4 statice, 48/48 restaurări, 32 comparații deterministe, 1.024 simulări controlate, 15/15 grupe browser, 16/16 geometrii, 11/11 worker VM. Motor 2D discret, nu fizică continuă; cost suplimentar măsurat, Android/PWA real nevalidate. Detalii și dovezi `docs/r25-10-9-release.md`, `docs/r25-10-9-qa/`. Nu publica/merge fără aprobare. Următoarea aprofundare propusă R25.10.10.
+
+---
+
+# R25.10.8 — Device Acceptance & Launch Polish
+
+Candidat cumulativ nepublicat pe R25.10.7. Dialog MFW vizibil la refuz/pierderea writer lock-ului, export read-only al copiei confirmate deschise; lease verificat la revenire/pageshow, eliberat la plecare non-persisted în runtime-ul curent; comparație raw la revenirea carierei, refuz comenzi stale; verificări automate PWA deduplicate la 5 minute, manual disponibil; resize comasat și fără rescrieri inutile. Motor, economie, codec și format identice cu baza. 182/182 funcționale, 4/4 statice, 32/32 restaurări, 11/11 worker simulat, 14 grupe lifecycle, 48 geometrii dialog lock, 24 update, 36 smoke adaptiv, 5 zone scroll, 6 sesiuni CPU throttle 4x. Android fizic și PWA real rămân de validat; HTTP blocat. Protocol D01–D09 și probe în `docs/r25-10-8-release.md`, `docs/r25-10-8-qa/`. Nu declara certificare comercială; fără publicare/merge, APK/Drive nou. Următoarea acțiune este acceptarea pe dispozitive/staging.
+
+---
+
+# R25.10.7 — Adaptive UI/UX & Platform Optimization
+
+Candidat cumulativ nepublicat, baza exactă R25.10.6. Politică de prezentare separată mobil/tabletă/desktop, selectată după dimensiunile CSS și pointerul principal, nu după user-agent. Pe mobil: navigare retractată implicit, filtre compacte, profil complet la cerere; preferințele manuale memorate au prioritate. Pe desktop suficient de mare: context selectabil în Lot/Piață, buget și registru plus prognoză, rezumat Club și secțiune selectată, clasament și obiectiv, scor și statistici/evenimente, gestionarea și stocarea carierei. Start pe desktop larg are cele 3 sloturi alăturate. Niciun formular duplicat și nicio modificare la motorul sportiv/economic, codec sau formatul carierei. Redimensionarea nu scrie în sloturi. Se păstrează landscape, 8 teme, RO/EN, 6 monede, 3 sloturi, Campus, branding MFW și optimizările anterioare. Detalii și dovezi: `docs/r25-10-7-release.md`, `docs/r25-10-7-qa/`. Teste: `npm test`, `npm run test:adaptive-ui`, `npm run test:adaptive-smoke`. Scouting comparativ dedicat, editor tactic cu panouri noi și profil dual Academy nu sunt implementate distinct în această etapă; funcțiile existente sunt păstrate. Android fizic și instalarea PWA reală rămân de validat; fără APK/Drive nou sau publicare/merge. Următoarea etapă: R25.10.8 — Device Acceptance & Launch Polish.
+
+---
+
+# R25.10.6 — Release Candidate & Performance
+
+Candidat cumulativ nepublicat. Optimizări runtime web comun PWA/Android/desktop: validator istoric cu index temporar, proiecții validate pe copie și reutilizate numai pe durata afișării, formatatoare monetare reutilizate, codec Base64 nativ cu fallback și octeți identici, boot fără inițializare legacy inutilă (recuperarea explicită păstrată), update SW cu reutilizare a activelor numai după verificare SHA-256. Nu se schimbă regulile sportive/economice, formatul sau istoria salvărilor. Benchmark local pe carieră de 50 sezoane: validare −53,3%, comandă standard −18,5%, compactă −7,1%, compresie Chromium −37,0%; update simulat −82,5% octeți față de inventarul complet. 180/180 funcționale, 4/4 statice, 62/62 restaurări, 189 comenzi identice pe 3 sezoane, 11/11 scenarii worker și 7/7 probe sloturi sintetice. Android fizic și PWA real rămân nevalidate; HTTP blocat. Fără APK, Drive nou sau publicare/merge. Vezi `docs/r25-10-6-release.md` și `docs/r25-10-6-qa/`.
+
+---
+
+# R25.10.5 — Advanced Final Audit & Validation
+
+Candidat cumulativ nepublicat. Actualizări MFW integrate în Salvări și ajutor; markerul cache trebuie să corespundă semnăturii, reparația cache-ului neconfirmat reverifică toate activele. Fără schimbări în motor, economie sau formatul carierei. Probe noi: 176/176 funcționale, 4/4 statice, 62 stări din 18 arhive, 10 scenarii worker simulate, 192 geometrie UI + 24 dialog update, 5 gesturi tactile și 7 verificări de stocare cu cotă sintetică; 8 sezoane noi, inclusiv continuarea carierei mature până la 53. Android fizic, PWA real și quota reală rămân deschise (HTTP blocat); Drive nu este disponibil pentru carierele curente; AI extern persistent și investițiile autonome AI rămân incomplete. Fără publicare/merge; nu confunda auditul local cu certificarea distribuției. Vezi `docs/r25-10-5-release.md`, `docs/r25-10-5-qa/`.
+
+---
+
+# R25.10.4.2 — MFW Brand Identity & Immersion
+
+Candidat cumulativ nepublicat. Identitatea canonică MFW – Manager Football World apare în Start/Manage, antetele tuturor secțiunilor carierei și dialogurilor, tabela meciului, panourile fictive din stadion, etichetele modulelor reale și pictogramele/manifestul PWA. Branding vizibil și discret, fără stimuli ascunși, panouri redundante, reclame interstițiale sau tracking. Păstrează identitatea cluburilor, UI compact, opt teme, RO/EN, șase monede, trei sloturi, Campus, regulile User–AI și formatele salvărilor. Retuș de geometrie la tabela meciului pe landscape scund și eticheta globală a temei. Nu modifica motorul/economia pentru branding. Detalii și dovezi QA în [raport](docs/r25-10-4-2-release.md) și `docs/r25-10-4-2-qa/`. Teste: `npm run test:brand`, `npm test`, `npm run pwa:generate`. Fără publicare/merge fără aprobare; următorul R25.10.5 Advanced Final Audit & Validation.
+
+---
+
+# R25.10.4.1 — UI/UX Polish & Economic Unification
+
+Candidat cumulativ nepublicat. Înlocuiește prezentarea tehnică Advanced Modules din Manage Career, repară scrollul Market/Squad/Leagues/railuri, mută filtrele Lot/Piață în antet, folosește submeniuri retractabile pentru Club, pregătire, competiții și acțiunile lotului, compactează selectorul temelor. Registrele AI domestice trec automat la decontarea comună cu managerul, fără alocări anuale artificiale după markerul `unifiedFromDay`; soldurile/contractele/istoricul vechi rămân neschimbate. `mf-r25.10.4.1` refuzat de cititorii vechi. Exportă backup înainte de continuare. AI extern are proiecție, nu registru persistent; AI domestic nu are investiții autonome/fan events/sponsori dinamici. Nu prezenta economia globală complet persistentă drept finalizată. Păstrează toate mecanicile Advanced, cele 8 teme, RO/EN, șase monede, trei sloturi și Campus. Probe noi: 176/176 funcționale, 4/4 statice, 30/30 istorice, 33 comenzi identice cu baza înainte de migrare, 192 măsurători UI, 5 gesturi derulare, 5 verificări comenzi mutate, 8 sezoane în 2 cariere. Detalii: [raport](docs/r25-10-4-1-release.md), `docs/r25-10-4-1-qa/`. Nu publica fără aprobare.
+
+# Manager Football World — R25.10.4 Advanced Audit IV
+
+**Candidat cumulativ nepublicat.** Audit economic pe baza R25.10.3.2: distribuție periodică după eșalon și număr de meciuri, costuri recurente ale dezvoltărilor, reducerea voluntară a nivelurilor fără rambursare, agenți liberi cu salariu redus pe post și rezervă de cumpărare AI domestic. Formulele sportive și prețurile/salariile negociate rămân neschimbate. Politica v3 se activează automat la limita sportivă sigură, fără anularea restanțelor sau rescrierea istoricului. Înveliș `mf-r25.10.4` după activare; versiunile vechi îl refuză explicit. Exportă copia înainte de prima continuare. Păstrează UI compact, 8 teme, RO/EN, șase monede, trei sloturi, toate mecanicile Advanced și documentația anterioară.
+
+Rezultate efective: 172/172 funcționale, 4/4 statice, 30/30 restaurări istorice; 100 sezoane candidat în șase trasee, încă 10 repetate identic, 30 sezoane baseline. Proba BRA de recuperare stinge restanțele prin vânzări, înlocuiri ieftine și reducerea costurilor, fără garanție universală. Toate detaliile, limitele și comenzile sunt în [raportul R25.10.4](docs/r25-10-4-release.md) și `docs/r25-10-4-qa/`. Teste noi: `npm run test:economy`, `npm run test:economy-browser`; `npm test` și `npm run pwa:generate` rămân obligatorii la modificări runtime. Nu reutiliza rezultate istorice drept probe noi. Nu publica fără aprobare.
+
+# R25.10.3.2 — Advanced UI/UX Redesign
+
+**Implementat; candidat nepublicat.** Continuare cumulativă pe R25.10.3.1, la cererea proprietarului.
+
+### Interfață și navigare
+
+- Start și cardurile celor trei cariere au compoziție compactă și comenzi scurte, păstrând monograma, artwork-ul și sloganul existente.
+- Administrarea carierei are antet compact și patru carduri de acțiune: export, stocare, restart, ștergere. Informațiile detaliate se accesează prin subpaginile Stocare, Advanced și Restaurare.
+- Meniu lateral retractabil pentru cele opt ecrane ale carierei și componentă reutilizabilă pentru subpagini, profiluri și detalii. Starea pictograme/pictograme cu etichete se sincronizează și se salvează în preferința separată `mf.interface.sidebar.v1`.
+- Filtrele și navigarea Transferuri/Scouting, secțiunile profilului, pregătirea meciului, Finanțe și Campus folosesc spațiul lateral și păstrează comenzile originale.
+- Selectoare globale tematice pentru limbă, monedă și interfață, cu stare selectată, tastatură, Escape și revenirea focusului. Opt teme, RO/EN și șase monede păstrate.
+- Deschiderea unui context intern dezvăluie subpagina necesară; selecția secțiunii supraviețuiește reafișării în aceeași sesiune.
+- Resursele noilor module sunt înregistrate în intrările aplicației și inventarul PWA al versiunii.
+
+### Compatibilitate și verificare
+
+Motorul sportiv, formulele economice și formatele salvărilor păstrează implementarea existentă. Advanced rămâne implicit, fără comutatoare tehnice noi. Acțiunile de restart, ștergere și format local păstrează confirmările și handler-ele existente. Modificările de navigare nu sunt comenzi sportive.
+
+Regresia funcțională de integrare: **165/165**. Raportul principal browser: **104 măsurători**, **14 verificări**, **0 erori JavaScript**, cu verificarea identității octeților salvărilor la navigare. Rezultatele finale ale validării, inclusiv retușurile ulterioare de layout, sunt documentate în `docs/r25-10-3-2-release.md` și `docs/r25-10-3-2-qa/`. Emularea nu constituie test pe Android fizic sau validare Drive/PWA offline. Fără publicare sau merge; cele zece milestone-uri originale sunt păstrate.
+
+---
+
+# Manager Football World — R25.10.3.1 UI/UX Fix & Polish
+
+Candidat nepublicat, la cererea proprietarului după capturile Android R25.10.2. Corectează suprapunerea Standings și fluxul de derulare Squad, retușează comenzile pre-match și introduce picker tematic compact în panoul carierei. Advanced este implicit în carierele noi; cele existente unificate se actualizează automat la limita sportivă sigură, fără debit/RNG/reset, fără rescrierea meciurilor începute; lumea la început de sezon. Administrarea/exportul înainte de joc sunt read-only; exportă o copie pentru compatibilitate înapoi. Motorul istoric și formatele sunt păstrate. 165/165 funcționale, 4/4 statice, 30/30 stări istorice, 129/129 măsurători browser, 4/4 probe tactile emulate. Nu confunda emularea cu testul Android fizic. Vezi `docs/r25-10-3-1-release.md` și `docs/r25-10-3-1-qa/`. Mentenanță, 10/10 milestone-uri originale, fără publicare/merge; Audit IV economic rămâne următorul după acceptarea UI/UX.
+
+Reproducere: `npm test`, `npm run test:browser`, `npm run test:touch`. Instrucțiunile istorice de activare manuală sunt înlocuite de politica de mai sus în interfața curentă; rămân valabile în API-ul istoric pentru reproducerea testelor.
+
+---
+
+# Manager Football World — R25.10.3 Advanced Audit III
+
+R25.10.3 — Advanced Audit III, candidat nepublicat. Reduce parcurgerile istoricului extern și copiile de navigare, optimizează măsurarea salvărilor, afișează dimensiunile celor trei sloturi și eliberează DOM/referințe la închiderea carierei. Formatele, codec-ul, economia și regulile sportive sunt neschimbate. 160/160 funcționale, 4/4 statice, 30/30 stări istorice, 32/32 geometrie în Chromium izolat; 20 salvări anuale identice, carieră candidat 30 sezoane. Restanțe S30: 32.567 EUR într-un singur traseu QA. HTTP localhost blocat; PWA, cota reală, Drive și dispozitive fizice nevalidate. Vezi `docs/r25-10-3-release.md` și `docs/r25-10-3-qa/`. 10/10 milestone-uri originale rămân neschimbate; fără merge/publicare fără acord explicit.
+
+Instrucțiunile de versiune de mai jos sunt istorice unde au fost înlocuite.
+
+---
+
+# Manager Football World — R25.10.2 Advanced Audit II
+
+Candidat nepublicat de mentenanță pe R25.10.1. Corectează efectul acoperirii defensive în meciurile Advanced noi, păstrează formula meciurilor deja începute și marchează explicit salvările care conțin un meci calibrat. Retușuri: avertisment de progres blocat la intensitate ridicată și diferență proiectată sub rezervă; nu schimbă economia sau limitele de dezvoltare. 157/157 funcționale, 4/4 statice, 30 stări istorice, 16 comenzi de continuare identice, 66 măsurători browser focalizate, 9.216 trasee sportive și 36 sezoane comparative. Risc economic, calibrare reală, dispozitive fizice și PWA/Drive rămân deschise. Vezi `docs/r25-10-2-release.md` și `docs/r25-10-2-qa/`. Cele zece milestone-uri rămân neschimbate; fără publicare/merge fără acord explicit. Instrucțiunile de versiune de mai jos sunt istorice unde au fost înlocuite.
+
+---
+
+# Manager Football World — R25.10.1 Primul audit Advanced
+
+Candidat de mentenanță nepublicat pe R25.10, fără milestone suplimentar. Corectează validarea specializării și intensității profilului de împrumut, reduce calcule repetate ale pieței și istoricului, clarifică inventarul Advanced și scenariul financiar. Formatele de salvare și economia rămân neschimbate. 155/155 funcționale, 4/4 statice, 30 stări istorice, 464 măsurători browser locale, echivalență pe 257 comenzi și 11 proiecții; 12 sezoane comparative de risc financiar. Performanța start/bye este mixtă, calibrarea economică, dispozitivele fizice, PWA/Drive rămân deschise. Vezi `docs/r25-10-1-release.md` și `docs/r25-10-1-qa/`. Păstrează cele zece milestone-uri, toate modulele și documentele istorice; nu publica/merge fără acord explicit. Instrucțiunile de versiune de mai jos sunt istorice unde au fost înlocuite.
+
+---
+
+# Manager Football World – R25.10 Advanced Integration
+
+Toate cele 10 milestone-uri originale sunt implementate in scopul documentat. Candidat nepublicat, nu aprobare de lansare. Panoul Advanced din administrarea carierei activeaza modulele disponibile atomic, fara editie separata; pastreaza formatele si optiunile existente. Proiectie financiara numai citire si avertisment de deficit estimat; nu modifica economia. Probe de integrare pe 16 sezoane Advanced si 10 Basic, cu restante in scenariile Advanced. Vezi `docs/r25-10-release.md`, `docs/advanced-roadmap.md` si `docs/r25-10-qa/`. Nu publica/merge fara acordul explicit al proprietarului; nu inventa o etapa noua si nu declara echilibru multianual complet. Instructiunile de versiune de mai jos sunt istorice acolo unde au fost inlocuite.
+
+---
+
+# R25.9 - Club Development & Staff
+
+Candidat nepublicat, baza integrala R25.8 SHA-256 `418f70df02676d8b3490dd3d574630d3cc6795bebd21372f42a68b5bfe90e42c`. Acelasi joc, aceeasi cariera, aceleasi 10 milestone-uri. Nu rescrie arhivele sportive, loturile, contractele, preturile de transfer sau mecanicile de scouting anterioare.
+
+## Mecanici implementate
+
+- Opt-in gratuit din Club > Campus MFW, numai in faza ready de campionat, fara cupa curenta. `club-advanced-enable` nu schimba bugetul, RNG, nivelurile, contractele sau rezultatele. Nu exista selector de editie sau cariera separata. Inaintea activarii, investitiile Basic raman instantanee si nemodificate.
+- Dupa activare, `club-invest` comanda proiecte platite cu termen sportiv: un proiect de infrastructura (stadion, academie, antrenament, medical) si unul de personal (antrenor asistent, fizioterapeut, scout) pot fi active simultan. Costurile si nivelurile maxime sunt cele deja existente; nu se introduce alta moneda sau alt cont. Pentru infrastructura durata este `21+7*nivelCurent` zile, deci 28/35/42/49 zile pentru nivelurile 1->2 ... 4->5. Pentru staff durata este `14+7*nivelCurent` zile, deci 14/21/28 zile pentru 0->1 ... 2->3.
+- Exemple la nivelul initial: stadion 4.000 EUR/28 zile, academie 3.000/28, antrenament 2.500/28, medical 2.200/28; antrenor asistent 2.000 EUR/14 zile, fizioterapeut 1.800/14, scout 1.800/14. Taxele urmatoare se dubleaza conform regulii existente. Suma se plateste integral la comanda prin `clubInvestment` si `club-invest:<indexEveniment>` in registrul financiar existent. Un proiect ocupa categoria pana cand este finalizat, inclusiv daca termenul a expirat.
+- Proiectele avanseaza dupa ceasul sportiv, nu dupa timpul real. La termen devin gata; comanda explicita `club-complete` este permisa numai in pregatirea unei etape, fara cupa in curs. Cresterea nivelului si beneficiul se aplica exact de la finalizare, fara retroactivitate si fara a doua plata. Un proiect poate traversa un rollover; nu se pierde sau finalizeaza automat la sezon nou. Comanda prematura, duplicata, categoria ocupata si soldul insuficient sunt refuzate atomic. Nu exista anulare/rambursare in acest milestone.
+- Beneficiile efective ale nivelurilor sunt pastrate: capacitatea stadionului se dubleaza la fiecare nivel, cu venitul calculat din asistenta reala; academia imbunatateste generatiile urmatoare conform R25.2; pregatirea are +10 puncte procentuale la fiecare nivel; medicalul reduce cu 1 zi, fizioterapeutul cu 2 zile pe nivel durata indisponibilitatii; scoutul creste capacitatea si imbunatateste durata/precizia misiunilor. Proiectul de scout in curs nu modifica misiunile. Rapoartele anterioare pastreaza nivelul de la comanda; validatorul numara atat investitiile Basic, cat si completarile Advanced, nu comenzile nefinalizate.
+- Personal: trei posturi permanente; nume fictive stabile proiectate determinist din seed, rol si ID-ul evenimentului primei angajari, fara RNG de meci. Nivelul 0 este vacant; prima finalizare recruteaza, nivelurile ulterioare reprezinta perfectionarea aceluiasi specialist. Personalul Basic deja angajat primeste o proiectie de nume si data din primul eveniment, fara mutatie a istoricului. Numele nu reprezinta un lot de candidati sau contracte individuale. Costurile recurente raman incluse in operatiunile Basic.
+- Prioritatea antrenorului asistent (`staff-focus`) necesita nivelul coach >=1 si o alegere diferita de cea activa. Echilibrat pastreaza bonusul normal de +10 pp/nivel la fiecare jucator. Tineri (<=23) adauga +10 pp la bonusul coach pentru grupa aleasa si scade 10 pp pentru restul; Seniori (>=24) inverseaza grupurile. Nu exista rata negativa. Aceasta redistribuie bonusul per jucator, nu garanteaza acelasi total al unitatilor la nivelul lotului. Formula de progres zilnic si energia recuperarii folosesc rata efectiva; raman plafoanele R25.1, aptitudinea, intensitatea, accidentarile si calendarul de antrenament existente. Nu se modifica direct OVR, motorul de meci sau RNG.
+
+## UI
+
+Campus 3D Visual si actiunile de infrastructura raman. La activare apar doua lansatoare compacte: Proiecte (active/2 si gata) si Personal (posturi ocupate/3). Fiecare deschide un card dedicat, landscape si desktop; proiectele au termen, cost, status, actiune de finalizare si ultimele opt finalizari, iar personalul are nivel, nume, data angajarii, recrutare/perfectionare, prioritate si bonusuri efective pe grupe. In timpul lucrarii butonul este dezactivat; selectia activa a prioritatii este marcata. Previzualizarea Campus din Club afiseaza proiectele gata. RO/EN, opt teme, sase monede, offline, landscape obligatoriu, workspace desktop si identitatea clubului raman.
+
+## Persistenta si compatibilitate
+
+`clubAdvanced:{version:1,openingDay,firstEvent}` marcheaza activarea; jurnalul existent `clubBasic.events` primeste tipurile `project`, `completion`, `staff-focus`. Format exterior `mf-r25.9` numai dupa opt-in. Validatorul reface niveluri, proiecte, categorii, date, cost, legatura unica comanda-finalizare, prioritate si cheltuieli; registrul financiar verifica corespondenta unu-la-unu a costului platit. Istoricul proiectelor si numele sunt proiectii de citire; nu se scrie la navigare. Nu exista schema de plata duplicata, schimbari de chei locale sau conversie automata. R24.8.3 si R25.1-R25.8 raman citibile fara activare. R25.8 nu intelege formatul nou; exporta o copie inainte de activare pentru revenire. Nu sterge datele site-ului. Validarea structurala nu este o semnatura criptografica sau replay integral al tuturor meciurilor istorice.
+
+## Probe executate
+
+- `npm test`: 4/4 grupe statice (63 resurse cache) si 146/146 teste functionale curente, sase noi in `tests/basic-current-club-advanced.test.mjs`. Log: `docs/r25-9-qa/npm-test.log`. Probele acopera activare, restaurare compacta, niveluri si finante neschimbate inainte de finalizare, comenzi simultane, refuzuri, reconciliere financiara, identitate personal, prioritate reala, scouting la nivel datat, date invalide, Cupa Nationala si rollover. Prima proba focalizata a esuat din cauza apelului gresit al helperului schedule in test; a fost corectat, proba si regresia finala au trecut.
+- In cariera naturala AND seed 42, comanda stadion+coach a debitat 6.000 EUR, termene de 28/14 zile, capacitatea a crescut de la 500 la 1.000 numai dupa finalizare. In comparatia pe doua etape cu acelasi seed, 10 jucatori <=23 ani au acumulat fiecare o unitate suplimentara cu prioritate Tineri fata de Echilibrat; cei patru jucatori 24-29 au primit fiecare o unitate suplimentara cu prioritate Seniori. Testul verifica si scaderea progresului pentru grupa neprioritara. Rezultatele si RNG au ramas identice in comparatia Tineri vs Echilibrat; nu se generalizeaza dupa ce atributele se modifica. Scoutul a crescut de la nivel 0 la 1 si 2, capacitatea de la 1 la 2 si 3, iar numele a ramas identic; rapoartele deja comandate s-au pastrat.
+- Proba cumulativa naturala AND activeaza academia, motorul de meci, negocierea, scoutingul, lumea si clubul Advanced, finalizeaza medical si physio, parcurge campionatul si cupa, apoi restaureaza proiectul academiei la S2 si il finalizeaza fara a doua plata. Reducerea medicala cumulata: 3 zile; nivelul academiei: 2; 8 juniori pastrati. Este inclusa in suita functionala, nu o calibrare multianuala separata. Nu s-a repetat proba globala de 10 sezoane R25.8.
+- Chromium 144.0.7559.96 local izolat, doua rulari finale (`--language ro`, `--language en`), 6 grupe fiecare, 133 masuratori fiecare, 266 in total (245 combinatii distincte element/configuratie, geometria de baza RO repetata). Toate cele opt teme, 732x292, 844x390, 1366x768, matrice 8 teme x RO/EN x 2 dimensiuni. Opt-in, comenzi reale de stadion si coach, refuz de finalizare inainte de termen prin buton dezactivat, avansare prin comenzi sportive reale in date sintetice, finalizare prin UI, prioritate, restaurare, zero scrieri la navigare si zero erori JS. Capturi inspectate. Panoul initial a fost separat in proiecte si personal pentru ergonomie landscape; ultimele doua rulari sunt pe buildul final. Dovezi in `docs/r25-9-qa/ro/` si `en/`. Teste cu localStorage sintetic, asset-uri locale injectate si retea blocata; nu valideaza instalarea PWA, Drive/OAuth, dispozitive fizice sau confortul tactil. `npm run test:browser` executa numai proba R25.9, cu ambele limbi implicit; pentru dovezile finale s-a rulat separat pe limbi.
+
+## Decizii si limite
+
+Termenele, doua categorii, plata integrala, receptia explicita si redistribuirea de 10 pp sunt parametri initiali alesi pentru R25.9, nu calibrati economic/sportiv multianual. Upgrade-urile au aceleasi efecte, costuri, plafoane si operatiuni periodice ca Basic. Stafful nu are piata autonoma, contracte de munca individuale, concedieri, salarii separate, specializari ale medicului/scoutului sau angajari AI. Nu exista anulari, extinderi fizice ale ilustratiei, simulare de santier sau finantare in rate. R25.10 Advanced Integration ramane urmatorul milestone; include audit cumulativ, regresii, calibrare si integrare, nu se declara deja finalizat. Nicio publicare sau merge.
+
+---
+
+# R25.8 - Football World
+
+Candidat nepublicat, baza integrala R25.7, SHA-256 `e21ff373ee59f407f91e3d70de3e4c15fc0cce8efc0f01fa3d0aa01ac7ea94df`. Acelasi joc, aceeasi cariera, aceleasi zece milestone-uri; dezvoltare cumulativa. Nu schimba regulile economice, transferurile, contractele, scoutingul datat sau motorul meciurilor jucate.
+
+## Mecanici implementate
+
+- Activare gratuita si explicita din Competitii > Calendar si competitii > Exploreaza fotbalul, numai la inceputul unui sezon (etapa 0, pregatire, fara cupa in curs), intr-o cariera unificata cu Competition Basic. Nu este selector de editie sau cariera noua. Inaintea activarii si in sezoanele istorice anterioare, lumea externa conserva vechea prima divizie fixa si arhivele existente. Nu inventeaza clasamente vechi.
+- Toate cele 79 de asociatii, 174 de divizii si 2.590 cluburi fictive din catalog, plus clubul managerului (2.591), au acum piramide consultabile si rezultate anuale. Tara carierei isi pastreaza campionatul jucat, diviziile si regulile nationale existente. Toate diviziile externe folosesc aceeasi simulare rapida determinista folosita anterior pentru prima divizie externa: tur-retur, forta XI calculata din atributele lotului proiectat pentru sezon, avantaj gazda si goluri Poisson limitate. Seed distinct pe asociatie, sezon si divizie; seed-ul primei divizii ramane identic. Nu consuma RNG-ul meciurilor managerului. Rezultatele externe finale pot fi consultate dupa incheierea campionatului activ si se arhiveaza la rollover, nu sunt rezultate live ale fiecarei etape.
+- Intre doua divizii vecine se muta in ambele directii `min(2, floor(nSuperior/3), floor(nInferior/3))` cluburi: cele mai slab clasate sus retrogradeaza, cele mai bine clasate jos promoveaza. Aceeasi regula ca piramida nationala Basic. Mutarile simultane conserva numarul de cluburi si identitatile; niciun club nu isi schimba asociatia. Clasamentul arhivat este sursa pentru componenta sezonului urmator. Cluburile promovate intra in simularea primei divizii si, daca obtin pozitie eligibila, in tragerea la sorti a cupelor internationale. Calificarea si arhiva folosesc aceeasi simulare, nu o tabela separata sau o bonusare fictiva.
+- Cluburile externe isi pastreaza ID, nume, rating de catalog si proiectia determinista de lot pe sezon deja existenta (imbatranire, dezvoltare si inlocuiri); promovarea nu regenereaza lotul. Cluburile de divizie inferioara pot fi inspectate, dar nu sunt adaugate automat in piata de transfer a managerului. Profilul clubului afiseaza divizia curenta, lotul proiectat, nivelul si ultimele pana la cinci sezoane de istoric Advanced cu pozitia, punctele, divizia si miscarea dupa ultimul sezon. Nu dezvaluie potential ascuns.
+- Exploratorul existent permite selectarea asociatiei, sezonului si oricarei divizii disponibile; etichetele disting componenta curenta, clasamentul simulat final si arhiva. Afiseaza totalurile lumii, anul activarii, numarul de sezoane arhivate si totalurile promovarilor/retrogradarilor externe din ultimul sezon. RO/EN, cele opt teme, trei sloturi, sase monede, offline, landscape obligatoriu, shell desktop si Campus 3D Visual raman.
+
+## Persistenta si compatibilitate
+
+Comanda `world-enable` adauga `worldAdvanced:{version:1,openingSeason,seasons:[]}` si formatul exterior `mf-r25.8`. Topurile externe se pastreaza in arhiva Competition Basic existenta (`competitionBasic.seasons[].foreign`); numai clasamentele diviziilor inferioare sunt stocate suplimentar, ca `[clubId,W,D,GF,GA]`, in `worldAdvanced.seasons[].lower`. Clasamentul decodat deriva P, L si punctele din aceste date. Componenta diviziilor se reconstruieste de la catalogul initial si mutarile din fiecare sezon arhivat, fara registru duplicat de cluburi sau loturi. Validatorul verifica versiunea, continuitatea, asociatiile si diviziile, membrii unici si dimensiunile, punctele, ordinea clasamentelor, conservarea golurilor, victoriilor si remizelor si concordanta cu urmatoarea arhiva. Verifica participantii la cupele moderne folosind componenta primei divizii din sezonul relevant, inclusiv cluburile promovate; arhivele externe verifica rangurile istorice. Aceste verificari nu sunt o semnatura criptografica sau replay integral al fiecarei ligi istorice.
+
+R24.8.3 si R25.1-R25.7 raman citibile fara activare automata. Opt-in la sezonul 2 conserva byte-for-byte arhiva Basic precedenta; diviziile externe inferioare nu sunt disponibile retroactiv. Activarea nu debiteaza bani, modifica lotul, genereaza transferuri sau consuma RNG. In testele de primul sezon, rezultatele managerului, RNG, cupele, echipele, bugetul si arhiva de prima divizie externa au fost identice cu controlul fara opt-in. Explorarea nu scrie in salvare. Se pastreaza cheile locale, codec-ul compact si exportul JSON. R25.7 nu intelege formatul `mf-r25.8`; exporta o copie inainte de activare pentru revenire. Nu sterge datele site-ului.
+
+## Dovezi
+
+- `npm test`: 140/140 teste functionale curente (opt noi) si 4/4 grupe statice; 63 resurse cache. Log `docs/r25-8-qa/npm-test.log`. Probele noi acopera opt-in, restaurare compacta, acoperirea celor 174 divizii si 2.591 cluburi, proiectii detasate, doua sezoane naturale AND seed 42, conservare si promovari pentru toate asociatiile externe, profilul clubului promovat, validare, activare intarziata si egalitatea primului sezon fata de controlul fara activare.
+- Proba GIB seed 7, lotul managerului intarit sintetic la atribute 85 si potential 95 pentru a obtine calificarea: doua sezoane, Cupa Nationala, Liga de Elita, 7 participanti externi in Liga de Elita S2, dintre care un club promovat din HUN D2 (`HUN:2:1`, rang 2 in D1); concordanta cu arhiva si restaurare. Nu este proba de dificultate sau echilibru competitiv natural.
+- `node scripts/check-r25-8-world-season.mjs`: 10 sezoane naturale AND seed 42, 160 de meciuri de campionat ale managerului, 10 cupe nationale, 1.720 sezoane-divizie externe, 1.880 promovari si 1.880 retrogradari externe. Verificate unicitatea cluburilor, dimensiunile diviziilor, restaurarea JSON si compacta la fiecare rollover. La S11: 1.030.673 octeti export portabil, 558.583 octeti local compact. Log `docs/r25-8-qa/ten-seasons.log`. O singura cariera lunga, nu calibrare a tuturor tarilor si nu benchmark de performanta pe dispozitive.
+- `npm run test:browser`: Chromium 144.0.7559.96 local, 7 grupe de probe, 210 masuratori de geometrie (6 elemente x 35 configuratii), RO/EN, 8 teme, 732x292, 844x390, 1366x768. Activare prin comanda reala, selectarea celor sase divizii ENG, profil lot, rollover prin comenzi reale de cariera in stocare sintetica, arhiva, club promovat, persistenta la redeschidere si lipsa scrierilor la navigare. Zero erori JS observate. Prima proba a esuat fiindca harness-ul incerca sa apese un control din dialogul parinte inchis; dupa corectarea navigarii testului, toate probele au trecut. Capturi inspectate. Dovezi in `docs/r25-8-qa/`.
+- Proba Chromium foloseste localStorage sintetic, resurse locale injectate si retea blocata. Nu valideaza instalarea sau actualizarea PWA live, Drive/OAuth, cloud-save, telefoane fizice, confortul tactil, accesibilitatea completa sau performanta globala multianuala. Cache-ul a fost regenerat, fara publicare.
+
+## Decizii si limite
+
+Am extins simularea rapida si regula nationala de promovare existente, nu am introdus alt motor global. Alegerile initiale de implementare sunt opt-in la start de sezon, rollover anual al ligilor externe, stocarea compacta a clasamentelor si reconstructia componentei, istoricul vizibil limitat la cinci sezoane. Loturile externe raman proiectii deterministe, nu stari individuale cu meciuri, contracte, minute, salarii, transferuri autonome si academii AI persistente. Nu sunt implementate transferurile/scoutingul global, cupele nationale autonome ale tuturor asociatiilor, competitiile de echipe nationale, clasamentele live externe sau o economie globala noua. Nu s-au calibrat formulele de forta pe fiecare tara. R25.9 Club Development & Staff este urmatorul milestone; nu a fost anticipat. Nicio publicare, merge sau modificare a datelor reale ale utilizatorilor.
+
+---
+
+# R25.7 - Scouting Network
+
+Candidat nepublicat, baza integrala R25.6, SHA-256 `453b8ebc129770132f8445305e401452ee7616e69c42e9c43a9cded39b630502`. Acelasi joc, aceeasi cariera, aceleasi zece milestone-uri; dezvoltare cumulativa. Nu se modifica formulele sportive, taxele de transfer, negocierile, contractele sau rezultatele istorice.
+
+## Mecanici implementate
+
+- Activare explicita din Piata cand managementul lotului este permis intr-o cariera unificata cu Market Basic si Club Basic. Activarea este gratuita si nu schimba bugetul, RNG, lotul, atributele sau rapoartele Basic existente. Nu se introduce un selector de editie sau o cariera paralela. Sistemul R25.6 ramane independent si poate fi activat ulterior fara pierderea scoutingului.
+- Descoperire: catalogul jucatorilor eligibili din divizia activa si al jucatorilor liberi, filtrabil pe club si post, cu nume, varsta, OVR si statut de urmarire. Managerul poate adauga un jucator eligibil din acest catalog la lista de urmarire; mecanismul existent de oferte include atunci acel fotbalist. Limita listei ramane 32. In cazul sintetic AND seed 42, 156 de jucatori eligibili la pornire fata de 28 de oferte initiale. Acesta nu este un numar fix al jocului. Nu se schimba numarul de oferte implicite sau regulile tranzactiilor; nu se fac automat oferte sau transferuri. Jucatorii blocati prin regulile existente nu sunt candidati eligibili.
+- Din profilul ofertei, observarea initiala costa 200 EUR interne; raportul detaliat costa 450 EUR interne si necesita observarea finalizata in acelasi sezon. Costurile se afiseaza in moneda aleasa. Maxim 12 misiuni pe sezon (ambele tipuri cumulate) si una de fiecare tip pentru fiecare jucator in acel sezon. Capacitatea simultana si durata depind de nivelul specialistului Scout deja existent in Club. Misiunile folosesc zile sportive, nu ceasul real; nu necesita internet si nu ruleaza in fundal. Nu se introduce o plata noua periodica a staffului.
+
+| Nivel scout | Misiuni simultane | Observare (zile / puncte nominale) | Detaliat (zile / puncte nominale) |
+|---|---:|---:|---:|
+| 0 | 1 | 14 / 12 | 28 / 6 |
+| 1 | 2 | 12 / 10 | 24 / 5 |
+| 2 | 3 | 10 / 8 | 20 / 4 |
+| 3 | 4 | 8 / 6 | 16 / 3 |
+
+- Raportul este o fotografie la data comenzii: identitate, club, varsta, OVR, valoare estimata si pret indicat, plus interval de potential derivat din potentialul din profilul existent (sau din potentialul memorat la plecarea din lot). Intervalul este cuantizat in benzi nominale, limitat de OVR si de plafonul 95, nu o valoare exacta sau o estimare centrata pe valoarea secreta. La limitele OVR/95, intervalul poate fi mai ingust; OVR 95 implica plafonul deja public. Nivelul specialistului la comanda este pastrat. Raportul detaliat are banda nominala mai mica, dar rapoartele pot descrie momente diferite. Nu este o predictie a evolutiei viitoare.
+- Pana la termen, proiectia pietei si a retelei nu afiseaza estimarea misiunii; la termen raportul devine consultabil automat la urmatoarea deschidere, fara comanda de incasare sau mutatie la citire. In regimul activ, estimarea instantanee Basic si generarea de rapoarte Basic noi sunt dezactivate; rapoartele vechi raman accesibile in sectiunea Rapoarte. Profilul ofertei arata ultima estimare datata, starea misiunii in curs si optiunile de observare sau detaliere. O oferta fara raport finalizat nu arata potential estimat; OVR si atributele publice raman vizibile. Datele locale ale unui joc offline nu sunt o protectie antifrauda; un interval inca in lucru exista in salvarea tehnica, dar nu este expus prin proiectiile normale ale jocului.
+- La confirmarea misiunii, registrul financiar inregistreaza exact o cheltuiala `scouting` cu identificator `scout:N`; nu exista un cont de scouting separat. Bugetul insuficient, capacitatea ocupata, limita de sezon, lipsa ofertei, comanda duplicata sau raportul detaliat prematur resping comanda fara debit, revizie sau modificare de salvare. Nicio misiune nu consuma o tranzactie de transfer. Cumpararea, vanzarea si imprumutul nu necesita un raport. Daca fotbalistul este transferat inaintea termenului, misiunea ramane platita si raportul devine consultabil la termen, cu datele istorice; nu rezerva jucatorul si nu creeaza o oferta garantata. Link catre oferta actuala daca exista sau catre profilul din lot daca a fost cumparat. Nu exista anulare sau rambursare in aceasta etapa.
+- Reteaua din Piata arata capacitatea, limita sezonului, durata si costul misiunilor, lista descoperirii si ultimele 24 de misiuni (cu starea in lucru/finalizat). Intregul istoric al misiunilor si cheltuielilor ramane in salvare. Lista este compacta in landscape; controalele RO/EN folosesc temele si moneda existente. La sezon nou, contorul anual se reseteaza; identitatea rapoartelor, cheltuielile, lista de urmarire conform regulii existente si nivelul specialistului raman persistente.
+
+## Persistenta si compatibilitate
+
+Comanda `scout-enable` adauga `scoutingAdvanced:{version:1,openingDay,assignments:[]}` si formatul exterior `mf-r25.7`; `scout-order` pastreaza o inregistrare datata, tipul, nivelul, referinta la evenimentele clubului, costul, data limita, OVR, valoarea, pretul si intervalul de potential. Starea afisata este derivata din ceasul sportiv. Validatorul verifica formatul, ordinea temporala, limitele, nivelul istoric al scoutului, durata, costul, plauzibilitatea benzii si preturilor, precedenta observare/detaliat, capacitatea si reconcilierea unu-la-unu cu registrul financiar. Verificarile nu sunt o semnatura criptografica sau validarea independenta a fiecarui detaliu dintr-o fotografie istorica.
+
+Salvari R24.8.3 si R25.1-R25.6 raman citibile fara activare automata. In testul nou, salvarea R25.6 cu raport Basic a ramas identica byte-for-byte, iar activarea a fost probata si pe slot compact. R25.6 nu intelege formatul nou; exporta o copie inainte de activare pentru revenire. Nu sterge datele site-ului. Se pastreaza cele trei sloturi, export/restore JSON si codec-ul local. Cache-ul PWA a fost regenerat pentru R25.7, fara a testa instalarea sau actualizarea PWA live.
+
+## Dovezi
+
+- `npm test`: 132/132 teste functionale curente (opt noi) si 4/4 grupe statice; 63 resurse in inventarul cache. Log `docs/r25-7-qa/npm-test.log`.
+- Testele noi acopera activarea opt-in, formatul vechi, restaurarea compacta, descoperirea si urmarirea, costul exact, pastrarea RNG, ascunderea estimarii in proiectii pana la termen, observare si raport detaliat, nivelul si capacitatea, refuzurile atomice, validarea datelor si registrului, cumpararea fara scouting sau in timpul misiunii, mentinerea fotografiei istorice si comparatia a doua cariere identice finantate (rezultate si RNG identice in doua etape). Proba naturala AND seed 42: 16 meciuri de campionat, o Cupa Nationala, 12 misiuni in sezonul 1, inca una in sezonul 2; 13 debite persistente, contor sezonier corect, motorul si negocierile Advanced raman active. Aceste scenarii fac parte din suita curenta, nu sunt calibrare economica multianuala.
+- `npm run test:browser`: proba focalizata R25.7, Chromium local, 8 grupe de verificari, 210 masuratori de geometrie (6 elemente x 35 configuratii), RO/EN, 8 teme, 732x292, 844x390 si 1366x768. Activarea, filtrele, adaugarea pe lista, observarea, debitul, raportul in lucru, inchiderea/redeschiderea, raportul finalizat, linkul contextual si comanda detaliata au fost probate. Pentru trecerea timpului sportiv, scriptul executa comenzi reale de cariera in stocare sintetica, nu pretinde parcurgerea fiecarui meci prin UI. Zero erori JavaScript observate. Raport JSON, log si capturi in `docs/r25-7-qa/`; capturile landscape au fost inspectate. Matricea verifica geometria si lipsa scrierilor la navigare, nu confortul tactil manual sau conformitatea de accesibilitate.
+- Proba Chromium foloseste localStorage sintetic, resurse locale injectate si retea blocata; exclude Drive/OAuth, cloud-save, instalare PWA, telefoane fizice, stabilitatea externa si performanta in toate tarile sau pe cariere lungi.
+
+## Decizii si limite
+
+Costurile de 200/450 EUR interne, plafonul 12, capacitatea 1-4 si formulele duratei/benzilor sunt parametri initiali alesi pentru acest milestone, nu valori calibrate economic multianual. Reteaua acopera divizia activa si liberii; nu extinde in aceasta etapa universul de transfer la alte divizii sau tari. Nu introduce agenti, scouting juvenil, academii AI, delegare autonoma, contracte de scout individuale, misiuni regionale, sistem probabilistic de eroare, notificari noi sau cautare globala. Rapoartele sunt fotografii la comanda deblocate dupa o durata sportiva, nu simulari ale observatiilor reale din meciuri. Nu se modifica regulile financiare ale staffului. R25.8 Football World este urmatorul milestone; nu a fost anticipat. Nicio publicare, merge sau modificare a datelor reale ale utilizatorilor.
+
+---
+
+# R25.6 - Transfer & Contract System
+
+Candidat nepublicat, baza integrala R25.5, SHA-256 `4cece681abaed9fd5d70e4b82365e7c8e89547b255283fd65d38f745854fc5e5`. Acelasi joc, aceeasi cariera, aceleasi zece milestone-uri; dezvoltare cumulativa. Nu se modifica motorul meciurilor, academia, antrenamentul, tactica sau rezultatele istorice.
+
+## Mecanici implementate
+
+- Activare explicita din piata, cand managementul lotului este permis si cariera unificata are Market Basic si termenii activi. Marcajul `marketAdvanced.version:1` pastreaza ziua activarii, indexul primei tranzactii supuse regulilor noi si istoricul prelungirilor. Activarea nu modifica bugetul, contractele existente, jucatorii sau RNG.
+- Transfer permanent: managerul alege taxa la 85/90/95/100% din pretul afisat. Pragul minim acceptat de club este 85% de la 30 de ani, 95% pana la 23 de ani sau la OVR >=70 (daca nu intra in prima categorie), 90% in celelalte cazuri. Calculele folosesc numai varsta si OVR public, nu potentialul ascuns. La jucatorul liber taxa ramane zero, 100% din zero.
+- Vanzare: propunerea managerului poate fi 100/105/110% din oferta de baza. Cumpărătorul accepta pana la 110% cand diferenta de OVR fata de inlocuitorul sau este cel putin 5 puncte, altfel 105%; bugetul disponibil AI poate reduce pragul. Sunt pastrate vanzarea cu inlocuitor si cea din surplus. Salariul inlocuitorului liber ramane fix in aceasta etapa.
+- Semnarea unui contract permanent: 1-3 sezoane, inclusiv sezonul curent; salariul propus 90/95/100/105/110% din salariul de baza calculat anterior. Cererea minima este 110% pentru un sezon, 100% pentru doua, 90% pentru trei. Salariile se rotunjesc si raman intre 10 si 48 de unitati monetare interne la 30 de zile. Acceptarea compara sumele dupa rotunjire si plafonare; procentul nominal nu este singurul criteriu. Pretul si salariul negociate sunt afisate si pastrate in moneda jocului.
+- Prelungiri individuale in tabul Contract: managerul alege dintre duratele care prelungesc efectiv acordul existent si propune un salariu. Oferta identifica ziua sportiva, jucatorul, varsta, OVR, expirarea si salariul precedent. Acordul acceptat schimba numai contractul si salariul si inregistreaza oferta, suma, durata, ziua, indexul tranzactiilor si termenii anteriori. In regimul avansat se dezactiveaza reinnoirea colectiva automata. Profilul afiseaza ultima prelungire negociata.
+- Propunerile neacceptate, ofertele expirate, bugetul insuficient si termenii nevalizi nu debiteaza bani, nu modifica contractele, nu consuma o tranzactie si nu schimba salvarea. Interfata arata cauza in profil si pastreaza selectiile la refuz; managerul poate ajusta oferta. Refuzul este determinist, nu un dialog cu agenti si nu foloseste RNG.
+- Taxa acceptata este cea inscrisa o singura data in registrul financiar; soldul clubului contraparte primeste suma corespunzatoare. Salariul acceptat intra in mecanismul existent de plata periodica, nu este debitat anticipat. Sunt pastrate limitele lotului, regulile de inscriere, ferestrele, eligibilitatea, avertismentul de rezerva, regula revanzarii si bugetul AI. Imprumuturile pastreaza termenii anteriori; nu sunt renegociate.
+- Istoricul pietei indica tranzactiile negociate si termenii contractuali; interfata RO/EN foloseste controalele existente din profil. Ofertele si calculele de consultare nu scriu in salvare.
+
+## Persistenta si compatibilitate
+
+Comanda `market-advanced-enable` adauga schema `marketAdvanced` si formatul exterior `mf-r25.6`; tranzactiile permanente noi pastreaza `negotiation:{version:1,feePercent,wagePercent}`. Pentru vanzare `wagePercent` este null; taxa efectiva este in `amount`, salariul si expirarea in `terms`. Prelungirile au propriul jurnal versionat prin markerul pietei. Validatorul verifica data activarii, pozitia in istoric, procentele, pretul/salariul calculat, relatia cu registrele existente, oferta datata si coerenta contractelor active cu acordurile aplicabile. Nu este o semnatura criptografica sau un sistem antifrauda online.
+
+Salvari anterioare raman citibile fara activare automata si fara rescrierea tranzactiilor vechi. Au fost probate formatele standard si compact, pastrarea byte-for-byte a unei salvari R25.5, activarea prin sesiunea locala si restaurarea. R25.5 nu citeste formatul nou; exporta o copie inainte de activare pentru revenire. Nu sterge datele site-ului. Se pastreaza cele trei sloturi, export/restore JSON si codec-ul local. Cache-ul PWA a fost regenerat pentru R25.6; instalarea PWA si Drive nu au fost testate.
+
+## Dovezi
+
+- `npm test`: 124/124 teste functionale curente (6 noi), 4/4 grupe statice; 63 resurse in inventarul cache. Log `docs/r25-6-qa/npm-test.log`.
+- Testele noi acopera activarea, salvarea veche, sesiunea locala compacta, cumpararea, semnarea liberului, vanzarea, salariul fix al inlocuitorului, imprumutul de intrare, refuzurile atomice, ofertele expirate, prelungirile, respingerea datelor nevalide si continuarea naturala. AND seed 42: 16 meciuri de campionat, o cupa, 12 inregistrari de plata, sezonul 2; salariul si durata negociate au ramas corecte, iar o prelungire a ajuns pana in sezonul 4.
+- `npm run test:browser`: proba focalizata R25.6, Chromium local, 8 grupe de verificari, 105 masuratori de geometrie (3 controale x 35 configuratii), RO/EN, 8 teme, 732x292, 844x390 si 1366x768. Activare, refuz afisat fara scriere, achizitie reala, prelungire reala, istoric, inchidere/redeschidere si zero erori JavaScript observate. Raport JSON, log si capturi in `docs/r25-6-qa/`. Testul complet final a iesit cu cod 0. Prima rulare integrala a atins limita de timp a mediului; proba finala optimizata a trecut. Verificarile repetitive de geometrie folosesc click-uri DOM native, nu sunt testare tactila manuala. Scriptul accepta si `--language ro` / `--language en` pentru rulare separata.
+- Proba Chromium foloseste localStorage sintetic, resurse locale injectate si retea blocata; exclude stabilitatea externa, Drive si cloud-save. Nu dovedeste instalarea PWA, functionarea pe telefoane fizice, conformitatea de accesibilitate sau performanta in toate tarile si carierele lungi.
+
+## Decizii si limite
+
+Pragurile de acceptare, procentele, intervalul salarial si politica duratelor sunt o extensie initiala, transparenta si determinista, aleasa pentru acest milestone. Nu au fost calibrate economic multianual. Nu sunt implementate agenti, bonusuri la semnatura, clauze, rate de plata, salarii negociabile pentru inlocuitorul din vanzarea combinata, transferuri internationale extinse, licitatii intre mai multe cluburi, negocieri asincrone sau un sistem nou de contracte autonome AI. Oferta poate fi acceptata ori refuzata imediat; nu exista contraoferta persistenta in mai multe runde. AI continua sa foloseasca schimburile si conturile deja existente. R25.7 Scouting Network este urmatorul milestone; nu a fost anticipat. Nicio publicare, merge sau modificare a datelor reale ale utilizatorilor.
+
+# Manager Football World - Advanced Roadmap
+
+Planul original de 10 milestone-uri, reconfirmat explicit de proprietar dupa R25.2. Acesta este planul curent si sursa de adevar pentru ordinea si denumirile etapelor Advanced. Documentele istorice raman neschimbate; denumirea istorica Personality & Dynamics este inlocuita de R25.3 Training & Dynamics.
+
+| Versiune | Milestone | Stadiu dupa R25.6 |
+|---|---|---|
+| R25.1 | Player Development | Implementat, candidat nepublicat |
+| R25.2 | Advanced Academy | Implementat, candidat nepublicat |
+| R25.3 | Training & Dynamics | Implementat, candidat nepublicat |
+| R25.4 | Advanced Tactics | Implementat, candidat nepublicat |
+| R25.5 | Advanced Match Engine | Implementat, candidat nepublicat |
+| R25.6 | Transfer & Contract System | Implementat, candidat nepublicat |
+| R25.7 | Scouting Network | Urmatorul |
+| R25.8 | Football World | Planificat |
+| R25.9 | Club Development & Staff | Planificat |
+| R25.10 | Advanced Integration | Planificat |
+
+**Progres implementare: 6 din 10 milestone-uri (60% din numarul etapelor, nu estimare a volumului de lucru).**
+
+Continua cumulativ pe ultima arhiva completa in acelasi joc si aceeasi cariera, fara selector de editie sau motor paralel. Pastreaza salvarea existenta, trei sloturi, export/restore JSON, codec local, opt teme, RO/EN, sase monede, offline, landscape obligatoriu, workspace desktop si Campus 3D Visual. Nu declara implementari fara dovezi. Nu elimina sau redenumi milestone-uri, nu introduce un checkpoint suplimentar si nu publica/merge fara acordul explicit al proprietarului. La fiecare livrare actualizeaza tabelul, documentatia, testele proportionale si arhiva completa. R25.7 Scouting Network este etapa urmatoare; pastreaza toate mecanicile R25.1-R25.6, inclusiv motorul versionat, jurnalul, negocierile, contractele si registrul financiar.
+
+---
+
+# R25.5 - Advanced Match Engine
+
+Candidat nepublicat, baza integrala R25.4, SHA-256 `a7c618f269481956d4f18e66efbaff121612860fbb62a0b35e109ddfcc3dbfd8`. Acelasi joc, aceeasi cariera, aceleasi module si cele zece milestone-uri originale. Nu s-au modificat contractele, transferurile, economia, taxele, inscrierea sau mecanicile academiei si antrenamentului.
+
+## Mecanica implementata
+- Inaintea unui meci de campionat sau de cupa se poate activa explicit motorul Advanced. Toate meciurile viitoare simulate integral in divizia activa si cupe (inclusiv AI vs AI) folosesc aceeasi extensie a motorului sportiv. Simularile usoare din celelalte divizii/lumi si rezultatele istorice raman neschimbate. Activarea nu simuleaza un meci, nu modifica jucatori si nu consuma RNG.
+- Fiecare interval de 5 minute are doua atacuri de joc deschis, deci 36 de secvente per meci complet. Alegerea echipei foloseste controlul mijlocului, efectivul, presingul in functie de energie, linia defensiva, mentalitatea, latimea si avantajul de acasa. Nu sunt 36 de posesii reale complete: sunt oportunitati esantionate de model.
+- Fiecare atac poate avea doua pase: initiere (preferinta fundas spre mijlocas sau, la constructia directa, atacant) si progresie spre finalizator. Se aleg jucatori distincti aflati efectiv pe teren; un adversar eligibil contesta fiecare pasa. Probabilitatea de reusita foloseste pasele emitatorului, apararea si viteza adversarului, viteza destinatarului, energie/moral/adaptare si tactica. Interceptia incheie faza; dupa doua pase reusite, un ultim duel poate opri atacul sau genera un sut. Jurnalul consemneaza ruta scurta/directa/centrala/flanc, ID-urile participantilor si rezultatul fiecarei pase. Latimea si tipul constructiei actioneaza separat chiar daca eticheta rutei privilegiaza flancul.
+- Probabilitatile sunt initiale: baza pasei 0,85/0,83, limitata 0,40-0,96; presingul ingreuneaza mai ales constructia scurta; linia inalta poate fi exploatata prin joc direct; ritmul rapid reduce usor precizia paselor, dar creste probabilitatea de sut dupa progresie si costul energetic. Calitatea ocaziei depinde de finalizare, duelul cu aparatorul, pasa finala, tacticile si portarul. xG este probabilitatea de gol din model (rotunjita). Set-piece-urile, incidentele, disciplina, limita de cinci schimbari si minutele raman in mecanismul existent. Nu sunt introduse xG artificial, offside sau actiuni simulate fictiv doar pentru UI.
+- AI primeste un plan avansat neutru la start, peste alegerea de formatie/constructie/presing/linie existenta. La 45 de minute modifica mentalitatea dupa scor: ofensiv daca pierde, defensiv daca conduce, echilibrat la egalitate. Ritmul si presingul tin cont de energia medie; sub 68% reduce ritmul si presingul. Poate adapta constructia la linia inalta sau presingul rivalului si cobori linia cand conduce. Evalueaza planurile adverse dinaintea interventiei, nu pe cele deja modificate in aceeasi pauza. Poate face maximum o schimbare tactica de jucator la pauza (jucator de camp sub 75% energie, rezerva naturala eligibila, minimum 10 puncte de energie in plus si calitate efectiva apropiata), in limita celor cinci schimbari. Schimbarile si tacticile sunt jurnalate; nu se fac automat schimbari pentru echipa utilizatorului, in afara mecanismului medical existent. Interventia AI la pauza se executa o singura data indiferent de viteza de joc.
+- Interventiile utilizatorului continua la pauzele de 15 minute si nu rescriu jurnalul anterior sau planul pregatit. Posturile secundare si penalizarea de adaptare R25.4 se pastreaza; dezvoltarea, intensitatea, moralul, promovarea si contractele raman cumulative.
+
+## UI si statistici
+Inainte de meci: buton de activare si indicator de motor Advanced. In raportul live/final: sase statistici noi derivate din jurnal (atacuri simulate, pase incercate, pase reusite, intrari in treimea finala, interceptii, atacuri oprite), detalierea paselor si numele interceptorului/defensivului in jurnal. Acestea sunt numaratori ale fazelor simulate, nu toate pasele dintr-un meci real sau posesia cronometric masurata. Raportul existent pastreaza scorul, suturile, xG, evenimentele, contributorii si comenzile. UI RO/EN, opt teme, landscape obligatoriu, desktop, offline si preferinte existente.
+
+## Persistenta si compatibilitate
+`match-engine-enable` este comanda versionata, disponibila numai in pregatire (cariera unificata, inaintea meciului de campionat sau cupa). Adauga `matchEngineVersion:1` si formatul exterior `mf-r25.5`; fiecare meci nou are `engineVersion:1`, `aiSides` si metadate `attack` pe suturile din joc deschis si turnover. Markerul nu se elimina. Nu se activeaza automat la deschidere sau in timpul meciului. Formatele R24.8.3 si R25.1-R25.4 sunt citite fara conversie; un meci vechi inceput se termina cu regulile sale. Validatorul verifica formatul, markerul, apartenenta AI, ruta conform planului la acel moment, ID-urile active, lantul paselor, coerenta rezultatului, exact doua secvente la fiecare 5 minute, jurnalul interventiilor si restrictiile sportive existente. Nu se pretinde reexecutare criptografica a intregului RNG. Checksum, codec local compact, trei sloturi si export JSON raman. R25.4 nu citeste formatul nou; exporta o copie inainte de activare daca vrei sa poti reveni. Nu sterge datele site-ului.
+
+## Probe executate
+- `npm test`: static 4/4 (63 resurse cache) si 118/118 teste functionale curente, inclusiv sapte probe noi. Probe pentru activare/restore compact, formate vechi si meci vechi activ, coerenta numaratorilor, paritate fast/step (jurnal, RNG, jucatori si scor), interventii live, validarea jurnalului, AI si cariera cumulativa. Log integral in `docs/r25-5-qa/npm-test.log`.
+- Probe controlate: sase variante de cate 96 seed-uri (1000-1095), pe aceleasi loturi sintetice AND. Sunt totaluri pentru echipa gazda, nu medii globale sau calibrare fotbalistica. Atributele de pase 85/35 au fost aplicate artificial tuturor jucatorilor gazda in variantele respective.
+
+| Varianta | Pase reusite / incercate | Intrari / atacuri | Suturi | Goluri | xG |
+|---|---:|---:|---:|---:|---:|
+| Pase 85 | 4438/4620 | 2179/2361 | 1793 | 284 | 293.50 |
+| Pase 35 | 2557/3026 | 1137/1606 | 1077 | 104 | 89.15 |
+| Constructie scurta vs presing ridicat | 2120/2744 | 913/1537 | 896 | 86 | 76.86 |
+| Constructie scurta vs presing redus | 2607/3099 | 1186/1678 | 1060 | 79 | 85.61 |
+| Nou neutru | 2450/2981 | 1091/1622 | 1041 | 101 | 88.26 |
+| Vechi neutru | n/a | n/a | 1050 | 85 | 85.35 |
+
+- AI: 60 meciuri sintetice cu titularii adversi la 74% si rezerve la 100% la start. La pauza adversarul conduce in 21, pierde in 20, este la egalitate in 19; toate cele 60 au declansat reducerea presingului si o schimbare eligibila. Nu este o estimare a frecventei schimbarilor in cariere reale.
+- Cariera naturala AND seed 42, 18 etape programate (16 meciuri ale utilizatorului, doua pauze), Cupa Nationala (un meci utilizator), rollover S2: junior promovat, specializare, intensitate usoara, fundas natural folosit ca mijlocas si motor Advanced. Probe incluse in suita, nu simulari separate de calibrare multianuala.
+- `npm run test:browser`: Chromium 144.0.7559.96 izolat, cinci grupe de probe, 70 masuratori (statistici si jurnal in 732x292/844x390/1366x768 si matrice 8 teme x RO/EN x 2 dimensiuni). Activare reala, 6 secvente dupa 15 minute, numaratori identice motorului, zero scrieri la navigare, salvare/restaurare la pauza, raport final cu 36 secvente, zero erori JS. Capturi inspectate. Dovezi in `docs/r25-5-qa/`.
+
+## Decizii si limite
+Cele 36 de secvente esantionate, formulele de duel, pragurile AI si maximum o schimbare tactica la pauza sunt decizii initiale de implementare, nu o calibrare a unui meci profesionist real sau a tuturor tarilor. Nu s-au introdus simulare continua pe secunde, posesie cronometrică, geometrie reala a jucatorilor, animatie 2D/3D a meciului, offside, roluri tactice individuale detaliate, reprize suplimentare, noi reguli de departajare ori reactii AI la fiecare 15 minute. Celelalte divizii raman pe simularile rapide existente. Browserul a folosit date sintetice si resurse locale injectate, fara retea; nu valideaza instalarea PWA, Drive/OAuth, dispozitive fizice, confortul tactil sau fiecare situatie de joc. Nicio publicare, merge sau modificare a salvarilor reale. Arhiva integrala pastreaza documentatia istorica. Urmatorul milestone: **R25.6 - Transfer & Contract System**.
+
+---
+
+# R25.4 - Advanced Tactics
+
+Candidat nepublicat, baza integrala R25.3, SHA-256 `fd3a2375ee05160926bfb8893c919b6effca3ab89cb3d4d6bc0452332d5c6f0a`. Aceeasi cariera, fara selector de editie sau motor paralel. Roadmap-ul original de zece etape ramane in `docs/advanced-roadmap.md`.
+
+## Mecanica implementata
+- Trei instructiuni independente: mentalitate defensiva/echilibrata/ofensiva, latime ingusta/echilibrata/larga, ritm lent/echilibrat/rapid. Constructia, presingul si linia defensiva existente raman, impreuna cu cele cinci formatii. Se pot pregati planuri pentru campionat si cupe; planul de cupa este separat, preluat initial din cel de campionat. Optiunile neutre pastreaza comportamentul motorului anterior atunci cand toti jucatorii sunt pe post natural.
+- Mentalitate ofensiva: +3 la initiativa si +0,012 la calitatea bruta a ocaziei in joc deschis pentru ambele echipe; defensiva: efect invers. Latime ingusta: +3 la controlul central; larga: -2 la control, dar +0,010 la calitatea bruta a ocaziei contra planului neutru (+0,018 contra ingust, +0,004 contra larg). Ritm rapid: +0,035 la probabilitatea de a finaliza atacul, -0,010 la calitatea bruta a ocaziei si +0,25 consum energie la fiecare interval de 5 minute; lent: -0,035, +0,010 si -0,20 consum. Efectele se aplica in formulele existente, cu limitele lor, nu sunt garantii de rezultat sau procente finale de gol. Nu se introduc apeluri RNG noi in mecanismul de selectie.
+- Posturi secundare efectiv jucabile: orice fundas, mijlocas sau atacant poate ocupa alt post de camp dupa activare; portarul ramane exclusiv portar. Identitatea, atributele, postul natural, contractul si regulile de inscriere raman. In simulare se foloseste rolul slotului ocupat, cu factor de adaptare 0,90 asupra atributelor sportive efective, inclusiv in faze fixe. OVR-ul afisat pentru slot este calculat pentru rolul tinta si ajustat cu acelasi factor; nu modifica profilul permanent. Minutele si evenimentele sunt atribuite ID-ului real. Recomandarea prefera posturile naturale, iar repararea unui XI avansat pastreaza sloturile valide unde este posibil. Limitele de inscriere sunt evaluate dupa postul natural, nu cel temporar de pe teren.
+- Schimbarile de mentalitate, latime si ritm intra in vigoare la continuarea meciului, la pauzele existente de 15 minute; sunt inregistrate in jurnal cu valorile inainte/dupa, fara efect retroactiv. Schimbarile de jucatori pot folosi posturi secundare eligibile. Accidentarile, suspendarile, limita de cinci schimbari si regulile de inscriere raman active. Formatiile se aleg inainte de meci, nu in timpul lui. Interventiile live nu rescriu planul pregatit pentru etapa urmatoare.
+- La rollover raman planul avansat de campionat si sloturile valide; planul de cupa urmeaza ciclul existent. Dezvoltarea individuala R25.1, academia R25.2 si Training & Dynamics R25.3 raman cumulative. Nu se modifica formula economica sau contractele.
+
+## UI
+In pregatirea meciului, buton explicit de activare si trei selectoare noi alaturi de cele existente, cu explicarea compromisurilor RO/EN. Pe teren, lista de candidati permite alegerea jucatorilor eligibili pentru slotul selectat si arata OVR-ul ajustat si marcajul de post secundar. Asezarea pe teren reflecta slotul efectiv; profilul jucatorului pastreaza postul natural. In meci, aceleasi optiuni active pot fi schimbate in draft si aplicate la continuare; jurnalul arata interventiile. Opt teme, landscape obligatoriu, desktop, offline si preferinte existente raman.
+
+## Persistenta si compatibilitate
+R24.8.3 si R25.1-R25.3 sunt citite fara conversie. Activarea explicita a planului avansat in pregatire adauga `advancedTacticsVersion:1` la cariera, `advancedVersion:1` la planul relevant si formatul exterior `mf-r25.4`. Markerul ramane; selectarea unor optiuni neutre nu inseamna downgrade. Validatorul refuza valori necunoscute, plan avansat fara marker, plan AI avansat si activarea in mijlocul unui meci. Jurnalul avansat este verificat la restaurare. Selectiile identice si navigarea nu produc scrieri suplimentare. Codec-ul local, checksum, trei sloturi si exportul JSON raman. R25.3 nu poate citi formatul activat R25.4; exporta o copie JSON inainte de activare pentru revenire. Nu sterge datele site-ului.
+
+## Probe executate
+- `npm test`: static 4/4 (63 resurse cache) si 111/111 teste functionale curente, inclusiv sapte probe noi. Se verifica formatele vechi/noi, neutralitatea cu XI natural, validarea, codec, comenzi, roluri secundare, limita de portar, schimbari live, jurnal/restaurare, selectie eligibila, inscriere, compatibilitate cumulativa.
+- Probe controlate cu acelasi set de 64 seed-uri pentru fiecare varianta, pe aceleasi loturi sintetice: defensiv 718 suturi / 51,05 xG; ofensiv 744 / 67,59; rapid 770 / 56,55; lent 700 / 62,42; ingust 744 / 60,30; larg 722 / 64,14. Ritmul rapid consuma mai multa energie in proba pereche; jocul larg are xG mediu per sut mai mare decat cel ingust. Planul neutru cu posturi naturale produce jurnal, jucatori si RNG identice planului vechi in proba dedicata. Aceste rezultate sunt verificari de mecanism, nu calibrare globala.
+- Scenariu natural AND seed 42: sezon de campionat, Cupa Nationala si rollover S2 cu junior promovat, specializare si intensitate usoara, folosit efectiv ca mijlocas desi este fundas natural. Planul de campionat se pastreaza, planul de cupa poate fi diferit, modificarea live nu rescrie planul de campionat, academia se completeaza. Acest scenariu este inclus in suita.
+- Chromium 144.0.7559.96 izolat: sase grupe de probe, 70 masuratori (plan si teren la 732x292, 844x390, 1366x768 si matrice 8 teme x RO/EN x 2 dimensiuni), activare reala, selectie reala de post secundar, zero scrieri la consultare, draft live fara scriere pana la continuare, jurnal la minutul 15 si restaurare la minutul 30, zero erori JS. Dovezi in `docs/r25-4-qa/`. `npm run test:browser` executa proba focalizata R25.4.
+
+## Decizii si limite
+Factorul 0,90, grilele de mentalitate/latime/ritm si coeficientii sunt alegeri initiale de implementare, necalibrate multianual. Posturile secundare sunt cele trei roluri de camp generale, nu roluri individuale detaliate precum fals nouar sau fundas lateral inversat. Nu sunt introduse familiaritate progresiva pe post, schimbari de formatie live sau rearanjare live fara substitutie. AI continua sa foloseasca planul existent, fara decizii avansate; interactiunea contra latimii avansate a adversarului este prevazuta in formula, nu activata la AI. Motorul de meci complet este urmatorul milestone R25.5, nu declarat implementat aici. Probele browser folosesc date sintetice si resurse locale, fara retea; nu valideaza instalare PWA, Drive/OAuth, dispozitive fizice, toate scenariile posibile sau confortul tactil. Nicio publicare, merge sau modificare a salvarilor reale. Arhiva integrala pastreaza documentatia istorica.
+
+---
+
+# R25.3 - Training & Dynamics
+
+Candidat nepublicat. Baza integrala R25.2, SHA-256 `963730dedf5bf15124f993872aae44d9a973e3f43860e22190b25243fc2ad994`. Aceeasi cariera, fara selector de editie si fara motor paralel. Planul original de 10 etape a fost reconfirmat de proprietar; `docs/advanced-roadmap.md` este roadmap-ul curent. R25.3 se numeste Training & Dynamics, nu Personality & Dynamics.
+
+## Mecanica implementata
+- Intensitate colectiva (usoara, normala, intensa), cu optiune individuala separata per senior sau mostenire de la echipa. Intensitatea nu schimba focusul individual/colectiv (inclusiv specializarea pe atribut R25.1) si nu reseteaza progresul. Recuperarea are prioritate fata de intensitate. Comenzile sunt permise la aceleasi limite ca antrenamentul existent, intre meciuri si inainte sau dupa turnee; nu in meci activ. Delegarea asistentului ramane pentru focusul colectiv, nu pentru noua intensitate.
+- Efect real pe zile sportive sanatoase intre etapele de campionat: usoara scade o unitate de progres pentru fiecare prag de trei zile absolute si adauga +1 energie/zi; intensa adauga o unitate la fiecare prag de trei zile si scade -2 energie/zi; normala nu modifica ritmul si energia fata de mecanica anterioara. Pragurile sunt calculate din calendar, nu din numarul de clickuri, deci nu se obtine progres prin schimbarea repetata a planului. Bonusurile facilitatilor si aptitudinii R25.1 raman separate. Energia este limitata 0-100 si este cea folosita deja de motorul de meci, fara o formula de scor noua. Intensitatea ridicata devine usoara pentru intervalul curent daca energia la inceputul antrenamentului (dupa recuperarea normala a meciului) este sub 60; selectia ramane intensa si se reevalueaza la urmatorul interval. Nu se consuma energie noua prin antrenament in cupe sau in zilele cu accidentare. Sarcina poate influenta energia si cand plafonul de crestere a fost atins sau jucatorul are 30+ ani. Plafoanele existente 28 unitati/+1, maximum trei cresteri/sezon, atribut 95, potential OVR si limita de varsta raman.
+- Personalitate determinista (competitiv, colectiv, rezilient) derivata prin hash versionat din seed si ID, fara RNG de meci sau scrieri la consultare. Dupa activare, reactia la fiecare meci incheiat al clubului completeaza moralul existent (0-100): competitiv +1 la minimum 45 minute, -2 daca nu a jucat; colectiv +1 la victorie, -1 la infrangere; rezilient +1 fata de reactia normala la infrangere. Juniorii promovati primesc profilul in functie de acelasi ID; jucatorii accidentati la inceputul meciului nu primesc reactia suplimentara. In cupe, personalitatea foloseste castigatorul, inclusiv penalty-urile, daca este disponibil. Efectul asupra performantelor vine doar prin formula de conditionFactor deja existenta, care utilizeaza forma, moralul, coeziunea si capitanul; nu exista multiplicator ascuns suplimentar. Nu se adauga personalitate la piata inainte de semnare. Nu exista ierarhii sociale, discutii cu jucatorii, promisiuni sau relatie noua cu staff-ul.
+- La rollover raman intensitatea colectiva, alegerea individuala si personalitatea derivata pentru jucatorii pastrati; energia, forma, progresul si numarul cresterilor sunt resetate prin regulile existente. Jucatorii noi mostenesc intensitatea echipei; cei iesiti din lot pierd setarea individuala conform ciclului de viata al profilului R25.1. R25.2 Academy, economia, transferurile, contractele, AI, inscrierea, RNG-ul si formulele meciurilor nu sunt rescrise.
+
+## UI
+Lot > Echipa > Pregatirea echipei: selectorul intensitatii colective, moral mediu, numar jucatori sub 60% energie, explicatia ritmurilor si pragului. Profil full-screen > Dezvoltare: selector individual, personalitate si reactia ei, intensitatea la energia actuala, energie si moral. Profil/atribute/dezvoltare/contract, specializarile R25.1 si academia R25.2 raman. Interfata RO/EN, opt teme, landscape obligatoriu si desktop; continutul detaliat poate derula intern. Piata nu expune personalitatea sau intensitatea. Nu exista un ecran/meniu pentru alegerea unei editii.
+
+## Persistenta si compatibilitate
+R24.8.3, R25.1 si R25.2 se citesc fara conversie; proiectiile de consultare nu scriu. Prima comanda colectiva `team-intensity` cu o intensitate valida sau individuala `player-intensity` cu alta valoare decat `team` activeaza `squad.dynamics:{version:1,intensity:...}` si formatul exterior `mf-r25.3`; markerul ramane si la revenirea la intensitatea normala. Alegerea individuala este un camp optional `intensity` in profilul seniorului; valoarea `team` il sterge. Validatorul refuza marker incompatibil/necunoscut, intensitate invalida sau override fara marker. Alegerea identica in sesiunea locala nu rescrie salvarea; simpla navigare este read-only. Sloturi, checksum, codec compact si export JSON neschimbate. R25.2 nu intelege formatul activat R25.3. Exporta o copie JSON inainte de prima activare daca vrei sa poti reveni. Nu sterge datele site-ului.
+
+## Probe executate
+- `npm test`: static 4/4 (63 resurse cache) si 104/104 teste functionale curente, inclusiv sapte probe noi pentru intensitate/dinamica. Acopera proiectii fara mutatii, format vechi si nou, comenzi explicite, codec, selectii identice, validare, diferenta reala de progres/energie, recuperare, accidentare, varsta, protectie sub 60%, reactie la un meci efectiv si aplicare o singura data.
+- Scenariu natural AND seed 42, un sezon de campionat, Cupa Nationala si rollover S2 cu junior promovat, specializare R25.1 si intensitate individuala ridicata: trei cresteri, energie minima 46,05% in campionat cu protectie; se pastreaza ID, personalitate, specializare si intensitate, progresul/energia se reseteaza, lotul academiei se completeaza. Acesta este un scenariu inclus in suita, nu calibrare multianuala.
+- Chromium 144.0.7559.96 local izolat, cinci grupe de probe, 70 masuratori: doua dialoguri (colectiv si individual), fiecare la 732x292/844x390/1366x768 si matrice 8 teme x RO/EN x 2 dimensiuni. Comenzi reale de activare si schimbare, pastrarea tabului, contract separat, piata fara personalitate privata, zero scrieri la navigare, zero erori JS. Dovezi in `docs/r25-3-qa/`.
+- `npm run test:browser` executa numai proba R25.3. Probele folosesc cariere sintetice, asset-uri locale injectate si retea blocata; nu certifica instalarea PWA, Drive/OAuth, dispozitive fizice, confort tactil sau fiecare situatie de cariera.
+
+## Decizii si limite
+Cele trei personalitati, reactiile de moral, ratele de sarcina si pragul 60% sunt parametri initiali de implementare, nu o calibrare a intregii lumi fotbalului. In scenariul initial, fara prag, energia unui junior folosit continuu a scazut pana la 3%, ceea ce a motivat protectia actuala; aceasta nu garanteaza ca energia nu poate cobori sub 60% din efortul real al meciurilor. Nu exista antrenament pe ore, probabilitate noua de accidentare, competitii U20, dinamica AI, pozitii secundare jucabile sau o simulare sociala completa. Nu s-au rulat audituri istorice sau simulari de calibrare multianuala suplimentare. Nu s-a publicat si nu s-a facut merge. Urmeaza **R25.4 - Advanced Tactics**. Roadmap integral: `docs/advanced-roadmap.md`, 3/10 implementate.
+
+---
+
+# R25.2 - Advanced Academy
+
+Candidat nepublicat. Baza integrala R25.1, SHA-256 `f2bd71226e4e69ccf3aee043403ff810429ae02b2a222cf15ec0e7efde0b6e82`. Continuarea Advanced in aceeasi cariera, fara selector de editie sau motor separat. Mecanica R25.1 Player Development ramane activa.
+
+## Mecanica implementata
+- Club > Academie U20: lot separat, persistent, cu maximum opt juniori, initial cate doi pe fiecare post de baza. Managerul formeaza primul lot printr-o comanda explicita; simpla navigare este read-only. Jucatorii sunt generati din seed-ul carierei si un serial propriu, cu RNG separat de meciuri. Au ID, nume, post, sase atribute reale, OVR calculat prin formula existenta, potential si sezon de intrare. Nu exista eligibilitate in prima echipa sau salariu de senior inainte de promovare.
+- Juniorii intra la 17 ani si pot ramane la academie pana la 19 ani inclusiv. La rollover cresc cu un an; primesc pana la +1 la atributul principal postului si +1 la rezistenta, cu plafonul de 95 si potentialul OVR. Cei care implinesc 20 de ani parasesc academia, fara introducere automata in piata libera. Locurile vacante sunt completate pana la opt la inceputul sezonului; nu exista regenerare imediata dupa promovare. Distributia posturilor la completare favorizeaza posturile mai putin reprezentate.
+- Nivelul facilitatii academie influenteaza numai calitatea si potentialul noilor juniori: +2 atribute si +2 in formula plafonului de potential pentru fiecare nivel peste primul (cu limitele existente). Nu se retro-modifica lotul. Parametrii sunt initiali, nu o calibrare a echilibrului pe termen lung.
+- Promovarea explicita este disponibila numai in ferestrele de inscriere, in faza ready de campionat. Fara taxa de transfer; se pastreaza identitatea, atributele si potentialul, iar contractul se incheie pana la finalul sezonului urmator, cu salariul real calculat prin formula existenta si platit prin registrul normal. Confirmarea arata salariul si durata (avertismentul de risc financiar existent se aplica). Lotul de seniori respecta plafonul de 24 inclusiv locurile rezervate revenirilor din imprumut; regulile 24/22/20 pentru inscrierea in competitii raman neschimbate. Dupa promovare jucatorul poate intra in XI si folosi antrenamentul R25.1, in functie de eligibilitate. Promovarea se inregistreaza distinct, fara tranzactie fictiva de piata. Regula existenta pentru revanzarea sosirilor gratuite (cel mai devreme sezonul urmator, minimum 900 minute din sezoane incheiate) se aplica si absolventilor, pentru a evita vanzarea imediata gratuita.
+- Istoricul promovarilor pastreaza ID, date sportive, sezonul si ziua, atribute la promovare, potential, nivelul de intake si ordinea fata de tranzactii. Validarea lotului si arhivele cupelor/campionatului includ promovarile; istoricul formatelor anterioare nu se rescrie. Cheile de stocare, formulele de meci, salarii, taxe, AI si mecanismul de inlocuire Basic a seniorilor la expirare/retragere sunt pastrate. Academia nu are meciuri U20, personal propriu sau cost nou de operare; acestea nu sunt simulate.
+
+## UI
+Academia este o sectiune distincta in Club, cu dialog full-screen, nivel, numar juniori/seniori/promovati, lista pe randuri cu nume, post, varsta, OVR, POT, salariul dupa promovare, atribute la cerere si actiune explicita. Afiseaza motivul blocarii si istoricul promovarilor. Promovarea deschide posibilitatea de a gestiona jucatorul in Lotul de seniori, prin profilul si contractul existente. Opt teme, RO/EN, sase monede, landscape obligatoriu, workspace desktop si Campus 3D Visual raman.
+
+## Persistenta si compatibilitate
+Candidatul citeste salvarile R24.8.3 si R25.1 fara conversie. Numai comanda `academy-start` adauga `academy.version:1` si schimba formatul exterior in `mf-r25.2`. Formatul R25.2 include markerul independent `squad.developmentVersion:1` daca antrenamentul specializat a fost activat. Codec local, cele trei sloturi, checksum si exportul JSON raman. Validarea refuza versiuni necunoscute, juniori duplicati sau nevalizi, ID-uri lipsa/duplicate la promovare, zile/ordini de promovare nevalide si depasirea capacitatii. R25.1 nu intelege formatul nou; exporta o copie JSON inainte de activarea academiei daca vrei sa poti reveni. Nu sterge datele site-ului.
+
+## Probe executate
+- `npm test`: static 4/4 (63 resurse cache) si 97/97 teste functionale curente, inclusiv sase probe noi R25.2. Acopera compatibilitate R24.8.3/R25.1, activare explicita, determinism, fara RNG sau cost la intake, promovare reala, contract, inscriere, blocarea la capacitate/ferestre si imprumuturi, comenzi compact/restaurare/retry, restrictia revanzarii si validare.
+- Probe naturale AND seed 42: campionat de 18 etape, Cupa Nationala si rollover S2 cu jucator promovat utilizat efectiv; in a doua proba evolutia a continuat pana in S4, cu doua promovari, tranzactie intre ele, cresterea juniorilor si iesirea generatiei initiale la 20 de ani. Aceste scenarii sunt incluse in suita functionala, nu simulari separate de calibrare economica multianuala.
+- Chromium 144.0.7559.96 local izolat, patru grupe de probe, 35 masuratori: trei dimensiuni 732x292/844x390/1366x768 si matrice 8 teme x RO/EN x 2 dimensiuni. Activare, consultare atribute fara scriere, promovare prin comanda reala, verificare profil senior/contract, persistenta la navigare, zero erori JS. Capturi landscape si desktop inspectate. Dovezi in `docs/r25-2-qa/`.
+- `npm run test:browser` executa numai proba R25.2. Testele folosesc cariere sintetice, asset-uri locale injectate si retea blocata; nu valideaza instalarea PWA, Drive/OAuth, dispozitive fizice, confortul tactil sau fiecare situatie de cariera.
+
+## Decizii si limite
+Lotul de opt juniori, varsta 17-19, ritmul anual, completarea la rollover, durata contractului, lipsa unui cost nou de operare si aplicarea regulii de revanzare existente sunt decizii initiale de implementare, necalibrate economic multianual. Inlocuirile automate Basic ale seniorilor raman separate de lotul academiei; nu sunt consumati juniori fara comanda de promovare. Nu sunt introduse competitie U20, antrenament individual in academie, scouting juvenil, academii AI, personalitate sau posturi secundare jucabile. Urmatorul milestone conform planului Advanced: R25.3 Personality & Dynamics. Nicio publicare sau merge. Pachet integral cu documentatia istorica.
+
+---
+
+# R25.1 - Player Development
+
+Candidat nepublicat. Baza integrala R24.13.2, SHA-256 `099732816a07a0e7f2f644cd3e6354718da38f885f658e4b487cddb6f4b33eba`. Proprietarul a aprobat trecerea la Advanced, in acelasi joc. R25.1 introduce primul mecanism de dezvoltare individuala, nu un selector de editie sau un nou motor.
+
+## Mecanica implementata
+- Profilul sportiv deriva din atributele existente: primele doua atribute relevante postului si OVR ipotetic pe celelalte doua posturi de camp. Portarii nu primesc posturi alternative. Calculele folosesc formula de OVR existenta, fara eligibilitate suplimentara sau bonus fictiv de meci. Profilul de piata foloseste numai atributele deja publice, fara aptitudine sau potential ascuns.
+- Antrenament individual explicit pe atribut. Portari: interventii si rezistenta; fundasi: aparare, viteza, pase, finalizare, rezistenta; mijlocasi: pase, aparare, finalizare, rezistenta; atacanti: finalizare, viteza, pase, rezistenta. Toate planurile colective si individuale Basic raman disponibile. Planurile noi nu pot fi alese pentru echipa sau pe un post incompatibil.
+- Aptitudine de invatare stabila, determinata prin hash versionat din seed-ul carierei si ID-ul jucatorului. Daca focusul individual specializat coincide cu aptitudinea, se acorda o unitate suplimentara de progres la fiecare prag de patru zile sportive sanatoase (25% in medie, separat de bonusul facilitatilor). Nu se consuma RNG de meci si nu se adauga un bonus la OVR. Schimbarea focusului reseteaza progresul; alegerea identica il pastreaza. Nu se modifica date la simpla deschidere a profilului.
+- O crestere de +1 la atribut necesita 28 de unitati de progres, cu plafonul existent de maximum trei cresteri individuale pe sezon si oprirea cresterilor prin antrenament la 30 de ani. Limita 95 pe atribut si plafonul potentialului OVR sunt respectate. Daca OVR rotunjit ramane identic, atributul poate totusi creste; efectul de +1 este explicat in tabel. Accidentarea suspenda progresul pe perioada indisponibila. Calendarul de antrenament ramane cel existent, inclusiv absenta progresului de antrenament in cupe. Meciurile folosesc atributele reale actualizate prin mecanismul existent. Nu se schimba formulele de scor, AI, taxe, salarii, economie sau regulile de inscriere.
+- La inceputul sezonului urmator, un jucator ramas in lot pastreaza ID, aptitudine si plan individual; progresul si numarul cresterilor sunt resetate conform regulii existente. Plecarile/revenirile urmeaza semantica de profil si contract existenta, fara un registru nou de antrenament pentru AI sau imprumutati.
+
+## UI
+Lotul ramane lista de jucatori; profilul full-screen are patru taburi: Profil, Atribute, Dezvoltare, Contract. In Dezvoltare: selector specializare, OVR/potential, aptitudine, atribut tinta, progres, cresteri din sezon si motivul blocarii. Comparatia specializarilor arata exact valoarea curenta si OVR dupa un singur punct, daca acea crestere este permisa, nu o prognoza de sezon. Pe desktop tabelul este deschis implicit, pe landscape scund este la cerere. Market arata puncte forte si OVR ipotetic, fara a dezvalui aptitudinea inaintea semnarii. Opt teme, RO/EN, sase monede, offline, landscape obligatoriu, Campus 3D Visual si shell desktop raman.
+
+## Persistenta si compatibilitate
+O cariera unificata R24.8.3 se poate deschide fara conversie. Profilul si aptitudinea sunt proiectii de citire; la fondarea unei cariere noi nu se introduce un selector. Numai prima alegere efectiva a unui focus specializat adauga `squad.developmentVersion:1` si schimba formatul exterior in `mf-r25.1`. Markerul ramane si daca jucatorul revine la focusul echipei. Validatorul refuza focus nou fara marker, focus incompatibil, marker necunoscut si focus specializat colectiv. Cheile celor trei sloturi, checksum-ul, codec-ul local si exportul JSON raman. R24.13.2 nu intelege formatul nou; exporta o copie inainte de actualizare daca vrei sa poti reveni. Nu sterge datele site-ului.
+
+## Probe executate
+- `npm test`: static 4/4 (63 resurse cache) si 91/91 teste functionale curente, inclusiv cinci noi. Probele noi acopera proiectii fara mutatii, validare, activarea versiunii la comanda, compact/restaurare, selectie identica, progres real, factorul de aptitudine, actualizarea atributului, limite, accidentare, rollover.
+- In testul natural AND seed 42, 18 etape de campionat si Cupa Nationala pana in S2, un jucator a obtinut trei puncte pe atributul specializat, cu maximum 3/3 cresteri in sezon. Aptitudinea si planul au ramas identice la rollover; progresul s-a resetat. Proba este inclusa in testele curente; nu s-a repetat separat o simulare Basic neschimbata.
+- Chromium 144 local izolat, cinci grupe de probe, 35 masuratori: trei dimensiuni 732x292/844x390/1366x768 si matrice 8 teme x RO/EN x 2 dimensiuni. Selectarea specializarii prin comanda reala, tabul pastrat, contract separat, comparator accesibil, restaurarea focusului, piata fara potential/aptitudine ascunsa, zero scrieri la navigare, zero erori JS. Capturi inspectate. Dovezi in `docs/r25-1-qa/`.
+- `npm run test:browser` executa numai proba R25.1. Testele folosesc cariere sintetice, asset-uri locale injectate si retea blocata; nu valideaza instalarea PWA, Drive, dispozitive fizice sau confortul tactil pentru fiecare tema.
+
+## Decizii si limite
+Aptitudinea de +25%, pastrarea plafonului de trei cresteri si grila de atribute pe post sunt parametri initiali alesi pentru R25.1; exista o singura proba de sezon, nu o calibrare multianuala a progresului. Nu s-au introdus pozitionarea reala pe posturi secundare, personalitatea, antrenamentele cu intensitate, oboseala avansata sau dezvoltarea AI. Pozitiile secundare efectiv jucabile apartin R25.4 Advanced Tactics; personalitatea si dinamica sunt in R25.3. Urmatorul milestone: R25.2 Advanced Academy, lot persistent si promovare in prima echipa. Nicio publicare sau merge. Pachet integral cu documentatia istorica.
+
+---
+
+# R24.13.2 - Campus 3D Visual
+
+Candidat nepublicat, baza integrala R24.13.1 SHA-256 `7da897ed652f8f48831da340c1c696280419a4c458a19424c4c92e536754fb97`.
+
+Interventie grafica punctuala inainte de R25 Advanced: inlocuit desenul SVG schematic din Campus MFW cu o ilustratie originala generata, stil 3D izometric, salvata local in `assets/mfw-campus-3d.webp` (1672x941, 637022 bytes). Aceeasi resursa este folosita pentru preview-ul desktop din Club (decupat ca banner) si pentru vederea completa din Campus. Imaginea completa este afisata proportional, fara decupare, iar cele patru butoane de facilitati sunt alaturate in zona de informatii si comenzi cu scroll intern. Etichetele, nivelurile, capacitatea, preturile si investitiile reale raman furnizate de motor. Imaginea este ilustrativa, nu se schimba cu nivelul facilitatilor si nu reprezinta capacitatea exacta. Nu este un motor 3D, nu se adauga mecanici sau servicii externe. Toate temele, RO/EN, landscape obligatoriu, motor, economie si salvare sunt pastrate.
+
+## Verificari efectuate
+- Static: 4/4 grupe trecute; 63 resurse cu digesturi PWA (inclusiv noua imagine).
+- Chromium 144 local izolat, Compact Manager / RO, 732x292, 844x390, 1366x768: decodare imagine WebP, incadrare, patru carduri de facilitati deschise/inchise la fiecare dimensiune (12 probe), salvare identica in toate cazurile, zero erori JS. Preview desktop verificat. Capturi inspectate. Dovezi in `docs/r24-13-2-qa/`.
+- `python3 scripts/check-r24-13-2-campus-browser.py . /tmp/mfw-campus/report.json`
+- Niciun fisier al motorului, economiei, stocarii sau orientarilor nu este schimbat. Nu se repeta suitele istorice sau simularile sportive pentru un patch vizual.
+
+Limite: probe sintetice, asset-uri locale injectate si retea blocata; fara proba pe telefon fizic sau instalare PWA. Nu s-au reverificat toate temele pentru aceasta schimbare. Nu s-a executat o investitie noua, fiind neschimbata mecanica. Pachet integral cu documentatia istorica. R25 este aprobat ca directie, dar implementarea Advanced nu face parte din acest patch. Nu se publica fara acord explicit.
+
+---
+
+# R24.13.1 — Landscape Only & Desktop Workspace
+
+Candidat nepublicat. Baza integrala R24.13, SHA-256 `c0028479f704166972dae2af433e5d28a9469a02e45c9ded9b6eccdb9cb3a895`. Proprietarul a cerut eliminarea modului portrait si o asezare desktop proprie.
+
+## Orientare obligatorie
+- Manifestul instalabil pastreaza `orientation: landscape`. In contextul acceptat se solicita blocarea orientarii. Butonul din ecranul de rotire incearca fullscreen si blocarea landscape.
+- Daca viewportul este portrait (inclusiv fereastra desktop mai inalta decat lata), jocul nu este accesibil: apare exclusiv ecranul de rotire, in RO/EN. Dialogul modal blocheaza interactiunile cu meniul, cariera si dialogurile deja deschise; Escape nu il poate ocoli. La revenirea in landscape se pastreaza cariera, profilul/fondarea sau meciul deschis. Nu exista refresh, resetare sau scriere de salvare la rotire.
+- Browserul si sistemul de operare pot refuza rotirea fortata; in aceasta situatie jucatorul roteste manual telefonul sau largeste fereastra. Nu se afirma blocare hardware garantata pe toate telefoanele.
+
+## Desktop
+- Workspace propriu de la 1000 px latime si 540 px inaltime in landscape; antet, navigare rapida orizontala pentru cele opt sectiuni, latime maxima 1580 px. Meniul retractabil ramane pentru administrare si este singura navigare generala pe telefon. Viewportul scund ramane in layout landscape compact.
+- Acasa: meciul dominant, prioritati, program confirmat cu maximum trei partide reale, clasament, finante si lot. Nu sunt inventate partide sau date.
+- Lot si Piata: latime de lucru completa, randuri individuale pe o singura coloana si antet aliniat. Corectata constrangerea veche a listei Pietei. Profil full-screen cu zona centrata pe desktop si taburile pastrate.
+- Finante: sinteza si registrul pe doua coloane reale, explicarea costurilor operationale, salariilor si restantelor, lista operatiunilor adaptata continutului. Rezerva ramane optionala.
+- Club: identitate, palmares, sold, scadenta, sponsor activ sau oferte existente si previzualizarea schematica 2D a Campusului cu niveluri reale. Cardurile deschid actiunile existente. Meci, tactica, competitii si mesaje folosesc acelasi shell desktop; nu se introduce mecanica noua.
+- Meniul si fondarea au fost probate, nu rescrise. Cele opt palete, RO/EN, sase monede, fisierele motorului, economia si salvarea raman neschimbate.
+
+## Probe executate
+- `npm test`: 86/86 Basic, 4/4 grupe statice; 62 digesturi PWA regenerate.
+- `npm run test:ui-info`: 8/8 Acasa/Finante si 9/9 Lot/Piata.
+- Chromium local izolat: 144 masuratori de geometrie si 8 grupe de sarcini. Opt sectiuni la 640x360, 732x292, 844x390, 1280x720, 1366x768 si 1920x1080; Acasa/Lot/Finante in opt teme, RO/EN, la 732x292 si 1366x768. Probe de latime reala a randurilor, finante alaturate, navigare desktop, deschidere profil, rotire si revenire fara scriere, refuz Escape.
+- Proba separata orientare: 2/2 grupe, pornire portrait, refuz simulat fullscreen/orientation lock, editor fondare, meci live, revenire fara modificare de salvare. Zero erori JS observate in ambele scenarii.
+- Dovezi: `docs/r24-13-1-qa/`. Scenarii `npm run test:browser` si `python3 scripts/check-r24-13-1-orientation-browser.py . /tmp/mfw-orientation/report.json`.
+
+## Limite
+Probele folosesc Chromium headless, resurse locale injectate si cariere sintetice. Nu sunt probe pe telefon fizic sau de instalare PWA, nu garanteaza acceptarea blocarii de orientare pe toate browserele. Matricea vizuala nu demonstreaza toate starile de cariera sau calitatea perceputa de utilizator. Desktopul este o rafinare concreta a compozitiei si navigarii, nu rescrierea integrala a fiecarui detaliu. Nu se modifica serverul sau repo-ul remote. Advanced ramane in asteptare.
+
+---
+
+# Manager Football World — R24.13 Basic Visual Edition
+
+**Candidat nepublicat.** Bază integrală: `MF-Football-World-R24.12.1-Repo-Complet.zip`, SHA-256 `c061c416a77defc696eb53a2625e28bce6d490711ff0c019f17a28ac0cfd1ad4` (1.590 fișiere). Obiectiv: așezare coerentă a carierei Basic, în primul rând pe telefon în landscape; Advanced rămâne în așteptare.
+
+## Interfața implementată
+
+- **Acasă:** compoziție diferită după spațiul real disponibil. Pe landscape scund, meciul ocupă partea stângă, prioritățile și rezumatele Clasament, Finanțe, Lot sunt în dreapta. Pe desktop există un panou principal, priorități și trei rezumate cu date suplimentare reale. Acțiunile și informațiile detaliate sunt accesibile la cerere. Scorul din raport rămâne cel efectiv disputat.
+- **Identitate:** antet universal și meniu retractabil păstrate. Compact Manager folosește un aspect navy/verde în carieră. Restul celor șapte palete păstrează culorile proprii și adoptă regulile comune de compoziție. Meniul de start, preferințele globale, sigla și editorul clubului nu sunt refăcute în această etapă.
+- **Lot/Piață:** liste cu rânduri uniforme, coloane aliniate, indicatori de post și OVR, energie individuală vizualizată în Lot. Sortările și datele R24.12.1 sunt păstrate. În Piață, categoria, filtrele, analiza și accesul la buget/reguli sunt în aceeași bară la landscape scund; soldul este în antet. Explicația comparației OVR rămâne în listă. Informația completă a bugetului rămâne în dialog.
+- **Profil:** deschidere pe întreaga suprafață, identitate și stare în stânga, sumar și taburi în dreapta; fără panou permanent lângă listă. Datele, taburile și acțiunile provin din starea curentă.
+- **Tactică:** teren cu marcaje mai simple. Atingerea titularului afișează alternativele eligibile pentru acel post, cu OVR și energie, distingând rezervele de schimburile între titulari. Alegerea folosește comanda existentă. Lista se deschide la începutul alternativelor; revenirea la toți titularii păstrează controlul original. Nu se introduc poziții, formule sau reguli noi.
+- **Meci:** fundalul local existent al stadionului, scor și comenzi separate, informațiile reale despre meci. **Finanțe:** spațiu complet pentru sold, scadență, total și explicația acoperirii, în paralel cu registrul recent. Rezerva rămâne opțională.
+- **Competiții, Club/Campus, Mesaje:** structura funcțională R24.12.1 păstrată, cu stil comun și acces la detaliile existente. Nu sunt rescrise integral aceste fluxuri. Campusul rămâne 2D; nu au fost introduse imagini demonstrative cu funcții inexistente.
+
+## Domeniu tehnic și conservare
+
+Schimbările runtime sunt limitate la `js/r23-manager-ui.js`, `css/r23-manager.css`, actualizarea versiunii în `index.html`, `start.html`, manifest și inventarul `sw.js`. Toate celelalte module JS, resursele, catalogul și formatul/cheile salvărilor sunt identice cu baza. Nu se introduc monede premium, U19, personal individual, statistici inexistente sau funcții Advanced. Nu se publică și nu se modifică repository-ul remote.
+
+## Verificări
+
+- `npm test`: 86/86 teste Basic și 4/4 grupe statice trecute. După ultimele ajustări strict vizuale/de focus, verificările statice și proba browser au fost reluate.
+- `npm run test:ui-info`: 8/8 probe Acasă/Finanțe, 9/9 Lot/Piață pe implementarea integrată; ultimele ajustări de layout/focus nu schimbă proiecțiile.
+- Chromium 144, local, headless: 8 grupuri de sarcini, 80 măsurători geometrice, zero erori JS. Opt secțiuni la 732×292, 844×390, 1366×768 și 640×360; Acasă, Lot, Finanțe în opt teme, RO/EN, la 732×292; probă portrait Lot. Navigare contextuală, scor efectiv, scadență, sortări, profiluri, trei schimbări consecutive de XI și selecție directă din alternative, fără scrieri la navigare/citire. Capturile sunt realizate în aplicația executată, cu cariere sintetice.
+- PWA: 62 digesturi actualizate și verificate static. Nicio suită istorică redundantă și nicio simulare nouă de sezon; motorul este neschimbat.
+
+## Limite
+
+Probele Chromium folosesc documentul și resursele locale injectate, stocare sintetică, rețea blocată; nu includ instalarea PWA, Drive/OAuth sau sincronizarea cloud. Geometria nu certifică toate dialogurile și combinațiile de teme și nici calitatea percepută pe telefon fizic. Zonele de listă, alternative tactice și detalii lungi au scroll intern. Capturile desktop și landscape sunt dovezi de implementare, nu o aprobare vizuală a proprietarului. Iterația păstrează părți din structura UI anterioară; nu este o rescriere integrală a front-endului. Advanced rămâne separat.
+
+---
+
+# Manager Football World — R24.12.1
+
+## Basic: informație clară și așezare în landscape
+
+**Candidat nepublicat, 10 decembrie 2026.** Corecțiile de prezentare sunt implementate, iar verificările funcționale locale au trecut. Verificarea într-un browser a noii așezări este **blocată în acest mediu**; această livrare nu declară aprobarea vizuală a interfeței.
+
+Bază: arhiva exactă `MF-Football-World-R24.12-Candidat.zip`, SHA-256 `d85f11873a9ae0848e2b906ab83e49654123688a15b696731c68d3df041113d5`.
+
+Intervenția închide problemele identificate în auditul Basic care țin de informația existentă, navigarea către ea și prezentarea ei. Datele afișate provin din cariera curentă și din regulile existente. Advanced rămâne în așteptare.
+
+## 1. Acasă: meci, priorități, trei rezumate
+
+Ecranul principal este organizat în jurul meciului și al lucrurilor de urmărit acum. În landscape, cele două ocupă zona principală, iar dedesubt se află trei obiecte: **Clasament și rezultate**, **Finanțe**, **Lot**. Acestea arată o informație concretă înainte de deschidere: poziția și punctele, soldul, respectiv jucătorii disponibili. Rezultatele recente și obiectivul sezonului sunt păstrate în detaliile clasamentului.
+
+Prioritățile sunt vizibile direct. La înălțime foarte mică, interfața afișează primele două; toate rămân accesibile prin „Toate informările”. Se păstrează ordinea de prioritate existentă: restanțe și scadență, contracte, indisponibilități, sponsor, piață, cupă. Fiecare informare deschide destinația relevantă.
+
+Am corectat rezumatul după meci: în faza de raport, adversarul și scorul se citesc din meciul disputat. Funcția care oferă următoarea partidă indică deja următoarea etapă, de aceea nu era potrivită pentru rezultatul tocmai încheiat. Scorul rămâne cu echipa utilizatorului prima, inclusiv în deplasare. După continuarea etapei, interfața revine la următorul adversar și la „VS”.
+
+Acțiunea principală din antet explică acum destinația: „Pregătește meciul”, „Reia meciul”, „Vezi rezultatul”, „Vezi bilanțul” sau „Vezi etapa”, după context. Acțiunea deschide secțiunea Meci; timpul avansează prin comenzile existente din acea secțiune.
+
+## 2. Lot și profil: coloanele explică sortarea
+
+Jucătorii rămân în listă, cu profil pe toată suprafața. Rândurile folosesc metadate provenite din datele carierei pentru nume, post, vârstă, OVR, energie, contract și statut. Citirea valorilor principale nu mai depinde de extragerea textului formatat din interiorul profilului.
+
+La sortarea după contract, lista arată **sezonul expirării și salariul la 30 de zile**, astfel încât ordinea să poată fi înțeleasă. Filtrele includ contractele permanente scadente, împrumutații din lot și indisponibilii. Un împrumut care se termină nu este prezentat drept contract propriu de prelungit.
+
+Prima vedere a profilului conține disponibilitatea pentru competiția curentă și motivul restricției, energia individuală, forma, moralul, aparițiile/golurile/minutele din campionat, contractul, salariul și pregătirea. O sancțiune în așteptare este distinctă de indisponibilitatea activă. Atributele și comenzile de antrenament/contract rămân în taburile lor.
+
+Numele accesibil al rândului include valorile și statutul relevante, nu doar numele jucătorului. Lista își păstrează mecanismul de revenire și scroll intern, iar controalele originale de contract, ofertă și selecție sunt menținute în context.
+
+## 3. Piață: câștigul OVR are un reper declarat
+
+Când lista este ordonată după câștig, coloana **Δ OVR** este vizibilă. Nota listei explică reperul: titularul din primul XI de campionat cu cel mai mic OVR pe același post. Același reper este folosit la ordonare și în valoarea afișată.
+
+Oferta păstrează comparația cu jucătorul ales pentru tranzacție. Alegerea altui jucător de schimb sau a altei durate contractuale nu schimbă pe ascuns reperul sortării. Se păstrează selecțiile ofertei și durata aleasă.
+
+Rapoartele de scouting arată data sportivă și vechimea lor. Deschid oferta actuală dacă aceasta există sau profilul din lot dacă jucătorul a fost semnat. Când nu există ofertă actuală, situația este explicată.
+
+## 4. Finanțe: soldul și următoarea plată sunt în prima vedere
+
+Pagina principală arată soldul disponibil, data următoarei scadențe, venitul periodic și **totalul de achitat**, inclusiv restanțele. Dacă soldul actual și venitul periodic nu acoperă totalul, este afișată suma lipsă. Rezumatul nu include încasări ipotetice din bilete sau transferuri.
+
+Registrul recent are spațiu propriu, cu data în format sezon/zi și semnul sumei. Veniturile și plățile efective ale sezonului sunt separate de obligațiile viitoare.
+
+Cardul „Scadență, costuri și rezervă” descompune suma în costuri operaționale, salarii, restanțe operaționale și salarii restante. Explicația precizează că **1.500 EUR reprezintă costul operațional la fiecare 30 de zile sportive**, la care se adaugă salariile.
+
+**Rezerva recomandată rămâne opțională.** Ea însumează următoarele costuri și restanțele, fără să blocheze bani sau să reducă soldul disponibil. Politica economică existentă se păstrează: venitul periodic intră înaintea plăților, iar sumele neacoperite rămân datorii. Această livrare clarifică prezentarea regulii; nu o modifică.
+
+Informarea de pe Acasă distinge suma lipsă de totalul obligațiilor. Dacă există restanțe operaționale, dar următoarea scadență este deja acoperită, informarea arată restanțele, fără să sugereze un deficit inexistent.
+
+## 5. Informări, calendar și legături directe
+
+Datele folosesc același format: **S2 · Ziua 1** / **S2 · Day 1**. Conversia folosește durata sezonului din motor. Sunt acoperite calendarul, informările, rapoartele și operațiunile financiare. Zilele sportive nu sunt prezentate drept date din calendarul real.
+
+Destinațiile informărilor sunt concrete:
+
+| Subiect | Destinație |
+|---|---|
+| Scadență sau restanțe | Finanțe, cu focalizare pe următoarea scadență |
+| Contracte scadente | Lotul filtrat la contractele proprii care expiră |
+| Accidentare sau suspendare | Profilul jucătorului indicat |
+| Jucător neînscris | Lista competiției relevante și rândul jucătorului |
+| Sponsor | Cardul Sponsori |
+| Raport scouting | Oferta actuală sau profilul actual |
+| Tranzacție / plecare | Înregistrarea tranzacției, când există |
+| Rezultat de cupă | Competiția curentă sau înregistrarea păstrată în istoric |
+
+Calendarul separă **contractele permanente de prelungit**, **împrumutații care pleacă** și **jucătorii care revin**. Un împrumut reciproc contribuie corect la ambele sensuri.
+
+Mesajele istorice își păstrează situația și data de la înregistrare. Starea actuală a jucătorului este prezentată separat: un mesaj vechi despre o accidentare nu devine o afirmație că jucătorul este încă accidentat. Un jucător plecat nu duce la un profil inexistent. Numărul mesajelor necitite continuă să reprezinte lectura mesajelor, nu numărul problemelor nerezolvate.
+
+## 6. Tactică, meci și Campus
+
+În Tactică se păstrează tabul ales, postul selectat pe teren, poziția de scroll din tab și controlul activ după o schimbare a formației sau a unui titular. Contextul este temporar, separat pe carieră și competiție. Este curățat la închiderea/deschiderea carierei. Se folosesc în continuare selecțiile și comenzile originale.
+
+Lângă tabela meciului apar șuturile, șuturile pe poartă și ultimul moment relevant disponibil. Raportul complet, evenimentele și contribuțiile individuale rămân accesibile în detalii. Valorile sunt cele ale simulării curente.
+
+La Campus, etichetele facilităților sunt așezate în afara desenului. Fiecare obiect deschide propriul card. Nivelul actual și următorul nivel sunt prezentate explicit, împreună cu prețul și efectul deja prevăzut de motor. Situația de sold insuficient este explicată. Stafful și sponsorizarea își păstrează acțiunile existente.
+
+## 7. Așezare și limitele verificării vizuale
+
+Blocul final de stiluri pentru Acasă, Tactică, Campus și Finanțe a fost reorganizat într-o implementare comună. Pragurile de lățime pentru landscape sunt aliniate la 640/639 px; pragurile de înălțime sunt tratate separat. Profilurile și detaliile păstrează întreaga suprafață, iar listele lungi folosesc scroll intern.
+
+Ținta rămâne o singură suprafață principală în landscape, cu informație secundară la cerere și spațiu mai generos pe desktop. Cele opt teme, RO/EN și modul portrait existent sunt păstrate în cod.
+
+**Această țintă nu este declarată validată vizual în R24.12.1.** În mediul curent lipsește executabilul Chromium. Încercarea de instalare din sursa oficială a primit HTTP 403. Revizuirea automată a refuzat alternativa de deschidere a proiectului local în browserul cloud, deoarece ar transmite codul privat către un serviciu extern fără acord explicit. Acțiunea nu a fost ocolită.
+
+Prin urmare, nu există capturi noi și nu sunt declarate măsurători noi de geometrie, contrast, ținte tactile sau focus. Capturile și rapoartele din livrările R24.12 anterioare sunt dovezi istorice, nu verificări pentru R24.12.1. Scriptul focalizat pentru noua versiune este pregătit pentru un mediu cu Chromium.
+
+## 8. Verificări executate pe versiunea integrată
+
+| Verificare | Rezultat și limită |
+|---|---|
+| `npm test` | **86/86 teste trecute**, 0 eșecuri; include cele 5 teste noi de contexte și date |
+| Control static esențial | **4/4 grupe trecute**: pornire, resurse, sintaxă, cache |
+| Proiecții Acasă / Finanțe | **8/8 probe trecute**, folosind funcțiile exacte și date ale motorului, în RO/EN |
+| Proiecții Lot / Piață | **9/9 probe trecute**, inclusiv contracte, comparații, selecții și împrumuturi |
+| Păstrarea datelor la randare | Zero scrieri localStorage în probele țintite; octeții salvării sunt păstrați |
+| Integritatea bazei | **14 fișiere de motor, economie, catalog, stocare și configurare Drive identice** cu R24.12 |
+| Cache PWA | **62 digesturi regenerate și verificate static**; nu reprezintă probă de instalare PWA |
+| Browser | **BLOCKED — 0 probe UI executate** pe noua versiune |
+
+Probe relevante: rezultat real acasă și în deplasare, trecere de la raport la pregătirea următoarei etape, scadență acoperită, sold zero cu lipsă de 774 EUR, descompunerea restanțelor, contract permanent separat de împrumut reciproc, raport scouting înainte și după semnarea jucătorului. Cazul financiar cu două restanțe folosește explicit o proiecție sintetică pentru verificarea randării; nu este prezentat drept o carieră jucată.
+
+Nu s-a repetat simularea completă a unui sezon pentru această schimbare de prezentare. Probele Acasă folosesc trei partide reale ale motorului. Node v24.22.3 este versiunea disponibilă în acest mediu de verificare; nu a fost introdusă o cerință nouă de Node 24 în proiect.
+
+## 9. Pentru continuarea verificării
+
+Cu Python Playwright și un executabil Chromium disponibile:
+
+```sh
+npm run test:browser
+```
+
+Variabila `MF_CHROMIUM` poate indica executabilul. Proba pregătită verifică rute contextuale, scor, scadență, profiluri, comparații, schimbări tactice repetate și dimensiunile landscape/desktop relevante. Ea folosește date sintetice și resurse locale injectate; nu certifică telefonul fizic, instalarea PWA sau sincronizarea Drive.
+
+Probe locale de informație, fără browser:
+
+```sh
+npm run test:ui-info
+```
+
+Dovezile acestei livrări sunt în `docs/r24-12-1-qa/`. Arhiva include întregul cod al aplicației, toate resursele, scripturile, testele și documentația text. Capturile și rapoartele voluminoase ale versiunilor istorice nu sunt duplicate în acest pachet; sunt păstrate dovezile curente R24.12.1. Codul livrat nu este publicat și nu include sisteme Advanced.
+
+
+---
+
+## Istoric al livrărilor anterioare
+
+# R24.12 — Native Game Interface
+
+Candidat nepublicat. Baza R24.11.4: SHA-256 `2303837518e24c53338c74de016c4f2df5aa2e84ad9414ee4a4e3939da3deacb`.
+
+## Implementare
+
+- Antet universal in cariera: navigare retractabila, revenire intre sectiuni, sigla si numele clubului, sectiune, divizie, sold, mesaje si comanda Continua, cu sezon/zi. Continua deschide sectiunea Meci; nu avanseaza timpul automat. Meniul foloseste dialog nativ, se inchide la selectie/Escape/apasa in exterior; exportul si intoarcerea la meniul principal sunt acolo. La viewport foarte scund, navigarea are doua coloane.
+- Dashboard modular: previzualizare clasament cu trei randuri reale, urmatorul meci, indicatori si sase module contextuale (inclusiv legatura directa spre piata). Nicio valoare demonstrativa introdusa in cariera.
+- Lot, Piata, Competitii, Mesaje pastreaza listele compacte si profilurile full-screen; actiunile echipei se deschid intr-un card contextual pentru a elibera spatiu listei. Meci pastreaza structura separata board/comenzi.
+- Teren tactic 2D cu titularii reali din salvare, rating si energie, rezerve, taburi Titulari/Analiza. Atingerea titularului selecteaza controlul original de modificare a primului XI; nu schimba automat echipa. Formatiile si comenzile existente raman aceleasi.
+- Campus 2D original, accesibil in Club: stadion, academie, antrenament, centru medical sunt obiecte interactive, cu nivel/capacitate din motor si actiunile originale de investitie. Staff si sponsori raman accesibili. Fara motor 3D sau functionalitati noi; harta este schematica.
+- Finante: sinteza si ultimele operatiuni reale alaturate; scadentele si detaliile raman accesibile in card. Nicio prognoza inventata. Rezerva recomandata R24.11.3 ramane neobligatorie.
+- Meniul principal: extinderea zonei cinematice existente; cariere, restaurare, limba, moneda, opt teme raman accesibile. Editorul de fondare ramane cel existent. Editarea identitatii dupa fondare nu a fost introdusa in aceasta versiune.
+- Landscape prioritar, desktop adaptiv si Portrait fallback. Identitate originala MFW, fara grafica sau monetizarea jocului de referinta.
+
+## Verificari efectuate
+
+- Static: 4/4 grupe, 62 digesturi PWA regenerate.
+- 384 masuratori cariera: 8 teme x RO/EN x 3 rezolutii (732x292, 844x390, 1366x768) x 8 sectiuni. Zero depasiri/coliziuni detectate, zero erori JS. Click real pentru navigare si revenire, actiuni echipa, profil, oferta, teren tactic, campus si stadion, finante. Navigarea simpla nu a modificat salvarea. Comenzile existente kickoff/advance/finish au functionat. Proba punctuala Portrait 390x844.
+- 240 masuratori meniu/fondare: 8 teme x RO/EN x 3 rezolutii (732x292, 740x360, 1366x768) x 5 ecrane. Zero depasiri detectate, zero erori JS.
+- Fisierele de motor, economie, catalog, stocare si codificare salvare au ramas identice cu baza. Nu se ruleaza din nou simularea de sezon pentru schimbare de prezentare.
+- Dovezi: `docs/r24-12-qa/`; `npm run test:browser` executa scenariul curent.
+
+## Limite
+
+Chromium izolat cu date sintetice, asset-uri injectate, retea blocata. 732x292 aproximeaza viewportul util Android, nu masoara dispozitivul fizic. Geometria nu certifica singura calitatea vizuala sau toate starile unei cariere lungi. Nu s-au testat instalarea PWA si toate sloturile ocupate. Listele si detaliile lungi folosesc scroll intern. Campusul este 2D schematic, fara 3D, iar editarea identitatii in cariere existente ramane in afara acestei iteratii. Candidatul ramane nepublicat, Advanced in asteptare.
+
+---
+
+# R24.11.4 — Landscape Native Design
+
+Candidat nepublicat, 10 decembrie 2026. Baza R24.11.3: SHA-256 `7bbc3887308b2b698b0e2ba92e3fd65152a0c761fff1d079bb64f091cf3f233c`.
+
+## Modificari
+
+- Lot si Piata: lista unica de randuri interactive, antet de tabel fix, coloane aliniate, fara carduri individuale sau buton Details redundant. Filtre si sortare compacte, scroll intern al listei. Profilurile folosesc intreaga suprafata, identitatea in stanga si taburile in dreapta; comenzile existente raman in context. Revenirea pastreaza pozitia listei.
+- Meci: tabela si echipele in stanga, comenzile in dreapta; aceeasi separare pentru live, pauza si rezultat. Pregatirea, adversarul, tacticile si statisticile se acceseaza contextual. Nu se modifica simularea.
+- Competitii: clasamentul primeste spatiul principal, calendarul si istoricul se deschid separat. Mesaje: lista cronologica interactiva. Dashboard si Club: redistribuirea spatiului. Navigarea foloseste denumiri scurte, fara ruperea cuvintelor, antetul pe o banda.
+- La inaltime mica, selector compact pentru categoriile Pietei; pe desktop raman taburile. Meniul si fondarea sunt reorganizate pentru viewport scund, cu previzualizare si comanda de pornire. Se pastreaza identitatea, cele opt teme, preferintele si Portrait fallback.
+- Se pastreaza Financial Freedom R24.11.3; textul de buget din Piata este aliniat cu regula existenta. Nu se schimba motorul, formatul salvarilor, economia, contractele sau catalogul. Schimbarea este in stratul de prezentare, nu o rescriere completa a CSS.
+
+## Verificari efectuate
+
+- Static: 4/4 grupe, 62 digesturi PWA; cache regenerat.
+- Chromium izolat: 531 masuratori cariera fara depasiri/coliziuni detectate de probe si fara erori JS. Matricea principala acopera 8 teme, RO/EN, 4 dimensiuni si 8 sectiuni. Probe punctuale pentru pregatire/live/pauza/final, filtre, randuri Lot/Piata, profil, contract, oferta, mesaj, calendar si revenirea la pozitia listei.
+- Meniu cu sloturi libere si fondare: 240 masuratori, 8 teme, 2 limbi, 3 dimensiuni (732x292, 740x360, 1366x768), meniu si 4 etape, zero depasiri detectate / erori JS.
+- Regresie Financial Freedom: 32 combinatii de layout si 4 confirmari (RO investitie / EN transfer, anulare fara scriere, confirmare la sold zero).
+- Dovezi complete: `docs/r24-11-4-qa/`. Teste browser curente: `npm run test:browser`. Teste financiare separate: `python3 scripts/check-r24-11-3-finance-isolated.py . /tmp/mfw-finance/browser.json`.
+
+## Limite
+
+Chromium izolat cu date sintetice, asset-uri injectate, retea blocata. 732x292 este o aproximare a spatiului util din captura Android, nu o masuratoare directa a dispozitivului. Nu s-au testat telefon fizic, instalare PWA, Drive, meniul cu toate sloturile ocupate sau toate starile unei cariere lungi. Listele si detaliile lungi folosesc scroll intern; pe ecranul foarte scund sunt vizibile doar cateva randuri simultan. Probele de geometrie nu inlocuiesc evaluarea vizuala pe telefon. Portrait este pastrat ca fallback, nu a fost reverificat exhaustiv. Nu se declara aprobarea vizuala a proprietarului. Nu s-a repetat simularea de sezon pentru schimbari strict de prezentare. Advanced ramane in asteptare.
+
+---
+
+# R24.11.3 — Financial Freedom
+
+Candidat nepublicat, 10 decembrie 2026. Baza: R24.11.2, SHA-256 `0a6edcbe795878013b985d0d92315848879d025266c8285881f23af4f971c2ed`.
+
+## Reguli financiare
+
+- Rezerva obligatorie fixa de 1.500 EUR a fost eliminata din toate verificarile active de disponibilitate si din reconcilierea istoricului financiar. Bugetul discretionar = soldul real nenegativ. Transferurile si investitiile sunt atomice; nu exista sume blocate separat pentru oferte in asteptare in acest Basic. Restantele nu sunt sterse si nu mai blocheaza cheltuielile managerului daca exista numerar real. Nu se permite sold negativ si nu se adauga credite.
+- Rezerva recomandata = costuri operationale estimate pentru 30 zile (1.500 EUR) + salariile curente pentru 30 zile + restantele salariale si operationale. Este un reper brut de prudenta, nu taxa si nu suma rezervata. Venitul periodic estimat se afiseaza separat.
+- Inainte de transfer, imprumut, semnare sau prelungire de contract ori investitie care consuma numerar sau agraveaza un deficit fata de rezerva, se calculeaza efectul comenzii pe o copie, inclusiv salariile rezultate. Dialogul nativ de confirmare existent devine o singura avertizare RO/EN: sold dupa decizie, rezerva recomandata, diferenta si deficitul estimat dupa venitul periodic. Renuntarea nu scrie nimic; confirmarea aplica aceeasi comanda prin stocarea autoritativa, cu reverificare. Nu se presupun venituri viitoare din meciuri.
+- In Basic unificat ramane venitul periodic normal de 1.100 EUR/30 zile. Se elimina suplimentul vechi dependent de sold (pana la 400 EUR), care acoperea automat deficitul de functionare. Cheltuielile operationale de 1.500 EUR/30 zile raman datorate: se platesc din numerarul disponibil, diferentele raman restante, apoi se achita din numerarul disponibil la scadentele urmatoare. Ordinea existenta ramane costuri operationale (inclusiv restante), apoi salarii (inclusiv restante). Moralul pentru salarii restante continua sa foloseasca regula existenta. Nu se adauga faliment, imprumuturi, sanctiuni noi sau bani de salvare.
+- Cluburile AI pastreaza veniturile, granturile periodice si salariile deja existente. Limita lor discretionara de prudenta este soldul minus restantele proprii si deficitul net de salarii pentru luna urmatoare, dupa venitul periodic propriu. Calculata o singura data per cautare de oferte sau fereastra de schimb; nu rezerva fixa si nu bani suplimentari. Afecteaza ofertele de cumparare, imprumuturile de iesire si schimburile autonome; bugetele se reconciliaza ca inainte. Nu se adauga un model de costuri operationale AI separat.
+- Finantele afiseaza rezerva neobligatorie si ambele tipuri de restante in ecranul principal compact; Piata arata soldul disponibil si detaliile in cardul de buget; informarea de scadenta include restantele operationale. Cele opt teme, RO/EN, cele sase monede, cardurile full-screen si orientarea Landscape raman.
+
+## Persistenta si domeniul modificarii
+
+Nu se schimba formatul exterior `mf-r24.8.3`, cheile locale sau codec-ul. Inregistrarile de suport viitoare folosesc `policy:2`, astfel incat inregistrarile vechi cu suplimentul lor efectiv se valideaza prin formula veche si nu se rescriu. Restanta operationala se deduce din registrul existent, nu necesita conversie sau cont nou. Nu se modifica salvarea la deschidere. O salvare care foloseste noua libertate de cheltuiala sau plata partiala poate sa nu fie acceptata de versiunea anterioara: exporta o copie JSON inainte de actualizarea site-ului daca doresti posibilitatea de revenire.
+
+Fisiere runtime modificate: `js/r24-club.js`, `js/r24-finance.js`, `js/r24-market.js`, `js/r24-core.js`, `js/r23-manager-ui.js`. Versiunea din `index.html`, `start.html`, manifest si inventarul PWA `sw.js` actualizate. Motorul meciurilor, calendarul sportiv, valorile jucatorilor, formulele de salarii, regulile contractelor/inscrierilor, identitatea, CSS si serviciile externe sunt neschimbate. Alegerile AI de transfer se pot modifica datorita noii prudente financiare. Advanced ramane in asteptare.
+
+## Verificari efectuate
+
+- Static 4/4 grupe, 62 digesturi PWA; `npm test` a trecut 81/81 teste Basic (Node 22.16.0). Scenarii suplimentare: transfer/imprumut si investitie la sold exact, refuz pentru fonduri insuficiente, pastrare datorii, recalcul rezerva, acumulare si achitare restante, prudenta AI si citirea nemodificata a unei salvari curente R24.11.2 cu perioade deja platite.
+- GIB seed 2026: sold initial sintetic 616 EUR; comenzi reale de joc pana in ziua 29, investitie medicala de 2.200 EUR care lasa sold zero; restanta operationala 400 EUR la ziua 36, 1.200 EUR si restante salariale la ziua 92. La scadenta 120 se platesc 2.700 EUR pentru operatiuni, se sting integral restantele operationale si se reduc restantele salariale. Nu apare sold negativ. Testul include export/reimport si integritatea registrului.
+- Sezon natural AND seed 2026: 93 comenzi, 16 restaurari din meci live, transferuri, imprumuturi si rollover. PASS. Un singur sezon, nu calibrare economica multianuala.
+- Chromium izolat: 3 grupe de probe, 32 combinatii pentru ecranul Finante in situatie de restanta (8 teme × RO/EN × 740x360/1366x768), zero erori JS. Investitie RO si transfer EN: anularea pastreaza exact salvarea, confirmarea ajunge la sold zero. Testul de browser specific este `python scripts/check-r24-11-3-finance-isolated.py . /tmp/mfw-finance/browser.json`.
+- Dovezi: `docs/r24-11-3-qa/` (raport combinat, jurnal Basic, raport sezon, raport browser si captura).
+
+Limite: Chromium injectat, stocare sintetica, nu teste pe telefon fizic, HTTP/PWA registration sau Drive. Nu se afirma echilibru garantat in toate tarile/sezoanele. Se mentin veniturile periodice normale; nu se introduce un sistem de faliment. Candidatul ramane nepublicat.
+
+---
+
+# R24.11.2 — Smart Compact Interface
+
+Candidat nepublicat. Baza: R24.11.1, SHA-256 `025c19925f701a576a55f46cbe29f82f865ce8e42677f099ae048b43f4c13af3`.
+
+## Implementare
+- One Screen Layout pentru meniul principal, fondare si cele opt sectiuni ale carierei. In Landscape (de la 650 px) si desktop (de la 900 px), navigarea si antetul sunt fixe; listele de lot, piata si clasament au propriul viewport derulabil. Nu se ascund informatii prin simpla taiere a continutului.
+- Full-Screen Interactive Cards cu dialoguri native, inchidere/intoarcere si taburi pentru profilul jucatorului, atribute/evolutie, antrenament/contract si oferte. Nodurile originale ale formularelor si comenzilor sunt mutate in carduri, nu se rescrie logica de joc. Cardurile imbricate permit revenirea la parinte (probat pentru mesaje). Selectia tabului si scrollul listei sunt pastrate la rerandari in aceeasi sectiune; la navigarea spre alta sectiune lista se poate reseta.
+- Dashboard cu informatii prioritare si carduri interactive, lot/piata cu randuri compacte fara suprapuneri, buget si filtre, competitie cu reguli/calendar/arhiva in carduri, finante si dezvoltare la cerere, club cu sigla si echipamente vizibile, istoric de mesaje si mesaje individuale. Meciul live afiseaza scorul si comenzile alaturat, statistici si contributii separat. Meniul de salvare are explicatia intr-un card pe tot ecranul; administrarea si restaurarea raman accesibile separat.
+- Fondare: patru taburi Identitate / Sigla / Culori / Echipamente, previzualizare live, buton de fondare, aceleasi optiuni si persistenta. Meniul are preferintele si sloturile vizibile; portrait este fallback functional cu scroll disponibil.
+- Nu se modifica motorul, formulele sportive/economice, schema salvare, cheile, formatul local, catalogul, Drive, manifest orientation sau identitatea deja salvata. Cele opt teme, RO/EN si sase monede raman.
+
+## Verificari efectuate
+- Static: 4/4 categorii; inventar PWA regenerat, 62 digesturi.
+- Basic: 76/76 teste, zero esecuri.
+- Chromium izolat: 555 masuratori layout, zero depasiri detectate prin criteriile testului si zero erori JS. In EN: toate cele opt teme la 740x360, 844x390, 1366x768 si 1920x1080 pentru meniu, cele 4 taburi ale fondarii si cele 8 sectiuni ale unei cariere noi; meci live la trei rezolutii. In RO: 740x360, toate cele opt teme, meniu, fondare, cele opt sectiuni intr-o cariera cu meci incheiat. Include 7 taburi ale pietei, pauza, final si meniu cu un slot ocupat. Randuri fara suprapuneri la 844x390, profil si oferta, schimbare draft contract fara scriere in salvare, tactica live, carduri de statistici read-only, identitate persistata, mesaje imbricate si fallback portrait.
+- Scriptul curent: `scripts/check-r24-11-2-compact-isolated.py`; `npm run test:browser`. Dovezi: `docs/r24-11-2-qa/result.json` si capturile Chromium.
+
+## Limite
+Probele sunt sintetice, cu assets injectate in Chromium, stocare locala sintetica, fara HTTP/PWA registration, Drive sau dispozitive fizice. Nu reprezinta validare exhaustiva a tuturor starilor de joc, tuturor tarilor, carierelor lungi, a celor trei sloturi ocupate sau a tuturor dimensiunilor. Cardurile si listele detaliate pot derula intern. Ecranele de administrare/restaurare si alte fluxuri auxiliare nu sunt incluse in matricea one-screen. Portrait si viewports foarte mici pot derula. Orientarea hardware ramane dependenta de browser/dispozitiv. Nu publica fara aprobare; Advanced in asteptare.
+
+---
+
+# R24.11.1 - Landscape First & Auto-Size
+
+Base: R24.11, SHA-256 `3bf7bd4fb00419eb947da3734f70f8d8a13a0ccab213a8f29ca08c50e99411ab`.
+
+- Manifest requests landscape for installed PWA. Mobile standalone attempts orientation lock at launch. Browser portrait offers an explicit landscape/fullscreen control; when unsupported, manual rotation and the functional portrait layout remain available. No reload or forced overlay.
+- Landscape viewport from 650 px wide with height up to 650 px: sticky scrollable sidebar, two-column dashboard and founder editor, compact menu and safe-area-aware spacing. Narrower viewports retain the responsive fallback. Desktop from 900 px uses available width for career, founder and main menu. Vertical scrolling remains available.
+- Language, six currencies, eight themes and all founder customization retained. No engine, save schema, economy or competition changes.
+- Static essentials 4/4. Isolated Chromium: 7/7 checks, including 40 founder theme/viewport combinations (390x844, 844x390, 740x360, 1366x768, 1920x1080), compact founder fit at 1280x720 and 1366x768, all eight career sections at 844x390, resize during active match with unchanged save until next command, preferences and separate restore. Zero page errors. Browser tests use injected assets and synthetic storage, not real HTTP/PWA registration or physical rotation. Orientation lock is not verified on hardware. No historical or engine suites rerun for presentation-only change.
+- No publication or new approval conditions. Advanced remains on hold.
+
+---
+
+# R24.11 - Create Your Football World
+
+Editor de fondare responsive, sigla/text/simbol, trei culori, doua echipamente personalizate, previzualizare live, persistenta identitatii vizuale si afisare in meniu/antet/Club/meci. Import JSON mutat in administrarea slotului liber. Fara schimbari de mecanica, opt teme si Basic unificat pastrate. Static 4/4, functional 76/76, Chromium izolat 5/5. `docs/r24-11-release.md`. Candidat nepublicat.
+
+---
+
+# R24.10.8.1 - Main Menu Preferences (9 decembrie 2026)
+
+Corectie CSS: antetul vechi nu mai ascunde bara de preferinte din meniul manager; layout adaptat, 8 teme, RO/EN si monede pastrate. Static 4/4, Chromium izolat 3/3, 48 combinatii, zero erori. `docs/r241081-release.md`. Niciun JS runtime modificat.
+
+---
+
+# R24.10.8 - Basic Precision (9 decembrie 2026)
+
+Corectii punctuale: sincronizare inscrieri/XI dupa reducere, progres antrenament pastrat, selectie locala identica fara scriere, informari ordonate, rezumate slot cache exact-byte si status piata ieftin. Evaluari energie/rotatie AI fara activare. Static 4/4, functional 73/73, sezon 1/1, Chromium izolat 4/4. `docs/r24108-release.md`. Fara publicare sau gate nou.
+
+---
+
+# R24.10.7 - Performance & Final Polish (9 decembrie 2026)
+
+Optimizari in validarea istoricului, proiectia Club si checksum compact; fara modificari de reguli/format/UI. Benchmark comparativ pe checkpoint-uri de 1 si 5 sezoane; paritate exacta a salvarilor si a comenzii recommend. Static 4/4, functional 67/67, sezon 1/1. `docs/r24107-release.md`. Basic Refinement incheiat; Advanced dupa acord explicit. Candidat nepublicat.
+
+---
+
+# R24.10.6 - Career & Football World (9 decembrie 2026)
+
+Calendar read-only cu meciuri confirmate, tururi neconfirmate si termene, clasament cu zone, istoric de sezon expandabil si povestea clubului cu milestone-uri din date existente. Motor si salvari intacte. Static 4/4, Chromium izolat 5/5, fixture natural un sezon (74 comenzi). `docs/r24106-release.md`. Candidat nepublicat.
+
+---
+
+# R24.10.5 - Economic Calibration (9 decembrie 2026)
+
+Valori de transfer varsta/OVR/perspectiva, salarii noi progresive, buget protejat pentru restante, estimare stadion. `pricingVersion:2` pe tranzactiile noi, contracte/istoric intacte. 25 sezoane distincte comparativ, static 4/4, functional 65/65, Chromium izolat 6/6. Vezi `docs/r24105-release.md`. Candidat nepublicat.
+
+---
+
+# R24.10.4 - Squad & Market Refinement (9 decembrie 2026)
+
+Identitate comuna in Lot, Piata si rapoarte, filtre/sortare, profil extins la cerere, OVR, comparatii cu titularul sau jucatorul selectat, taxa si salariu separat, draft contractual pastrat la redraw. Actiuni de transfer grupate, imprumuturi de iesire in sectiune dedicata. Motor, formule si format neschimbate. Static 4/4, Chromium izolat 5/5. Diagnostic read-only in trei cariere: 48/48 oferte de club accesibile individual ca taxa, evaluare insensibila la varsta. Vezi `docs/r24104-release.md`. Candidat nepublicat.
+
+---
+
+# R24.10.3 - Sporting Calibration (9 decembrie 2026)
+
+Selectie AI eligibila dintre cinci formatii, constructie/pressing/linie adaptate lotului; revizie de meci 2 pentru viitoarele meciuri Basic unificate, fara schimbare in timpul unui meci inceput. Scouting RO/EN coerent cu kickoff; coeficienti sportivi ajustati, economie si sanctiuni neschimbate. Static 4/4, functional 60/60, laborator 18.240 meciuri sintetice, un sezon natural, Chromium izolat 5/5. Vezi `docs/r24103-release.md`. Candidat nepublicat.
+
+---
+
+# R24.10.2 - Match Experience (9 decembrie 2026)
+
+Tabela comuna campionat/cupe, actiuni rapide, energie/schimbari, statistici reale si cronologie, feedback si validare UI a deciziilor. Opt teme si motor/salvari intacte. Static 4/4, Chromium izolat 5/5. Vezi `docs/r24102-release.md`. Candidat nepublicat.
+
+---
+
+# R24.10.1 - Visual & UX Polish (9 decembrie 2026)
+
+Antet de cariera unic, emblema comuna, actiune de meci contextuala, clasament prioritar, scurtaturi la calendar, inscrieri, lot, antrenament si delegare. Opt teme si semnatura R24.9 intacte. Motor si salvari nemodificate. Static 4/4, Chromium izolat 5/5. Vezi `docs/r24101-release.md`. Candidat nepublicat.
+
+---
+
+# R24.9 - Semnatura vizuala (9 decembrie 2026)
+
+Meniu principal compact cu identitatea MF, sloganul si ilustratia locala a tunelului spre teren, comuna celor opt teme. Restul jocului neschimbat. Static 4/4, smoke UI 4/4. Vezi `docs/r249-release.md`. Candidat nepublicat, Advanced suspendat.
+
+---
+
+# R24.8.3 — QA Minimal (9 decembrie 2026)
+
+Control static fără dubluri (patru grupe pentru pornire, resurse, sintaxă, cache); 55/55 funcționale; patru erori sintetice detectate; un sezon natural implicit AND. QA proporțional cu schimbarea, fără verificări istorice și fără teste de interfață repetate pe runtime identic. Vezi `docs/r2483-qa-minimal.md`. Candidat nepublicat, motor neschimbat.
+
+---
+
+# R24.8.3 — QA Essential (9 decembrie 2026)
+
+Doar verificări și documentație: `npm test` curent, fără suite istorice; smoke UI și sezoane naturale numai când sunt relevante. Runtime și format de salvare identice. 413 static, 55 funcționale, două sezoane, 7 Chromium izolat. Vezi `docs/r2483-qa-essential.md`. Nu este o nouă versiune a motorului sau o aprobare de publicare.
+
+---
+
+# R24.8.3 — Unified Basic (9 decembrie 2026)
+
+Fondare fără selector tehnic, toate extensiile Basic, economie recalibrată, contracte și salarii AI domestice, sancțiuni pe competiție și coadă deterministă. Opt teme neschimbate. 419 static, 333 regresii, 7 Chromium izolat, 55 sezoane noi distincte. Vezi `docs/r2483-release.md`. Candidat nepublicat, două puncte de aprobare; fără migrări istorice.
+
+---
+
+# R24.8.2 — Compact UI & Seven Worlds Evolution (9 decembrie 2026)
+
+Opt teme, layout responsive comun, dashboard real, meniu lateral desktop și bară inferioară mobil, selector global păstrat. Motor și salvări neschimbate. Static 419/419, regresie 298/298, teme 5/5, Chromium izolat 80/80 layouturi în două rulări, upgrade VM 8/8. Vezi `docs/r2482-release.md`. Candidat nepublicat; numai economia/contractele AI și politica sancțiunilor rămân condiții de aprobare.
+
+---
+
+# R24.8 — Basic Final Acceptance (9 decembrie 2026)
+
+Candidat de audit, nepublicat, NO-GO. Corectează importul explicit Standard al envelope-ului compact, fără modificare payload/format. Motor, chei, catalog și Drive intacte; build r24.8, format maxim mf-r24.7d4. Matrice completă 19 D/25 P/2 N; B30 și B45 demonstrate în scope local. Calendar bound 174 divizii × 2 mărimi, accidentări naturale expiră până la prima zi a sezonului următor în catalogul curent; sancțiuni amânate rămân provizorii. Static 419, regresii 298, suite arhivă 637 execuții (87 Master; B30 ulterior în regresia finală), 195 comenzi exacte în 39 trasee, 10 Chromium izolat, 8 upgrade VM, 3 sezoane motor clasic și 45 sezoane cu ediția Basic complet activată; excedentul persistă. Migrări Git și origine HTTP blocate, CI Node24/PWA fizic/telefon/quota/Drive/feedback restante. Vezi `docs/r248-release.md`, `docs/r248-acceptance.md`, `docs/r248-staging-checklist.md`. Nicio publicare până la gate și acord proprietar.
+
+---
+
+# R24.7D.4 — Registration & Competition Rules (9 decembrie 2026)
+
+Opt-in înscriere competițională separată 24/22/20, limite/ferestre și roster de meci, împrumut de ieșire cu taxă și contract păstrat la revenire; coadă provizorie de sancțiuni la suprapuneri pe post. Format mf-r24.7d4, backup anterior activării, fără migrare automată. Static 419/419, 291 unitare distincte, 2482 comenzi vechi identice în 30 trasee, 8 Chromium izolat, 8 upgrade VM, 15 sezoane naturale / 117 tranzacții / 43 împrumuturi unilaterale cu revenire / 260 restaurări minut 15. 17 D/27 P/2 N; două accidentări simultane pe post la rollover pot bloca tranzacția, sancțiunile amânate pot întârzia, AI și economie incomplete; gate-uri reale restante. Vezi `docs/r247d4-release.md`. Candidat nepublicat.
+
+---
+
+# R24.7D.3 — Market, Contracts & Eligibility (9 decembrie 2026)
+
+Opt-in piață: quote cu expirare la zi sportivă, contract nou 1–3 sezoane, împrumut de intrare fără schimb și revenire, verificare acoperire permanentă; revânzare liberi noi după un sezon încheiat și 900 minute ligă, păstrare sancțiuni la rollover cu excepția revenirilor. Format mf-r24.7d3, backup anterior activării, cariere vechi neconvertite. Static 419/419, 280 unitare distincte, 1966 comenzi vechi identice, 9 Chromium izolat, 8 upgrade VM; 35 sezoane (25 opt-in, 10 control), 28 împrumuturi de intrare, 620 restaurări minut 15. Solduri flip mai mici dar excedentul rămâne. 17 D/27 P/2 N, înscriere/competiții, împrumut de ieșire, contracte AI și gate-uri reale restante. Vezi `docs/r247d3-release.md`. Candidat nepublicat.
+
+---
+
+# R24.7D.2 — Squad & World Completion (9 decembrie 2026)
+
+Opt-in lot 18–24 cu acoperire pe post, cumpărare/semnare fără plecare și vânzare fără înlocuitor pentru surplus eligibil. AI-AI local autonom, max. un schimb/fereastră, diferență de valoare, jurnal și fonduri reconciliate. Format mf-r24.7d2, backup înainte de activare, cariere vechi neconvertite. Static 419/419, 268 unitare distincte, 1450 comenzi vechi identice, 8 Chromium izolat, 8 update VM, 15 sezoane naturale / 75 tranzacții proprii / 30 schimburi AI. 17 D/27 P/2 N, excedent în strategia testată, împrumut unilateral/eligibilitate rollover/contracte AI, piață globală și gate-uri reale restante. Vezi `docs/r247d2-release.md`. Candidat nepublicat.
+
+---
+
+# R24.7D - Basic Completion / Manager Tools (9 decembrie 2026)
+
+Opt-in la Club Basic, capitan cu bonus de pregatire plafonat la kickoff, delegare XI/antrenament cu override manual, 80 informari persistente, 32 rapoarte scouting datate. Format mf-r24.7d, reguli standard/calibrate pastrate; backup inainte de activare. Static 419/419, 256 unitare distincte, 934 comenzi paritate, 11 Chromium izolat, 8 update VM, 25 sezoane naturale / 50 tranzactii. 17 D/27 P/2 N, lot fix 18, AI global si gate-uri reale restante. Vezi `docs/r247d-release.md`. Candidat nepublicat, R24.7D.2 urmeaza.
+
+---
+
+# R24.7C - Sports & Financial Balance (9 decembrie 2026)
+
+Editie experimentala optionala, numai la fondarea unei cariere noi; reguli existente pastrate. Venit periodic 1500 EUR, bilet 3 EUR; sansele de meci ajustate, xG incluzand portarul. Format mf-r24.7c incompatibil cu R24.7B. 1378 comenzi vechi identice; 10240 meciuri sintetice; 85 sezoane A/B distincte. Static 419/419, 244 unitare distincte, Chromium izolat 10/10, upgrade VM 8/8. Excedentul pasiv ramane; PWA/CI/telefon/quota/Drive reale si feedback nevalidate. Vezi `docs/r247c-release.md`. Candidat nepublicat.
+
+---
+
+# R24.7B - Persistence & Storage Scaling (9 decembrie 2026)
+
+Compactare locala voluntara, reversibila, lossless; export JSON standard, import direct compact, aceleasi chei si motor. Cariera 25 sezoane: 1323343 -> 665559 bytes (-49.71%); trei sloturi in model quota 5 MiB. Rezerva 1500 EUR neschimbata. Vezi `docs/r247b-release.md` si `docs/r247b-persistence-acceptance.md`. Quota reala/PWA/CI/telefon restante. Candidat nepublicat. Static 419/419, 235 teste unitare distincte (207+12+16), Chromium izolat 11/11, upgrade VM 8/8, model stocare 7/7.
+
+---
+
+# R24.7A - Basic Integration & Quality Audit (9 decembrie 2026)
+
+Manager briefing derivat, recomandare de antrenament cu confirmare, audit B01-B46, laborator 2000 meciuri, 45 sezoane naturale. Format mf-r24.6 neschimbat. 411 static, 223 teste unitare distincte, 10 Chromium izolat, 8 upgrade VM. Persistenta reala si echilibrare restante; fara acceptanta integrala sau publicare. Vezi `docs/r247-release.md` si `docs/r247-acceptance.md`.
+
+---
+
+# R24.6 - Club Basic (9 decembrie 2026)
+
+Stadion, suporteri, reputatie, academie, pregatire, centru medical, staff si sponsori conectati la calendar si soldul unic. Format `mf-r24.6`, activare confirmata. Static 411, unitare 213 distincte, Chromium izolat 10, upgrade VM 8. 9 sezoane naturale, 31 investitii, 9 sponsori, 124 comenzi fara activare identice. Limite in `docs/r246-release.md`. Nicio publicare.
+
+---
+
+# R24.5 - Competition Basic (9 decembrie 2026)
+
+Cupa Nationala (8 cluburi, obligatorie in noua editie), calendar comun, sanctiuni separate, arhiva clasamentelor nationale si a primelor ligi externe, explorer. Format `mf-r24.5`, opt-in pentru cariere existente. Static 403, unitare 200 distincte, Chromium izolat 12, upgrade VM 8. 9 sezoane naturale, 63 rezultate cupa, 702 clasamente externe; 114 comenzi vechi identice. Limite in `docs/r245-release.md`.
+
+---
+
+# R24.4 - Market Basic (9 decembrie 2026)
+
+Transferuri intre cluburi, liberi persistenti, imprumuturi reciproce, scouting si watchlist; fonduri AI reconciliate, format mf-r24.4 cu activare confirmata. Static 395, unitare 190, Chromium izolat 16, upgrade VM 8. 9 sezoane naturale, 110 comenzi vechi identice. Vezi `docs/r244-release.md` pentru decizii si limite.
+
+---
+
+# R24.3B - Squad Basic (9 decembrie 2026)
+
+Build `3.1-seven-worlds-rc8-master-integration-r11-3-r24.3b`. Potential, antrenament, forma/moral/coeziune, contracte si salarii din soldul unic, restante explicite, prelungire si expirare la rollover. Format `mf-r24.3b` la fondare sau activare confirmata. Static 387/387, unitare 174/174, Chromium izolat 22/22, upgrade VM 8/8, 9 sezoane naturale si 110 comenzi vechi identice. Limite si decizii in `docs/r243b-release.md`. CI/PWA/telefon restante.
+
+---
+
+# R24.3A - Financial Core Basic (9 decembrie 2026)
+
+Build `3.1-seven-worlds-rc8-master-integration-r11-3-r24.3a`. Sold unic cu reportare, venituri si cheltuieli periodice, bilete acasa, premiu de clasament, rezerva operationala, costul recrutarii si istoric reconciliat. Format `mf-r24.3a` numai la cariere noi sau activare confirmata. Static 379/379, unitare 160/160, Chromium izolat 17/17, upgrade VM 8/8, 11 sezoane naturale si 110 comenzi precedente identice. Fara salarii/transferuri multi-club/infrastructura in acest increment. CI/PWA/telefon restante. Vezi `docs/r243a-release.md`.
+
+---
+
+# R24.2B - Calendar si Match Basic (9 decembrie 2026)
+
+Build `3.1-seven-worlds-rc8-master-integration-r11-3-r24.2b`. Calendar comun, eligibilitate, accidentari, disciplina si faze fixe reale in motorul determinist. Format `mf-r24.2b` la cariere noi sau activare explicita la granita sigura; carierele vechi raman neschimbate fara activare. Static 371/371, unitare 148/148, Chromium izolat 18/18, upgrade VM 8/8, 11 sezoane naturale Basic si 110 comenzi identice cu baza legacy. Reguli provizorii, CI/PWA/telefon restante. Vezi `docs/r242b-release.md`.
+
+---
+
+# R24.2A — Basic Foundation (9 decembrie 2026)
+
+Build `3.1-seven-worlds-rc8-master-integration-r11-3-r24.2a`. Core headless + Career Session local, contracte comune de comenzi/query/fapte, scope manager/club/lume, revizie si confirmare locala. Cele cinci domenii folosesc noul contract, fara schimbari de reguli sau format. Documentatia Basic 1.2 integrata. Static 363/363, regresii 105/105 + 16/16, Core 14/14, Chromium izolat 12/12, upgrade VM 8/8, paritate 25 sezoane/1375 tranzitii. Nu multiplayer functional; CI/PWA/telefon restante. Vezi `docs/r242a-release.md`.
+
+---
+
+# R24.1.3 — Fara informatii duplicate in cariera (9 decembrie 2026)
+
+Build `3.1-seven-worlds-rc8-master-integration-r11-3-r24.1.3`. Manage career exclusiv din meniul principal, Club palmares si buget, Your journey numai in Match, istoric competitional detaliat doar in Competition. Static 347/347, R23/R24 105/105, regresii 16/16, raport Chromium izolat 21 probe fara erori, update VM 8/8. Limita wrapperului si verificari reale restante documentate. Nicio publicare. Vezi `docs/r2413-release.md`.
+
+---
+
+# R24.1.2 — Preferinte globale in meniul principal (9 decembrie 2026)
+
+Build `3.1-seven-worlds-rc8-master-integration-r11-3-r24.1.2`. Ascunde limba, moneda si tema in cariera; revenire explicita la meniul principal si redeschidere din slot. Static 347/347, R23/R24 105/105, regresii 16/16, Chromium izolat 17/17, update VM 8/8. CI real si telefon restante. Nicio publicare. Vezi `docs/r2412-release.md`.
+
+---
+
+# R24.1.1 — Club, restart si stergere cariera (9 decembrie 2026)
+
+Build `3.1-seven-worlds-rc8-master-integration-r11-3-r24.1.1`. Sectiunea Club, administrarea carierei, restart determinist si stergere explicita, fara expunerea interfetei istorice in jocul standard. Chei si formate neschimbate; ruta de recuperare separata `index.html?recovery=1` pentru proprietar. Exportati carierele inainte de actualizare. Static 347/347, R23/R24 105/105, offline/localizare/codec 16/16, Chromium izolat 13/13, update VM 8/8. CI real si telefon restante. Nicio publicare. Vezi `docs/r2411-release.md`.
+
+---
+
+# R24.1 — Profunzime sportiva: formatii (9 decembrie 2026)
+
+Build `3.1-seven-worlds-rc8-master-integration-r11-3-r24.1`. Cinci formatii pentru manager, selectie pe posturi, efecte asupra constructiei, apararii si calitatii ocaziilor; diagrame si acces rapid la primul 11. Formatie stabila in meci, AI inca 4-3-3. Marcaj/format nou `mf-r24.1` numai dupa alegerea explicita a formatiei. Exportati backup RC1 inainte de upgrade. Static 347/347, R23/R24 99/99, offline/localizare/codec 16/16, Chromium izolat 24/24, upgrade VM 8/8, 360 stari si 400 meciuri implicite identice cu RC1. Coeficienti provizorii, 2.000 meciuri sintetice. Teste reale si CI restante. Nicio publicare. Vezi `docs/r241-release.md`.
+
+---
+
+# R23.7 — 1.0 Beta RC1 (9 decembrie 2026)
+
+Build `3.1-seven-worlds-rc8-master-integration-r11-3-r23.7`. Inghet functional: niciun mecanism sportiv/economic sau format de salvare schimbat. Identitate build/PWA sincronizata, selectori CI clasici delimitati, nou test real R23 in CI, pachet staging fara CNAME. Static 347/347, R23 91/91, suita principala anterioara 303/303 + 30 teste din grupe finalizate; test:unit:archive incomplet (limita in MON04). Offline VM 8/8, upgrade VM 8/8 pentru fiecare baza R22 si R23.6.1, sloturi Chromium izolat 16/16. HTTP blocat; gate real si aprobare proprietar restante. Vezi `docs/r237-release.md`.
+
+---
+
+# R23.6.1 - Continuitatea cluburilor internationale (9 decembrie 2026)
+
+Build `3.1-seven-worlds-rc8-master-integration-r11-3-r23.6.1`, candidat peste arhiva R23.6. Loturi externe deterministe dupa club si sezon, reinnoire sportiva si memorie a intalnirilor; loturi domestice reale pentru co-calificati, pana la doua cluburi pe asociatie. Politica fictiva: >=12 cluburi in prima liga din catalog -> doua pozitii eligibile pe cupa; celelalte una. Meciurile si economia nu se schimba. Turneele vechi continua exact, format `mf-r23.6.1` numai la intrarea intr-o cupa noua. Static 347/347, R23 91/91, R22 25/25, offline/upgrade VM 8/8 + 8/8, Chromium izolat 33/33, 24 sezoane naturale si 1.900 stari domestice identice. HTTP blocat; testarea reala si publicarea raman restante. Vezi `docs/r2361-release.md`.
+
+---
+
+# R23.6 — Integrare 1.0 Beta (9 decembrie 2026)
+
+Build `3.1-seven-worlds-rc8-master-integration-r11-3-r23.6`, candidat local peste arhiva R23.5.1. Trei sloturi R23 locale, cheia veche pentru slotul 1, fondare/restaurare fără suprascriere, export individual, ștergere confirmată, conflicte și recitire. Noul motor pe primul plan, scurtătură și cariere clasice R22 păstrate; moneda de prezentare folosește conversia existentă. Nucleu sportiv, economie, catalog, codec și Drive/OAuth neschimbate. Static 347/347, R23 82/82, R22 țintit 25/25, offline VM 8/8, upgrade VM 8/8 și Chromium izolat 53/53. HTTP blocat, PWA/Drive/telefon real și npm test integral restante. Vezi `docs/r236-release.md`. Nicio publicare.
+
+---
+
+# R23.5.1 — Universul competițional internațional (9 decembrie 2026)
+
+Build `3.1-seven-worlds-rc8-master-integration-r11-3-r23.5.1`, candidat local peste R23.5. Trei cupe europene, Supercupa Europei, cinci cupe continentale și acces mondial prin titlul continental. Formate fictive post-sezon, opt/patru/două echipe; adversari și rezultate de calificare simulate. Format mf-r23.5.1 doar la intrarea într-un turneu nou; cupa R23.5 deja începută continuă. R22, meci, economie, Drive neschimbate. 339/339 static, 72/72 R23, 12/12 R22 țintit, 37/37 Chromium izolat, 24 sezoane, 1.900 instantanee domestice identice. HTTP blocat. Vezi `docs/r2351-release.md`. Nu este aprobare pentru producție.
+
+---
+
+# R23.5 — Cucerește lumea fotbalului (9 decembrie 2026)
+
+Build `3.1-seven-worlds-rc8-master-integration-r11-3-r23.5`, candidat peste R23.4. Cupă mondială fictivă după titlul primei divizii, 8 campioane din 6 regiuni, 3 tururi, penalty-uri, control managerial și istoric separat. Format mf-r23.5 doar la intrare. Fără modificarea campionatului, economiei, motorului de meci, R22 sau Drive. Static 339/339, R23 62/62, R22 țintit 12/12, Chromium izolat 32/32 (9 noi), 20 sezoane naturale și 845 stări identice înaintea cupei. HTTP blocat. Vezi `docs/r235-release.md`. Nu este aprobare pentru producție.
+
+---
+
+# R23.4 — Construiește-ți echipa (9 decembrie 2026)
+
+Build `3.1-seven-worlds-rc8-master-integration-r11-3-r23.4`, candidat nepublicat peste R23.3. Piață din S1, două ferestre, opt candidați fictivi/fereastră, filtru și comparație înainte de înlocuire, buget unic și istoric pentru jucătorii plecați. Fără administrație economică nouă. Format mf-r23.4 numai după semnare explicită; R22, Drive/codec și motorul de meci neschimbate. 339/339 static, 53/53 R23, 12/12 regresii R22, 23/23 probe Chromium izolat, 366 stări fără semnări identice cu R23.3 și 9 sezoane cu recrutare. HTTP blocat. Vezi `docs/r234-release.md`. Nu este aprobare pentru producție.
+
+---
+
+# R23.3 — Managerul pe banca tehnică (9 decembrie 2026)
+
+Build `3.1-seven-worlds-rc8-master-integration-r11-3-r23.3`, candidat nepublicat peste R23.2. Intervenții la 15/30/45/60/75, maximum 5 schimbări pe meci, ritm rapid opțional, feedback observat și contribuții nominale, context la revenire. Formule de meci, R22/Drive nemodificate. Format R23.3 numai la intrarea explicită în modul segmentat. 339/339 static, 42/42 R23, 12/12 regresii R22 țintite, 25/25 probe Chromium izolat, 366 stări rapide identice cu R23.2, 6 sezoane segmentate. Fișa `docs/r233-release.md`. Nu este aprobare pentru producție.
+
+---
+
+# R23.2 — O carieră care continuă
+
+Build `3.1-seven-worlds-rc8-master-integration-r11-3-r23.2` (candidat, nepublicat). Sezoane succesive, promovări/retrogradări simplificate, istoric și dezvoltare lot, recrutare cu un buget, restaurare JSON în slot liber. R22 și motorul de meci R23.1 neschimbate. 339/339 static, 30/30 R23, 12/12 regresii R22, 14/14 Chromium izolat, 15 sezoane simulate și 79 tranziții controlate. Fișa `docs/r232-release.md` consemnează limitele; nu este aprobare pentru producție.
+
+---
+
+# R23.1 — 9 decembrie 2026, candidat nepublicat
+
+Prima secțiune integrată a noului motor: identitate de manager, fondare în ultima divizie, loturi fictive, selecție și tactici cu recomandări opționale, meci în două reprize cu intervenții, clasament, progres și continuare locală. Fără economie/staff individual în nucleul nou. R22 rămâne intact și separat. Resurse PWA actualizate, fără validare de upgrade. Static 339/339, R23.1 19/19, regresii R22 19/19, Chromium izolat 10/10; HTTP blocat. Vezi `docs/r231-release.md`.
+
+---
+
+# R23.0 — resetare de produs (documentație, fără release)
+
+- Inventar pe 23 de sisteme, plan de motor nou și priorități de experiență.
+- R22 neschimbat, fără modificare ID PWA, codec, chei, Drive sau gameplay.
+- Static pe baza R22: 300/300. Fără teste de joc noi.
+
 ## V 1.0 Beta · R22 candidat de localizare · 8 decembrie 2026
 
 Build `3.1-seven-worlds-rc8-master-integration-r11-3-r22`, bazat pe arhiva completă R21. Fără publicare sau merge.

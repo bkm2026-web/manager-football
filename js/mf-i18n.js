@@ -3,6 +3,10 @@
  'use strict';
  const EN=Object.freeze({
   "Carierele tale": "Your careers",
+  "Cariere arhivate": "Archived careers",
+  "Continuă o carieră salvată sau exportă progresul.": "Continue a saved career or export your progress.",
+  "Mod clasic · Cariere R22": "Classic mode · R22 careers",
+  "Continuă o carieră clasică sau începe una nouă.": "Continue a classic career or start a new one.",
   "Continuă o carieră sau începe una nouă.": "Continue a career or start a new one.",
   "Profil, salvări și ajutor": "Profile, saves and help",
   "Magazin și ediții": "Store and editions",
@@ -3328,7 +3332,7 @@
   }finally{const queued=pending;pending=null;for(const [node,fields] of queued)for(const [attribute,translator] of fields)update(node,attribute,translator);}
  }
  function boot(){
-  doc.addEventListener('change',e=>{if(e.target?.id!=='mf-language')return;const before=lang;setLanguage(e.target.value);syncSelector(true);try{if(before!==lang&&typeof root.render==='function'){if(typeof root.syncDraft171==='function')root.syncDraft171();root.render();}}finally{apply();}},true);
+  doc.addEventListener('change',e=>{if(e.target?.id!=='mf-language')return;const before=lang;setLanguage(e.target.value);syncSelector(true);try{if(before!==lang&&!doc.body.classList.contains('mf-manager-only')&&typeof root.render==='function'){if(typeof root.syncDraft171==='function')root.syncDraft171();root.render();}}finally{apply();}},true);
   syncSelector(true);
   apply();
   // A translation's own writes do not require another full DOM scan.
