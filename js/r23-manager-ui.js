@@ -4788,7 +4788,7 @@ function crowdText(x,compact=false){
  const mood=[tr('Calmă','Quiet'),tr('Animată','Lively'),tr('Incendiară','Electric')][x.level];
  const fmt=n=>n.toLocaleString(tr('ro-RO','en-GB'));
  const count=(x.estimated?'≈ ':'')+fmt(x.attendance)+(compact?'':' / '+fmt(x.capacity));
- return [label,count,x.occupancy+'%',compact?'':tr('Atmosferă ','Atmosphere · ')+mood,
+ return [label,count,x.occupancy+'%',compact?'':tr('Atmosferă: ','Atmosphere: ')+mood.toLocaleLowerCase(tr('ro-RO','en-GB')),
   !compact&&x.boost?tr('Interes +','Interest +')+x.boost+'%':''].filter(Boolean).join(' · ');
 }
 function crowdLine(x){
@@ -4804,7 +4804,7 @@ function rivalryLabel(r){
 function directButton(s,id,other){
  if(!other)return button('direct-record',tr('Meciuri directe','Head-to-head'));
  const r=C.directRecord(s,id,other);
- return button('direct-record',rivalryLabel(r)+' · '+r.w+' / '+r.d+' / '+r.l,false,'data-other="'+esc(other)+'"');
+ return button('direct-record',rivalryLabel(r)+' · '+(r.games.length?r.w+' / '+r.d+' / '+r.l:tr('primul meci','first meeting')),false,'data-other="'+esc(other)+'"');
 }
 function directDialog(s,other){
  const v=C.managerJobs(s),id=v.current?.club??C.USER;
@@ -4821,8 +4821,8 @@ function directDialog(s,other){
   const local=s.journey?.localRival===k;
   d.innerHTML='<header style="display:flex;align-items:center;justify-content:space-between"><strong>'+esc(v.current?.name??C.user(s).name)+' · '+rivalryLabel(r)+'</strong>'+button('direct-close',tr('Închide','Close'))+'</header>'+
    '<select style="width:100%;padding:8px;margin:8px 0;background:#20384e;color:white" aria-label="'+tr('Adversar','Opponent')+'">'+[...teams].map(([key,name])=>'<option value="'+esc(key)+'" '+(key===k?'selected':'')+'>'+esc(name)+(id===C.USER&&key===s.journey?.localRival?' · '+tr('Rival local','Local rival'):'')+'</option>').join('')+'</select>'+
-   '<b>'+tr('V / E / Î','W / D / L')+' · '+r.w+' / '+r.d+' / '+r.l+'</b> '+
-   (can?button('direct-local',local?tr('Elimină rivalul local','Clear local rival'):s.journey.localRival?tr('Schimbă rivalul local','Replace local rival'):tr('Alege ca rival local','Set local rival')):'')+
+   '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 8px"><b>'+tr('V / E / Î','W / D / L')+' · '+r.w+' / '+r.d+' / '+r.l+'</b>'+
+   (can?button('direct-local',local?tr('Elimină rivalul local','Clear local rival'):s.journey.localRival?tr('Schimbă rivalul local','Replace local rival'):tr('Alege ca rival local','Set local rival')):'')+'</div>'+
    (r.games.length?r.games.map(g=>'<div style="display:flex;gap:12px;justify-content:space-between;padding:8px 0;border-bottom:1px solid #365064"><span>S'+g.year+' · '+(g.kind==='league'?tr('Campionat','League')+' · '+g.round:tr('Cupă','Cup'))+' · '+(g.home?tr('Acasă','Home'):tr('Deplasare','Away'))+'</span><b>'+g.gf+' – '+g.ga+(g.pen?' · '+(g.pen==='W'?tr('victorie la penalty-uri','shootout win'):tr('înfrângere la penalty-uri','shootout loss')):'')+'</b></div>').join(''):'<p>'+tr('Nicio confruntare înregistrată.','No recorded meetings.')+'</p>')+
    '<small>'+tr('Doar scoruri păstrate în carieră. Penalty-urile contează ca egal.','Recorded scores only. Shootouts count as draws.')+'</small>';
   d.querySelector('select').onchange=e=>draw(e.target.value);

@@ -1,3 +1,18 @@
+## UI-01 · 22.12.2026
+
+Patch de afișare pentru ecranul de pre-meci, raportat de pe telefon în landscape (aproximativ 780–860 × 310–345 px CSS). Fără schimbări de joc, salvări sau simulare. Release: `r25.10.36-ui01`.
+
+- **Butoanele Live 2D / Simulare / Pregătire nu mai sunt tăiate.** Banda de spectatori (FREE-04.22) și butonul de meciuri directe (FREE-04.21) ocupau două rânduri sub card, care rămânea mai scund decât conținutul și se derula intern. Acum stau pe un singur rând: spectatorii în stânga, meciurile directe în dreapta (`css/mfw-cx-live.css`).
+- **„MFW” nu mai acoperă numele echipelor.** Panourile veneau din `mfw-stadium-signage.svg`, suprapus cu `cover` peste fundal, deci poziția lor față de nume depindea de raportul ecranului. Stratul e scos din fundalul cardului (pre-meci, final și varianta generală). Fotografia stadionului și branding-ul din antet rămân; fișierul SVG rămâne în cache.
+- **Meciuri directe fără istoric:** butonul arată „Meciuri directe · primul meci” în loc de „0 / 0 / 0”.
+- **Spectatori:** „Atmosferă: calmă” / „Atmosphere: quiet” în loc de „Atmosferă Calmă” / „Atmosphere · Quiet”.
+- **Dialogul de meciuri directe:** scorul V/E/Î și butonul de rival local stau pe un rând propriu, separate.
+- **Versiunea apare în antetul meniului principal** (`r25.10.36-ui01`, lângă numărul de opțiuni), citită din `mf-release` și inserată ca text; nu ocupă înălțime din grila meniului.
+
+Verificat în Chrome headless la 780×313, 858×344, 858×390, 732×292 și 1366×768, în română și engleză; `npm test` complet; verificările de browser din aeii-development. Nu e verificat pe un telefon fizic.
+
+Test only. Producția HOLD.
+
 ## STAB-02 · 22.12.2026
 
 Fără funcții noi și fără schimbări de runtime: release ID neschimbat. Pe HEAD fc174923 (FREE-04.22) CI-ul pica la `npm test` (MF checks și Test – Advanced development). Cauza: testele nu fuseseră actualizate pentru dependențele noi din FREE-03.2C–04.22. Niciun bug de joc găsit.
