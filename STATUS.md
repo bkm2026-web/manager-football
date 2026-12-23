@@ -1,5 +1,9 @@
 # STATUS — Manager Fotbal / MF – Football World (branch Test)
 
+## UI-02 · 23.12.2026
+
+Reparat tremuratul meciului 2D pe desktop (bucla `data-short-strip`). Release `r25.10.36-ui02`.
+
 ## FREE-04.22 · 22.12.2026
 
 Tribune 2D proporționale cu ocuparea, estimare înainte de meci și prezență la final. Cererea crește la derby (+20%), rivalitate (+10% în lipsa derby-ului), finală (+30%) și în ultimele trei etape dacă titlul, promovarea sau menținerea sunt în joc (+15%). Plafon cumulat 40%. Pentru toate carierele, inclusiv cele existente, meciurile viitoare contabilizate acasă pot aduce venituri suplimentare din bilete, servicii și bonus de prezență. Evenimentele vechi rămân neschimbate. La gazdele AI cifrele sunt estimări fără venit suplimentar. Test dedicat în tests/free-04-22.cjs.

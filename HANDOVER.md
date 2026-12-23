@@ -1,3 +1,7 @@
+## UI-02 · 23.12.2026
+
+Meciul 2D nu mai tremură pe desktop: `data-short-strip` se aplică doar când bara de redare e verticală, iar comutarea se oprește după 4 schimbări în 2 s. Release `r25.10.36-ui02`.
+
 ## UI-01 · 22.12.2026
 
 Afișare pre-meci pe telefon în landscape: butoane netăiate, fără „MFW” peste nume, meciuri directe „primul meci”, „Atmosferă: calmă”, versiunea în antetul meniului principal. Release `r25.10.36-ui01`. Detalii în CHANGELOG.
